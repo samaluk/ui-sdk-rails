@@ -103,6 +103,12 @@ or a set of inputs for multiple values.
 <% end %>
 ```
 
+For Combobox, Autocomplete and Select, render the component’s `:label` part.
+It connects the visible label to the generated input or trigger before
+Stimulus loads. For an OTP input bound to `:code`, target its native control
+with `form.label(:code, "Verification code", for: "#{form.field_id(:code)}-control")`.
+If you pass an explicit component `id:`, use that ID as the prefix.
+
 For a multi-select Listbox, Combobox or Select, use `multiple: true` on the
 builder for the array parameter name, and `options: { multiple: true }` for
 the primitive’s selection mode.
