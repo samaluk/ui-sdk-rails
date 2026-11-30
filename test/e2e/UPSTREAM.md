@@ -34,6 +34,10 @@ project follows upstream's fixture discovery rules for data variants.
 Upstream gates touch emulation and Chrome DevTools Protocol checks where
 engines do not support them.
 
+Each WebKit CI shard uses one worker to reduce browser contention. The pinned
+Token Input fixture settles after 300 ms, which can elapse before a keyboard
+action returns when two WebKit tests share a runner.
+
 Playwright retains action history and takes a screenshot after a test fails.
 DOM snapshots read attributes that the upstream performance tests count, and
 capturing screenshots throughout a test adds work during timing-sensitive

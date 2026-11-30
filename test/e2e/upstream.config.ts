@@ -159,6 +159,7 @@ export default defineConfig<Options>({
       .filter((browser) => selected.includes(browser))
       .map((browserName) => ({
         name: `rails-${browserName}`,
+        ...(process.env.CI && browserName === "webkit" ? { workers: 1 } : {}),
         use: { browserName, framework: "rails" },
         testIgnore: [...ignored, ssr, ...(browserName === "chromium" ? [] : [leaks, agentRules])],
       })),
