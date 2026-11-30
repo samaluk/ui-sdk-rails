@@ -1,0 +1,102 @@
+# frozen_string_literal: true
+
+require "minitest/autorun"
+require "nokogiri"
+require_relative "../../lib/ui-sdk-rails"
+
+class InputsTest < Minitest::Test
+  def test_text_fields_have_native_names_values_and_validation_attributes
+    input = render(UI::InputComponent.new(name: "account[email]", default_value: "ada@example.com", required: true,
+                                          html: { type: "email" })).at_css("input")
+    assert_equal "email", input["type"]
+    assert_equal "account[email]", input["name"]
+    assert_equal "ada@example.com", input["value"]
+    assert input.key?("required")
+    assert input.key?("data-filled")
+
+    textarea = render(UI::TextareaComponent.new(name: "account[bio]", default_value: "<hello>",
+                                                read_only: true)).at_css("textarea")
+    assert_equal "<hello>", textarea.text.delete_prefix("\n")
+    assert_equal "account[bio]", textarea["name"]
+    assert textarea.key?("readonly")
+  end
+
+  def test_password_control_keeps_a_native_input_and_names_its_toggle
+    password = UI::PasswordInputComponent.new(id: "account-password", name: "account[password]", default_visible: true)
+    password.with_control
+    password.with_toggle("Show password")
+    root = render(password)
+    input = root.at_css("input")
+    toggle = root.at_css("button")
+    assert_equal "text", input["type"]
+    assert_equal "account[password]", input["name"]
+    assert_equal "current-password", input["autocomplete"]
+    assert_equal "false", input["spellcheck"]
+    assert_equal input["id"], toggle["aria-controls"]
+    assert_equal "true", toggle["aria-pressed"]
+    assert_equal "button", toggle["type"]
+  end
+
+  def test_number_input_submits_the_raw_value_but_displays_formatted_text
+    number = UI::NumberInputComponent.new(id: "amount", name: "invoice[amount]", default_value: 1200.5,
+                                          display_value: "$1,200.50")
+    number.with_control
+    number.with_increment("Increase")
+    root = render(number)
+    assert_equal "$1,200.50", root.at_css("input[type=text]")["value"]
+    assert_nil root.at_css("input[type=text]")["name"]
+    assert_equal "invoice[amount]", root.at_css("input[type=hidden]")["name"]
+    assert_equal "1200.5", root.at_css("input[type=hidden]")["value"]
+    assert_equal "amount-control", root.at_css("button")["aria-controls"]
+  end
+
+  def test_otp_uses_one_named_input_and_hides_decorative_slots_from_assistive_technology
+    otp = UI::OTPInputComponent.new(id: "code", name: "verification[code]", default_value: "12", max_length: 6,
+                                    required: true)
+    otp.with_control(aria: { label: "Verification code" })
+    otp.with_slot("1", index: 0)
+    otp.with_slot("2", index: 1)
+    root = render(otp)
+    assert_equal 1, root.css("input").size
+    input = root.at_css("input")
+    assert_equal "verification[code]", input["name"]
+    assert_equal "one-time-code", input["autocomplete"]
+    assert_equal "6", input["minlength"]
+    assert_equal "numeric", input["inputmode"]
+    assert_equal(%w[true true], root.css("[data-ui-part=slot]").map { |slot| slot["aria-hidden"] })
+  end
+
+  def test_file_input_exposes_a_real_multipart_control
+    files = UI::FileInputComponent.new(name: "message[attachments][]", multiple: true, accept: "image/*,.pdf",
+                                       required: true)
+    files.with_trigger("Choose files")
+    root = render(files)
+    input = root.at_css("input[type=file]")
+    assert_equal "message[attachments][]", input["name"]
+    assert_equal "image/*,.pdf", input["accept"]
+    assert input.key?("multiple")
+    assert input.key?("required")
+    assert_equal "button", root.at_css("button")["type"]
+  end
+
+  def test_field_server_errors_and_native_label_associations
+    field = UI::FieldComponent.new(id: "contact", name: "profile[email]", invalid: true)
+    field.with_label("Email")
+    field.with_control(type: "email")
+    field.with_description("Work email")
+    field.with_error("Choose a different email.")
+    root = render(field)
+    assert_equal root.at_css("input")["id"], root.at_css("label")["for"]
+    assert_equal "true", root.at_css("input")["aria-invalid"]
+    assert_equal "profile[email]", root.at_css("input")["name"]
+    assert_equal "contact-description contact-error", root.at_css("input")["aria-describedby"]
+    refute root.at_css("[data-ui-part=error]").key?("hidden")
+  end
+
+  private
+
+  def render(component)
+    view = ActionView::Base.empty
+    Nokogiri::HTML.fragment(component.render_in(view))
+  end
+end

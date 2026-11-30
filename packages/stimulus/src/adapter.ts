@@ -1,0 +1,906 @@
+import { Controller, type Application } from "@hotwired/stimulus"
+import type { Part, PrimitiveInstance, PropSpec } from "@ui-sdk/core"
+import {
+  applyAttrs,
+  attrs,
+  bind,
+  conditional,
+  connect,
+  portalTarget,
+  present,
+  releaseAttrs,
+  renderVersion,
+  schemaOf,
+  selectedKeys,
+  subscribe,
+} from "@ui-sdk/core/renderer"
+import { eventCallbacks, kebab, readAttribute, readJSON, sameOptions } from "./options"
+import { definitionFor, type Attributes, type PartContext, type PrimitiveContext } from "./registry"
+
+export { registerPrimitive, registerPrimitives } from "./registry"
+export type {
+  PartContext,
+  PrimitiveCatalog,
+  PrimitiveConfiguration,
+  PrimitiveContext,
+} from "./registry"
+
+const roots = "[data-controller~='ui'][data-ui-primitive-value]"
+const partSelector = "[data-ui-part]"
+const remoteSelector = "[data-ui-for]"
+const partAttribute = "data-ui-part"
+const optsAttribute = "data-ui-options-value"
+const instanceAttribute = "data-ui-instance-id"
+
+type Definition = NonNullable<ReturnType<typeof definitionFor>>
+type Attrs = Record<string, string | undefined>
+type MoveMutation = { parent: Node; node: Node; added: boolean }
+type Binding = {
+  marker: HTMLElement
+  target: HTMLElement
+  slot: string
+  props: Attributes
+  record: Part
+  callbacks: Attributes
+  initial: Map<string, string | null>
+  serverOwned: Set<string>
+  last: Attrs
+  forceWrite: boolean
+  shown?: boolean
+  channel: string
+  version: number
+  selected: ReturnType<typeof selectedKeys>
+  connected: () => void
+  watch: () => void
+  unbind?: () => void
+  anchor?: Comment
+  destination?: Node
+  updating: boolean
+  dirty: boolean
+}
+
+const controllers = new WeakMap<Element, UIController>()
+const optionsByElement = new WeakMap<Element, Attributes>()
+const ids = new WeakMap<Element, string>()
+const relocated = new WeakMap<HTMLElement, UIController>()
+let nextId = 0
+
+function generatedId(element: Element) {
+  let id = ids.get(element)
+  if (!id) {
+    id = `ui-${++nextId}`
+    ids.set(element, id)
+  }
+  return id
+}
+
+function select(scope: ParentNode, selector: string | undefined) {
+  if (!selector) return null
+  try {
+    return scope.querySelector<HTMLElement>(selector)
+  } catch {
+    return null
+  }
+}
+
+export function getPrimitive(element: Element | null | undefined) {
+  return element ? controllers.get(element)?.instance : undefined
+}
+
+/** Add programmatic options before connecting, or patch them on an existing instance. */
+export function updateOptions(element: Element, options: Attributes) {
+  optionsByElement.set(element, { ...optionsByElement.get(element), ...options })
+  controllers.get(element)?.refresh()
+}
+
+type RemoteScope = {
+  controllers: Map<UIController, string>
+  observer: MutationObserver
+}
+const remoteScopes = new WeakMap<Document, RemoteScope>()
+
+function watchRemote(controller: UIController, doc: Document, id: string) {
+  let scope = remoteScopes.get(doc)
+  if (!scope) {
+    const controllers = new Map<UIController, string>()
+    const observer = new MutationObserver((mutations) => {
+      const changed = new Set<string>()
+      const inspect = (node: Node) => {
+        if (!(node instanceof Element)) return
+        const external = node.closest(remoteSelector)?.getAttribute("data-ui-for")
+        if (external) changed.add(external)
+        for (const el of node.querySelectorAll(remoteSelector)) {
+          const owner = el.getAttribute("data-ui-for")
+          if (owner) changed.add(owner)
+        }
+      }
+      for (const mutation of mutations) {
+        if (mutation.type === "attributes") {
+          if (mutation.oldValue) changed.add(mutation.oldValue)
+          inspect(mutation.target)
+        } else {
+          const owner = (mutation.target as Element)
+            .closest?.(remoteSelector)
+            ?.getAttribute("data-ui-for")
+          if (owner) changed.add(owner)
+          mutation.addedNodes.forEach(inspect)
+          mutation.removedNodes.forEach(inspect)
+        }
+      }
+      for (const [controller, key] of controllers) {
+        controller.checkShadowConnection()
+        if (changed.has(key)) controller.scheduleRefresh()
+      }
+    })
+    observer.observe(doc.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeOldValue: true,
+      attributeFilter: ["data-ui-for"],
+    })
+    scope = { observer, controllers }
+    remoteScopes.set(doc, scope)
+  }
+  scope.controllers.set(controller, id)
+  return () => {
+    scope.controllers.delete(controller)
+    if (!scope.controllers.size) {
+      scope.observer.disconnect()
+      remoteScopes.delete(doc)
+    }
+  }
+}
+
+type HashSnapshot = { users: number; changed: () => boolean; stop: () => void }
+const hashSnapshots = new WeakMap<Document, HashSnapshot>()
+
+function watchHashSnapshots(doc: Document) {
+  let snapshot = hashSnapshots.get(doc)
+  const view = doc.defaultView
+  if (!view) return undefined
+  if (!snapshot) {
+    let location = new URL(view.location.href)
+    const rememberLocation = () => {
+      location = new URL(view.location.href)
+    }
+    const scope: HashSnapshot = {
+      users: 0,
+      changed() {
+        const next = new URL(view.location.href)
+        return (
+          next.origin === location.origin &&
+          next.pathname === location.pathname &&
+          next.search === location.search &&
+          next.hash !== location.hash
+        )
+      },
+      stop() {
+        view.removeEventListener("hashchange", rememberLocation)
+        doc.removeEventListener("turbo:visit", rememberLocation)
+        doc.removeEventListener("turbo:load", rememberLocation)
+      },
+    }
+    view.addEventListener("hashchange", rememberLocation)
+    doc.addEventListener("turbo:visit", rememberLocation)
+    doc.addEventListener("turbo:load", rememberLocation)
+    snapshot = scope
+    hashSnapshots.set(doc, scope)
+  }
+  const scope = snapshot
+  scope.users++
+  return () => {
+    if (--scope.users === 0) {
+      scope.stop()
+      hashSnapshots.delete(doc)
+    }
+  }
+}
+
+export class UIController extends Controller<HTMLElement> {
+  instance?: PrimitiveInstance
+
+  private definition?: Definition
+  private primitiveContext?: PrimitiveContext
+  private observer?: MutationObserver
+  private observeOptions?: MutationObserverInit
+  private remoteCleanup?: () => void
+  private hashSnapshotCleanup?: () => void
+  private mountCleanup?: () => void
+  private bindings = new Map<HTMLElement, Binding>()
+  private schema: Record<string, Record<string, PropSpec>> = {}
+  private authoredNames = new Set<string>()
+  private ownOptions: Attributes = {}
+  private effectiveOptions: Attributes = {}
+  private callbacks: Attributes = {}
+  private enabled = false
+  private queued = false
+  private morphPending = false
+  private refreshing = false
+  private revision = 0
+  private mountName?: string
+  private optionsJSON?: string | null
+  private parsedOptions: Attributes = {}
+  private parsedProps = new WeakMap<HTMLElement, { raw: string | null; value: Attributes }>()
+  private serverAttributes = new WeakMap<HTMLElement, Map<string, string | null>>()
+  private written = new WeakMap<HTMLElement, Map<string, string | null>>()
+  private moves: MoveMutation[] = []
+
+  private shadowObserver?: MutationObserver
+
+  connect() {
+    this.shadowObserver?.disconnect()
+    this.shadowObserver = undefined
+    this.enabled = true
+    controllers.set(this.element, this)
+    const doc = this.element.ownerDocument
+    this.hashSnapshotCleanup = watchHashSnapshots(doc)
+    doc.addEventListener("turbo:before-cache", this.beforeCache)
+    doc.addEventListener("turbo:before-morph-element", this.beforeMorph)
+    doc.addEventListener("turbo:morph-element", this.afterMorph)
+    doc.addEventListener("turbo:render", this.afterRender)
+    this.refresh()
+  }
+
+  disconnect() {
+    const scope = this.element.getRootNode()
+    if (
+      this.enabled &&
+      this.element.matches(roots) &&
+      scope instanceof ShadowRoot &&
+      this.element.isConnected
+    ) {
+      // Stimulus observes the light DOM. Keep an existing instance if its
+      // subtree moves into a connected shadow root.
+      this.shadowObserver?.disconnect()
+      this.shadowObserver = new MutationObserver(() => this.checkShadowConnection())
+      this.shadowObserver.observe(scope, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["data-controller", "data-ui-primitive-value"],
+      })
+      return
+    }
+    this.finishDisconnect()
+  }
+
+  checkShadowConnection() {
+    if (this.shadowObserver && (!this.element.isConnected || !this.element.matches(roots))) {
+      this.finishDisconnect()
+    }
+  }
+
+  private finishDisconnect() {
+    this.shadowObserver?.disconnect()
+    this.shadowObserver = undefined
+    this.enabled = false
+    const doc = this.element.ownerDocument
+    this.hashSnapshotCleanup?.()
+    this.hashSnapshotCleanup = undefined
+    doc.removeEventListener("turbo:before-cache", this.beforeCache)
+    doc.removeEventListener("turbo:before-morph-element", this.beforeMorph)
+    doc.removeEventListener("turbo:morph-element", this.afterMorph)
+    doc.removeEventListener("turbo:render", this.afterRender)
+    this.dispose()
+    controllers.delete(this.element)
+  }
+
+  private beforeCache = () => {
+    // A native hash change can trigger a Turbo snapshot without a Turbo render.
+    if (hashSnapshots.get(this.element.ownerDocument)?.changed()) return
+    this.enabled = false
+    this.dispose()
+  }
+
+  private afterRender = () => {
+    if (!this.enabled && this.element.isConnected) {
+      this.enabled = true
+      this.refresh()
+    }
+  }
+
+  private beforeMorph = (event: Event) => {
+    if (!(event.target instanceof Element) || !event.target.contains(this.element)) return
+    for (const part of this.bindings.values()) {
+      if (part.anchor && event.target.contains(part.anchor)) {
+        this.stopBinding(part)
+        this.move(part, null)
+      }
+    }
+  }
+
+  private afterMorph = (event: Event) => {
+    if (this.morphPending || !(event.target instanceof Element)) return
+    if (!event.target.contains(this.element) && !this.element.contains(event.target)) return
+    // Reapply live state after Turbo has written server attributes onto the same nodes.
+    this.morphPending = true
+    queueMicrotask(() => {
+      this.morphPending = false
+      if (!this.enabled || !this.element.isConnected) return
+      this.refresh()
+      for (const part of this.bindings.values()) {
+        part.forceWrite = true
+        this.sync(part)
+      }
+    })
+  }
+
+  scheduleRefresh() {
+    if (this.queued || !this.enabled) return
+    this.queued = true
+    const revision = this.revision
+    queueMicrotask(() => {
+      this.queued = false
+      if (revision === this.revision) this.refresh()
+    })
+  }
+
+  refresh() {
+    if (!this.enabled || !this.element.isConnected) return
+    if (this.refreshing) {
+      this.scheduleRefresh()
+      return
+    }
+    this.refreshing = true
+    try {
+      const name = this.element.getAttribute("data-ui-primitive-value")
+      const definition = name ? definitionFor(name) : undefined
+      if (!definition) {
+        this.dispose()
+        throw new Error(`Unknown UI primitive "${name}"`)
+      }
+      const source = schemaOf(definition.primitive)
+      const id =
+        this.element.getAttribute(instanceAttribute) ||
+        this.primitiveContext?.id ||
+        this.element.id ||
+        generatedId(this.element)
+      const newInstance = this.definition !== definition || id !== this.primitiveContext?.id
+      if (newInstance && this.instance) this.dispose()
+
+      const options = this.readOptions(source.options)
+      if (!newInstance && this.defaultsChanged(options)) this.dispose()
+      if (!this.instance) {
+        this.mount(name!, definition, source, id, options)
+      } else {
+        this.ownOptions = options
+        this.updateStateOptions()
+        this.reconcile()
+      }
+    } finally {
+      this.refreshing = false
+    }
+  }
+
+  private readOptions(schema: Record<string, PropSpec>) {
+    const raw = this.element.getAttribute(optsAttribute)
+    if (this.optionsJSON !== raw) {
+      this.parsedOptions = readJSON(this.element, optsAttribute)
+      this.optionsJSON = raw
+    }
+    return {
+      ...this.readSchema(this.element, schema),
+      ...this.parsedOptions,
+      ...optionsByElement.get(this.element),
+    }
+  }
+
+  private readSchema(el: HTMLElement, schema: Record<string, PropSpec>) {
+    const entries: Attributes = {}
+    for (const [name, spec] of Object.entries(schema)) {
+      if (name === "id" || typeof spec === "object") continue
+      const attr = kebab(name)
+      const value = readAttribute(spec, name, this.authoredAttribute(el, attr))
+      if (value !== undefined) entries[name] = value
+    }
+    return entries
+  }
+
+  private authoredAttribute(el: HTMLElement, name: string) {
+    const current = el.getAttribute(name)
+    const written = this.written.get(el)
+    if (written?.has(name) && written.get(name) === current) {
+      return this.serverAttributes.get(el)?.get(name) ?? null
+    }
+    return current
+  }
+
+  private defaultsChanged(options: Attributes) {
+    const defaults = (values: Attributes) =>
+      Object.fromEntries(Object.entries(values).filter(([key]) => /^default[A-Z]/.test(key)))
+    return !sameOptions(defaults(this.ownOptions), defaults(options))
+  }
+
+  private mount(
+    name: string,
+    definition: Definition,
+    source: ReturnType<typeof schemaOf>,
+    id: string,
+    options: Attributes,
+  ) {
+    this.mountName = name
+    this.definition = definition
+    this.schema = { ...source.slots }
+    for (const feature of definition.features ?? []) {
+      for (const [slot, spec] of Object.entries(feature.slots)) {
+        this.schema[slot] = { ...this.schema[slot], ...spec.props }
+      }
+    }
+    this.primitiveContext = {
+      element: this.element,
+      id,
+      getPrimitive,
+      updateOptions: (options) => updateOptions(this.element, options),
+      partElements: (slot) =>
+        [...this.bindings.values()].filter((part) => part.slot === slot).map((part) => part.target),
+    }
+    this.ownOptions = options
+    this.callbacks = eventCallbacks(this.element, source.options, definition.events, true)
+    this.updateStateOptions()
+    const instance = definition.primitive(this.effectiveOptions)
+    this.instance = instance
+    definition.features?.forEach((feature) => instance.use(feature))
+
+    const schemas = [source.options, ...Object.values(this.schema)]
+    this.authoredNames = new Set([
+      "id",
+      ...schemas.flatMap((schema) => Object.keys(schema).map(kebab)),
+    ])
+    this.observeOptions = {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: [
+        ...new Set([
+          ...this.authoredNames,
+          "data-controller",
+          "data-ui-primitive-value",
+          optsAttribute,
+          instanceAttribute,
+          partAttribute,
+          "data-ui-props",
+          "data-ui-bind",
+          "data-ui-for",
+          "data-ui-presence",
+        ]),
+      ],
+    }
+    this.observer = new MutationObserver((changes) => {
+      const moves = this.moves
+      this.moves = []
+      if (changes.some((change) => this.needsRefresh(change, moves))) this.scheduleRefresh()
+    })
+    this.observer.observe(this.element, this.observeOptions)
+    this.remoteCleanup = watchRemote(this, this.element.ownerDocument, id)
+    this.reconcile()
+    this.mountCleanup = definition.mount?.(this.primitiveContext, instance) ?? undefined
+    this.element.setAttribute("data-ui-connected", "")
+    this.element.dispatchEvent(new CustomEvent("ui:connect", { bubbles: true }))
+  }
+
+  private needsRefresh(change: MutationRecord, moves: MoveMutation[]) {
+    if (change.type === "childList") {
+      const relevant = (node: Node, added: boolean) => {
+        const index = moves.findIndex(
+          (move) => move.node === node && move.parent === change.target && move.added === added,
+        )
+        if (index !== -1) {
+          moves.splice(index, 1)
+          return false
+        }
+        if (node.nodeType === Node.COMMENT_NODE)
+          return [...this.bindings.values()].some((part) => part.anchor === node)
+        return (
+          node instanceof Element &&
+          (node.matches(partSelector) ||
+            node.querySelector(partSelector) !== null ||
+            (change.target instanceof Element && change.target.closest("[data-ui-bind]") !== null))
+        )
+      }
+      return (
+        Array.from(change.addedNodes, (node) => relevant(node, true)).some(Boolean) ||
+        Array.from(change.removedNodes, (node) => relevant(node, false)).some(Boolean)
+      )
+    }
+    const el = change.target as HTMLElement
+    const name = change.attributeName!
+    const written = this.written.get(el)
+    return !written?.has(name) || written.get(name) !== el.getAttribute(name)
+  }
+
+  private updateStateOptions() {
+    const initial = { ...this.definition?.defaults, ...this.ownOptions }
+    const additions = this.definition?.options?.(this.primitiveContext!, initial)
+    const effective = { ...this.callbacks, ...initial, ...additions, id: this.primitiveContext!.id }
+    if (!sameOptions(effective, this.effectiveOptions)) {
+      this.effectiveOptions = effective
+      this.instance?.setOptions(effective)
+    }
+  }
+
+  private belongs(marker: HTMLElement) {
+    let parent: HTMLElement | null = marker
+    while (parent) {
+      if (parent.hasAttribute("data-ui-for")) {
+        return parent.getAttribute("data-ui-for") === this.primitiveContext?.id
+      }
+      if (parent.matches(roots)) return parent === this.element
+      const relocation = relocated.get(parent)
+      if (relocation) return relocation === this
+      parent = parent.parentElement
+    }
+    return false
+  }
+
+  private markers() {
+    const markers = new Set<HTMLElement>([this.element])
+    const include = (root: HTMLElement) => {
+      if (root.matches(partSelector)) markers.add(root)
+      for (const part of root.querySelectorAll<HTMLElement>(partSelector)) markers.add(part)
+    }
+    include(this.element)
+    const tree = this.element.getRootNode() as Document | ShadowRoot
+    for (const external of tree.querySelectorAll<HTMLElement>(remoteSelector)) {
+      if (external.getAttribute("data-ui-for") === this.primitiveContext!.id) include(external)
+    }
+    for (const part of this.bindings.values()) {
+      if (
+        part.anchor?.parentElement &&
+        this.belongs(part.anchor.parentElement) &&
+        part.target.parentNode === part.destination
+      ) {
+        markers.add(part.marker)
+        include(part.target)
+      }
+    }
+    return [...markers].filter((marker) => this.belongs(marker))
+  }
+
+  private slotFor(marker: HTMLElement) {
+    if (marker.hasAttribute(partAttribute)) return marker.getAttribute(partAttribute) || null
+    if (marker !== this.element) return null
+    return this.definition?.rootPart ?? ("root" in this.schema ? "root" : null)
+  }
+
+  private propsFor(marker: HTMLElement, target: HTMLElement, slot: string, callbacks: Attributes) {
+    const schema = this.schema[slot]
+    const raw = marker.getAttribute("data-ui-props")
+    let parsed = this.parsedProps.get(marker)
+    if (!parsed || parsed.raw !== raw) {
+      parsed = { raw, value: readJSON(marker, "data-ui-props") }
+      this.parsedProps.set(marker, parsed)
+    }
+    const props = { ...callbacks, ...this.readSchema(marker, schema), ...parsed.value }
+    const parentProps = (name: string) => {
+      let parent = this.bindings.get(marker)?.anchor?.parentElement ?? marker.parentElement
+      while (parent) {
+        const part = this.bindings.get(parent)
+        if (part?.slot === name) return part.props
+        if (parent === this.element) break
+        parent = parent.parentElement
+      }
+      return undefined
+    }
+    for (const [name, spec] of Object.entries(schema)) {
+      if (props[name] !== undefined || typeof spec !== "object") continue
+      const [parent, key = name] = spec.from.split(".")
+      const inherited = parentProps(parent)?.[key]
+      if (inherited !== undefined) props[name] = inherited
+    }
+    if (props.id === undefined && schema.id) {
+      const id = this.authoredAttribute(target, "id")
+      if (
+        id &&
+        !(target.getAttribute("data-ui-ssr-attributes") ?? "").split(/\s+/).includes("id")
+      ) {
+        props.id = id
+      } else if (schema.id === "id") {
+        props.id = generatedId(target)
+      }
+    }
+    const context: PartContext = {
+      ...this.primitiveContext!,
+      slot,
+      partElement: marker,
+      parentProps,
+    }
+    return { ...props, ...this.definition?.props?.(context, props) }
+  }
+
+  private reconcile() {
+    const markers = this.markers()
+    const active = new Set(markers)
+    for (const [marker, part] of this.bindings) {
+      if (!active.has(marker)) this.release(part, true)
+    }
+
+    for (const marker of markers) {
+      const slot = this.slotFor(marker)
+      const target = marker.hasAttribute("data-ui-bind")
+        ? select(marker, marker.getAttribute("data-ui-bind") ?? undefined)
+        : marker
+      let binding = this.bindings.get(marker)
+      if (binding && (binding.slot !== slot || binding.target !== target)) {
+        this.release(binding)
+        binding = undefined
+      }
+      if (!slot || !target) continue
+      if (!(slot in this.schema)) {
+        throw new Error(`UI primitive "${this.mountName}" has no "${slot}" part`)
+      }
+      const callbacks =
+        binding?.callbacks ??
+        eventCallbacks(target, this.schema[slot], this.definition?.events, true)
+      const props = this.propsFor(marker, target, slot, callbacks)
+      if (binding && !sameOptions(binding.props, props)) {
+        if (binding.props.id !== props.id || binding.props.value !== props.value) {
+          this.release(binding)
+          binding = undefined
+        } else {
+          binding.props = props
+          this.updateRecord(binding)
+        }
+      }
+      if (!binding) this.add(marker, target, slot, props, callbacks)
+    }
+  }
+
+  private add(
+    marker: HTMLElement,
+    target: HTMLElement,
+    slot: string,
+    props: Attributes,
+    callbacks: Attributes,
+  ) {
+    const record = this.instance!.part(slot, props)
+    const binding: Binding = {
+      marker,
+      target,
+      slot,
+      props,
+      callbacks,
+      record,
+      initial: new Map(),
+      serverOwned: new Set((target.dataset.uiSsrAttributes ?? "").split(/\s+/)),
+      last: {},
+      forceWrite: false,
+      channel: `stimulus:${generatedId(this.element)}:${generatedId(marker)}`,
+      version: renderVersion(this.instance!),
+      selected: selectedKeys(record),
+      connected: () => {},
+      watch: () => {},
+      updating: true,
+      dirty: false,
+    }
+    this.bindings.set(marker, binding)
+    if (!this.element.contains(marker)) this.observer?.observe(marker, this.observeOptions!)
+    binding.connected = connect(record, target)
+    binding.watch = this.watch(binding)
+    binding.updating = false
+    this.sync(binding)
+  }
+
+  private updateRecord(binding: Binding) {
+    const record = this.instance!.part(binding.slot, binding.props)
+    const selected = selectedKeys(record)
+    if (record !== binding.record || selected !== binding.selected) {
+      binding.watch()
+      binding.record = record
+      binding.selected = selected
+      binding.watch = this.watch(binding)
+    }
+    this.sync(binding)
+  }
+
+  private watch(binding: Binding) {
+    return subscribe(binding.record, (liveOnly) => {
+      if (!this.instance) return
+      const version = renderVersion(this.instance)
+      if (present(binding.record) !== binding.shown || (!liveOnly && version !== binding.version)) {
+        binding.version = version
+        this.sync(binding)
+      } else if (liveOnly && binding.shown && !binding.updating) {
+        this.definition?.render?.(binding.target, binding.record)
+      }
+    })
+  }
+
+  private sync(binding: Binding) {
+    if (binding.updating) {
+      binding.dirty = true
+      return
+    }
+    binding.updating = true
+    try {
+      do {
+        binding.dirty = false
+        this.render(binding)
+      } while (binding.dirty && this.bindings.get(binding.marker) === binding)
+    } finally {
+      binding.updating = false
+    }
+  }
+
+  private write(binding: Binding, values: Attrs) {
+    const { target, last, initial, channel, serverOwned, forceWrite } = binding
+    binding.forceWrite = false
+    if (!forceWrite && sameOptions(last, values)) return
+    let baseline = this.serverAttributes.get(target)
+    if (!baseline) this.serverAttributes.set(target, (baseline = new Map()))
+    let written = this.written.get(target)
+    if (!written) this.written.set(target, (written = new Map()))
+    const names = new Set([...Object.keys(last), ...Object.keys(values)])
+    for (const name of names) {
+      const restore = serverOwned.has(name) || name === "hidden"
+      const read = this.authoredNames.has(name)
+      if ((!restore || initial.has(name)) && (!read || baseline.has(name))) continue
+      const current = target.getAttribute(name)
+      if (restore && !initial.has(name)) initial.set(name, current)
+      if (read && !baseline.has(name)) baseline.set(name, current)
+      if (
+        serverOwned.has(name) &&
+        current !== null &&
+        current !== values[name] &&
+        !written.has(name)
+      ) {
+        target.removeAttribute(name)
+      }
+    }
+    applyAttrs(target, values, channel)
+    for (const name of names) {
+      if (!this.authoredNames.has(name)) continue
+      if (written.has(name) && last[name] === values[name]) continue
+      const current = target.getAttribute(name)
+      if (current === values[name] || (current === null && values[name] === undefined)) {
+        written.set(name, current)
+      }
+    }
+    binding.last = values
+  }
+
+  private render(binding: Binding) {
+    const { marker, target, record, slot } = binding
+    const shown = present(record)
+    binding.shown = shown
+    if (shown) {
+      const container = this.targetFor(binding)
+      if ((binding.destination ?? null) !== container) {
+        this.stopBinding(binding)
+        this.move(binding, container)
+      }
+      const output = attrs(record)
+      if (marker !== target && target.hasAttribute(partAttribute)) delete output["data-slot"]
+      if (output.hidden === undefined && (conditional(record) || "hidden" in output)) {
+        if (!binding.initial.has("hidden"))
+          binding.initial.set("hidden", target.getAttribute("hidden"))
+        target.removeAttribute("hidden")
+      }
+      this.write(binding, output)
+      if (!binding.unbind && !this.definition?.renderOnly?.includes(slot)) {
+        binding.unbind = bind(record, target)
+      }
+      this.definition?.render?.(target, record)
+    } else {
+      this.write(binding, { ...attrs(record), hidden: "" })
+      this.stopBinding(binding)
+      const presence = this.definition?.presence
+      if (
+        (marker.getAttribute("data-ui-presence") ??
+          (typeof presence === "object" ? presence[slot] : presence)) === "detach"
+      ) {
+        if (!(binding.destination instanceof DocumentFragment)) {
+          this.move(binding, target.ownerDocument.createDocumentFragment())
+        }
+      } else {
+        this.move(binding, null)
+      }
+    }
+  }
+
+  private targetFor(binding: Binding) {
+    if (!this.definition?.portal?.includes(binding.slot)) return null
+    const { container } = this.effectiveOptions
+    const requested = binding.props.container ?? container
+    const target =
+      typeof requested === "string" ? select(this.element.ownerDocument, requested) : requested
+    const destination =
+      target instanceof Element || target instanceof DocumentFragment ? target : null
+    if (binding.target.parentNode === destination) return binding.destination ?? null
+    if (binding.target.contains(destination)) return null
+    if (this.definition.portalTarget) {
+      return this.definition.portalTarget(
+        this.primitiveContext!,
+        this.instance!,
+        binding.record,
+        destination as Element | null,
+      )
+    }
+    return portalTarget(destination)
+  }
+
+  private move(binding: Binding, destination: Node | null) {
+    if ((binding.destination ?? null) === destination) return
+    if (binding.anchor) {
+      if (binding.anchor.parentNode) {
+        this.noteMove(binding.anchor.parentNode, binding.anchor, false)
+        this.noteMove(binding.anchor.parentNode, binding.target, true)
+        binding.anchor.replaceWith(binding.target)
+      } else binding.target.remove()
+      binding.anchor = undefined
+      binding.destination = undefined
+      relocated.delete(binding.target)
+    }
+    if (destination && binding.target.parentNode) {
+      const anchor = binding.target.ownerDocument.createComment(`ui:${binding.slot}`)
+      this.noteMove(binding.target.parentNode, binding.target, false)
+      this.noteMove(binding.target.parentNode, anchor, true)
+      this.noteMove(destination, binding.target, true)
+      binding.target.replaceWith(anchor)
+      destination.appendChild(binding.target)
+      binding.anchor = anchor
+      binding.destination = destination
+      relocated.set(binding.target, this)
+      this.observer?.observe(binding.target, this.observeOptions!)
+    }
+  }
+
+  private noteMove(parent: Node, node: Node, added: boolean) {
+    if (!this.observer) return
+    if (!this.moves.length) {
+      // None of these events should survive their observer delivery checkpoint.
+      const moves = this.moves
+      setTimeout(() => {
+        if (this.moves === moves) this.moves = []
+      }, 0)
+    }
+    this.moves.push({ parent, node, added })
+  }
+
+  private stopBinding(binding: Binding) {
+    const unbind = binding.unbind
+    binding.unbind = undefined
+    unbind?.()
+  }
+
+  private release(binding: Binding, removed = false) {
+    this.bindings.delete(binding.marker)
+    binding.watch()
+    this.stopBinding(binding)
+    binding.connected()
+    if (removed) binding.anchor?.remove()
+    this.move(binding, null)
+    releaseAttrs(binding.target, binding.channel)
+    for (const [name, initial] of binding.initial) {
+      if (binding.serverOwned.has(name) || name === "hidden") {
+        if (initial === null) binding.target.removeAttribute(name)
+        else if (binding.target.getAttribute(name) !== initial)
+          binding.target.setAttribute(name, initial)
+      }
+    }
+    this.written.delete(binding.target)
+    this.serverAttributes.delete(binding.target)
+  }
+
+  private dispose() {
+    this.revision++
+    this.observer?.disconnect()
+    this.observer = undefined
+    this.moves = []
+    this.remoteCleanup?.()
+    this.remoteCleanup = undefined
+    this.mountCleanup?.()
+    this.mountCleanup = undefined
+    for (const part of this.bindings.values()) this.release(part)
+    this.instance?.destroy()
+    this.instance = undefined
+    this.primitiveContext = undefined
+    this.definition = undefined
+    this.effectiveOptions = {}
+    this.element.removeAttribute("data-ui-connected")
+  }
+}
+
+export function registerAdapter(application: Application) {
+  application.register("ui", UIController)
+}

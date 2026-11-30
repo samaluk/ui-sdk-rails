@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+packages/stimulus/dist/
+test/e2e/.upstream/
+test/e2e/results/
+.build/
+packages/stimulus/tsconfig.core-paths.json

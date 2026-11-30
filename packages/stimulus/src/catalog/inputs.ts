@@ -1,0 +1,159 @@
+import { field, fieldGroup, fieldSet } from "@ui-sdk/core/field"
+import { fileInput, formatFileSize, relativePath, type FileInputApi } from "@ui-sdk/core/file-input"
+import { input, inputGroup, textarea } from "@ui-sdk/core/input"
+import { label } from "@ui-sdk/core/label"
+import { numberInput } from "@ui-sdk/core/number-input"
+import { otpInput } from "@ui-sdk/core/otp-input"
+import { passwordInput } from "@ui-sdk/core/password-input"
+import { fieldOutsideAttrs, fileKey, partState } from "@ui-sdk/core/renderer"
+import type { Part } from "@ui-sdk/core"
+import type { PartContext, PrimitiveCatalog, PrimitiveContext } from "../registry"
+
+function controlAttributes({ partElement }: PartContext) {
+  if (!(partElement instanceof HTMLInputElement || partElement instanceof HTMLTextAreaElement)) {
+    return {}
+  }
+  return {
+    disabled: partElement.disabled,
+    readOnly: partElement.readOnly,
+    required: partElement.required,
+  }
+}
+
+function compositeControl({ partElements }: PrimitiveContext) {
+  const control = partElements("control")[0]
+  return {
+    controlId: control?.id || undefined,
+    autoComplete: control?.getAttribute("autocomplete") ?? undefined,
+  }
+}
+
+const otpCharTargets = new WeakMap<HTMLElement, HTMLElement | null>()
+
+function renderOTP(el: HTMLElement, part: Part) {
+  if (part.slot !== "slot") return
+  if (!otpCharTargets.has(el)) {
+    otpCharTargets.set(
+      el,
+      el.querySelector<HTMLElement>("[data-ui-otp-char]") ?? (el.childElementCount ? null : el),
+    )
+  }
+  const target = otpCharTargets.get(el)
+  const { char } = partState(part) as { char: string | null }
+  const text = char && el.hasAttribute("data-otp-mask") ? "•" : (char ?? "")
+  if (target && target.textContent !== text) target.textContent = text
+}
+
+const generatedMessages = new WeakMap<HTMLElement, string>()
+
+function renderField(el: HTMLElement, part: Part) {
+  if (part.slot !== "error") return
+  const previous = generatedMessages.get(el)
+  const authored = el.textContent?.trim()
+  if (el.childElementCount > 0 || (authored && previous !== el.textContent)) return
+  const { message } = partState(part) as { message: string }
+  if (el.textContent !== message) el.textContent = message
+  generatedMessages.set(el, message)
+}
+
+const fileFields = {
+  name: (file: File) => file.name,
+  size: (file: File) => formatFileSize(file.size),
+  type: (file: File) => file.type,
+  path: (file: File) => relativePath(file),
+}
+
+const fileByItem = new WeakMap<HTMLElement, File>()
+
+const renderedFiles = new WeakMap<
+  Element,
+  { value: readonly File[]; items: Map<File, HTMLElement> }
+>()
+
+function createFileItem(list: HTMLElement, template: HTMLTemplateElement | null, file: File) {
+  const doc = list.ownerDocument
+  const element = template?.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined
+  const item = element ?? doc.createElement(list.matches("ul, ol") ? "li" : "div")
+  fileByItem.set(item, file)
+  item.dataset.uiPart = "item"
+  item.dataset.uiProps = JSON.stringify({ value: fileKey(file) })
+  if (!element) {
+    const name = doc.createElement("span")
+    name.dataset.file = "name"
+    const remove = doc.createElement("button")
+    remove.type = "button"
+    remove.dataset.uiPart = "item-remove"
+    remove.textContent = "×"
+    item.append(name, remove)
+  }
+  for (const field of item.querySelectorAll<HTMLElement>("[data-file]")) {
+    const read = fileFields[field.dataset.file as keyof typeof fileFields]
+    if (read) field.textContent = read(file)
+  }
+  return item
+}
+
+function renderFileList(list: HTMLElement, part: Part) {
+  if (part.slot !== "list") return
+  const api = part.api as FileInputApi
+  const value = api.getValue()
+  const previous = renderedFiles.get(list)
+  if (
+    previous?.value === value &&
+    value.every((file) => previous.items.get(file)?.parentElement === list)
+  )
+    return
+
+  const template = list.querySelector<HTMLTemplateElement>(":scope > template")
+  const items = new Map(previous?.items)
+  for (const [file, item] of items) {
+    if (!value.includes(file)) {
+      item.remove()
+      items.delete(file)
+    }
+  }
+  let after: HTMLElement | null = template
+  for (const file of value) {
+    const item = items.get(file) ?? createFileItem(list, template, file)
+    items.set(file, item)
+    if (item.parentElement !== list || item.previousElementSibling !== after) {
+      if (after) after.after(item)
+      else list.prepend(item)
+    }
+    after = item
+  }
+  renderedFiles.set(list, { value, items })
+}
+
+export const inputs: PrimitiveCatalog = {
+  input: { primitive: input, props: controlAttributes },
+  textarea: { primitive: textarea, props: controlAttributes, events: { onSubmit: false } },
+  "input-group": { primitive: inputGroup, rootPart: "group", presence: "detach" },
+  "password-input": { primitive: passwordInput, options: compositeControl },
+  "number-input": {
+    primitive: numberInput,
+    options: compositeControl,
+    portal: ["scrub-area-cursor"],
+  },
+  "otp-input": { primitive: otpInput, render: renderOTP },
+  "file-input": {
+    primitive: fileInput,
+    render: renderFileList,
+    props(context) {
+      if (context.slot !== "item" && context.slot !== "item-remove") return {}
+      const item = context.partElement.closest<HTMLElement>('[data-ui-part="item"]')
+      return item && fileByItem.has(item) ? { file: fileByItem.get(item) } : {}
+    },
+  },
+  label,
+  "field-label": {
+    primitive: label,
+    render: (el) => {
+      const slot = fieldOutsideAttrs("label")["data-slot"]
+      if (el.getAttribute("data-slot") !== slot) el.setAttribute("data-slot", slot)
+    },
+  },
+  field: { primitive: field, render: renderField, presence: "hidden" },
+  "field-set": { primitive: fieldSet, rootPart: "set" },
+  "field-group": { primitive: fieldGroup, rootPart: "group" },
+}

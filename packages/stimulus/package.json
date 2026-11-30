@@ -1,0 +1,39 @@
+{
+  "name": "@ui-sdk-rails/stimulus",
+  "version": "0.1.0",
+  "description": "A Stimulus adapter for Vercel UI SDK and server-rendered HTML",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "import": "./dist/adapter.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./web.css": "./dist/web.css",
+    "./adapter.css": "./dist/adapter.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@hotwired/stimulus": "^3.2.2"
+  }
+}

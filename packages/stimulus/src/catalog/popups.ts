@@ -1,0 +1,114 @@
+import { alertDialog } from "@ui-sdk/core/alert-dialog"
+import { dialog } from "@ui-sdk/core/dialog"
+import { drawer } from "@ui-sdk/core/drawer"
+import { hoverCard } from "@ui-sdk/core/hover-card"
+import { popover } from "@ui-sdk/core/popover"
+import { tooltip } from "@ui-sdk/core/tooltip"
+import { portalTarget, present } from "@ui-sdk/core/renderer"
+import type { PrimitiveCatalog, PrimitiveConfiguration } from "../registry"
+import { eventCallbacks } from "../options"
+
+const dialogOptions: PrimitiveConfiguration["options"] = (_context, options) => ({
+  closeOnOutsidePress: options.modal !== false,
+  ...options,
+})
+
+const closeActionEvents = new WeakMap<HTMLElement, ReturnType<typeof eventCallbacks>>()
+const actionProps: PrimitiveConfiguration["props"] = ({ slot, partElement }, props) => {
+  if (slot !== "close") return {}
+  const enabled = props.action === true || partElement.hasAttribute("data-ui-action")
+  if (!enabled) return { action: undefined }
+  if (typeof props.action === "function") return {}
+  let callbacks = closeActionEvents.get(partElement)
+  if (!callbacks) {
+    callbacks = eventCallbacks(partElement, { action: "action" }, undefined, true)
+    closeActionEvents.set(partElement, callbacks)
+  }
+  return callbacks
+}
+
+// The core positions a sheet against its viewport. An authored viewport can
+// wrap content for SSR, and automatic presentation adds one only when needed.
+const generatedViewports = new WeakMap<HTMLElement, HTMLElement>()
+const cleanupViewport: PrimitiveConfiguration["mount"] =
+  ({ element }) =>
+  () => {
+    generatedViewports.get(element)?.remove()
+    generatedViewports.delete(element)
+  }
+const movedIntoViewport = new WeakSet<HTMLElement>()
+const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
+  context,
+  instance,
+  part,
+  container,
+) => {
+  if (part.slot === "viewport" || !present(instance.part("viewport", {}))) {
+    return portalTarget(container) as Element | null
+  }
+  let viewport = context.partElements("viewport").at(0)
+  if (!viewport) {
+    viewport = Array.from(
+      context.element.querySelectorAll<HTMLElement>('[data-ui-part="viewport"]'),
+    ).find((element) => element.closest("[data-ui-primitive-value]") === context.element)
+  }
+  if (!viewport) {
+    viewport = context.element.ownerDocument.createElement("div")
+    viewport.dataset.uiPart = "viewport"
+    viewport.dataset.slot = `${instance.name}-viewport`
+    context.element.append(viewport)
+    generatedViewports.set(context.element, viewport)
+  }
+  const element = context.partElements(part.slot)[0]
+  if (!element) return portalTarget(container) as Element | null
+  if (viewport.contains(element) && !movedIntoViewport.has(element)) return null
+  movedIntoViewport.add(element)
+  return viewport
+}
+
+export const popups = {
+  "alert-dialog": {
+    primitive: alertDialog,
+    rootPart: false,
+    defaults: { dismissible: true },
+    props: actionProps,
+    portal: ["backdrop", "content"],
+  },
+  dialog: {
+    primitive: dialog,
+    rootPart: false,
+    defaults: { modal: true, dismissible: true },
+    options: dialogOptions,
+    props: actionProps,
+    portal: ["backdrop", "viewport", "content"],
+    portalTarget: sheetPortal,
+    mount: cleanupViewport,
+  },
+  drawer: {
+    primitive: drawer,
+    rootPart: false,
+    defaults: { modal: true, dismissible: true, expandOnScroll: true },
+    options: dialogOptions,
+    props: actionProps,
+    portal: ["backdrop", "viewport"],
+  },
+  "hover-card": {
+    primitive: hoverCard,
+    rootPart: false,
+    portal: ["content"],
+  },
+  popover: {
+    primitive: popover,
+    rootPart: false,
+    defaults: { dismissible: true },
+    portal: ["viewport", "content"],
+    portalTarget: sheetPortal,
+    mount: cleanupViewport,
+  },
+  tooltip: {
+    primitive: tooltip,
+    rootPart: false,
+    defaults: { closeOnPress: true },
+    portal: ["content"],
+  },
+} satisfies PrimitiveCatalog
