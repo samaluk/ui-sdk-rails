@@ -62,12 +62,7 @@
     <% end %>
   <% elsif name == "slider" %>
     <%= render UI::SliderComponent.new(name: "volume", default_value: 50) do |slider| %>
-      <%= slider.render_part(:control, class: "slider-control") do %>
-        <%= slider.render_part(:track, class: "slider-track") do %>
-          <%= slider.render_part(:indicator, class: "slider-indicator") %>
-          <%= slider.render_part(:thumb, class: "slider-thumb", html: {aria: {label: "Volume"}}) %>
-        <% end %>
-      <% end %>
+      <%= render "fixtures/slider_controls", slider: slider, labels: ["Volume"] %>
     <% end %>
   <% elsif name == "accordion" %>
     <%= render UI::AccordionComponent.new do |accordion| %>

@@ -113,3 +113,14 @@ The report also inventories the separately configured specification files.
 The 87 documentation tests use the upstream site's routes and examples.
 One browser-build test verifies the shipped Web Components custom-element
 bundle. Those configurations are outside the Rails adapter's scope.
+
+To combine shard reports or include focused reruns, pass the JSON reports in
+execution order. Each case keeps its latest completed outcome and names its
+source report. An interruption does not overwrite a completed result.
+
+```sh
+node scripts/merge-upstream-reports.mjs \
+  test/e2e/results/compatibility-5300.json \
+  test/e2e/results/compatibility-5303.json \
+  > test/e2e/results/merged.json
+```

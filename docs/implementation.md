@@ -5,12 +5,12 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 
 | Deliverable | Verification |
 | --- | --- |
-| ViewComponent and Rails forms | 61 Ruby tests and 291 assertions passed in the clean checkout |
-| Generic Stimulus lifecycle | Four JavaScript unit tests passed in the clean checkout |
-| Turbo, forms, SSR, accessibility and employee picker | 69 Rails-specific Playwright cases passed across Chromium, Firefox and WebKit |
+| ViewComponent and Rails forms | 63 Ruby tests and 297 assertions passed. A clean checkout also passed its 61-test baseline |
+| Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
+| Turbo, forms, SSR, accessibility and employee picker | All 72 Rails-specific cases passed across Chromium, Firefox and WebKit, including two focused reruns after runner timeouts |
 | Upstream performance | All 26 applicable Tabs, Slider, Menu and Combobox Chromium count gates passed, with two upstream render-callback skips |
-| Upstream suite | 11,642 cases discovered across 363 shared specs. Full runs and follow-up fixes are in progress |
-| Packages | Ruby gem and npm tarball built locally |
+| Upstream suite | 11,642 cases discovered across 363 shared specs. Full runs and follow-up fixes are in progress. All 75 cases selected from the first Chromium failure artifacts passed their stock assertions on rerun |
+| Packages | Ruby gem and npm tarball built locally. A separate NodeNext TypeScript project installed and imported the tarball |
 | Continuous integration | Matrix configured for both packages and all three browser engines |
 
 Use the [conformance guide](../test/e2e/UPSTREAM.md) to find the per-case

@@ -19,6 +19,16 @@ function mountPopups(root: HTMLElement, name: string) {
   const lifecycle = new AbortController()
   const { signal } = lifecycle
   const find = (selector: string) => root.querySelector<HTMLElement>(selector)
+  const framework = new URLSearchParams(location.search).get("framework")
+  if (
+    framework?.endsWith("-ssr") &&
+    ["dialog", "drawer", "hover-card", "popover", "tooltip"].includes(name)
+  ) {
+    // Capture the visibility of the Rails markup before Stimulus connects.
+    Object.assign(window, {
+      __visibleBeforeHydration: !!find(`[data-slot="${name}-content"]`)?.checkVisibility(),
+    })
+  }
   const byId = (id: string) => find(`[data-ui-instance-id="${id}"]`)
   const owner = (primitive: string) => find(`[data-ui-primitive-value="${primitive}"]`)
   const output = find('output[aria-label="Last action"]')
