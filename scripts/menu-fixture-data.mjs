@@ -1,6 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises"
-import { dirname, resolve } from "node:path"
+import { resolve } from "node:path"
 import { build } from "esbuild"
+import { writeFileAtomically } from "./write-file-atomically.mjs"
 
 /** Read fixture descriptions from the same pin as the upstream tests. */
 export async function writeMenuFixtureData(root) {
@@ -35,6 +35,5 @@ export async function writeMenuFixtureData(root) {
   const url = `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`
   const { default: data } = await import(url)
   const path = resolve(root, "test/dummy/tmp/kitchen-sink.json")
-  await mkdir(dirname(path), { recursive: true })
-  await writeFile(path, JSON.stringify(data))
+  await writeFileAtomically(path, JSON.stringify(data))
 }

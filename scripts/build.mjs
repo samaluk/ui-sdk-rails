@@ -1,8 +1,9 @@
 import { cp, readFile, rm } from "node:fs/promises"
-import { resolve } from "node:path"
+import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { build } from "esbuild"
 import { writeMenuFixtureData } from "./menu-fixture-data.mjs"
+import { writeFileAtomically } from "./write-file-atomically.mjs"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const upstream = resolve(root, "vendor/ui/packages/core")
@@ -48,19 +49,26 @@ const shared = {
 
 if (development) {
   await writeMenuFixtureData(root)
-  await build({
+  const assetDirectory = resolve(root, "test/dummy/public/assets")
+  const { outputFiles } = await build({
     ...shared,
     entryPoints: [
       "test/dummy/app/javascript/application.ts",
       "test/dummy/app/javascript/fixtures.css",
       "test/dummy/app/javascript/fixture-theme.css",
     ],
-    outdir: "test/dummy/public/assets",
+    outdir: assetDirectory,
     conditions: ["development"],
     splitting: true,
     chunkNames: "chunks/[name]-[hash]",
     jsx: "automatic",
+    write: false,
   })
+  const chunks = outputFiles.filter(({ path }) => dirname(path) !== assetDirectory)
+  const entries = outputFiles.filter(({ path }) => dirname(path) === assetDirectory)
+  // Keep every dependency readable before a running server can see a new entry point.
+  await Promise.all(chunks.map(({ path, contents }) => writeFileAtomically(path, contents)))
+  await Promise.all(entries.map(({ path, contents }) => writeFileAtomically(path, contents)))
 } else {
   await rm(resolve(workspace, "dist"), { recursive: true, force: true })
   await build({
