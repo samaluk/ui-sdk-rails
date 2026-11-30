@@ -277,11 +277,12 @@ function mountPopups(root: HTMLElement, name: string) {
     change(drawer, "snappointchange", ({ value, reason }) => log.push(`${value}:${reason}`))
     change(drawer, "dismissattempt", ({ reason }) => log.push(`attempt:${reason}`))
     click("#controller", () => controller.open())
-    click("#grow", () => {
+    listen(find("#grow"), "click", (event) => {
       const element = document.createElement("p")
       element.className = "more"
       element.textContent = "More details about the goal."
-      find("#grow")?.after(element)
+      const button = event.currentTarget as HTMLElement
+      button.after(element)
     })
     action("#submit", "submit")
     action("#page", "page")

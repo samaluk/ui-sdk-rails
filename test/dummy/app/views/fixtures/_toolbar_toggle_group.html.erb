@@ -1,4 +1,4 @@
-<%= render UI::ToggleGroupComponent.new(multiple: multiple, default_value: [items.first.first],
+<%= render UI::ToggleGroupComponent.new(multiple: multiple, default_value: [items.first.first], initial_tab_stop: local_assigns.fetch(:initial_tab_stop, true),
   html: {class: "toggle-group", aria: {label: label}}) do |group| %>
   <% items.each do |value, text, disabled| %>
     <%= group.choice(value: value, disabled: !!disabled, html: {class: "toggle"}) { text } %>

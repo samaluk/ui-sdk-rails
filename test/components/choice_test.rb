@@ -54,6 +54,15 @@ class ChoiceTest < Minitest::Test
     assert_equal(%w[plan plan], document.css("[data-ui-for]").map { |part| part["data-ui-for"] })
   end
 
+  def test_toggle_group_can_defer_its_tab_stop_to_an_enclosing_toolbar
+    group = UI::ToggleGroupComponent.new(default_value: ["left"], initial_tab_stop: false)
+    document = render(group) { |control| control.choice(value: "left") { "Left" } }
+    button = document.at_css("button")
+
+    assert_equal "-1", button["tabindex"]
+    assert_equal "true", button["aria-pressed"]
+  end
+
   def test_rating_renders_fractional_choices_and_the_initial_fill
     document = render(UI::RatingComponent.new(max: 3, step: 0.5, default_value: 2.5))
     assert_equal "2.5 stars", document.at_css("[role=radio][aria-checked=true]")["aria-label"]

@@ -59,7 +59,8 @@ in your application's Gemfile. Compare both versions before packaging a release.
 ## Update Vercel UI SDK
 
 1. Fetch the new commit in `vendor/ui`, check it out by SHA, and review the
-   diff from the current gitlink. Compare `packages/core/package.json`
+   diff from the current gitlink. Stage it with `git add vendor/ui` so
+   the conformance launcher sees the candidate revision. Compare `packages/core/package.json`
    exports and primitive schemas against our component inventory.
 2. Review the upstream renderer helpers and the Web adapter's part bindings.
    Update the catalog and SSR semantics as needed. Keep core changes upstream.
@@ -69,5 +70,6 @@ in your application's Gemfile. Compare both versions before packaging a release.
 4. Build both packages, verify the fixture routes, and run the reference suite
    on all three browsers. Review failures, missing fixtures, upstream skips
    and compatibility changes before committing the new gitlink.
-5. Update attribution and distribution notes if upstream licensing or package
-   exports change. Keep test revisions and packaged core on the same gitlink.
+5. Update the source revision in `NOTICE` and the implementation tracker.
+   Review attribution and distribution notes when upstream licensing or
+   package exports change. Keep test revisions and packaged core on the same gitlink.

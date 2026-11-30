@@ -112,6 +112,9 @@ component emits `pressedchange`.
 `multiple: true` for several simultaneous choices, `deselectable: false` to
 prevent clearing a pressed choice, or `loop: false` to keep arrows inside
 the ends. `default_value:` takes an array even for a single selection.
+Set `initial_tab_stop: false` for a group inside a Toolbar when an earlier
+control holds the toolbar's tab stop in server-rendered HTML. The parent
+toolbar manages the shared focus scope after Stimulus connects.
 The group emits `valuechange` with the requested array. Use a checkbox
 group for a multiple-selection control whose values need to submit in a
 native form.

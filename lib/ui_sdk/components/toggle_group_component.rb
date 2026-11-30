@@ -5,11 +5,16 @@ module UI
   class ToggleGroupComponent < PrimitiveComponent
     primitive :toggle_group, slot: :group, as: :div, prefix: :toggle
 
+    def initialize(initial_tab_stop: true, **)
+      @initial_tab_stop = initial_tab_stop
+      super(**)
+    end
+
     def choice(value:, disabled: false, **, &)
       selection = Array(option(:value) || option(:default_value)).map(&:to_s)
       @first_enabled ||= value.to_s unless disabled
       pressed = selection.include?(value.to_s)
-      stop = selection.first || @first_enabled
+      stop = selection.first || @first_enabled if @initial_tab_stop
       render(
         ToggleComponent.new(
           **, value: value, disabled: disabled,

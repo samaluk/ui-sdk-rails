@@ -7,6 +7,7 @@ import { tooltip } from "@ui-sdk/core/tooltip"
 import { portalTarget, present } from "@ui-sdk/core/renderer"
 import type { PrimitiveCatalog, PrimitiveConfiguration } from "../registry"
 import { eventCallbacks } from "../options"
+import { prepareSheetPosition } from "./viewport"
 
 const dialogOptions: PrimitiveConfiguration["options"] = (_context, options) => ({
   closeOnOutsidePress: options.modal !== false,
@@ -43,9 +44,13 @@ const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
   part,
   container,
 ) => {
-  if (part.slot === "viewport" || !present(instance.part("viewport", {}))) {
+  if (part.slot === "viewport") {
     return portalTarget(container) as Element | null
   }
+  const element = context.partElements(part.slot)[0]
+  const sheet = present(instance.part("viewport", {}))
+  if (part.slot === "content") prepareSheetPosition(element, sheet)
+  if (!sheet) return portalTarget(container) as Element | null
   let viewport = context.partElements("viewport").at(0)
   if (!viewport) {
     viewport = Array.from(
@@ -59,7 +64,6 @@ const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
     context.element.append(viewport)
     generatedViewports.set(context.element, viewport)
   }
-  const element = context.partElements(part.slot)[0]
   if (!element) return portalTarget(container) as Element | null
   if (viewport.contains(element) && !movedIntoViewport.has(element)) return null
   movedIntoViewport.add(element)

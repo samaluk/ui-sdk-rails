@@ -10,12 +10,12 @@
   ) do |toolbar| %>
     <% if locked %>
       <%= toolbar.render_part(:group, disabled: true, class: "locked", aria: {label: "Locked style"}) do %>
-        <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: style, label: "Text style", multiple: true %>
+        <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: style, label: "Text style", multiple: true, initial_tab_stop: false %>
       <% end %>
     <% else %>
       <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: style, label: "Text style", multiple: true %>
     <% end %>
-    <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: alignment, label: "Alignment", multiple: false %>
+    <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: alignment, label: "Alignment", multiple: false, initial_tab_stop: locked %>
     <%= toolbar.render_part(:button, as: :div, data: {ui_bind: 'button[data-slot="menu-trigger"]'}) do %>
       <%= render UI::MenuComponent.new do |menu| %>
         <%= menu.render_part(:trigger, "Font") %>
