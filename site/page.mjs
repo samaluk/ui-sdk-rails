@@ -117,7 +117,7 @@ export function createPages(siteUrl, sections, examples) {
     <button type="button" class="search-trigger" aria-haspopup="dialog" data-search-open>Search <kbd>/</kbd></button>
     <a class="source-link" href="${repository}">GitHub ${external}</a></div></header>
   ${content}
-  <footer class="footer"><div class="footer-inner">${brand}<p>Apache 2.0 · Built on <a href="https://ui-sdk.dev/">Vercel UI SDK ${external}</a></p><nav aria-label="Footer"><a href="${href("llms.txt")}">llms.txt</a><a href="${repository}">Source ${external}</a></nav></div></footer>
+  <footer class="footer"><div class="footer-inner">${brand}<p><a href="${href("licenses/LICENSE.txt")}">Apache 2.0</a> · Built on <a href="https://ui-sdk.dev/">Vercel UI SDK ${external}</a></p><nav aria-label="Footer"><a href="${href("licenses/NOTICE.txt")}">Attribution</a><a href="${href("llms.txt")}">llms.txt</a><a href="${repository}">Source ${external}</a></nav></div></footer>
   <dialog class="search-dialog" aria-labelledby="search-title" data-search>
     <form method="dialog" class="search-heading"><h2 id="search-title">Search Rails docs</h2><button type="submit" aria-label="Close search">Close</button></form>
     <label class="visually-hidden" for="docs-query">Search components and guides</label>

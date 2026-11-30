@@ -13,5 +13,7 @@ mkdir -p .build
 bundle exec gem build ui-sdk-rails.gemspec --output .build/ui-sdk-rails-0.1.0.gem
 npm pack --workspace @ui-sdk-rails/stimulus --pack-destination .build --silent
 
+npm run build:site
+npm run test:site
 bin/test-e2e
 bin/test-upstream --reference

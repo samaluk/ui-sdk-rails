@@ -144,6 +144,8 @@ await Promise.all([
   ),
   save("search.json", JSON.stringify([...index, ...previews])),
   save(".nojekyll", ""),
+  copy(resolve(root, "LICENSE"), "licenses/LICENSE.txt"),
+  copy(resolve(root, "NOTICE"), "licenses/NOTICE.txt"),
   save("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", siteUrl).href}\n`),
   save(
     "sitemap.xml",

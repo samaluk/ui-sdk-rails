@@ -19,6 +19,15 @@ test("the landing page links to docs and runs a Rails preview", async ({ page })
   await expect(page.getByRole("heading", { name: "Quickstart", level: 1 })).toBeVisible()
 })
 
+test("the static distribution includes the license and upstream notice", async ({ request }) => {
+  const license = await request.get("licenses/LICENSE.txt")
+  expect(license.ok()).toBeTruthy()
+  expect(await license.text()).toContain("Version 2.0, January 2004")
+  const notice = await request.get("licenses/NOTICE.txt")
+  expect(notice.ok()).toBeTruthy()
+  expect(await notice.text()).toContain("Vercel UI SDK source revision")
+})
+
 test("the examples have copyable source and a keyboard-searchable reference", async ({
   page,
   context,
