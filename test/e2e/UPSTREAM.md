@@ -54,6 +54,9 @@ lookup. It changes the following parts of the staged test sources.
   positioning gates, the list tests for items arriving after connect,
   and the tests for typing and submitting before connect. Upstream lists
   adapter names explicitly for these fixture modes.
+- Runs the controlled Menu assertions against the Rails composition fixture,
+  including its portal variant. The data project keeps upstream's exclusion
+  because it exercises the data-defined menu fixture.
 - Distinguishes fixture control buttons from UI primitive roots in the
   kitchen sink controller selector. Stimulus uses the selector's
   attribute for an additional purpose.

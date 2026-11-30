@@ -148,7 +148,7 @@ export function mount(root: HTMLElement, name: string) {
         event.preventDefault()
         output("Selections", String(++selections))
       })
-      const controlled = find("#controlled-menu")
+      const controlled = find('[data-ui-instance-id="controlled-menu"]')
       if (controlled) {
         const setOpen = (open: boolean) => updateOptions(controlled, { open })
         listen(controlled, "openchange", (event) =>

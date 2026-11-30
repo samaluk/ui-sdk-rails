@@ -43,7 +43,7 @@
         <%= menu.render_part(:item, "Two", value: "two", html: {class: "item"}) %>
       <% end %>
     <% end %>
-    <%= render UI::MenuComponent.new(id: "controlled-menu", open: false) do |menu| %>
+    <%= render UI::MenuComponent.new(id: "controlled-menu", open: false, container: fixture_value(:container).presence && "##{fixture_value(:container)}") do |menu| %>
       <%= menu.render_part(:trigger, "Controlled") %>
       <%= menu.render_part(:content, html: {class: "popup"}) do %>
         <%= menu.render_part(:item, "Done", value: "done", html: {class: "item"}) %>

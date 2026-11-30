@@ -100,6 +100,14 @@ for (const fixture of ["autocomplete", "combobox"]) {
   )
 }
 
+// Rails provides the controlled composition fixture through the public open
+// option and its change event. The data fixture renders a different menu.
+replaceExactly(
+  join(specs, "menu.cases.spec.ts"),
+  '      !["react", "vue", "svelte"].includes(framework.split("-")[0]) ||\n        framework.includes("data")',
+  '      !["react", "vue", "svelte", "rails"].includes(framework.split("-")[0]) ||\n        framework.includes("data"),\n      "Requires the controlled menu composition fixture."',
+)
+
 replaceExactly(
   join(specs, "select.ssr.spec.ts"),
   `!framework.startsWith("react"),\n    "React's fixture records the server markup."`,
