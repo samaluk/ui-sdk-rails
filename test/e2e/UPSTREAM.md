@@ -31,7 +31,12 @@ The three browser projects run the same Rails composition fixtures.
 Chromium additionally exercises server rendering, data definitions, popup
 containers, and sheet presentation. These projects use `framework` and
 `fixtureOptions` to select fixture modes, as upstream does. The data
-project follows upstream's fixture discovery rules for data variants.
+project calls the pinned `specsThatSkip` helper on the staged Rails fixture
+markers. This includes cross-component specs such as CSP and sheet
+presentation. Each case uses upstream's fixture availability checks.
+The ordinary Rails fixtures already serve HTML from the server. The
+additional SSR project runs `*.ssr.spec.ts` and the SSR cases in
+`presentation.spec.ts` to check the markup before Stimulus connects.
 Upstream gates touch emulation and Chrome DevTools Protocol checks where
 engines do not support them.
 
@@ -139,8 +144,8 @@ custom-element bundle. Those configurations are outside the Rails adapter's scop
 To combine shard reports or include focused reruns, pass the JSON reports in
 execution order. Each case keeps its latest completed outcome and names its
 source report. An interruption does not overwrite a completed result. The
-merged `result` is `passed` only when every input run passed, and `reports`
-keeps each run's result and global errors.
+merged `result` is `passed` only when every input run passed. `reports`
+lists the source paths and `runs` keeps each run's result and global errors.
 
 ```sh
 node scripts/merge-upstream-reports.mjs \

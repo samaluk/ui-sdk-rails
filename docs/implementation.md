@@ -21,6 +21,15 @@ NDJSON file records completed cases while the run is in progress.
 
 ## Upstream conformance results
 
+The full-matrix baseline below comes from the [CI run on `83b2203`](https://github.com/samaluk/ui-sdk-rails/actions/runs/46500922639).
+With upstream fixture discovery enabled for the data project, a subsequent
+Chromium run passed 577 cases and classified 68 as inapplicable. This
+includes 72 passes and 39 fixture or framework exclusions in the newly selected
+CSP and sheet presentation specs. Discovery also removes 92 cases across 17
+files for which upstream has no data fixture. All 92 were inapplicable in
+the baseline. The Select regression run across the other six projects passed
+410 cases with 20 inapplicable.
+
 | Playwright project | Passed | Not applicable |
 | --- | ---: | ---: |
 | Chromium composition | 3,001 | 130 |

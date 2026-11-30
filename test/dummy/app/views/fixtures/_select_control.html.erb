@@ -3,7 +3,8 @@
 <% search = options.delete(:search) %>
 <% select_all = options.delete(:select_all) %>
 <% grouped = entries.any? { |item| item[:type] == :group } %>
-<% inline_list = search || data || select_all %>
+<% inline_list = search || select_all %>
+<% authored_entries = data && !params.key?(:data) ? [] : entries %>
 <% values = Array(options[:default_value]) %>
 <% labels = entries.flat_map { |item| item.fetch(:items, [item]) }.filter_map { |item| item[:label] if values.include?(item[:value]) } %>
 <% max = options.delete(:max_labels) %>
@@ -27,10 +28,10 @@
         <%= select.render_part(:empty, "No fruits found", stash: true, html: {class: "empty"}) %>
       <% end %>
       <%= select.render_part(:list) do %>
-        <%= render "fixtures/select_items", select:, entries: data && !params.key?(:data) ? [] : entries, select_all:, grouped: %>
+        <%= render "fixtures/select_items", select:, entries: authored_entries, select_all:, grouped: %>
       <% end %>
     <% else %>
-      <%= render "fixtures/select_items", select:, entries:, select_all:, grouped: %>
+      <%= render "fixtures/select_items", select:, entries: authored_entries, select_all:, grouped: %>
     <% end %>
   <% end %>
   <%= render "fixtures/select_data_template", select: %>
