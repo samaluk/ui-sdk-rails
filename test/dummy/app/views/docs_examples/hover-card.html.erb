@@ -1,0 +1,22 @@
+<div id="design-team">
+  <%= render UI::HoverCardComponent.new(delay: 150) do |card| %>
+    <%= card.render_part(:trigger, "Design team profile", href: "#design-team") %>
+    <%= card.render_part(:content, class: "team-preview", side: :bottom, side_offset: 8) do %>
+      <strong>Design team</strong>
+      <p>Maintains the shared component library and accessibility guidelines.</p>
+    <% end %>
+  <% end %>
+</div>
+
+<style>
+  .team-preview {
+    width: min(16rem, calc(100vw - 1.5rem));
+    padding: 0.8rem;
+    background: var(--surface, Canvas);
+    color: var(--ink, CanvasText);
+    border: 1px solid var(--line, GrayText);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.35rem 0.85rem rgb(29 16 23 / 14%);
+  }
+  .team-preview p { margin: 0.3rem 0 0; }
+</style>

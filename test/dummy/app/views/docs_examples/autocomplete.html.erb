@@ -1,0 +1,12 @@
+<%= render UI::AutocompleteComponent.new(auto_highlight: true, open_on_focus: true, inline_complete: true, html: { class: "docs-list-demo docs-list-search" }) do |autocomplete| %>
+  <%= autocomplete.render_part(:label, "Programming language") %>
+  <%= autocomplete.render_part(:input, placeholder: "Try Ruby") %>
+  <%= autocomplete.render_part(:content, class: "docs-list-popup") do %>
+    <%= autocomplete.render_part(:empty, "No matching languages.") %>
+    <%= autocomplete.render_part(:list) do %>
+      <% %w[Ruby Rust TypeScript].each do |language| %>
+        <%= autocomplete.render_part(:item, language, value: language) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

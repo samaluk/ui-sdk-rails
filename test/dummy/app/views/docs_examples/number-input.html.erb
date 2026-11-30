@@ -1,0 +1,10 @@
+<div class="input-example">
+  <label for="order-quantity-control">Quantity</label>
+  <%= render UI::NumberInputComponent.new(id: "order-quantity", min: 1, max: 12, default_value: 2) do |number| %>
+    <%= number.render_part :group, html: { class: "input-example-row" } do %>
+      <%= number.render_part :decrement, "−", html: { aria: { label: "Decrease quantity" } } %>
+      <%= number.render_part :control %>
+      <%= number.render_part :increment, "+", html: { aria: { label: "Increase quantity" } } %>
+    <% end %>
+  <% end %>
+</div>

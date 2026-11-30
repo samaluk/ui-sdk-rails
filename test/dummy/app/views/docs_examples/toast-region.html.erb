@@ -1,0 +1,13 @@
+<button type="button" id="docs-show-toast">Save changes</button>
+
+<%= render UI::ToastRegionComponent.new(side: :bottom, align: :center, max_visible: 1, html: { class: "docs-toast" }) do |region| %>
+  <template>
+    <%= region.render_part(:toast) do %>
+      <div>
+        <%= region.render_part(:title) %>
+        <%= region.render_part(:description) %>
+      </div>
+      <%= region.render_part(:close, "Dismiss") %>
+    <% end %>
+  </template>
+<% end %>

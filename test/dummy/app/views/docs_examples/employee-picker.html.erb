@@ -1,0 +1,18 @@
+<%
+  employees = [
+    { value: "ada", label: "Ada Chen", keywords: ["engineering"] },
+    { value: "leo", label: "Leo Malik", keywords: ["engineering"] },
+    { value: "maya", label: "Maya Ochoa", keywords: ["design"] }
+  ]
+%>
+<%= render EmployeePickerComponent.new(items: employees, auto_highlight: true, html: { class: "docs-list-demo docs-list-search" }) do |picker| %>
+  <%= picker.render_part(:label, "Employees") %>
+  <%= picker.render_part(:chips, class: "docs-chips") do %>
+    <%= picker.render_part(:input, placeholder: "Search by name or team") %>
+  <% end %>
+  <%= picker.render_part(:content, class: "docs-list-popup") do %>
+    <%= picker.render_part(:empty, "No employees found.") %>
+    <%= picker.render_part(:list) %>
+  <% end %>
+  <%= picker.render_part(:selection_summary, "0 employees selected", singular: "employee", plural: "employees") %>
+<% end %>

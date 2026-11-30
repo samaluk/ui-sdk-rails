@@ -1,0 +1,10 @@
+<%= render UI::FieldGroupComponent.new(html: { class: "input-example input-example-fields" }) do %>
+  <%= render UI::FieldComponent.new(id: "first-name") do |field| %>
+    <%= field.render_part :label, "First name" %>
+    <%= field.render_part :control, html: { autocomplete: "given-name", value: "Ada" } %>
+  <% end %>
+  <%= render UI::FieldComponent.new(id: "last-name") do |field| %>
+    <%= field.render_part :label, "Last name" %>
+    <%= field.render_part :control, html: { autocomplete: "family-name", value: "Lovelace" } %>
+  <% end %>
+<% end %>

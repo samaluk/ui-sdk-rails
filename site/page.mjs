@@ -38,6 +38,18 @@ markdown.renderer.rules.link_open = (tokens, index, options, environment, render
     : renderer.renderToken(tokens, index, options)
 }
 
+markdown.renderer.rules.table_open = (tokens, index) => {
+  const columns = []
+  for (const token of tokens.slice(index + 1)) {
+    if (token.type === "thead_close" || token.type === "table_close") break
+    if (token.type === "inline") columns.push(token.content)
+  }
+  const label = columns.length ? `Table: ${columns.join(", ")}` : "Reference table"
+  return `<div class="table-scroll" role="region" aria-label="${escape(label)}" tabindex="0"><table>\n`
+}
+
+markdown.renderer.rules.table_close = () => "</table></div>\n"
+
 function idForHeading(value, used) {
   const base =
     value
@@ -55,6 +67,7 @@ export function renderMarkdown(source, mapLink) {
   const environment = { mapLink }
   const tokens = markdown.parse(source.replace(/^# [^\n]+\n+/, ""), environment)
   const headings = []
+  const blocks = [{ id: undefined, start: 0 }]
   const used = new Set()
   for (const [index, token] of tokens.entries()) {
     if (token.type !== "heading_open") continue
@@ -63,8 +76,17 @@ export function renderMarkdown(source, mapLink) {
     const id = idForHeading(title, used)
     token.attrSet("id", id)
     headings.push({ title, id, level: Number(token.tag[1]) })
+    if (token.tag === "h2" && token.level === 0) blocks.push({ id, start: index })
   }
-  return { html: markdown.renderer.render(tokens, markdown.options, environment), headings }
+  const fragments = blocks.map(({ id, start }, index) => ({
+    id,
+    html: markdown.renderer.render(
+      tokens.slice(start, blocks[index + 1]?.start),
+      markdown.options,
+      environment,
+    ),
+  }))
+  return { fragments, headings }
 }
 
 export function createPages(siteUrl, sections, examples) {
@@ -74,6 +96,7 @@ export function createPages(siteUrl, sections, examples) {
   const firstDoc = sections[0].pages[0].slug
   const pages = sections.flatMap(({ pages: entries }) => entries)
   const byId = new Map(examples.map((example) => [example.id, example]))
+  const componentPages = sections.find(({ title }) => title === "Components").pages
   const docsSidebar = (current) =>
     sections
       .map(
@@ -134,12 +157,15 @@ export function createPages(siteUrl, sections, examples) {
 
   function exampleCard(example, namespace) {
     const id = `${namespace}-${example.id}`
+    const source = example.sources
+      .map(({ code, language, file }) => codeBlock(code, language, file))
+      .join("")
     return `<section class="example" id="example-${example.id}" aria-labelledby="${id}-heading">
-      <div class="example-heading"><div><h2 id="${id}-heading">${escape(example.title)}</h2><p>${escape(example.summary)}</p></div><a href="${href(`examples/${example.id}/`)}" aria-label="Open ${escape(example.title)} example on its own">Open ${external}</a></div>
+      <div class="example-heading"><div><h3 class="example-title" id="${id}-heading">${escape(example.title)}</h3><p>${escape(example.summary)}</p></div><a href="${href(`examples/${example.id}/`)}" aria-label="Open ${escape(example.title)} example on its own">Open ${external}</a></div>
       <div class="example-workbench" data-example>
         <div class="example-toolbar" aria-label="${escape(example.title)} example view"><button type="button" data-show="preview" aria-controls="${id}-preview" aria-pressed="true">Preview</button><button type="button" data-show="source" aria-controls="${id}-source" aria-pressed="false">View code</button></div>
         <div id="${id}-preview" data-panel="preview">${frame(example)}</div>
-        <div id="${id}-source" data-panel="source" hidden>${codeBlock(example.code.trimEnd(), example.language, `${example.id}.html.erb`)}</div>
+        <div id="${id}-source" data-panel="source" hidden>${source}</div>
       </div>
     </section>`
   }
@@ -176,16 +202,25 @@ export function createPages(siteUrl, sections, examples) {
   }
 
   function gallery() {
+    const groups = componentPages
+      .map(({ slug, title }) => ({
+        slug,
+        title,
+        examples: examples.filter((example) => example.group === slug),
+      }))
+      .filter((group) => group.examples.length)
     return layout({
       title: "Examples · UI SDK Rails",
       description: "Try working Rails UI SDK examples and copy their ViewComponent source.",
       path: "examples/",
       active: "examples",
-      content: `<main id="main" class="shell gallery"><header class="gallery-heading"><p class="eyebrow">ViewComponent examples</p><h1>Examples</h1><p>Try each component with a pointer or keyboard and open its ERB source.</p></header><div class="feature-examples">${examples.map((example) => exampleCard(example, "gallery")).join("")}</div></main>`,
+      content: `<main id="main" class="shell gallery"><header class="gallery-heading"><p class="eyebrow">ViewComponent examples</p><h1>Examples</h1><p>Try each component with a pointer or keyboard and open its ERB source.</p></header>
+        <nav class="example-jumps" aria-label="Example categories"><ul>${groups.map(({ slug, title }) => `<li><a href="#${slug}">${escape(title)}</a></li>`).join("")}</ul></nav>
+        ${groups.map(({ slug, title, examples: entries }) => `<section class="example-group" id="${slug}" aria-labelledby="${slug}-heading"><div class="example-group-heading"><h2 id="${slug}-heading">${escape(title)}</h2><a href="${doc(slug)}">Reference ${external}</a></div><div class="feature-examples">${entries.map((example) => exampleCard(example, "gallery")).join("")}</div></section>`).join("")}</main>`,
     })
   }
 
-  function documentation(entry, sectionTitle, { html, headings }) {
+  function documentation(entry, sectionTitle, { fragments, headings }) {
     const { slug, title, description, file } = entry
     const shownHeadings = headings.filter(({ level }) => level === 2 || level === 3)
     const index = pages.indexOf(entry)
@@ -193,11 +228,27 @@ export function createPages(siteUrl, sections, examples) {
     const next = pages[index + 1]
     const jump = (item, kind) =>
       item ? `<a href="${doc(item.slug)}"><span>${kind}</span>${escape(item.title)}</a>` : ""
-    const examplesHtml = (entry.examples ?? [])
-      .map((id) => {
-        if (!byId.has(id)) throw new Error(`Unknown example ${id} on ${slug}`)
-        return exampleCard(byId.get(id), "docs")
-      })
+    const overviewExamples = (entry.examples ?? []).map((id) => {
+      if (!byId.has(id)) throw new Error(`Unknown example ${id} on ${slug}`)
+      return byId.get(id)
+    })
+    const componentExamples = examples.filter((example) => example.group === slug)
+    for (const { id, section } of componentExamples) {
+      if (section && !fragments.some((fragment) => fragment.id === section)) {
+        throw new Error(`No heading ${section} for example ${id} in ${file}`)
+      }
+    }
+    const jumps = componentExamples.length
+      ? `<nav class="example-jumps" aria-label="Live examples"><ul>${componentExamples.map(({ id, title }) => `<li><a href="#example-${id}">${escape(title)}</a></li>`).join("")}</ul></nav>`
+      : ""
+    const article = fragments
+      .map(
+        ({ id, html }) =>
+          `${html}${componentExamples
+            .filter(({ section }) => section === id)
+            .map((example) => exampleCard(example, "docs"))
+            .join("")}`,
+      )
       .join("")
 
     return layout({
@@ -210,10 +261,10 @@ export function createPages(siteUrl, sections, examples) {
         <details class="mobile-docs"><summary>Documentation menu</summary>${docsSidebar(slug)}</details>
         <main class="doc-main" id="main"><header class="doc-header"><p class="eyebrow">${escape(sectionTitle)}</p><h1>${escape(title)}</h1><p>${escape(description)}</p>
           <div class="doc-tools"><a href="${href(`docs/${slug}.md`)}">Markdown</a><a href="${repository}/blob/main/${file}">Edit on GitHub ${external}</a></div></header>
-          ${examplesHtml}<article class="prose">${html}</article>
+          ${jumps}${overviewExamples.map((example) => exampleCard(example, "docs")).join("")}<article class="prose">${article}</article>
           <nav class="doc-next" aria-label="Continue reading">${jump(previous, "Previous")}${jump(next, "Next")}</nav>
         </main>
-        ${shownHeadings.length ? `<aside class="doc-outline"><nav class="sticky" aria-label="On this page"><h2>On this page</h2><ul>${(entry.examples ?? []).map((id) => `<li><a href="#example-${id}">${escape(byId.get(id).title)} example</a></li>`).join("")}${shownHeadings.map(({ title, id, level }) => `<li class="outline-${level}"><a href="#${id}">${escape(title)}</a></li>`).join("")}</ul></nav></aside>` : ""}
+        ${shownHeadings.length ? `<aside class="doc-outline"><nav class="sticky" aria-label="On this page"><h2>On this page</h2><ul>${overviewExamples.map(({ id, title }) => `<li><a href="#example-${id}">${escape(title)} example</a></li>`).join("")}${shownHeadings.map(({ title, id, level }) => `<li class="outline-${level}"><a href="#${id}">${escape(title)}</a></li>`).join("")}</ul></nav></aside>` : ""}
       </div>`,
     })
   }

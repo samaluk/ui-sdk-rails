@@ -1,0 +1,26 @@
+<style>
+  .view-choices {
+    display: flex;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--raised);
+  }
+  .view-choices [role="radio"] { background: transparent; border-color: transparent; }
+  .view-choices [aria-checked="true"] {
+    background: var(--surface);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
+
+<%= render UI::SegmentedControlComponent.new(
+  name: "view",
+  default_value: "list",
+  html: { class: "view-choices", aria: { label: "Project view" } }
+) do |control| %>
+  <%= control.choice(value: "list") { "List" } %>
+  <%= control.choice(value: "grid") { "Grid" } %>
+  <%= control.choice(value: "board") { "Board" } %>
+<% end %>

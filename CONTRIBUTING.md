@@ -20,10 +20,11 @@ a small example.
 
 ## Documentation
 
-Edit the Markdown in `docs/`. Navigation and preview placement are configured
-in `site/content.mjs`. A live preview uses a ViewComponent template in
-`test/dummy/app/views/docs_examples/`, with its source read from the same
-template for the example's code panel.
+Edit the Markdown in `docs/` and update navigation in `site/content.mjs`.
+Register component previews in the matching `site/example-groups/` manifest.
+Use a ViewComponent template in `test/dummy/app/views/docs_examples/`. The
+site displays that same template in the example's code panel. List companion
+Ruby or JavaScript files in the manifest when the example needs them.
 
 ```sh
 npm run build:site

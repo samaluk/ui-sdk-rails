@@ -1,0 +1,11 @@
+<%= render UI::ResizableComponent.new(html: { style: "width:min(100%, 23rem)" }) do |group| %>
+  <%= group.render_part(:panel, "Files", id: "files-panel", default_size: 35, min_size: 20) %>
+  <%= group.render_part(:handle, aria: { label: "Resize Files and Editor" }) %>
+  <%= group.render_part(:panel, "Editor", id: "editor-panel", default_size: 65, min_size: 20) %>
+<% end %>
+
+<style>
+  [data-slot="resizable-panel"] { display: grid; place-items: center; min-block-size: 7rem; background: var(--raised); border-radius: .4rem; }
+  [data-slot="resizable-handle"] { width: 1rem; display: grid; place-items: center; cursor: ew-resize; }
+  [data-slot="resizable-handle"]::after { content: ""; width: .2rem; height: 1.8rem; background: var(--accent); border-radius: .2rem; }
+</style>

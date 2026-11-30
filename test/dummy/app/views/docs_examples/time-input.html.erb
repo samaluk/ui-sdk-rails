@@ -1,0 +1,10 @@
+<div class="docs-date-field">
+  <p id="meeting-time-label">Meeting time</p>
+  <%= render UI::TimeInputComponent.new(
+    name: "meeting[starts_at]",
+    locale: "en-US",
+    default_value: "09:30",
+    hour_cycle: 24,
+    html: { aria: { labelledby: "meeting-time-label" } }
+  ) %>
+</div>

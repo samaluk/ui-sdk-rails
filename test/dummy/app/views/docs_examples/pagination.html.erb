@@ -1,0 +1,17 @@
+<%= render UI::PaginationComponent.new(default_page: 2, page_count: 4, html: {
+  aria: { label: "Search result pages" }
+}) do |pager| %>
+  <%= pager.render_part(:list) do %>
+    <%= pager.render_part(:item) { pager.render_part(:previous, "Previous") } %>
+    <% (1..4).each do |page| %>
+      <%= pager.render_part(:item) { pager.render_part(:link, page.to_s, page: page) } %>
+    <% end %>
+    <%= pager.render_part(:item) { pager.render_part(:next, "Next") } %>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="pagination-list"] { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: center; list-style: none; padding: 0; margin: 0; }
+  [data-slot="pagination-list"] button { padding-inline: .5rem; }
+  [data-slot="pagination-list"] [aria-current="page"] { background: var(--accent); color: var(--accent-text); }
+</style>

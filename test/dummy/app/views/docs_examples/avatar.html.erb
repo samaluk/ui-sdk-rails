@@ -1,0 +1,41 @@
+<div class="avatar-preview">
+  <% [
+    ["Ada Lovelace", "AL", "/avatars/ada.png"],
+    ["Grace Hopper", "GH", nil]
+  ].each do |name, initials, photo| %>
+    <div>
+      <%= render UI::AvatarComponent.new(html: { class: "profile-avatar" }) do |avatar| %>
+        <% avatar.with_image(src: photo, alt: "") if photo %>
+        <% avatar.with_fallback(initials, aria: { hidden: true }) %>
+      <% end %>
+      <span><%= name %></span>
+    </div>
+  <% end %>
+</div>
+
+<style>
+  .avatar-preview {
+    display: flex;
+    gap: clamp(1rem, 6vw, 2.5rem);
+    text-align: center;
+  }
+  .profile-avatar {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 3.6rem;
+    height: 3.6rem;
+    margin: 0 auto .55rem;
+    overflow: hidden;
+    border-radius: 50%;
+    color: var(--accent, #9b2845);
+    background: var(--accent-wash, #faeaee);
+    font-weight: 650;
+  }
+  .profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

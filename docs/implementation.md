@@ -12,6 +12,7 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 | Upstream suite | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
+| Documentation previews | 63 live examples cover all 60 component keys, the Employee Picker, Overlay Host, and Preferences. The site suite checks each static preview and responsive reference tables |
 
 Use the [conformance guide](../test/e2e/UPSTREAM.md) to find the per-case
 reports. The JSON report accounts for every specification. The adjacent

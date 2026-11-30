@@ -1,0 +1,11 @@
+<%= render UI::SelectComponent.new(default_value: "rose", placeholder: "Choose a color") do |select| %>
+  <%= select.render_part(:label, "Project color") %>
+  <%= select.render_part(:trigger) do %>
+    <%= select.render_part(:value, "Rose", text: true) %>
+  <% end %>
+  <%= select.render_part(:content, side_offset: 6) do %>
+    <% %w[Rose Forest Ocean].each do |color| %>
+      <%= select.render_part(:item, color, value: color.downcase) %>
+    <% end %>
+  <% end %>
+<% end %>

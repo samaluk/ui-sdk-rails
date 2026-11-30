@@ -1,0 +1,6 @@
+<%= render UI::CollapsibleComponent.new do |disclosure| %>
+  <%= disclosure.render_part(:trigger, "Shipping details") %>
+  <%= disclosure.render_part(:panel) do %>
+    <p>Orders arrive in three to five business days.</p>
+  <% end %>
+<% end %>

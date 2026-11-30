@@ -1,0 +1,8 @@
+<div class="input-example">
+  <label for="website">Website</label>
+  <%= render UI::InputGroupComponent.new(html: { class: "input-example-row" }) do |group| %>
+    <span aria-hidden="true">https://</span>
+    <%= render UI::InputComponent.new(id: "website", default_value: "example.com") %>
+    <%= group.render_part :clear, "Clear", html: { aria: { label: "Clear website" } } %>
+  <% end %>
+</div>

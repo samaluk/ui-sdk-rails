@@ -1,0 +1,7 @@
+<%= render UI::ToolbarComponent.new(aria: { label: "Text formatting" }) do %>
+  <%= render UI::ToggleGroupComponent.new(multiple: true, default_value: ["bold"], aria: { label: "Text style" }) do |group| %>
+    <%= group.choice(value: "bold") { "Bold" } %>
+    <%= group.choice(value: "italic") { "Italic" } %>
+    <%= group.choice(value: "underline") { "Underline" } %>
+  <% end %>
+<% end %>

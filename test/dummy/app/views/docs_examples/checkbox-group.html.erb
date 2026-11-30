@@ -1,0 +1,45 @@
+<style>
+  .topping-choices { display: grid; gap: 0.35rem; }
+  .topping-choices [role="checkbox"] {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    text-align: start;
+  }
+  .topping-choices [data-ui-part="indicator"] {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 1px solid var(--quiet);
+    border-radius: 0.2rem;
+  }
+  .topping-choices [aria-checked="true"] [data-ui-part="indicator"],
+  .topping-choices [aria-checked="mixed"] [data-ui-part="indicator"] {
+    border-color: var(--accent);
+    color: var(--accent-text);
+    background: var(--accent);
+  }
+  .topping-choices [aria-checked="true"] [data-ui-part="indicator"]::before { content: "✓"; }
+  .topping-choices [aria-checked="mixed"] [data-ui-part="indicator"]::before { content: "−"; }
+</style>
+
+<%= render UI::CheckboxGroupComponent.new(
+  name: "toppings[]",
+  default_value: %w[cheese],
+  all_values: %w[cheese olives spinach],
+  html: { class: "topping-choices", aria: { label: "Toppings" } }
+) do |group| %>
+  <%= group.check(parent: true) do |checkbox| %>
+    <%= checkbox.render_part(:indicator, keep_mounted: true, html: { aria: { hidden: true } }) %>
+    All toppings
+  <% end %>
+  <% %w[cheese olives spinach].each do |topping| %>
+    <%= group.check(value: topping) do |checkbox| %>
+      <%= checkbox.render_part(:indicator, keep_mounted: true, html: { aria: { hidden: true } }) %>
+      <%= topping.capitalize %>
+    <% end %>
+  <% end %>
+<% end %>

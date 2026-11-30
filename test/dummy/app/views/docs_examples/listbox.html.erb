@@ -1,0 +1,5 @@
+<%= render UI::ListboxComponent.new(default_value: "weekly", html: { class: "docs-list-demo docs-option-list", aria: { label: "Delivery frequency" } }) do |listbox| %>
+  <%= listbox.render_part(:item, "Daily", value: "daily") %>
+  <%= listbox.render_part(:item, "Weekly", value: "weekly") %>
+  <%= listbox.render_part(:item, "Monthly", value: "monthly") %>
+<% end %>

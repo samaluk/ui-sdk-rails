@@ -1,0 +1,20 @@
+<style>
+  .rating-choices { display: flex; gap: 0.3rem; }
+  .rating-choices [data-ui-part="item"] { display: flex; }
+  .rating-choices .rating-star { font-size: 2rem; line-height: 1.2; color: var(--quiet); }
+  .rating-choices [data-filled] .rating-star { color: var(--accent); }
+  .rating-choices [data-ui-part="radio"] {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+</style>
+
+<%= render UI::RatingComponent.new(
+  name: "service_rating",
+  default_value: 3,
+  html: { class: "rating-choices", aria: { label: "Service rating" } },
+  star_html: { class: "rating-star" }
+) %>

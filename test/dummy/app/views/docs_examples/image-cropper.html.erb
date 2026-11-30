@@ -1,0 +1,64 @@
+<%= render UI::ImageCropperComponent.new(
+  src: "/fixtures/cropper-squares.svg",
+  aspect_ratio: 1,
+  html: { class: "crop-demo", aria: { label: "Thumbnail crop" } }
+) do |cropper| %>
+  <%= cropper.render_part(:viewport) do %>
+    <%= cropper.render_part(:image, alt: "Four colored squares") %>
+    <%= cropper.render_part(:selection) %>
+    <% %w[nw ne sw se].each do |position| %>
+      <%= cropper.render_part(:handle, position: position) %>
+    <% end %>
+  <% end %>
+  <div class="crop-controls">
+    <label>Zoom <%= cropper.render_part(:zoom) %></label>
+    <%= cropper.render_part(:rotate, "Rotate") %>
+  </div>
+<% end %>
+
+<style>
+  .crop-demo { width: min(100%, 18rem); }
+  .crop-demo [data-slot="image-cropper-viewport"] {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: .5rem;
+    background: var(--line, #dcd5dc);
+    touch-action: none;
+  }
+  .crop-demo [data-slot="image-cropper-image"] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .crop-demo [data-slot="image-cropper-selection"] {
+    outline: 2px solid white;
+    box-shadow: 0 0 0 100vmax #0007;
+    cursor: move;
+  }
+  .crop-demo [data-slot="image-cropper-selection"]:focus-visible {
+    outline: 4px solid white;
+  }
+  .crop-demo [data-slot="image-cropper-handle"] {
+    width: 1.4rem;
+    height: 1.4rem;
+    translate: -50% -50%;
+  }
+  .crop-demo [data-slot="image-cropper-handle"]::after {
+    content: "";
+    position: absolute;
+    inset: .4rem;
+    border-radius: .12rem;
+    background: white;
+    box-shadow: 0 0 0 1px #0008;
+  }
+  .crop-controls {
+    display: flex;
+    align-items: end;
+    gap: .75rem;
+    margin-top: .65rem;
+  }
+  .crop-controls label { flex: 1; min-width: 0; }
+  .crop-controls input { display: block; width: 100%; accent-color: var(--accent, #9b2845); }
+</style>

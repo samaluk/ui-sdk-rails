@@ -1,0 +1,12 @@
+<style>
+  .profile-preview { display: grid; justify-items: start; gap: 0.55rem; }
+  .profile-preview input { min-width: 0; width: 100%; padding: 0.45rem 0.65rem; }
+</style>
+
+<form class="profile-preview">
+  <label for="display-name">Display name</label>
+  <input id="display-name" name="display_name" value="Ada">
+  <%= render UI::ButtonComponent.new(type: :reset) do %>
+    Reset name
+  <% end %>
+</form>

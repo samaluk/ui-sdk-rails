@@ -1,0 +1,8 @@
+<%= render UI::FieldComponent.new(
+  id: "account-email", invalid: true, html: { class: "input-example" }
+) do |field| %>
+  <%= field.render_part :label, "Account email" %>
+  <%= field.render_part :description, "We’ll send account updates here.", id: "account-email-hint" %>
+  <%= field.render_part :error, "Enter a complete email address.", id: "account-email-error" %>
+  <%= field.render_part :control, html: { type: "email", value: "ada@" } %>
+<% end %>

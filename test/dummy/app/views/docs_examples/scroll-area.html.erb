@@ -1,0 +1,16 @@
+<%= render UI::ScrollAreaComponent.new(html: { style: "width:min(100%, 21rem)" }) do |area| %>
+  <%= area.render_part(:viewport, role: "region", aria: { label: "Activity log" }, tabindex: 0, style: "max-height:10rem") do %>
+    <%= area.render_part(:content, as: :ul) do %>
+      <% ["Project created", "Milestone added", "Draft shared", "Review requested", "Review approved", "Changes merged", "Release published"].each do |event| %>
+        <li><%= event %></li>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="scroll-area-viewport"] { border: 1px solid var(--line); border-radius: .55rem; }
+  [data-slot="scroll-area-content"] { margin: 0; padding-inline-start: 2rem; background: var(--surface); }
+  [data-slot="scroll-area-content"] li { padding: .5rem .6rem; }
+  [data-slot="scroll-area-content"] li + li { border-block-start: 1px solid var(--line); }
+</style>

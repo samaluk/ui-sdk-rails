@@ -1,0 +1,31 @@
+<style>
+  .newsletter-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-align: start;
+  }
+  .newsletter-choice [data-ui-part="indicator"] {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 1px solid var(--quiet);
+    border-radius: 0.2rem;
+    color: transparent;
+  }
+  .newsletter-choice[aria-checked="true"] [data-ui-part="indicator"] {
+    border-color: var(--accent);
+    color: var(--accent-text);
+    background: var(--accent);
+  }
+</style>
+
+<%= render UI::CheckboxComponent.new(
+  name: "newsletter",
+  control_html: { class: "newsletter-choice" }
+) do |checkbox| %>
+  <%= checkbox.render_part(:indicator, "✓", keep_mounted: true, html: { aria: { hidden: true } }) %>
+  Subscribe to the newsletter
+<% end %>

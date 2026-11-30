@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { pages } from "../content.mjs"
+import { examples } from "../examples.mjs"
 
 test("the landing page links to docs and runs a Rails preview", async ({ page }) => {
   await page.goto("./")
@@ -74,6 +75,79 @@ test("documentation and agent entry points are readable without JavaScript", asy
   for (const { slug } of pages) expect((await request.get(`docs/${slug}/`)).ok(), slug).toBeTruthy()
   await context.close()
 })
+
+test("reference tables keep headings and code tokens intact at desktop and mobile widths", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    for (const width of [1440, 375]) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(new URL("docs/inputs/", baseURL).href)
+      const table = page.getByRole("region", { name: "Table: ViewComponent, Options, Parts" })
+      await expect(table.getByRole("columnheader", { name: "ViewComponent" })).toBeVisible()
+      const layout = await table.evaluate((region) => {
+        const range = document.createRange()
+        const fragments = [...region.querySelectorAll("th, td code")].map((token) => {
+          range.selectNodeContents(token)
+          return range.getClientRects().length
+        })
+        return {
+          widestToken: Math.max(...fragments),
+          needsScroll: region.scrollWidth > region.clientWidth,
+          pageWidth: document.documentElement.scrollWidth,
+        }
+      })
+      expect(layout.widestToken).toBe(1)
+      expect(layout.pageWidth).toBeLessThanOrEqual(width)
+      expect(layout.needsScroll).toBe(width === 375)
+      if (layout.needsScroll) {
+        await table.focus()
+        await table.press("ArrowRight")
+        await expect.poll(() => table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+      }
+    }
+  } finally {
+    await context.close()
+  }
+})
+
+for (const [group, entries] of Map.groupBy(examples, ({ group }) => group)) {
+  test(`${group} previews are linked from the reference and connect from the static export`, async ({
+    page,
+    request,
+  }) => {
+    const reference = await request.get(`docs/${group}/`)
+    expect(reference.ok()).toBeTruthy()
+    const document = await reference.text()
+    const errors: string[] = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    page.on("response", (response) => {
+      if (response.status() >= 400) errors.push(response.url())
+    })
+    await page.setViewportSize({ width: 375, height: 800 })
+    for (const { id, title } of entries) {
+      expect(document, title).toContain(`href="#example-${id}"`)
+      expect(document, title).toContain(`id="example-${id}"`)
+      expect((await page.goto(`./examples/${id}/`))?.ok(), title).toBeTruthy()
+      if (id === "preferences") {
+        await page.getByLabel("List spacing").selectOption("compact")
+        await expect(page.locator("#docs-preferences")).toHaveAttribute("data-density", "compact")
+      } else if (id === "overlay-host") {
+        await page.getByRole("button", { name: "Archive draft" }).click()
+        await expect(page.getByRole("alertdialog")).toBeVisible()
+      } else {
+        await expect(page.locator("[data-ui-connected]").first(), title).toBeAttached()
+        if (id === "image-cropper") {
+          await expect(page.getByRole("button", { name: "Rotate" })).toBeEnabled()
+        }
+      }
+      expect(errors, title).toEqual([])
+    }
+  })
+}
 
 const interactions: Record<string, (page: Page) => Promise<void>> = {
   async tabs(page) {

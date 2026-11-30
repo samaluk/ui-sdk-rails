@@ -1,0 +1,9 @@
+<div class="docs-date-field">
+  <p id="appointment-date-label">Appointment date</p>
+  <%= render UI::DateInputComponent.new(
+    name: "appointment[date]",
+    locale: "en-US",
+    default_value: "2026-10-19",
+    html: { aria: { labelledby: "appointment-date-label" } }
+  ) %>
+</div>

@@ -1,0 +1,36 @@
+<% requests = [
+  { value: "document", label: "Document", start: 0, duration: 600, children: [
+    { value: "styles", label: "Stylesheet", start: 150, duration: 210 },
+    { value: "script", label: "Script", start: 160, duration: 320 }
+  ] },
+  { value: "image", label: "Image", start: 650, duration: 250 }
+] %>
+<%= render UI::WaterfallComponent.new(items: requests, range: [0, 1000], default_expanded: ["document"], html: {
+  aria: { label: "Request timing" }, style: "width:min(100%, 23rem)"
+}) do |waterfall| %>
+  <%= waterfall.render_part(:header_row) do %>
+    <%= waterfall.render_part(:column_header, "Request") %>
+    <%= waterfall.render_part(:column_header, "Time (ms)") %>
+  <% end %>
+  <% requests.flat_map { |request| [request, *request[:children]] }.each do |request| %>
+    <%= waterfall.render_part(:row, value: request[:value]) do %>
+      <%= waterfall.render_part(:row_header) do %>
+        <%= waterfall.render_part(:indicator, "▸") if request[:children] %>
+        <%= request[:label] %>
+      <% end %>
+      <%= waterfall.render_part(:bar, "#{request[:duration]} ms") %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="waterfall"] { border: 1px solid var(--line); border-radius: .55rem; }
+  [data-slot="waterfall-header-row"], [data-slot="waterfall-row"] { display: grid; grid-template-columns: minmax(6.75rem, 40%) 1fr; align-items: center; padding: .35rem .55rem; }
+  [data-slot="waterfall-header-row"] { font-weight: 600; background: var(--raised); }
+  [data-slot="waterfall-row"] { border-block-start: 1px solid var(--line); }
+  [data-slot="waterfall-row"][aria-selected="true"] { background: var(--accent-wash); }
+  [data-slot="waterfall-row-header"] { padding-inline-start: calc((var(--waterfall-level, 1) - 1) * .6rem); }
+  [data-slot="waterfall-row"][aria-expanded="true"] [data-slot="waterfall-indicator"] { display: inline-block; rotate: 90deg; }
+  [data-slot="waterfall-bar"] { font-size: .72rem; font-variant-numeric: tabular-nums; }
+  [data-slot="waterfall-bar"]::before { content: ""; display: block; width: var(--waterfall-size, 0%); margin-inline-start: var(--waterfall-start, 0%); height: .4rem; border-radius: .25rem; background: var(--accent); }
+</style>

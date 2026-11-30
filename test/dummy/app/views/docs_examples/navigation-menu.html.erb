@@ -1,0 +1,16 @@
+<%= render UI::NavigationMenuComponent.new(aria: { label: "Rails resources" }, open_on_hover: false) do |navigation| %>
+  <%= navigation.render_part(:list) do %>
+    <%= navigation.render_part(:item, value: "learn") do %>
+      <%= navigation.render_part(:trigger, "Learn") %>
+      <%= navigation.render_part(:content) do %>
+        <ul>
+          <li><%= navigation.render_part(:link, "Rails guides", href: "https://guides.rubyonrails.org/") %></li>
+          <li><%= navigation.render_part(:link, "ViewComponent guide", href: "https://viewcomponent.org/guide/") %></li>
+        </ul>
+      <% end %>
+    <% end %>
+    <%= navigation.render_part(:item, value: "reference") do %>
+      <%= navigation.render_part(:link, "Rails API", href: "https://api.rubyonrails.org/") %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,9 @@
+<%= render UI::FileInputComponent.new(
+  multiple: true, max_files: 3, html: { class: "input-example" }
+) do |files| %>
+  <%= files.render_part :dropzone, html: { class: "input-example-dropzone" } do %>
+    <p>Drop up to three files here.</p>
+    <%= files.render_part :trigger, "Choose files" %>
+  <% end %>
+  <%= files.render_part :list, html: { aria: { label: "Attachments" } } %>
+<% end %>

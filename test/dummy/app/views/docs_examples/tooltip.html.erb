@@ -1,0 +1,15 @@
+<div id="keyboard-shortcuts">
+  <%= render UI::TooltipComponent.new(delay: 150) do |tooltip| %>
+    <%= tooltip.render_part(:trigger, "Keyboard shortcuts", as: :a, href: "#keyboard-shortcuts") %>
+    <%= tooltip.render_part(:content, "Find the shortcuts supported by this app", side: :top, side_offset: 8) %>
+  <% end %>
+</div>
+
+<style>
+  [data-slot="tooltip-content"] {
+    padding: 0.35rem 0.65rem;
+    background: var(--ink, #211d21);
+    color: var(--surface, white);
+    border-radius: 0.35rem;
+  }
+</style>

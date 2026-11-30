@@ -1,0 +1,15 @@
+<style>
+  .account-preview { width: min(100%, 20rem); margin: 0; }
+  .account-preview p { margin: 0; }
+  .account-preview [role="separator"] {
+    height: 1px;
+    margin-block: 0.75rem;
+    background: var(--quiet);
+  }
+</style>
+
+<section class="account-preview" aria-label="Account">
+  <p><strong>Signed in as</strong><br>Ada Lovelace</p>
+  <%= render UI::SeparatorComponent.new %>
+  <p><strong>Plan</strong><br>Personal</p>
+</section>

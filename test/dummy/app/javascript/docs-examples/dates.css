@@ -1,0 +1,119 @@
+:is(.docs-calendar, .docs-date-picker) .calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 0.55rem;
+}
+
+:is(.docs-calendar, .docs-date-picker) .calendar-heading {
+  margin: 0 0.65rem;
+  font-size: 0.95rem;
+}
+
+:is(.docs-calendar, .docs-date-picker) .calendar-step {
+  min-inline-size: 2rem;
+  padding: 0.15rem 0.5rem;
+}
+
+:is(.docs-calendar, .docs-date-picker) .calendar-grid {
+  border-collapse: separate;
+  border-spacing: 0.12rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:is(.docs-calendar, .docs-date-picker) :is(th, td) {
+  inline-size: clamp(1.55rem, 11vw, 2.25rem);
+  block-size: 2rem;
+  padding: 0.15rem;
+  border-radius: 0.3rem;
+}
+
+:is(.docs-calendar, .docs-date-picker) th,
+:is(.docs-calendar, .docs-date-picker) [data-outside] {
+  color: var(--quiet);
+}
+
+:is(.docs-calendar, .docs-date-picker) [aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+:is(.docs-calendar, .docs-date-picker) [role="gridcell"][tabindex] {
+  cursor: pointer;
+}
+
+:is(.docs-calendar, .docs-date-picker) [aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-wash);
+  font-weight: 650;
+}
+
+.docs-date-field {
+  display: grid;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+  justify-items: start;
+}
+
+.docs-date-field > :is(p, label) {
+  margin: 0;
+  font-weight: 600;
+}
+
+.docs-date-field [role="group"] {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+
+.docs-date-field input[role="spinbutton"] {
+  min-inline-size: 0;
+  inline-size: 2.2rem;
+  padding: 0.2rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 0;
+  border-radius: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.docs-date-field input[data-ui-date-segment="year"] {
+  inline-size: 3.2rem;
+}
+
+body:has(.docs-date-picker) #root {
+  align-items: start;
+}
+
+.docs-date-picker [data-ui-part="root"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+}
+
+.docs-date-picker input[type="text"] {
+  min-inline-size: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.docs-date-picker [data-ui-part="hint"] {
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+.docs-date-picker [data-ui-part="content"][role="dialog"] {
+  inset: auto;
+  translate: none;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 1rem);
+  padding: 0.65rem;
+}

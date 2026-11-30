@@ -1,0 +1,6 @@
+<%= render UI::TokenInputComponent.new(default_value: [
+  "Share this with ", { label: "Design", type: "team", value: "design" }, " tomorrow."
+]) do |input| %>
+  <span id="draft-message-label">Draft message</span>
+  <%= input.render_part(:editor, aria: { labelledby: "draft-message-label" }) %>
+<% end %>

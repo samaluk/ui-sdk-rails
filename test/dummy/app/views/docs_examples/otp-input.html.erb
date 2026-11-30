@@ -1,0 +1,13 @@
+<div class="input-example">
+  <label for="security-code-control">Verification code</label>
+  <%= render UI::OTPInputComponent.new(
+    id: "security-code", max_length: 6, html: { class: "input-example-otp" }
+  ) do |code| %>
+    <%= code.render_part :group do %>
+      <% 6.times do |index| %>
+        <%= code.render_part :slot, index: index %>
+      <% end %>
+    <% end %>
+    <%= code.render_part :control %>
+  <% end %>
+</div>

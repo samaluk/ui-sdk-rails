@@ -1,0 +1,25 @@
+<%= render UI::TreeComponent.new(default_value: "notes", default_expanded: ["project"], html: {
+  aria: { label: "Project files" }, style: "width:min(100%, 22rem)"
+}) do |tree| %>
+  <%= tree.render_part(:item, value: "project", branch: true) do %>
+    <%= tree.render_part(:indicator, "▸") %>
+    <%= tree.render_part(:label, "Project") %>
+    <%= tree.render_part(:group) do %>
+      <% { "notes" => "Notes.md", "schedule" => "Schedule.md" }.each do |value, label| %>
+        <%= tree.render_part(:item, value: value) do %>
+          <%= tree.render_part(:label, label) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= tree.render_part(:item, value: "archive") do %>
+    <%= tree.render_part(:label, "Archive.zip") %>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="tree-label"] { display: inline-block; padding: .38rem .6rem; border-radius: .35rem; }
+  [data-slot="tree-group"] { margin-inline-start: 1rem; border-inline-start: 1px solid var(--line); }
+  [data-slot="tree-item"][aria-selected="true"] > [data-slot="tree-label"] { background: var(--accent-wash); color: var(--accent); }
+  [data-slot="tree-item"][aria-expanded="true"] > [data-slot="tree-indicator"] { display: inline-block; rotate: 90deg; }
+</style>

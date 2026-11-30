@@ -1,0 +1,6 @@
+<%= render UI::FieldSetComponent.new(html: { class: "input-example" }) do |fields| %>
+  <%= fields.render_part :legend, "Delivery updates" %>
+  <%= fields.render_part :description, "Choose how to track your order." %>
+  <label><input type="checkbox" name="delivery[]" value="email" checked> Email</label>
+  <label><input type="checkbox" name="delivery[]" value="sms"> Text message</label>
+<% end %>

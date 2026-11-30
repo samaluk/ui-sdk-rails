@@ -1,0 +1,14 @@
+<style>
+  .bookmark[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-wash);
+    border-color: var(--accent);
+  }
+  .bookmark[aria-pressed="true"] [data-ui-part="icon"]::before { content: "★"; }
+  .bookmark [data-ui-part="icon"]::before { content: "☆"; }
+</style>
+
+<%= render UI::ToggleComponent.new(html: { class: "bookmark" }) do |toggle| %>
+  <%= toggle.render_part(:icon) %>
+  Bookmark
+<% end %>

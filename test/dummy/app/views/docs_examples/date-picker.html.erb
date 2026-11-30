@@ -1,0 +1,12 @@
+<div class="docs-date-field docs-date-picker">
+  <label for="departure-start">Departure date</label>
+  <%= render UI::DatePickerComponent.new(
+    id: "departure",
+    name: "trip[departs_on]",
+    default_value: "2026-10-19",
+    today: "2026-10-16",
+    fixed_weeks: true
+  ) do |picker| %>
+    <%= picker.render_picker(input: { aria: { label: "Departure date" } }) %>
+  <% end %>
+</div>

@@ -1,0 +1,33 @@
+<%= render UI::MeterComponent.new(value: 68, max: 100, html: { class: "storage-meter" }) do |meter| %>
+  <% meter.with_label("Storage used") %>
+  <% meter.with_value %>
+  <% meter.with_track do %>
+    <%= meter.render_part(:indicator) %>
+  <% end %>
+<% end %>
+
+<style>
+  .storage-meter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .45rem 1rem;
+    width: min(100%, 21rem);
+  }
+  .storage-meter [data-slot="meter-value"] {
+    color: var(--quiet, #635b63);
+    font-variant-numeric: tabular-nums;
+  }
+  .storage-meter [data-slot="meter-track"] {
+    grid-column: 1 / -1;
+    position: relative;
+    height: .65rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--line, #dcd5dc);
+  }
+  .storage-meter [data-slot="meter-indicator"] {
+    position: absolute;
+    inset-block: 0;
+    background: var(--accent, #9b2845);
+  }
+</style>

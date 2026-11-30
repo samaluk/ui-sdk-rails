@@ -1,0 +1,6 @@
+<div class="input-example">
+  <%= render UI::LabelComponent.new(html: { for: "display-name" }) do %>
+    Display name
+  <% end %>
+  <%= render UI::InputComponent.new(id: "display-name", default_value: "Ada Lovelace") %>
+</div>

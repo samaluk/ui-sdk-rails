@@ -1,0 +1,23 @@
+<%= render UI::TimelineComponent.new(html: { aria: { label: "Order status" } }) do |timeline| %>
+  <% steps = [
+    ["ordered", "Order confirmed", "2026-11-28", "Nov 28", :complete],
+    ["shipped", "Shipped", "2026-11-29", "Nov 29", :current],
+    ["delivered", "Expected delivery", "2026-11-30", "Nov 30", :upcoming]
+  ] %>
+  <% steps.each do |value, title, date, time, status| %>
+    <%= timeline.render_part(:item, value: value, status: status) do %>
+      <%= timeline.render_part(:marker) %>
+      <%= timeline.render_part(:title, title, as: :strong) %>
+      <%= timeline.render_part(:time, time, datetime: date) %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="timeline"] { width: min(100%, 22rem); list-style: none; padding: 0; margin: 0; }
+  [data-slot="timeline-item"] { display: grid; grid-template-columns: 1.6rem 1fr auto; align-items: center; gap: .5rem; padding: .65rem .4rem; border-block-end: 1px solid var(--line); }
+  [data-slot="timeline-marker"] { width: .75rem; height: .75rem; border: 2px solid var(--accent); border-radius: 50%; margin: auto; }
+  [data-slot="timeline-marker"]:is([data-status="complete"], [data-status="current"]) { background: var(--accent); }
+  [data-slot="timeline-time"] { font-variant-numeric: tabular-nums; color: var(--quiet); }
+  [data-slot="timeline-item"][aria-current="step"] { background: var(--accent-wash); }
+</style>

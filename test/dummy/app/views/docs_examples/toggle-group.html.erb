@@ -1,0 +1,18 @@
+<style>
+  .format-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+  .format-choices [aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-wash);
+    border-color: var(--accent);
+  }
+</style>
+
+<%= render UI::ToggleGroupComponent.new(
+  multiple: true,
+  default_value: ["bold"],
+  html: { class: "format-choices", aria: { label: "Text formatting" } }
+) do |group| %>
+  <%= group.choice(value: "bold") { "Bold" } %>
+  <%= group.choice(value: "italic") { "Italic" } %>
+  <%= group.choice(value: "underline") { "Underline" } %>
+<% end %>

@@ -81,7 +81,9 @@ async function exportExamples() {
       ...examples.map(({ id }) =>
         save(
           `examples/${id}/index.html`,
-          rendered[id].replace(/\b(src|href)="\/(?!\/)/g, `$1="${base}`),
+          rendered[id]
+            .replace(/\b(src|href)="\/(?!\/)/g, `$1="${base}`)
+            .replace(/(&quot;src&quot;:&quot;)\/(?!\/)/g, `$1${base}`),
         ),
       ),
       ...files
@@ -90,7 +92,9 @@ async function exportExamples() {
           const source = join(file.parentPath, file.name)
           return copy(source, `assets/${source.slice(temporary.length + 1)}`)
         }),
-      copy(resolve(root, "test/dummy/public/docs-examples.css"), "docs-examples.css"),
+      ...["docs-examples.css", "avatars/ada.png", "fixtures/cropper-squares.svg"].map((asset) =>
+        copy(resolve(root, "test/dummy/public", asset), asset),
+      ),
     ])
   } finally {
     await rm(temporary, { force: true, recursive: true })

@@ -1,0 +1,9 @@
+<%= render UI::FieldLabelComponent.new(html: { class: "input-example input-example-card" }) do %>
+  <%= render UI::FieldComponent.new(as: :span) do |field| %>
+    <%= render UI::CheckboxComponent.new(
+      name: "weekly_digest", control_html: { aria: { labelledby: "digest-title" } }
+    ) %>
+    <strong id="digest-title">Weekly digest</strong>
+    <%= field.render_part :description, "Get a summary of new activity every Monday.", as: :span %>
+  <% end %>
+<% end %>

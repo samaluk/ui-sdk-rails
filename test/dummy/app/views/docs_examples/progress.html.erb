@@ -1,0 +1,45 @@
+<div class="progress-preview">
+  <% [["Uploading files", 42], ["Checking files", nil]].each do |label, percent| %>
+    <%= render UI::ProgressComponent.new(value: percent) do |progress| %>
+      <% progress.with_label(label) %>
+      <% progress.with_value %>
+      <% progress.with_track do %>
+        <%= progress.render_part(:indicator) %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
+
+<style>
+  .progress-preview {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 21rem);
+  }
+  .progress-preview [data-slot="progress"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .35rem 1rem;
+  }
+  .progress-preview [data-slot="progress-value"] {
+    color: var(--quiet, #635b63);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-preview [data-slot="progress-track"] {
+    grid-column: 1 / -1;
+    position: relative;
+    height: .55rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--line, #dcd5dc);
+  }
+  .progress-preview [data-slot="progress-indicator"] {
+    position: absolute;
+    inset-block: 0;
+    background: var(--accent, #9b2845);
+  }
+  .progress-preview [data-slot="progress-indicator"][data-indeterminate] {
+    inset-inline: 0;
+    background: repeating-linear-gradient(-45deg, var(--accent, #9b2845) 0 4px, transparent 4px 9px);
+  }
+</style>

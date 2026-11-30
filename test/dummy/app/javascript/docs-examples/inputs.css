@@ -1,0 +1,163 @@
+.input-example {
+  width: min(100%, 22rem);
+  min-width: 0;
+}
+
+.input-example label:not(:has([type="checkbox"])) {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.input-example :is(input:not([type="checkbox"], [type="file"], [type="hidden"]), textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.input-example textarea {
+  display: block;
+  resize: vertical;
+}
+
+.input-example-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.input-example-row > :is(span, button) {
+  flex: none;
+}
+
+.input-example-row > span {
+  color: var(--quiet);
+}
+
+.input-example [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+
+.input-example [data-ui-part="error"] {
+  color: var(--accent);
+}
+
+.input-example :is([data-ui-part="description"], [data-ui-part="error"]) {
+  margin: 0.35rem 0;
+}
+
+.input-example:is(fieldset) {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  gap: 0.25rem;
+  padding: 0.55rem 0.8rem 0.7rem;
+}
+
+.input-example legend {
+  font-weight: 600;
+  padding-inline: 0.25rem;
+}
+
+.input-example-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.input-example-card {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+
+.input-example-card [role="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  margin-inline-end: 0.3rem;
+  vertical-align: text-bottom;
+  border-radius: 0.25rem;
+}
+
+.input-example-card [role="checkbox"][aria-checked="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.input-example-card [role="checkbox"][aria-checked="true"]::before {
+  content: "✓";
+}
+
+.input-example-card [data-ui-part="description"] {
+  display: block;
+  color: var(--quiet);
+}
+
+.input-example-otp {
+  position: relative;
+}
+
+.input-example-otp [data-ui-part="group"] {
+  display: none;
+}
+
+.input-example-otp[data-ui-connected] [data-ui-part="group"] {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.input-example-otp[data-ui-connected] input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+
+.input-example-otp [data-ui-part="slot"] {
+  display: grid;
+  place-items: center;
+  width: min(15%, 2.45rem);
+  height: 2.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.input-example-otp:focus-within [data-ui-part="slot"][data-active] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.input-example-otp:focus-within:not(:has([data-active])) [data-ui-part="slot"]:first-child {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.input-example-dropzone {
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed var(--quiet);
+  border-radius: 0.55rem;
+  text-align: center;
+}
+
+.input-example-dropzone[data-dragging] {
+  background: var(--accent-wash);
+}
+
+.input-example-dropzone p {
+  margin: 0 0 0.5rem;
+}
+
+.input-example [data-ui-part="list"]:empty {
+  display: none;
+}

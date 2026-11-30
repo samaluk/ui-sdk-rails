@@ -1,0 +1,39 @@
+<%= render UI::AlertDialogComponent.new(labelled_by_title: true, described_by_description: true) do |dialog| %>
+  <%= dialog.render_part(:trigger, "Discard draft") %>
+  <%= dialog.render_part(:backdrop) %>
+  <%= dialog.render_part(:content) do %>
+    <%= dialog.render_part(:title, "Discard this draft?") %>
+    <%= dialog.render_part(:description, "Your unsaved changes will be lost.") %>
+    <div class="draft-actions">
+      <%= dialog.render_part(:close, "Keep editing", value: "cancel") %>
+      <%= dialog.render_part(:close, "Discard", value: "confirm") %>
+    </div>
+  <% end %>
+<% end %>
+
+<style>
+  [data-slot="alert-dialog-backdrop"] {
+    position: fixed;
+    inset: 0;
+    background: rgb(29 16 23 / 40%);
+  }
+  [data-slot="alert-dialog-content"] {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(23rem, calc(100vw - 2rem));
+    padding: 1rem;
+    background: var(--surface, Canvas);
+    color: var(--ink, CanvasText);
+    border: 1px solid var(--line, GrayText);
+    border-radius: 0.65rem;
+    box-shadow: 0 0.75rem 2rem rgb(29 16 23 / 18%);
+  }
+  [data-slot="alert-dialog-title"] { margin: 0; font-size: 1.15rem; }
+  [data-slot="alert-dialog-description"] { margin: 0.4rem 0 0.9rem; }
+  .draft-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .draft-actions button:last-child {
+    color: var(--accent-text, white);
+    background: var(--accent, #9b2845);
+  }
+</style>

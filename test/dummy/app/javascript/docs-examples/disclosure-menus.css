@@ -1,0 +1,146 @@
+[data-ui-primitive-value="collapsible"],
+[data-ui-primitive-value="select"],
+[data-ui-primitive-value="trigger-menu"],
+[data-ui-primitive-value="token-input"] {
+  width: min(100%, 20rem);
+}
+
+[data-slot="collapsible-panel"] {
+  color: var(--quiet);
+}
+
+[data-slot="collapsible-panel"] p {
+  margin: 0.75rem 0 0;
+}
+
+[role="toolbar"] [role="group"],
+[role="menubar"],
+[data-slot="navigation-menu-list"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+[role="toolbar"] button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-wash);
+}
+
+[data-slot="navigation-menu-list"],
+[data-slot="navigation-menu-content"] ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+[data-slot="navigation-menu-link"] {
+  display: block;
+  color: var(--ink);
+  padding: 0.45rem 0.65rem;
+  text-underline-offset: 0.2em;
+}
+
+[data-slot="navigation-menu-content"],
+[data-slot="menu-content"],
+[data-slot="select-content"],
+[data-slot="trigger-menu-content"] {
+  min-width: 9rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.25rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  box-shadow: 0 0.35rem 0.85rem rgb(29 16 23 / 14%);
+}
+
+[data-slot="navigation-menu-content"] {
+  position: absolute;
+}
+
+[role="menubar"] [data-slot="menu-trigger"][aria-expanded="true"],
+[role="menu"] [data-highlighted],
+[data-slot="select-content"] [data-highlighted],
+[data-slot="trigger-menu-content"] [data-highlighted] {
+  background: var(--accent-wash);
+}
+
+[role="menuitem"]:not([data-slot="menu-trigger"]),
+[role="menuitemcheckbox"] {
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+[role="menuitemcheckbox"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline-end: 0.45rem;
+  border: 1px solid var(--quiet);
+  border-radius: 0.15rem;
+}
+
+[role="menuitemcheckbox"][aria-checked="true"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+[data-slot="menu-separator"] {
+  border-top: 1px solid var(--line);
+  margin: 0.3rem 0;
+}
+
+[data-ui-primitive-value="select"] label,
+[data-ui-primitive-value="trigger-menu"] label,
+[id="draft-message-label"] {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+[data-slot="select-trigger"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+[data-slot="select-trigger"]::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-inline-end: 1.5px solid;
+  border-block-end: 1.5px solid;
+  rotate: 45deg;
+}
+
+[data-slot="trigger-menu-input"],
+[data-slot="token-input-editor"] {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+
+[data-slot="token-input-host"] {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+body:has([data-ui-primitive-value="select"]) #root,
+body:has([data-ui-primitive-value="menubar"]) #root,
+body:has([data-ui-primitive-value="navigation-menu"]) #root,
+body:has([data-ui-primitive-value="trigger-menu"]) #root,
+body:has(#root > [data-ui-primitive-value="menu"]) #root {
+  align-items: start;
+}

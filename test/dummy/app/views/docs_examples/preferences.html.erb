@@ -1,0 +1,13 @@
+<%= render UI::PreferencesComponent.new(name: "docs-appearance", html: { id: "docs-preferences", class: "docs-preferences", data: { density: "comfortable" } }) do %>
+  <label for="docs-density">List spacing</label>
+  <select id="docs-density">
+    <option value="comfortable">Comfortable</option>
+    <option value="compact">Compact</option>
+  </select>
+
+  <ul aria-label="Project files">
+    <li>README.md</li>
+    <li>app/views</li>
+    <li>config/routes.rb</li>
+  </ul>
+<% end %>

@@ -39,28 +39,24 @@ export const sections = [
         title: "Buttons and choices",
         file: "docs/primitives/choice.md",
         description: "Button, Switch, Checkbox, Radio Group, Toggle Group, Rating, and more.",
-        examples: ["switch"],
       },
       {
         slug: "disclosure",
         title: "Disclosure and navigation",
         file: "docs/primitives/disclosure.md",
         description: "Tabs, Accordion, Collapsible, Toolbar, Menubar, and Navigation Menu.",
-        examples: ["tabs", "accordion"],
       },
       {
         slug: "popups",
         title: "Dialogs and popups",
         file: "docs/primitives/popups.md",
         description: "Dialog, Alert Dialog, Drawer, Popover, Hover Card, and Tooltip.",
-        examples: ["dialog"],
       },
       {
         slug: "lists",
         title: "Lists and search",
         file: "docs/primitives/lists.md",
         description: "Combobox, Autocomplete, Command, Listbox, and a composed employee picker.",
-        examples: ["combobox"],
       },
       {
         slug: "menus",
@@ -79,7 +75,6 @@ export const sections = [
         title: "Images, gauges, and ranges",
         file: "docs/primitives/visuals.md",
         description: "Avatar, Color Picker, Image Cropper, Meter, Progress, and Slider.",
-        examples: ["slider"],
       },
       {
         slug: "collections",

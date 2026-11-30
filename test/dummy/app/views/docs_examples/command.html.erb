@@ -1,0 +1,11 @@
+<%= render UI::CommandComponent.new(id: "docs-command", html: { class: "docs-list-demo docs-command" }) do |command| %>
+  <label for="docs-command-input">Project actions</label>
+  <%= command.render_part(:input, placeholder: "Search actions") %>
+  <%= command.render_part(:list, class: "docs-option-list") do %>
+    <%= command.render_part(:item, "Create project", value: "create-project", keywords: ["new"]) %>
+    <%= command.render_part(:item, "Find a file", value: "find-file", keywords: ["search"]) %>
+    <%= command.render_part(:item, "Open settings", value: "open-settings", keywords: ["preferences"]) %>
+  <% end %>
+  <%= command.render_part(:empty, "No matching actions.") %>
+  <output id="docs-command-result">Choose an action.</output>
+<% end %>

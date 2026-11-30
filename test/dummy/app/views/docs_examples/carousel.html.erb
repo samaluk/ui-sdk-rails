@@ -1,0 +1,30 @@
+<% exhibits = [["Ceramics", "Handmade vessels and tableware"], ["Textiles", "Pattern, color, and technique"], ["Prints", "Editioned works on paper"]] %>
+<%= render UI::CarouselComponent.new(html: { aria: { label: "Featured exhibits" }, style: "width:min(100%, 23rem)" }) do |carousel| %>
+  <%= carousel.render_part(:viewport) do %>
+    <%= carousel.render_part(:content) do %>
+      <% exhibits.each do |title, description| %>
+        <%= carousel.render_part(:item) do %>
+          <strong><%= title %></strong>
+          <span><%= description %></span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <div class="exhibit-controls">
+    <%= carousel.render_part(:previous, "Previous") %>
+    <%= carousel.render_part(:indicator_group, aria: { label: "Choose an exhibit" }) do %>
+      <% exhibits.each_with_index do |(title, _), index| %>
+        <%= carousel.render_part(:indicator, (index + 1).to_s, page: index + 1, aria: { label: title }) %>
+      <% end %>
+    <% end %>
+    <%= carousel.render_part(:next, "Next") %>
+  </div>
+<% end %>
+
+<style>
+  [data-slot="carousel-viewport"] { overflow: hidden; border-radius: .55rem; }
+  [data-slot="carousel-item"] { flex: 0 0 100%; min-height: 8rem; background: var(--accent-wash); padding: 1rem; display: grid; justify-content: center; align-content: center; text-align: center; }
+  [data-slot="carousel-item"] strong { font-size: 1.35rem; }
+  .exhibit-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
+  .exhibit-controls button { padding-inline: .45rem; }
+</style>

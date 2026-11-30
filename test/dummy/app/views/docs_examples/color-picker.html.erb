@@ -1,0 +1,71 @@
+<%= render UI::ColorPickerComponent.new(
+  default_value: "#a02b3e",
+  html: { class: "theme-color-demo", aria: { label: "Theme color" } }
+) do |picker| %>
+  <%= picker.render_part(:area) do %>
+    <%= picker.render_part(:area_thumb) %>
+  <% end %>
+  <%= picker.render_part(:slider, channel: "hue") do %>
+    <%= picker.render_part(:slider_thumb) %>
+  <% end %>
+  <div class="theme-color-value">
+    <%= picker.render_part(:swatch) %>
+    <label>Color value <%= picker.render_part(:input) %></label>
+  </div>
+<% end %>
+
+<style>
+  .theme-color-demo {
+    display: grid;
+    gap: .85rem;
+    width: min(100%, 16rem);
+  }
+  .theme-color-demo [data-slot="color-picker-area"] {
+    height: 7.5rem;
+    border-radius: .5rem;
+    background: var(--color-area-background, var(--line, #dcd5dc));
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .theme-color-demo [data-slot="color-picker-slider"] {
+    height: .65rem;
+    border-radius: 1rem;
+    background: var(--color-slider-background, linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red));
+    touch-action: none;
+  }
+  .theme-color-demo :is([data-slot="color-picker-area-thumb"], [data-slot="color-picker-slider-thumb"]) {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--color-picker-color, #a02b3e);
+    box-shadow: 0 0 0 1px #0008;
+    translate: -50% -50%;
+  }
+  .theme-color-demo [data-slot="color-picker-slider-thumb"] {
+    top: 50%;
+    translate: calc(var(--color-slider-thumb-position, 50%) * -1) -50%;
+  }
+  .theme-color-value {
+    display: flex;
+    align-items: end;
+    gap: .65rem;
+  }
+  .theme-color-value [data-slot="color-picker-swatch"] {
+    flex: 0 0 2rem;
+    height: 2rem;
+    border: 1px solid var(--line, #dcd5dc);
+    border-radius: .35rem;
+    background: var(--color-picker-color, #a02b3e);
+  }
+  .theme-color-value label { flex: 1; min-width: 0; }
+  .theme-color-value input {
+    width: 100%;
+    margin-top: .2rem;
+    padding: .3rem .5rem;
+    border: 1px solid var(--line, #dcd5dc);
+    border-radius: .35rem;
+    color: var(--ink, #211d21);
+    background: var(--surface, #fff);
+  }
+</style>

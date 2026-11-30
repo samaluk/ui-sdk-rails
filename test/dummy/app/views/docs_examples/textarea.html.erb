@@ -1,0 +1,8 @@
+<div class="input-example">
+  <label for="feedback">Feedback</label>
+  <%= render UI::TextareaComponent.new(
+    id: "feedback", name: "feedback", auto_resize: true,
+    default_value: "I’d like an option to receive a weekly summary.",
+    html: { rows: 2 }
+  ) %>
+</div>

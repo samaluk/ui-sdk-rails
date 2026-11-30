@@ -1,0 +1,18 @@
+<%= render UI::PopoverComponent.new(labelled_by_title: true, described_by_description: true) do |popover| %>
+  <%= popover.render_part(:trigger, "Delivery estimate") %>
+  <%= popover.render_part(:content, class: "delivery-popover", side: :bottom, side_offset: 8) do %>
+    <%= popover.render_part(:title, "Standard delivery") %>
+    <%= popover.render_part(:description, "Arrives in three to five business days.") %>
+    <%= popover.render_part(:close, "Close") %>
+  <% end %>
+<% end %>
+
+<style>
+  .delivery-popover[role="dialog"] {
+    inset: auto;
+    translate: none;
+    width: min(16rem, calc(100vw - 1.5rem));
+    padding: 0.8rem;
+    margin: 0;
+  }
+</style>

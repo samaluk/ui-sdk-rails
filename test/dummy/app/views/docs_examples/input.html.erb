@@ -1,0 +1,7 @@
+<div class="input-example">
+  <label for="contact-email">Email address</label>
+  <%= render UI::InputComponent.new(
+    id: "contact-email", name: "email", default_value: "ada@example.com",
+    html: { type: "email", autocomplete: "email" }
+  ) %>
+</div>

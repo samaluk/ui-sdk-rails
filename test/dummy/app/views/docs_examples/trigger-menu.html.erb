@@ -1,0 +1,11 @@
+<%= render UI::TriggerMenuComponent.new(triggers: [
+  { char: "@", type: "mention", items: [{ value: "ada", label: "Ada" }, { value: "milo", label: "Milo" }] }
+]) do |menu| %>
+  <%= label_tag "mention-message", "Message" %>
+  <%= menu.render_part(:input, id: "mention-message", placeholder: "Type @ to mention someone", rows: 2) %>
+  <%= menu.render_part(:status) %>
+  <%= menu.render_part(:content, side_offset: 6) do %>
+    <%= menu.render_part(:empty, "No matches") %>
+    <%= menu.render_part(:list) %>
+  <% end %>
+<% end %>
