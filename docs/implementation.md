@@ -5,19 +5,49 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 
 | Deliverable | Verification |
 | --- | --- |
-| ViewComponent and Rails forms | 63 Ruby tests and 297 assertions passed. A clean checkout also passed its 61-test baseline |
+| ViewComponent and Rails forms | 65 Ruby tests and 300 assertions passed on all four Ruby 3.3/3.4 and Rails 8.0/8.1 combinations |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
-| Turbo, forms, SSR, accessibility and employee picker | All 72 Rails-specific cases passed across Chromium, Firefox and WebKit, including two focused reruns after runner timeouts |
+| Turbo, forms, SSR, accessibility and employee picker | All 72 Rails-specific cases passed in one run across Chromium, Firefox and WebKit. The 21 form and SSR cases also passed after the Field Group playground update |
 | Upstream performance | All 26 applicable Tabs, Slider, Menu and Combobox Chromium count gates passed, with two upstream render-callback skips |
-| Upstream suite | 11,642 cases discovered across 363 shared specs. Full runs and follow-up fixes are in progress. All 75 cases selected from the first Chromium failure artifacts passed their stock assertions on rerun |
-| Packages | Ruby gem and npm tarball built locally. A separate NodeNext TypeScript project installed and imported the tarball |
-| Continuous integration | Matrix configured for both packages and all three browser engines |
+| Upstream suite | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
+| Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
+| Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
 
 Use the [conformance guide](../test/e2e/UPSTREAM.md) to find the per-case
 reports. The JSON report accounts for every specification. The adjacent
 NDJSON file records completed cases while the run is in progress.
 
+## Upstream conformance results
+
+| Playwright project | Passed | Not applicable |
+| --- | ---: | ---: |
+| Chromium composition | 3,001 | 130 |
+| Chromium server rendering | 243 | 4 |
+| Chromium data definitions | 505 | 121 |
+| Chromium popup portals | 1,267 | 69 |
+| Chromium sheet presentation | 250 | 46 |
+| Firefox composition | 2,800 | 203 |
+| WebKit composition | 2,820 | 183 |
+| **Total** | **10,886** | **756** |
+
+The results combine completed runs, resumed Firefox and WebKit runs, and
+focused reruns after fixes or intermittent failures. The merged report checked
+against the final Playwright listing has zero failed, unimplemented, or unrun
+cases. Every case exclusion has an annotation. The 97 file-level exclusions
+cover nine shared files for foreign adapter APIs, 87 Vercel documentation site
+specs, and one Web Components distribution spec.
+
+An intermittent WebKit Scroll Area case passed on six focused reruns. The
+Firefox Toast accessibility spec passed on rerun after two tests timed out
+waiting for readiness during an overlapping playground build. All 21 cases in
+three repetitions of the spec also passed with atomic asset writes.
+
 ## Catalog
+
+The Ruby and Stimulus catalogs cover all 59 slot primitives in the pinned
+core. Both expose 60 keys because `field_label` also uses the upstream Label
+definition. The playground includes the complete catalog and the composed
+employee picker. Page services have their own integration APIs.
 
 | Components | Reference |
 | --- | --- |
