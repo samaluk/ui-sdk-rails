@@ -21,7 +21,7 @@ function resolvedImport(file, specifier) {
     const key = "." + specifier.slice("@ui-sdk/core".length)
     const path =
       entries[key] ??
-      (key.startsWith("./internal/") && entries["./internal/*"].replace("*", key.slice(11)))
+      (key.startsWith("./internal/") && entries["./internal/*"]?.replace("*", key.slice(11)))
     if (path) target = resolve(core, dts(path))
   } else if (specifier in imports && file.startsWith(core)) {
     target = resolve(core, dts(imports[specifier].default))

@@ -270,6 +270,8 @@ export class UIController extends Controller<HTMLElement> {
     this.enabled = true
     controllers.set(this.element, this)
     const doc = this.element.ownerDocument
+    // A controller kept alive in a shadow root reconnects without disconnecting.
+    this.hashSnapshotCleanup?.()
     this.hashSnapshotCleanup = watchHashSnapshots(doc)
     doc.addEventListener("turbo:before-cache", this.beforeCache)
     doc.addEventListener("turbo:before-morph-element", this.beforeMorph)
@@ -486,7 +488,7 @@ export class UIController extends Controller<HTMLElement> {
         [...this.bindings.values()].filter((part) => part.slot === slot).map((part) => part.target),
     }
     this.ownOptions = options
-    this.callbacks = eventCallbacks(this.element, source.options, definition.events, true)
+    this.callbacks = eventCallbacks(this.element, source.options, definition.events)
     this.updateStateOptions()
     const instance = definition.primitive(this.effectiveOptions)
     this.instance = instance
@@ -513,6 +515,9 @@ export class UIController extends Controller<HTMLElement> {
           "data-ui-bind",
           "data-ui-for",
           "data-ui-presence",
+          // Native spellings that differ from kebab-cased option names.
+          "readonly",
+          "autocomplete",
         ]),
       ],
     }
@@ -687,8 +692,7 @@ export class UIController extends Controller<HTMLElement> {
         throw new Error(`UI primitive "${this.mountName}" has no "${slot}" part`)
       }
       const callbacks =
-        binding?.callbacks ??
-        eventCallbacks(target, this.schema[slot], this.definition?.events, true)
+        binding?.callbacks ?? eventCallbacks(target, this.schema[slot], this.definition?.events)
       const props = this.propsFor(marker, target, slot, callbacks)
       if (binding && !sameOptions(binding.props, props)) {
         if (binding.props.id !== props.id || binding.props.value !== props.value) {

@@ -1,5 +1,4 @@
 import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
-import { checkFieldOutside } from "@ui-sdk/core/renderer"
 
 type Change<Value> = {
   value: Value
@@ -314,9 +313,6 @@ function mountFieldCards(root: HTMLElement, signal: AbortSignal) {
     const insert = setTimeout(() => template.replaceWith(template.content), 100)
     signal.addEventListener("abort", () => clearTimeout(insert), { once: true })
   }
-  root
-    .querySelectorAll("[data-slot='field-label']")
-    .forEach((label) => checkFieldOutside(label, "label"))
 }
 
 function mountLabel(root: HTMLElement, signal: AbortSignal) {
