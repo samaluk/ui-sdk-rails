@@ -147,7 +147,13 @@ export default defineConfig<Options>({
   workers: process.env.CI ? 2 : 4,
   reporter: [[process.env.CI ? "dot" : "list"], ["./upstream-reporter.ts"]],
   outputDir: process.env.UI_SDK_RESULTS_DIR ?? `results/upstream-${port}`,
-  use: { baseURL, trace: "retain-on-failure" },
+  use: {
+    baseURL,
+    // DOM snapshots read attributes counted by the upstream performance tests.
+    // Capture failure screenshots after the test so there is no live screencast.
+    trace: { mode: "retain-on-failure", snapshots: false, screenshots: false },
+    screenshot: "only-on-failure",
+  },
   projects: [
     ...browsers
       .filter((browser) => selected.includes(browser))

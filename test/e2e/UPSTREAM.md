@@ -34,6 +34,12 @@ project follows upstream's fixture discovery rules for data variants.
 Upstream gates touch emulation and Chrome DevTools Protocol checks where
 engines do not support them.
 
+Playwright retains action history and takes a screenshot after a test fails.
+DOM snapshots read attributes that the upstream performance tests count, and
+capturing screenshots throughout a test adds work during timing-sensitive
+interactions. Use `--trace on` to enable full tracing when investigating a
+behavioral test.
+
 ## Fixture contract
 
 `/?fixture=tabs&framework=rails` selects a Rails template by fixture
