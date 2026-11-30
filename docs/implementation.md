@@ -9,7 +9,7 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 | Ruby typing | Sorbet and 3 Tapioca tests passed on Ruby 3.3 / Rails 8.0 and Ruby 3.4 / Rails 8.1. A separate Rails app verified gem and DSL RBIs, including inferred form builder blocks |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
 | Turbo, forms, SSR, accessibility and employee picker | All 72 Rails-specific cases passed in one run across Chromium, Firefox and WebKit. The 21 form and SSR cases also passed after the Field Group playground update |
-| Upstream performance | All 26 applicable Tabs, Slider, Menu and Combobox Chromium count gates passed, with two upstream render-callback skips |
+| Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
 | Upstream suite | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
@@ -39,10 +39,11 @@ cases. Every case exclusion has an annotation. The 97 file-level exclusions
 cover nine shared files for foreign adapter APIs, 87 Vercel documentation site
 specs, and one Web Components distribution spec.
 
-An intermittent WebKit Scroll Area case passed on six focused reruns. The
-Firefox Toast accessibility spec passed on rerun after two tests timed out
-waiting for readiness during an overlapping playground build. All 21 cases in
-three repetitions of the spec also passed with atomic asset writes.
+The four WebKit cases that failed on GitHub passed 15 focused repetitions each
+after removing live trace capture and making Scroll Area remeasure on content
+changes. The Firefox Toast accessibility spec passed on rerun after two tests
+timed out waiting for readiness during an overlapping playground build. All 21
+cases in three repetitions of the spec also passed with atomic asset writes.
 
 ## Catalog
 

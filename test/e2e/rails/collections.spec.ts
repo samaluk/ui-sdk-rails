@@ -1,5 +1,35 @@
 import { expect, test } from "@playwright/test"
 
+test("scroll area follows new content when the browser misses its resize", async ({ page }) => {
+  await page.addInitScript(() => {
+    const BrowserResizeObserver = window.ResizeObserver
+    window.ResizeObserver = class extends BrowserResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        let measuredMessages = false
+        super((entries, observer) => {
+          const delivered = entries.filter(({ target }) => {
+            if (!target.matches('[aria-label="Messages"] > [data-ui-part="content"]')) return true
+            if (measuredMessages) return false
+            measuredMessages = true
+            return true
+          })
+          if (delivered.length) callback(delivered, observer)
+        })
+      }
+    }
+  })
+
+  await page.goto("/?fixture=scroll-area")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  const messages = page.getByRole("region", { name: "Messages" })
+  await expect(messages).toHaveAttribute("data-at-end", "")
+  await page.getByRole("button", { name: "Add message" }).evaluate((button) => button.click())
+  await expect(messages.getByText("Message 21", { exact: true })).toBeAttached()
+  await expect
+    .poll(() => messages.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop))
+    .toBeLessThan(1)
+})
+
 test("pagination restores its server-rendered range before Turbo caches the page", async ({
   page,
 }) => {

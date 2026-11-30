@@ -19,6 +19,20 @@ const resizableCookieStorage = {
   setItem: (key: string, value: string) => createCookieStorage(key).set(value),
 }
 
+function observeScrollAreaContent(context: PrimitiveContext, instance: PrimitiveInstance) {
+  const api = instance.api as ReturnType<typeof scrollArea>["api"]
+  // WebKit can miss a ResizeObserver notification after viewport descendants
+  // change. Remeasure through core so it applies its usual follow rules.
+  const observer = new MutationObserver((records) => {
+    const viewports = context.partElements("viewport")
+    if (records.some(({ target }) => viewports.some((viewport) => viewport.contains(target)))) {
+      api.internal.refresh()
+    }
+  })
+  observer.observe(context.element, { childList: true, characterData: true, subtree: true })
+  return () => observer.disconnect()
+}
+
 function nativePart(document: Document, tag: string, slot: string, props = {}) {
   const node = document.createElement(tag)
   node.dataset.uiPart = slot
@@ -294,6 +308,7 @@ export const collections = {
   },
   "scroll-area": {
     primitive: scrollArea,
+    mount: observeScrollAreaContent,
     props({ slot, parentProps }, props) {
       if (slot !== "scrollbar" && slot !== "thumb") return { ...props }
       const orientation = props.orientation ?? parentProps("scrollbar")?.orientation ?? "vertical"

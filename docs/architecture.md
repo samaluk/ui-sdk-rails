@@ -47,6 +47,9 @@ and catalog projections. Review this boundary when updating the gitlink.
 The Listbox catalog also uses the core's internal `claimInvalidFocus` helper.
 It shares validation focus ownership with other controls while the Rails
 projection displays the native validation message beside the listbox.
+The Scroll Area catalog calls core's internal `refresh` when viewport content
+changes because WebKit can miss a resize notification. Core still measures the
+viewport and decides whether to follow the end.
 
 ## Conformance
 
