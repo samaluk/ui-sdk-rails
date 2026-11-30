@@ -40,7 +40,9 @@ Render initial roles, values, names, relationships and visibility if you
 write your own HTML. The adapter adds the behavior after Stimulus connects.
 Progressive enhancement varies by primitive. Native form controls and
 semantic structure work before JavaScript. Composite keyboard navigation,
-popup handling and typeahead start at connection.
+popup handling and typeahead start at connection. Text-entry primitives
+that use core’s early-text handling retain edits made before Stimulus
+connects.
 
 ## State and DOM events
 

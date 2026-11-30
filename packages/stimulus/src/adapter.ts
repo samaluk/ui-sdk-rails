@@ -6,6 +6,7 @@ import {
   bind,
   conditional,
   connect,
+  noteEarlyText,
   portalTarget,
   present,
   releaseAttrs,
@@ -250,6 +251,7 @@ export class UIController extends Controller<HTMLElement> {
   private shadowObserver?: MutationObserver
 
   connect() {
+    noteEarlyText()
     this.shadowObserver?.disconnect()
     this.shadowObserver = undefined
     this.enabled = true

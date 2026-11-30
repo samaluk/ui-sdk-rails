@@ -120,7 +120,7 @@ source report. An interruption does not overwrite a completed result.
 
 ```sh
 node scripts/merge-upstream-reports.mjs \
-  test/e2e/results/compatibility-5300.json \
+  test/e2e/results/compatibility.json \
   test/e2e/results/compatibility-5303.json \
   > test/e2e/results/merged.json
 ```
