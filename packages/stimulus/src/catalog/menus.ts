@@ -146,8 +146,8 @@ export const menus: PrimitiveCatalog = {
     features: [menuCheckable, menuContextTrigger, menuItemIcons],
     portal: ["content"],
     portalTarget: sheetViewport,
-    options({ element, getPrimitive }, options) {
-      const parent = element.parentElement?.closest(owner("menu"))
+    options({ element, getPrimitive, closestOwner }, options) {
+      const parent = closestOwner(owner("menu"))
       return {
         ...options,
         parent: options.parent ?? (options.submenu ? getPrimitive(parent ?? null)?.api : undefined),
@@ -182,6 +182,7 @@ export const menus: PrimitiveCatalog = {
       return () => {
         stopData()
         stopForm()
+        removeSheetViewport(context.element)
       }
     },
     props(context, props) {

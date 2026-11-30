@@ -62,6 +62,7 @@ export function mountMenuData(context: PrimitiveContext, instance: PrimitiveInst
         nested.dataset.uiOptionsValue = JSON.stringify({ submenu: true })
         nested.setAttribute("role", "none")
         const child = makePart("content")
+        child.dataset.uiPresence = "detach"
         append(entry.items, child, key)
         nested.append(makePart("trigger", { disabled: entry.disabled }, entry.label), child)
         return nested

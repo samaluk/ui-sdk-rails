@@ -55,3 +55,11 @@ Content renders with its initial visibility and semantic role. `labelled_by_titl
 With JavaScript disabled, default-open markup is readable and native links remain usable. Opening, dismissal, keyboard focus management, top-layer modality and drawer motion require JavaScript. Use Rails forms and Turbo submissions normally inside an overlay. When you intend a form to resolve the popup’s result locally, use `method="dialog"`.
 
 The Rails playground exposes the upstream fixture contracts for each overlay. The kitchen sinks use the pinned upstream scenario metadata and render their parts through the public Ruby API. After changing the upstream pin, regenerate that metadata with `node scripts/export-popup-fixtures.mjs`. To run the overlay conformance specs, use `bin/test-upstream 'dialog|drawer|popover|hover-card|tooltip|hover-popups'`.
+
+## Portal containers
+
+A popup can render into a container in the same DOM tree as its owner. For a
+primitive inside a shadow root, put the container inside that shadow root.
+The Rails adapter keeps the popup in its original position when a configured
+container belongs to another tree. This keeps relationships such as
+`aria-labelledby` and `aria-controls` resolvable.

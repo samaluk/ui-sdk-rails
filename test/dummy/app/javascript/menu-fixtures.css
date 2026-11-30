@@ -1,6 +1,6 @@
 @layer fixtures {
   /* The shared upstream list examples use the same row size for every pointer. */
-  .fixture .list-popup .item {
+  .list-popup .item {
     min-height: 0;
   }
 }

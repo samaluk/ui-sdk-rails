@@ -40,7 +40,8 @@ module UI
                   controls: opened ? "#{id}-content" : nil } }.deep_merge(@initial_trigger_attributes)
       when :content
         { id: "#{id}-content", role: "menu", tabindex: -1, hidden: !opened,
-          aria: { labelledby: "#{id}-trigger" } }
+          aria: { labelledby: "#{id}-trigger" },
+          data: { ui_presence: option(:submenu) ? "detach" : nil } }
       when :item
         { role: "menuitem", tabindex: -1, aria: { disabled: props[:disabled] ? true : nil } }
       when :checkbox_item

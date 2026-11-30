@@ -47,6 +47,7 @@ const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
   if (part.slot === "viewport") {
     return portalTarget(container) as Element | null
   }
+  if (part.props.inline) return null
   const element = context.partElements(part.slot)[0]
   const sheet = present(instance.part("viewport", {}))
   if (part.slot === "content") prepareSheetPosition(element, sheet)

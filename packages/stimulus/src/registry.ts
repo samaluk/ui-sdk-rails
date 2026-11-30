@@ -7,6 +7,8 @@ export type PrimitiveContext = {
   element: HTMLElement
   id: string
   getPrimitive(element: Element | null): PrimitiveInstance | undefined
+  /** Finds an ancestor in the authored tree, including across a portaled part. */
+  closestOwner(selector: string): HTMLElement | null
   updateOptions(options: Attributes): void
   partElements(slot: string): HTMLElement[]
 }

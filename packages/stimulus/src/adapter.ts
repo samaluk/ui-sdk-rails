@@ -63,7 +63,7 @@ type Binding = {
 const controllers = new WeakMap<Element, UIController>()
 const optionsByElement = new WeakMap<Element, Attributes>()
 const ids = new WeakMap<Element, string>()
-const relocated = new WeakMap<HTMLElement, UIController>()
+const relocated = new WeakMap<HTMLElement, { owner: UIController; anchor: Comment }>()
 let nextId = 0
 
 function generatedId(element: Element) {
@@ -98,6 +98,19 @@ function restoreNativeControl(element: HTMLElement) {
       element.selectedIndex = 0
     }
   }
+}
+
+function closestOwner(element: HTMLElement, selector: string) {
+  const parentOf = (node: HTMLElement) =>
+    relocated.get(node)?.anchor.parentElement ?? node.parentElement
+  const seen = new Set<HTMLElement>([element])
+  let parent = parentOf(element)
+  while (parent && !seen.has(parent)) {
+    if (parent.matches(selector)) return parent
+    seen.add(parent)
+    parent = parentOf(parent)
+  }
+  return null
 }
 
 export function getPrimitive(element: Element | null | undefined) {
@@ -467,6 +480,7 @@ export class UIController extends Controller<HTMLElement> {
       element: this.element,
       id,
       getPrimitive,
+      closestOwner: (selector) => closestOwner(this.element, selector),
       updateOptions: (options) => updateOptions(this.element, options),
       partElements: (slot) =>
         [...this.bindings.values()].filter((part) => part.slot === slot).map((part) => part.target),
@@ -565,7 +579,7 @@ export class UIController extends Controller<HTMLElement> {
       }
       if (parent.matches(roots)) return parent === this.element
       const relocation = relocated.get(parent)
-      if (relocation) return relocation === this
+      if (relocation) return relocation.owner === this
       parent = parent.parentElement
     }
     return false
@@ -860,21 +874,26 @@ export class UIController extends Controller<HTMLElement> {
     if (!this.definition?.portal?.includes(binding.slot)) return null
     const { container } = this.effectiveOptions
     const requested = binding.props.container ?? container
-    const target =
-      typeof requested === "string" ? select(this.element.ownerDocument, requested) : requested
-    const destination =
-      target instanceof Element || target instanceof DocumentFragment ? target : null
+    const scope = this.element.getRootNode() as Document | ShadowRoot
+    const withinScope = (node: Element | DocumentFragment | null) =>
+      node?.isConnected && node.getRootNode() !== scope ? null : node
+    const target = typeof requested === "string" ? select(scope, requested) : requested
+    const destination = withinScope(
+      target instanceof Element || target instanceof DocumentFragment ? target : null,
+    )
     if (binding.target.parentNode === destination) return binding.destination ?? null
     if (binding.target.contains(destination)) return null
-    if (this.definition.portalTarget) {
-      return this.definition.portalTarget(
-        this.primitiveContext!,
-        this.instance!,
-        binding.record,
-        destination as Element | null,
-      )
-    }
-    return portalTarget(destination)
+    // Keep the popup in the trigger's tree so its ARIA ID references resolve.
+    return withinScope(
+      this.definition.portalTarget
+        ? this.definition.portalTarget(
+            this.primitiveContext!,
+            this.instance!,
+            binding.record,
+            destination as Element | null,
+          )
+        : portalTarget(destination),
+    )
   }
 
   private move(binding: Binding, destination: Node | null) {
@@ -900,7 +919,7 @@ export class UIController extends Controller<HTMLElement> {
       destination.appendChild(binding.target)
       binding.anchor = anchor
       binding.destination = destination
-      relocated.set(binding.target, this)
+      relocated.set(binding.target, { owner: this, anchor })
       this.observer?.observe(binding.target, this.observeOptions!)
     }
     if (startingBatch && this.moves.length) {
