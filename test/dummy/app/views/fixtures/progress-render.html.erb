@@ -1,0 +1,24 @@
+<% provide :fixture_script, "visuals" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::ProgressComponent.new(id: "export", as: :section, value: 40, html: {class: "gauge"}) do |gauge| %>
+    <%= gauge.render_part(:label, "Export") %>
+    <%= gauge.render_part(:value, "40% done") %>
+    <%= gauge.render_part(:track, class: "gauge-track") do %>
+      <%= gauge.render_part(:indicator, class: "gauge-indicator") %>
+    <% end %>
+  <% end %>
+  <button type="button" id="finish">Finish</button>
+  <%= render UI::AvatarComponent.new(as: :div, html: {class: "avatar"}) do |avatar| %>
+    <%= avatar.render_part(:fallback, "RF", class: "is-idle") %>
+  <% end %>
+  <%= render UI::OTPInputComponent.new(id: "render-pin", max_length: 3, as: :section, html: {class: "otp"}) do |otp| %>
+    <%= otp.render_part(:control, aria: {label: "PIN"}) %>
+    <%= otp.render_part(:group) do %>
+      <% 3.times do |index| %>
+        <%= otp.render_part(:slot, index: index, class: "otp-slot") do %>
+          <span>·</span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,12 @@
+<%= turbo_frame_tag "settings-frame" do %>
+  <h3>Frame <%= version %></h3>
+  <%= render "playground/tabs", key: "frame-tabs", label: "Frame #{version}", default: version == "one" ? "general" : "security" %>
+  <%= render UI::DialogComponent.new(id: "frame-dialog", labelled_by_title: true) do |dialog| %>
+    <%= dialog.render_part(:trigger) { "Open frame dialog" } %>
+    <%= dialog.render_part(:content, html: {class: "demo-dialog"}) do %>
+      <%= dialog.render_part(:title) { "Frame #{version} dialog" } %>
+      <%= dialog.render_part(:close) { "Close" } %>
+    <% end %>
+  <% end %>
+  <%= link_to "Load frame #{version == 'one' ? 'two' : 'one'}", lifecycle_frame_path(version == "one" ? "two" : "one") %>
+<% end %>

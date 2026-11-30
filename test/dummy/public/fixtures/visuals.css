@@ -1,0 +1,34 @@
+/* Restore the shared geometry when the playground skin is loaded too. */
+body[data-fixture] [data-slot="image-cropper-viewport"] {
+  padding: 0;
+  border-radius: 0;
+}
+
+body[data-fixture] [data-slot="image-cropper-handle"] {
+  translate: none;
+}
+
+body[data-fixture] :is([data-slot="color-picker-area"], [data-slot="color-picker-slider"]) {
+  border-radius: 0;
+}
+
+body[data-fixture] :is([data-slot="color-picker-area-thumb"], [data-slot="color-picker-slider-thumb"]) {
+  translate: none;
+}
+
+body[data-fixture] [data-slot="avatar-fallback"][hidden] {
+  display: none;
+}
+
+.visual-variants {
+  align-self: stretch;
+  display: grid;
+  flex: 1;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.visual-variants > section {
+  border: 1px solid #ddd;
+  padding: 1rem;
+}

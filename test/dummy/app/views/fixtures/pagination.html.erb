@@ -1,0 +1,49 @@
+<% provide :fixture_script, "collections" %>
+<% links = params.key?(:links) %>
+<% count = params.fetch(:count, 10).to_i.clamp(1, 100) %>
+<% current = params.fetch(:page, 1).to_i.clamp(1, count) %>
+<% steps = { first: ["First page", "«"], previous: ["Previous page", "‹"], next: ["Next page", "›"], last: ["Last page", "»"] } %>
+<% options = { page_count: count, siblings: params[:siblings]&.to_i, boundaries: params[:boundaries]&.to_i }.compact %>
+<% options[params.key?(:controlled) ? :page : :default_page] = current %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::PaginationComponent.new(options: options, html: {
+    class: "pagination", "aria-label": "Results pages", "data-ui-href-template": links ? "#page-{page}" : nil
+  }) do |pagination| %>
+    <%= pagination.render_part(:list, html: { class: "pagination-list", "data-ui-pagination-range": "" }) do %>
+      <% steps.each do |name, (label, symbol)| %>
+        <% if name == :next %>
+          <template data-ui-page-template>
+            <%= pagination.render_part(:item) do %>
+              <%= pagination.render_part(:link, as: links ? :a : :button, html: { class: "pagination-link" }) %>
+            <% end %>
+          </template>
+          <template data-ui-ellipsis-template>
+            <%= pagination.render_part(:item) do %>
+              <%= pagination.render_part(:ellipsis, "…", html: { class: "pagination-ellipsis" }) %>
+            <% end %>
+          </template>
+          <% (1..count).each do |page| %>
+            <%= pagination.render_part(:item, html: { "data-ui-range-page": page }) do %>
+              <%= pagination.render_part(:link, page.to_s, as: links ? :a : :button, page: page, html: {
+                class: "pagination-link", href: links ? "#page-#{page}" : nil
+              }) %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% page = { first: 1, previous: current - 1, next: current + 1, last: count }.fetch(name) %>
+        <% available = name == :first || name == :previous ? current > 1 : current < count %>
+        <%= pagination.render_part(:item) do %>
+          <%= pagination.render_part(name, symbol, as: links ? :a : :button, html: {
+            class: "pagination-step", "aria-label": label, href: links && available ? "#page-#{page}" : nil,
+            role: links && !available ? "link" : nil, "aria-disabled": available ? nil : "true"
+          }) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button id="go">Go to page 7</button>
+  <% if params.key?(:controlled) %><button id="prop">Show page 3 by prop</button><% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

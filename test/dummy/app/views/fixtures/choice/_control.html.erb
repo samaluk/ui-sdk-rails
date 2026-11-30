@@ -1,0 +1,58 @@
+<% id = variant.fetch("id") %>
+<% kind = variant.fetch("kind") %>
+<% control_id = "#{id}-control" %>
+<% options = variant.fetch("options", {}).dup %>
+<% options["form"] = id if variant["place"] == "outside" %>
+<% control_html = { data: { controlled: (true if variant["controlled"]) } } %>
+<% keep_mounted = variant["indicator"] == "kept" %>
+<% effect_class = "choice-fixture-animated" if variant["indicator"] == "animated" %>
+<% case kind %>
+<% when "checkbox", "switch" %>
+  <% component = kind == "checkbox" ? UI::CheckboxComponent : UI::SwitchComponent %>
+  <% label = kind == "checkbox" ? "Accept" : "Wi-Fi" %>
+  <% options["checked"] = false if variant["controlled"] %>
+  <div class="row">
+    <%= render component.new(id: control_id, html: control_html, control_html: { class: kind }, options: options) do |control| %>
+      <% if kind == "checkbox" %>
+        <% control.with_indicator(keep_mounted: keep_mounted, html: { class: ["checkbox-indicator", effect_class] }) %>
+      <% else %>
+        <% control.with_thumb(html: { class: "switch-thumb" }) %>
+      <% end %>
+    <% end %>
+    <%= label_tag control_id, label %>
+  </div>
+  <% if variant["controller"] %><button type="button" data-fixture-check>Toggle from outside</button><% end %>
+<% when "radio" %>
+  <% options["value"] = nil if variant["controlled"] %>
+  <%= render UI::RadioGroupComponent.new(
+    id: control_id, options: options, html: control_html.merge(class: "form", aria: { label: "Plan" })
+  ) do |group| %>
+    <% variant.fetch("items").each do |value, label, disabled| %>
+      <% item_id = "#{control_id}-#{value}" %>
+      <div class="row">
+        <%= group.choice(value: value, disabled: disabled, html: { id: item_id, class: "radio" },
+          indicator_html: { class: ["radio-indicator", effect_class] }, indicator_props: { keep_mounted: keep_mounted }) %>
+        <%= label_tag item_id, label %>
+      </div>
+    <% end %>
+  <% end %>
+  <% if variant["controller"] %><button type="button" data-fixture-radio>Choose Enterprise</button><% end %>
+<% when "checkbox-group" %>
+  <% options["value"] = [] if variant["controlled"] %>
+  <%= render UI::CheckboxGroupComponent.new(
+    id: control_id, options: options, html: control_html.merge(class: "form", aria: { label: "Toppings" })
+  ) do |group| %>
+    <% items = variant["parent"] ? [[nil, "All"], *variant.fetch("items")] : variant.fetch("items") %>
+    <% items.each do |value, label, disabled| %>
+      <% item_id = "#{control_id}-#{value || "all"}" %>
+      <div class="row">
+        <%= group.check(id: item_id, value: value, parent: value.nil?, disabled: disabled, control_html: { class: "checkbox" }) do |control| %>
+          <% control.with_indicator(keep_mounted: keep_mounted, html: { class: ["checkbox-indicator", effect_class] }) %>
+        <% end %>
+        <%= label_tag item_id, label %>
+      </div>
+    <% end %>
+  <% end %>
+<% else %>
+  <input type="email" name="email" required>
+<% end %>

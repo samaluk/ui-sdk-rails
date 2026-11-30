@@ -1,0 +1,22 @@
+<% provide :fixture_script, "collections" %>
+<% items = [
+  { value: "start", label: "Getting started", children: [
+    { value: "installation", label: "Installation", href: "#installation" },
+    { value: "usage", label: "Usage", href: "#usage" }
+  ] },
+  { value: "components", label: "Components", children: [
+    { value: "tree", label: "Tree", href: "#tree" }
+  ] }
+] %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::TreeComponent.new(
+    html: { class: "tree", "aria-label": "Docs" },
+    mode: "none", current: params.fetch(:current, "usage"),
+    default_expanded: params.fetch(:expanded, "").split(",")
+  ) do |tree| %>
+    <%= render "fixtures/collection_tree_items", tree: tree, items: items, level: 1, checkable: false, tab_stop: "start" %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

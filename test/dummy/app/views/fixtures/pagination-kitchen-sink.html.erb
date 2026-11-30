@@ -1,0 +1,44 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/pagination-variants.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <section data-variant="<%= variant[:id] %>">
+      <h2><%= variant[:title] %></h2>
+      <% links = variant[:links] %>
+      <% options = (variant[:options] || {}).dup %>
+      <% options[:page] = 1 if variant[:controlled] %>
+      <% steps = variant[:steps] == "text" ? [[:previous, "‹ Previous"], [:next, "Next ›"]] : [[:first, "«"], [:previous, "‹"], [:next, "›"], [:last, "»"]] %>
+      <%= render UI::PaginationComponent.new(options: options, html: {
+        "aria-label": variant[:title], "data-ui-href-template": links ? "#kitchen-#{variant[:id]}-{page}" : nil
+      }) do |pagination| %>
+        <%= pagination.render_part(:list, html: { class: "pagination-list", "data-ui-pagination-range": "" }) do %>
+          <% steps.each do |slot, title| %>
+            <% if slot == :next %>
+              <template data-ui-page-template>
+                <%= pagination.render_part(:item) do %>
+                  <%= pagination.render_part(:link, as: links ? :a : :button, html: { class: "pagination-link" }) %>
+                <% end %>
+              </template>
+              <template data-ui-ellipsis-template>
+                <%= pagination.render_part(:item) do %>
+                  <%= pagination.render_part(:ellipsis, "…", html: { class: "pagination-ellipsis" }) %>
+                <% end %>
+              </template>
+            <% end %>
+            <%= pagination.render_part(:item) do %>
+              <%= pagination.render_part(slot, title, as: links ? :a : :button, html: {
+                class: "pagination-step", "aria-label": "#{slot.to_s.humanize} page"
+              }) %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <% if variant[:controller] %>
+        <button type="button" data-controller="fixture-command" data-collection-call="setPage" data-value="5">Set page 5</button>
+      <% end %>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

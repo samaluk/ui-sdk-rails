@@ -1,0 +1,32 @@
+<% provide :fixture_script, "collections" %>
+<% items = [
+  { value: "src", label: "src", children: [
+    { value: "components", label: "components", children: [
+      { value: "button.tsx", label: "button.tsx" }, { value: "dialog.tsx", label: "dialog.tsx" }
+    ] },
+    { value: "index.ts", label: "index.ts" }, { value: "legacy.ts", label: "legacy.ts", disabled: true }
+  ] },
+  { value: "docs", label: "docs", children: [{ value: "intro.md", label: "intro.md" }] },
+  { value: "package.json", label: "package.json" }
+] %>
+<% mode = params.fetch(:selection, "single") %>
+<% selection = params[:default].to_s.split(",").reject(&:blank?) %>
+<% checkable = params.key?(:checkable) %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::TreeComponent.new(
+    html: { class: "tree", "aria-label": "Files" },
+    mode: mode, default_value: mode == "multiple" ? selection : selection.first,
+    current: params[:current], default_expanded: params[:expanded].to_s.split(","),
+    checkable: checkable, check_strategy: params[:strategy], activation: params[:activation],
+    disabled: params.key?(:disabled), keep_mounted: params.key?("keep-mounted"),
+    hidden_until_found: params.key?("hidden-until-found")
+  ) do |tree| %>
+    <%= render "fixtures/collection_tree_items", tree: tree, items: items, level: 1, checkable: checkable, tab_stop: selection.first || "src" %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button data-call="expandAll">Expand all</button>
+  <button data-call="collapseAll">Collapse all</button>
+  <button data-call="reveal">Reveal dialog</button>
+</div>

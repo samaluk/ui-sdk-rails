@@ -1,0 +1,39 @@
+<% provide :fixture_script, "popups" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new(id: "payload-menu") do |menu| %>
+    <% %w[Roadmap Budget].each do |label| %>
+      <%= menu.render_part(:trigger, label, props: {payload: label.downcase}) %>
+    <% end %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= menu.render_part(:group, id: "payload-group") do %>
+        <%= menu.render_part(:group_label, group: "payload-group", html: {data: {payload_output: true}}) %>
+        <%= menu.render_part(:item, "Open", value: "open", html: {class: "item"}) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::PopoverComponent.new(id: "payload-popover") do |popover| %>
+    <% %w[Ada Grace].each do |label| %>
+      <%= popover.render_part(:trigger, label, payload: label.downcase) %>
+    <% end %>
+    <%= popover.render_part(:content, html: {class: "popup"}) do %>
+      <span data-payload-output></span><button id="show-linus" type="button">Show Linus</button>
+    <% end %>
+  <% end %>
+  <%= render UI::DialogComponent.new(id: "payload-dialog", modal: false) do |dialog| %>
+    <% ["Invoice 1", "Invoice 2"].each do |label| %>
+      <%= dialog.render_part(:trigger, label, payload: label.downcase) %>
+    <% end %>
+    <%= dialog.render_part(:content, html: {class: "dialog", data: {payload_output: true}}) %>
+  <% end %>
+  <%= render UI::DrawerComponent.new(id: "payload-drawer", modal: false) do |drawer| %>
+    <% ["Photo 1", "Photo 2"].each do |label| %>
+      <%= drawer.render_part(:trigger, label, payload: label.downcase) %>
+    <% end %>
+    <%= drawer.render_part(:viewport) do %>
+      <%= drawer.render_part(:content, html: {class: "drawer", data: {payload_output: true}}) %>
+    <% end %>
+  <% end %>
+  <output role="status" aria-label="Last open"></output>
+  <output role="status" aria-label="Last payload"></output>
+</div>

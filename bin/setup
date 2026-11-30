@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+git submodule update --init --checkout vendor/ui
+bundle install
+npm ci
+npm run build
+npm run build:playground
+
+if [[ "${UI_SDK_SKIP_BROWSERS:-0}" != 1 ]]; then
+  ./node_modules/.bin/playwright install chromium firefox webkit
+fi

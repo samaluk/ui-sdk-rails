@@ -1,0 +1,7 @@
+<%= tip.render_part(:content, **{side_offset: 6}.merge(props), class: "tooltip") do %>
+  <%= tip.render_part(:arrow, class: "arrow") if variant["arrow"] != false %>
+  <span data-sink-payload><%= text %></span>
+  <% if options[:shortcut] || variant["partShortcut"] %>
+    <%= tip.render_part(:shortcut, shortcut: variant["partShortcut"], class: "shortcut") %>
+  <% end %>
+<% end %>

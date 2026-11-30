@@ -1,0 +1,1407 @@
+{
+  "avatar": [
+    {
+      "id": "loaded",
+      "section": "Images",
+      "title": "Image loads",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "settles": "loaded"
+    },
+    {
+      "id": "broken",
+      "section": "Images",
+      "title": "Broken image",
+      "note": "The fallback stays.",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "settles": "error"
+    },
+    {
+      "id": "no-image",
+      "section": "Images",
+      "title": "No image",
+      "note": "Only the fallback, and the status stays idle.",
+      "people": [
+        {
+          "name": "Hedy Lamarr",
+          "initials": "HL"
+        }
+      ],
+      "settles": "idle"
+    },
+    {
+      "id": "late",
+      "section": "Images",
+      "title": "Image added after 1.5s",
+      "note": "The fallback shows until the image arrives and loads.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "arrivesAfter": 1500,
+      "settles": "loaded"
+    },
+    {
+      "id": "debug",
+      "section": "Images",
+      "title": "debug",
+      "note": "Logs every status change to the console.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "debug": true,
+      "settles": "loaded"
+    },
+    {
+      "id": "delay-0",
+      "section": "Fallback delay",
+      "title": "delay={0}",
+      "note": "The fallback shows at once.",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "delay": 0,
+      "settles": "error"
+    },
+    {
+      "id": "delay-300",
+      "section": "Fallback delay",
+      "title": "delay={300}",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "delay": 300,
+      "settles": "error"
+    },
+    {
+      "id": "delay-1000",
+      "section": "Fallback delay",
+      "title": "delay={1000}",
+      "note": "Empty for a second, then the fallback.",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "delay": 1000,
+      "settles": "error"
+    },
+    {
+      "id": "delay-loaded",
+      "section": "Fallback delay",
+      "title": "Fast image with delay={1000}",
+      "note": "The fallback never flashes.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "delay": 1000,
+      "settles": "loaded"
+    },
+    {
+      "id": "delay-late",
+      "section": "Fallback delay",
+      "title": "delay={300}, image after 1.5s",
+      "note": "Empty, then the fallback at 300ms, then the image.",
+      "people": [
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "delay": 300,
+      "arrivesAfter": 1500,
+      "settles": "loaded"
+    },
+    {
+      "id": "sources",
+      "section": "Source changes",
+      "title": "Change, break and remove the image",
+      "note": "A loaded image keeps showing while the next one loads.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "sources": true,
+      "settles": "loaded"
+    },
+    {
+      "id": "sources-none",
+      "section": "Source changes",
+      "title": "Starts without an image",
+      "people": [
+        {
+          "name": "Hedy Lamarr",
+          "initials": "HL"
+        }
+      ],
+      "sources": true,
+      "settles": "idle"
+    },
+    {
+      "id": "sources-delay",
+      "section": "Source changes",
+      "title": "Changes with delay={600}",
+      "note": "Breaking the image after it loaded shows the fallback at once.",
+      "people": [
+        {
+          "name": "Alan Turing",
+          "initials": "AT",
+          "image": "alan",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "delay": 600,
+      "sources": true,
+      "settles": "loaded"
+    },
+    {
+      "id": "cross-origin",
+      "section": "Image attributes",
+      "title": "crossOrigin",
+      "people": [
+        {
+          "name": "Alan Turing",
+          "initials": "AT",
+          "image": "alan",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "imageProps": {
+        "crossOrigin": "anonymous"
+      },
+      "settles": "loaded"
+    },
+    {
+      "id": "referrer-policy",
+      "section": "Image attributes",
+      "title": "referrerPolicy",
+      "people": [
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "imageProps": {
+        "referrerPolicy": "no-referrer"
+      },
+      "settles": "loaded"
+    },
+    {
+      "id": "src-set",
+      "section": "Image attributes",
+      "title": "srcSet and sizes",
+      "note": "Green on 1x screens, yellow on 2x.",
+      "people": [
+        {
+          "name": "Alan Turing",
+          "initials": "AT",
+          "image": "alan",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "imageProps": {
+        "srcSet": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E 1x, data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E 2x",
+        "sizes": "40px"
+      },
+      "settles": "loaded"
+    },
+    {
+      "id": "cross-origin-broken",
+      "section": "Image attributes",
+      "title": "crossOrigin and referrerPolicy, broken",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "imageProps": {
+        "crossOrigin": "anonymous",
+        "referrerPolicy": "no-referrer"
+      },
+      "settles": "error"
+    },
+    {
+      "id": "size-sm",
+      "section": "Sizes",
+      "title": "Small",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "size": "sm",
+      "settles": "loaded"
+    },
+    {
+      "id": "size-md",
+      "section": "Sizes",
+      "title": "Medium",
+      "people": [
+        {
+          "name": "Hedy Lamarr",
+          "initials": "HL"
+        }
+      ],
+      "size": "md",
+      "settles": "idle"
+    },
+    {
+      "id": "size-lg",
+      "section": "Sizes",
+      "title": "Large",
+      "people": [
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "size": "lg",
+      "settles": "loaded"
+    },
+    {
+      "id": "size-lg-broken",
+      "section": "Sizes",
+      "title": "Large fallback",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "size": "lg",
+      "settles": "error"
+    },
+    {
+      "id": "group",
+      "section": "Groups",
+      "title": "Avatar group",
+      "note": "Loaded, broken and missing images side by side.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        },
+        {
+          "name": "Hedy Lamarr",
+          "initials": "HL"
+        },
+        {
+          "name": "Alan Turing",
+          "initials": "AT",
+          "image": "alan",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "settles": "loaded"
+    },
+    {
+      "id": "group-delay",
+      "section": "Groups",
+      "title": "Group with delay={500}",
+      "people": [
+        {
+          "name": "Alan Turing",
+          "initials": "AT",
+          "image": "alan",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23bbf7d0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%2315803d%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        },
+        {
+          "name": "Hedy Lamarr",
+          "initials": "HL"
+        }
+      ],
+      "delay": 500,
+      "settles": "loaded"
+    },
+    {
+      "id": "group-rtl",
+      "section": "Groups",
+      "title": "Right to left",
+      "note": "The first avatar sits on the right.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        },
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "place": "rtl",
+      "settles": "loaded"
+    },
+    {
+      "id": "render-root",
+      "section": "Custom rendering",
+      "title": "Root as a div",
+      "note": "React and Vue. Its title shows the status.",
+      "people": [
+        {
+          "name": "Ada Lovelace",
+          "initials": "AL",
+          "image": "ada",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "render": "root",
+      "settles": "loaded"
+    },
+    {
+      "id": "render-image",
+      "section": "Custom rendering",
+      "title": "Image render function",
+      "note": "React and Vue. The image is outlined.",
+      "people": [
+        {
+          "name": "Grace Hopper",
+          "initials": "GH",
+          "image": "grace",
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E",
+          "arrivesWith": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "render": "image",
+      "settles": "loaded"
+    },
+    {
+      "id": "render-fallback",
+      "section": "Custom rendering",
+      "title": "Fallback content from state",
+      "note": "React and Vue. The fallback shows the status.",
+      "people": [
+        {
+          "name": "Katherine Johnson",
+          "initials": "KJ",
+          "image": "broken",
+          "src": "/does-not-exist.png",
+          "arrivesWith": "/does-not-exist.png"
+        }
+      ],
+      "render": "fallback",
+      "settles": "error"
+    }
+  ],
+  "avatarSources": [
+    [
+      "src: Grace",
+      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23b45309%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%23b45309%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    [
+      "src: broken",
+      "/does-not-exist.png"
+    ],
+    [
+      "remove src",
+      null
+    ],
+    [
+      "remove image",
+      null
+    ],
+    [
+      "src: Ada",
+      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23c7d2fe%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%234338ca%22%2F%3E%3Cpath%20d%3D%22M10%2064c2-14%2012-20%2022-20s20%206%2022%2020z%22%20fill%3D%22%234338ca%22%2F%3E%3C%2Fsvg%3E"
+    ]
+  ],
+  "progress": [
+    {
+      "id": "progress-0",
+      "section": "Progress",
+      "title": "value={0}",
+      "label": "Uploading",
+      "options": {
+        "value": 0
+      },
+      "text": "0%"
+    },
+    {
+      "id": "progress-40",
+      "section": "Progress",
+      "title": "value={40}",
+      "label": "Uploading",
+      "options": {
+        "value": 40
+      },
+      "text": "40%"
+    },
+    {
+      "id": "progress-100",
+      "section": "Progress",
+      "title": "value={100}",
+      "note": "Complete: the bar turns green.",
+      "label": "Uploaded",
+      "options": {
+        "value": 100
+      },
+      "text": "100%"
+    },
+    {
+      "id": "progress-indeterminate",
+      "section": "Progress",
+      "title": "Indeterminate",
+      "note": "No value: under way, how far unknown.",
+      "label": "Loading",
+      "options": {
+        "value": null
+      },
+      "text": ""
+    },
+    {
+      "id": "progress-min-max",
+      "section": "Progress",
+      "title": "min={50} max={150}",
+      "label": "Range",
+      "options": {
+        "value": 100,
+        "min": 50,
+        "max": 150
+      },
+      "text": "50%"
+    },
+    {
+      "id": "progress-above-max",
+      "section": "Progress",
+      "title": "Value above max",
+      "note": "140 of 100 reads as complete.",
+      "label": "Overshoot",
+      "options": {
+        "value": 140
+      },
+      "text": "100%"
+    },
+    {
+      "id": "progress-below-min",
+      "section": "Progress",
+      "title": "Value below min",
+      "label": "Undershoot",
+      "options": {
+        "value": -20
+      },
+      "text": "0%"
+    },
+    {
+      "id": "progress-max-below-min",
+      "section": "Progress",
+      "title": "max below min",
+      "note": "max becomes min.",
+      "label": "Inverted",
+      "options": {
+        "value": 7,
+        "min": 10,
+        "max": 5
+      },
+      "text": "0%"
+    },
+    {
+      "id": "format-percent-decimals",
+      "section": "Progress format",
+      "title": "Percent with a decimal",
+      "label": "Exported",
+      "options": {
+        "value": 33.333,
+        "format": {
+          "style": "percent",
+          "minimumFractionDigits": 1
+        }
+      },
+      "format": "percentDecimals",
+      "text": "33.3%"
+    },
+    {
+      "id": "format-currency",
+      "section": "Progress format",
+      "title": "Currency",
+      "note": "Any style but percent shows the value itself.",
+      "label": "Raised",
+      "options": {
+        "value": 40,
+        "max": 120,
+        "format": {
+          "style": "currency",
+          "currency": "USD"
+        }
+      },
+      "format": "dollars",
+      "text": "$40.00"
+    },
+    {
+      "id": "format-unit",
+      "section": "Progress format",
+      "title": "Unit",
+      "label": "Downloaded",
+      "options": {
+        "value": 64,
+        "max": 256,
+        "format": {
+          "style": "unit",
+          "unit": "megabyte"
+        }
+      },
+      "format": "megabytes",
+      "text": "64 MB"
+    },
+    {
+      "id": "format-function",
+      "section": "Progress format",
+      "title": "Function",
+      "label": "Files",
+      "options": {
+        "value": 3,
+        "max": 12
+      },
+      "format": "files",
+      "text": "3 of 12 files"
+    },
+    {
+      "id": "format-locale",
+      "section": "Progress format",
+      "title": "locale=\"de-DE\"",
+      "label": "Hochgeladen",
+      "options": {
+        "value": 40,
+        "locale": "de-DE"
+      },
+      "text": "40 %"
+    },
+    {
+      "id": "format-locale-currency",
+      "section": "Progress format",
+      "title": "locale=\"de-DE\" with euros",
+      "label": "Gesammelt",
+      "options": {
+        "value": 1234.5,
+        "max": 5000,
+        "locale": "de-DE",
+        "format": {
+          "style": "currency",
+          "currency": "EUR"
+        }
+      },
+      "format": "euros",
+      "text": "1.234,50 €"
+    },
+    {
+      "id": "format-page-lang",
+      "section": "Progress format",
+      "title": "Inside lang=\"fr\"",
+      "note": "Without a locale, the page's language formats it.",
+      "label": "Téléversé",
+      "options": {
+        "value": 40
+      },
+      "lang": "fr",
+      "text": "40 %"
+    },
+    {
+      "id": "format-value-label",
+      "section": "Progress format",
+      "title": "getValueLabel",
+      "note": "Screen readers hear “3 of 12 files”.",
+      "label": "Files",
+      "options": {
+        "value": 3,
+        "max": 12
+      },
+      "valueLabel": "files",
+      "text": "25%"
+    },
+    {
+      "id": "format-value-label-indeterminate",
+      "section": "Progress format",
+      "title": "getValueLabel while indeterminate",
+      "note": "Screen readers hear “Waiting for files”.",
+      "label": "Files",
+      "options": {
+        "value": null,
+        "max": 12
+      },
+      "valueLabel": "files",
+      "text": ""
+    },
+    {
+      "id": "progress-steps",
+      "section": "Progress behavior",
+      "title": "Animated",
+      "note": "The indicator eases to each new value.",
+      "label": "Uploading",
+      "options": {
+        "value": 0
+      },
+      "steps": true,
+      "text": "0%"
+    },
+    {
+      "id": "progress-rtl",
+      "section": "Progress behavior",
+      "title": "Right to left",
+      "note": "Fills from the right.",
+      "label": "Uploading",
+      "options": {
+        "value": 30
+      },
+      "place": "rtl",
+      "text": "30%"
+    },
+    {
+      "id": "progress-render",
+      "section": "Progress behavior",
+      "title": "Value from state",
+      "note": "React and Vue. Shows the status after the value.",
+      "label": "Uploading",
+      "options": {
+        "value": 60
+      },
+      "render": true
+    }
+  ],
+  "slider": [
+    {
+      "id": "single",
+      "section": "Values",
+      "title": "Single thumb",
+      "options": {
+        "name": "v",
+        "defaultValue": 50
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "single-empty",
+      "section": "Values",
+      "title": "No default, starts at min",
+      "options": {
+        "name": "v"
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "range",
+      "section": "Values",
+      "title": "Range",
+      "options": {
+        "name": "r",
+        "defaultValue": [
+          20,
+          80
+        ]
+      },
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "three",
+      "section": "Values",
+      "title": "Three thumbs",
+      "options": {
+        "name": "t",
+        "defaultValue": [
+          10,
+          40,
+          70
+        ]
+      },
+      "displayLabels": [
+        "Stop 1",
+        "Stop 2",
+        "Stop 3"
+      ]
+    },
+    {
+      "id": "no-name",
+      "section": "Values",
+      "title": "No name, submits nothing",
+      "options": {
+        "defaultValue": 30
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "custom",
+      "section": "Values",
+      "title": "Custom value and thumb content",
+      "options": {
+        "name": "v",
+        "defaultValue": [
+          25,
+          75
+        ]
+      },
+      "custom": true,
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "min-max",
+      "section": "Range and step",
+      "title": "Negative min",
+      "options": {
+        "name": "v",
+        "min": -50,
+        "max": 50,
+        "defaultValue": 0
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "step",
+      "section": "Range and step",
+      "title": "Step of 5",
+      "options": {
+        "name": "v",
+        "step": 5,
+        "defaultValue": 25
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "decimals",
+      "section": "Range and step",
+      "title": "Decimal step",
+      "options": {
+        "name": "v",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "defaultValue": 0.35
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "off-grid",
+      "section": "Range and step",
+      "title": "Max off the step grid",
+      "options": {
+        "name": "v",
+        "min": 0,
+        "max": 100,
+        "step": 3,
+        "defaultValue": 96
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "large-step",
+      "section": "Range and step",
+      "title": "Large step of 25",
+      "options": {
+        "name": "v",
+        "largeStep": 25,
+        "defaultValue": 50
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "min-steps",
+      "section": "Range and step",
+      "title": "Thumbs 10 steps apart",
+      "options": {
+        "name": "r",
+        "minStepsBetweenThumbs": 10,
+        "defaultValue": [
+          30,
+          45
+        ]
+      },
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "min-steps-three",
+      "section": "Range and step",
+      "title": "Three thumbs, step 5, 2 steps apart",
+      "options": {
+        "name": "t",
+        "step": 5,
+        "minStepsBetweenThumbs": 2,
+        "defaultValue": [
+          20,
+          50,
+          80
+        ]
+      },
+      "displayLabels": [
+        "Stop 1",
+        "Stop 2",
+        "Stop 3"
+      ]
+    },
+    {
+      "id": "touching",
+      "section": "Range and step",
+      "title": "Thumbs on the same value",
+      "options": {
+        "name": "r",
+        "defaultValue": [
+          50,
+          50
+        ]
+      },
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "vertical",
+      "section": "Orientation and direction",
+      "title": "Vertical",
+      "options": {
+        "name": "v",
+        "orientation": "vertical",
+        "defaultValue": 40
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "vertical-range",
+      "section": "Orientation and direction",
+      "title": "Vertical range",
+      "options": {
+        "name": "r",
+        "orientation": "vertical",
+        "defaultValue": [
+          20,
+          60
+        ]
+      },
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "rtl",
+      "section": "Orientation and direction",
+      "title": "Right to left",
+      "options": {
+        "name": "v",
+        "defaultValue": 30
+      },
+      "place": "rtl",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "rtl-range",
+      "section": "Orientation and direction",
+      "title": "Right to left range",
+      "options": {
+        "name": "r",
+        "defaultValue": [
+          20,
+          70
+        ]
+      },
+      "place": "rtl",
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "vertical-rtl",
+      "section": "Orientation and direction",
+      "title": "Vertical, right to left",
+      "options": {
+        "name": "v",
+        "orientation": "vertical",
+        "defaultValue": 70
+      },
+      "place": "rtl",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "currency",
+      "section": "Format and locale",
+      "title": "Currency",
+      "options": {
+        "name": "v",
+        "max": 1000,
+        "step": 10,
+        "defaultValue": 250,
+        "format": {
+          "style": "currency",
+          "currency": "USD",
+          "maximumFractionDigits": 0
+        }
+      },
+      "format": "currency",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "currency-range",
+      "section": "Format and locale",
+      "title": "Currency range",
+      "options": {
+        "name": "r",
+        "max": 1000,
+        "step": 10,
+        "defaultValue": [
+          200,
+          800
+        ],
+        "format": {
+          "style": "currency",
+          "currency": "USD",
+          "maximumFractionDigits": 0
+        }
+      },
+      "format": "currency",
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "percent",
+      "section": "Format and locale",
+      "title": "Percent of a fraction",
+      "options": {
+        "name": "v",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "defaultValue": 0.4,
+        "format": {
+          "style": "percent"
+        }
+      },
+      "format": "percent",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "unit",
+      "section": "Format and locale",
+      "title": "Unit",
+      "options": {
+        "name": "v",
+        "min": -10,
+        "max": 40,
+        "defaultValue": 21,
+        "format": {
+          "style": "unit",
+          "unit": "celsius"
+        }
+      },
+      "format": "unit",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "function",
+      "section": "Format and locale",
+      "title": "Format function",
+      "options": {
+        "name": "v",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "defaultValue": 3.5
+      },
+      "format": "stars",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "locale-de",
+      "section": "Format and locale",
+      "title": "German locale",
+      "options": {
+        "name": "v",
+        "locale": "de-DE",
+        "max": 5000,
+        "step": 0.5,
+        "defaultValue": 1234.5,
+        "format": {
+          "style": "currency",
+          "currency": "EUR"
+        }
+      },
+      "format": "euro",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "locale-de-plain",
+      "section": "Format and locale",
+      "title": "German decimals, no format",
+      "options": {
+        "name": "v",
+        "locale": "de-DE",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "defaultValue": 0.25
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "locale-ar",
+      "section": "Format and locale",
+      "title": "Arabic digits, right to left",
+      "options": {
+        "name": "v",
+        "locale": "ar-EG",
+        "defaultValue": 42
+      },
+      "place": "rtl",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "disabled",
+      "section": "States",
+      "title": "Disabled",
+      "options": {
+        "name": "v",
+        "disabled": true,
+        "defaultValue": 60
+      },
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "disabled-range",
+      "section": "States",
+      "title": "Disabled range",
+      "options": {
+        "name": "r",
+        "disabled": true,
+        "defaultValue": [
+          20,
+          60
+        ]
+      },
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "fieldset",
+      "section": "States",
+      "title": "In a disabled fieldset",
+      "options": {
+        "name": "v",
+        "defaultValue": 60
+      },
+      "place": "fieldset",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "outside",
+      "section": "Forms and fields",
+      "title": "Outside its form",
+      "options": {
+        "name": "v",
+        "defaultValue": 50
+      },
+      "place": "outside",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "field",
+      "section": "Forms and fields",
+      "title": "In a field",
+      "options": {
+        "defaultValue": 50
+      },
+      "place": "field",
+      "displayLabels": [
+        null
+      ]
+    },
+    {
+      "id": "field-range",
+      "section": "Forms and fields",
+      "title": "Range in a field",
+      "options": {
+        "defaultValue": [
+          20,
+          80
+        ]
+      },
+      "place": "field",
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "controlled",
+      "section": "Control",
+      "title": "Controlled",
+      "options": {
+        "name": "v",
+        "defaultValue": 50
+      },
+      "controlled": true,
+      "presets": [
+        25,
+        75
+      ],
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "controlled-range",
+      "section": "Control",
+      "title": "Controlled range",
+      "options": {
+        "name": "r",
+        "defaultValue": [
+          20,
+          80
+        ]
+      },
+      "controlled": true,
+      "presets": [
+        [
+          10,
+          40
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "controller",
+      "section": "Control",
+      "title": "Controller",
+      "options": {
+        "name": "v",
+        "defaultValue": 50
+      },
+      "controller": true,
+      "presets": [
+        0,
+        100
+      ],
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "controller-range",
+      "section": "Control",
+      "title": "Controller on a range",
+      "options": {
+        "name": "r",
+        "defaultValue": [
+          20,
+          80
+        ]
+      },
+      "controller": true,
+      "presets": [
+        [
+          10,
+          90
+        ],
+        [
+          45,
+          55
+        ]
+      ],
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    },
+    {
+      "id": "transformed",
+      "section": "Containers",
+      "title": "Transformed ancestor",
+      "options": {
+        "name": "v",
+        "defaultValue": 50
+      },
+      "place": "transformed",
+      "displayLabels": [
+        "Volume"
+      ]
+    },
+    {
+      "id": "transformed-vertical",
+      "section": "Containers",
+      "title": "Vertical in a transformed ancestor",
+      "options": {
+        "name": "r",
+        "orientation": "vertical",
+        "defaultValue": [
+          30,
+          70
+        ]
+      },
+      "place": "transformed",
+      "displayLabels": [
+        "Minimum",
+        "Maximum"
+      ]
+    }
+  ]
+}

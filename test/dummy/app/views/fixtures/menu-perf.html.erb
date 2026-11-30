@@ -1,0 +1,18 @@
+<% provide :fixture_script, "menus" %>
+<% size = Integer(params[:n], exception: false).to_i.clamp(1, 10_000) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new do |menu| %>
+    <%= menu.render_part(:trigger, "File") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <% (1..size).each do |number| %>
+        <%= menu.render_part(:item, "Item #{number}", value: "item-#{number}", html: {class: "item"}) %>
+      <% end %>
+      <%= menu.render_part(:checkbox_item, value: "wrap-lines", html: {class: "item"}) do %>
+        Wrap lines
+        <%= menu.render_part(:item_indicator, "✓", item: "checkbox-item", item_key: "wrap-lines", html: {class: "indicator"}) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

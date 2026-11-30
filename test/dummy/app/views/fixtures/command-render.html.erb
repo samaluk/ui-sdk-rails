@@ -1,0 +1,17 @@
+<% provide :fixture_script, "lists" %>
+<% suggestions = JSON.parse(File.read(Rails.root.join("config/fixtures/lists.json")), symbolize_names: true)
+  .fetch(:command).fetch(:groups).first.fetch(:items).first(2) %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::CommandComponent.new(html: { class: "command is-first" }) do |command| %>
+    <%= command.render_part :input, class: "input", aria: { label: "Search commands" } %>
+    <%= command.render_part :list, class: "command-list" do %>
+      <%= command.render_part :item, "Docs", as: :a, href: "#docs", data: { turbo: false }, value: "docs", label: "Docs", class: "item" %>
+      <% suggestions.each do |item| %>
+        <%= command.render_part :item, value: item.fetch(:value), label: item.fetch(:label), class: "item" do %>
+          <%= item.fetch(:label) %> <span data-fixture-highlighted hidden>←</span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <p id="docs">Documentation</p>
+<% end %>

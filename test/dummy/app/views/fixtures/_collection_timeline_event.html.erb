@@ -1,0 +1,12 @@
+<% value, title, date, time, description, status, link = event %>
+<% described_by = "#{timeline.id}-time-#{value} #{timeline.id}-description-#{value}" %>
+<%= timeline.render_part(:item, as: feed ? :article : :li, value: value, status: status, html: {
+  tabindex: selected ? 0 : -1, "aria-describedby": described_by
+}) do %>
+  <%= timeline.render_part(:marker, value: value) %>
+  <%= timeline.render_part(:connector, value: value) %>
+  <%= timeline.render_part(:title, title, value: value) %>
+  <%= timeline.render_part(:time, time, value: value, html: { datetime: date }) %>
+  <%= timeline.render_part(:description, description, value: value) %>
+  <%= link_to link, "#track" if link %>
+<% end %>

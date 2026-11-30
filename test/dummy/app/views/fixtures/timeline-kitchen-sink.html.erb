@@ -1,0 +1,36 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/timeline-variants.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <% options = variant[:options] || {} %>
+    <section data-variant="<%= variant[:id] %>" dir="<%= "rtl" if variant[:id] == "rtl" %>">
+      <h2><%= variant[:title] %></h2>
+      <%= render UI::TimelineComponent.new(as: options[:feed] ? :div : :ol, options: options, html: {
+        "aria-label": variant[:title], class: "timeline"
+      }) do |timeline| %>
+        <% variant[:events].each do |event| %>
+          <%= timeline.render_part(:item, as: options[:feed] ? :article : :li, value: event[:value], status: event[:status]) do %>
+            <%= timeline.render_part(:marker) %>
+            <%= timeline.render_part(:connector) %>
+            <%= timeline.render_part(:title, event[:title]) %>
+            <%= timeline.render_part(:time, event[:time], html: { datetime: event[:dateTime] }) %>
+            <%= timeline.render_part(:description, event[:description]) %>
+            <%= link_to event[:link], "##{event[:value]}" if event[:link] %>
+            <% if variant[:details] %>
+              <%= render UI::CollapsibleComponent.new do |disclosure| %>
+                <%= disclosure.render_part(:trigger, "Details") %>
+                <%= disclosure.render_part(:panel, "Handled by the #{event[:title].downcase} team.") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <% if variant[:controller] %>
+        <button type="button" data-controller="fixture-command" data-collection-call="focus" data-value="shipped">Focus shipped</button>
+      <% end %>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

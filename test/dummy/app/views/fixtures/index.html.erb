@@ -1,0 +1,25 @@
+<div class="playground">
+  <h1>UI SDK for Rails</h1>
+  <nav aria-label="Playground">
+    <ul>
+      <li><%= link_to "Turbo lifecycle", lifecycle_path %></li>
+      <li><%= link_to "Rails forms", forms_path %></li>
+      <li><%= link_to "Basics", root_path(fixture: "elements", demo: "1") %></li>
+      <li><%= link_to "Employee picker", root_path(fixture: "employee-picker", demo: "1") %></li>
+    </ul>
+  </nav>
+  <h2>Primitive examples</h2>
+  <ul class="playground-examples">
+    <% @examples.each do |fixture| %>
+      <li><%= link_to fixture.humanize, root_path(fixture: fixture, demo: "1") %></li>
+    <% end %>
+  </ul>
+  <details>
+    <summary>Additional conformance fixtures</summary>
+    <ul class="playground-examples">
+      <% @variants.each do |fixture| %>
+        <li><%= link_to fixture.humanize, root_path(fixture: fixture, demo: "1") %></li>
+      <% end %>
+    </ul>
+  </details>
+</div>

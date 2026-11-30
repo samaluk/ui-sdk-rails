@@ -1,0 +1,8 @@
+<% count = fixture_value(:n, "10").to_i.clamp(1, 1000) %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::ToolbarComponent.new(html: {class: "toolbar", aria: {label: "Formatting"}, style: "flex-wrap: wrap"}) do |toolbar| %>
+    <% (1..count).each do |index| %>
+      <%= toolbar.render_part(:button, "Item #{index}") %>
+    <% end %>
+  <% end %>
+<% end %>

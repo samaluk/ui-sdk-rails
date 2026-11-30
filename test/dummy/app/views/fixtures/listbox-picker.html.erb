@@ -1,0 +1,12 @@
+<% provide :fixture_script, "lists" %>
+<%= render layout: "fixtures/frame" do %>
+  <% [["Hour", "vertical", "3", 12], ["Page", "horizontal", "1", 20]].each do |label, orientation, value, count| %>
+    <%= render UI::ListboxComponent.new(orientation: orientation, default_value: value, keep_in_view: false,
+          html: { class: "picker", aria: { label: label }, data: { ui_scroll_picker: "" } }) do |picker| %>
+      <% (1..count).each do |index| %>
+        <%= picker.render_part :item, index.to_s, value: index.to_s, disabled: label == "Hour" && index == 6, class: "picker-item" %>
+      <% end %>
+    <% end %>
+    <output role="status" aria-label="<%= label %> changes"></output>
+  <% end %>
+<% end %>

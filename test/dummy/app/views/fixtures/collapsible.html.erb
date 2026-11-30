@@ -1,0 +1,21 @@
+<% provide :fixture_script, "disclosure" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::CollapsibleComponent.new(
+    default_open: fixture_enabled?(:open), disabled: fixture_enabled?(:disabled), html: { class: "collapsible" }
+  ) do |collapsible| %>
+    <%= collapsible.render_part(:trigger, "Order details", class: "collapsible-trigger") %>
+    <%= collapsible.render_part(:panel, class: "collapsible-panel", keep_mounted: fixture_enabled?("keep-mounted"),
+      hidden_until_found: fixture_enabled?("hidden-until-found")) do %>
+      <p>Shipped on March 3 from the Lisbon warehouse.</p>
+      <label>Delivery note <input></label>
+      <button type="button" data-close>Done</button>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Last reason"></output>
+  <output aria-label="Last source"></output>
+  <output aria-label="Last completed"></output>
+  <button type="button" data-toggle>Toggle details</button>
+</div>

@@ -1,0 +1,37 @@
+<% data = options.delete(:data) %>
+<% field = options.delete(:field) %>
+<% search = options.delete(:search) %>
+<% select_all = options.delete(:select_all) %>
+<% grouped = entries.any? { |item| item[:type] == :group } %>
+<% inline_list = search || data || select_all %>
+<% values = Array(options[:default_value]) %>
+<% labels = entries.flat_map { |item| item.fetch(:items, [item]) }.filter_map { |item| item[:label] if values.include?(item[:value]) } %>
+<% max = options.delete(:max_labels) %>
+<% if max && max.positive? && labels.length > max %>
+  <% labels = labels.first(max) + ["+#{labels.length - max}"] %>
+<% end %>
+<%= render UI::SelectComponent.new(initial_list: inline_list, **options) do |select| %>
+  <% if field %>
+    <%= label_tag "#{select.id}-trigger", "Fruit", class: "label", id: "#{select.id}-label" %>
+  <% else %>
+    <%= select.render_part(:label, "Fruit", html: {class: "label"}) %>
+  <% end %>
+  <%= select.render_part(:trigger, named: !!field, html: {class: "trigger", aria: (field ? {labelledby: "#{select.id}-label"} : {})}) do %>
+    <%= select.render_part(:value, labels.presence&.join(", ") || "Pick a fruit", props: {text: true, max_labels: max}.compact, html: {class: "value"}) %><span aria-hidden="true">▾</span>
+  <% end %>
+  <%= select.render_part(:clear, "Clear") %>
+  <%= select.render_part(:content, align_item_with_trigger: params.key?(:align), html: {class: "popup list-popup"}) do %>
+    <% if inline_list %>
+      <% if search %>
+        <%= select.render_part(:input, html: {class: "input", aria: {label: "Search fruits"}}) %>
+        <%= select.render_part(:empty, "No fruits found", stash: true, html: {class: "empty"}) %>
+      <% end %>
+      <%= select.render_part(:list) do %>
+        <%= render "fixtures/select_items", select:, entries: data && !params.key?(:data) ? [] : entries, select_all:, grouped: %>
+      <% end %>
+    <% else %>
+      <%= render "fixtures/select_items", select:, entries:, select_all:, grouped: %>
+    <% end %>
+  <% end %>
+  <%= render "fixtures/select_data_template", select: %>
+<% end %>

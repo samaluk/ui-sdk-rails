@@ -1,0 +1,13 @@
+<% count = fixture_value(:n, "10").to_i.clamp(1, 1000) %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::TabsComponent.new(default_value: "item-1", html: { class: "tabs" }) do |tabs| %>
+    <%= tabs.render_part(:list, class: "tablist", aria: { label: "Pages" }, style: "flex-wrap: wrap") do %>
+      <% (1..count).each do |index| %>
+        <%= tabs.render_part(:tab, "Item #{index}", value: "item-#{index}", class: "tab") %>
+      <% end %>
+    <% end %>
+    <% (1..count).each do |index| %>
+      <%= tabs.render_part(:panel, "Item #{index} content.", value: "item-#{index}", class: "panel") %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,45 @@
+<% provide :fixture_script, "disclosure" %>
+<%
+  default = fixture_value(:default, "shipping")
+  entries = [
+    { value: "shipping", label: "Shipping", panel: "We ship worldwide within five business days." },
+    { value: "returns", label: "Returns", panel: "Return any unused item within thirty days.", field: "Order number" },
+    { value: "warranty", label: "Warranty", panel: "Every product has a two year warranty.", disabled: true },
+    { value: "support", label: "Support", panel: "Write to us any time.", close: "Done" }
+  ]
+%>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::AccordionComponent.new(
+    default_value: (default.split(",") unless default == "none"),
+    multiple: fixture_enabled?(:multiple),
+    collapsible: fixture_value(:collapsible) != "false",
+    disabled: fixture_enabled?(:disabled),
+    keep_mounted: fixture_enabled?("keep-mounted"),
+    hidden_until_found: fixture_enabled?("hidden-until-found"),
+    html: { class: "accordion" }
+  ) do |accordion| %>
+    <% entries.each do |entry| %>
+      <% value = entry.fetch(:value) %>
+      <%= accordion.render_part(:item, value: value, disabled: entry[:disabled], class: "accordion-item", data: {fixture_item: value}) do %>
+        <%= accordion.render_part(:header, class: "accordion-header") do %>
+          <%= accordion.render_part(:trigger, entry.fetch(:label), class: "accordion-trigger") %>
+        <% end %>
+        <%= accordion.render_part(:panel, class: "accordion-panel") do %>
+          <%= entry.fetch(:panel) %>
+          <% if entry[:field] %>
+            <label><%= entry.fetch(:field) %> <input></label>
+          <% end %>
+          <% if entry[:close] %>
+            <%= tag.button entry.fetch(:close), type: "button", data: { close: value } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Last completed"></output>
+  <button type="button" id="controller">Show support</button>
+  <button type="button" id="toggle-warranty">Toggle warranty</button>
+</div>

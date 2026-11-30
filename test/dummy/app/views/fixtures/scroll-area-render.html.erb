@@ -1,0 +1,21 @@
+<% provide :fixture_script, "collections" %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::ScrollAreaComponent.new(as: :section, html: { class: "scroll-area" }) do |area| %>
+    <p class="render-status">Reading</p>
+    <%= area.render_part(:viewport, as: :article, html: {
+      class: "scroll-area-viewport", role: "region", "aria-label": "Notes"
+    }) do %>
+      <%= area.render_part(:content) do %>
+        <% (1..40).each do |index| %>
+          <p class="scroll-area-item">Note <%= index %></p>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= area.render_part(:scrollbar, html: { class: "scroll-area-scrollbar" }) do %>
+      <%= area.render_part(:thumb, html: { class: "scroll-area-thumb" }) %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

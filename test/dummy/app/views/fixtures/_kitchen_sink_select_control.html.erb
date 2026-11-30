@@ -1,0 +1,33 @@
+<% options = variant.fetch(:options, {}).except(:defaultValue) %>
+<% options[:default_value] = variant[:defaultValue] if variant.key?(:defaultValue) %>
+<% options[:empty_items] = variant[:emptyItems] if variant.key?(:emptyItems) %>
+<% options[:container] = "##{variant[:id]}-portal" if variant[:portal] %>
+<% data = variant[:mode] == "data" %>
+<% options[:items] = variant[:items] if data %>
+<% entries = kitchen_select_items(variant[:items]) %>
+<% grouped = entries.any? { |item| item[:type] == :group } %>
+<% labels = kitchen_selected_labels(entries, options[:default_value]) %>
+<% content = variant.fetch(:content, {}) %>
+<% content = content.merge(anchor: "##{variant[:id]}-anchor") if variant[:anchor] %>
+<%= render UI::SelectComponent.new(id: "select-#{variant[:id]}", initial_list: !!variant[:search], **options) do |select| %>
+  <%= select.render_part(:label, variant[:title], class: "label") %>
+  <%= select.render_part(:trigger, disabled: !!variant[:triggerDisabled], class: "trigger") do %>
+    <%= select.render_part(:value, labels.presence&.join(", ") || "Select…",
+                           props: {text: true, placeholder: variant[:valuePlaceholder], max_labels: variant[:max]}.compact) %>
+    <span aria-hidden="true">▾</span>
+  <% end %>
+  <%= select.render_part(:clear, "Clear", keep_mounted: variant[:clear] == "keep-mounted") if variant[:clear] %>
+  <%= select.render_part(:content, props: content, html: {class: kitchen_popup_class(variant, "popup list-popup")}) do %>
+    <%= select.render_part(:arrow) if variant[:arrow] %>
+    <% if variant[:search] %>
+      <%= select.render_part(:input, class: "input", aria: {label: "Search"}, placeholder: "Search…") %>
+      <%= select.render_part(:empty, "Nothing found", stash: true, class: "empty") %>
+      <%= select.render_part(:list) do %>
+        <%= render "fixtures/select_items", select:, entries: data ? [] : entries, select_all: variant[:selectAll], grouped: %>
+      <% end %>
+    <% else %>
+      <%= render "fixtures/select_items", select:, entries: data ? [] : entries, select_all: variant[:selectAll], grouped: %>
+    <% end %>
+  <% end %>
+  <%= render "fixtures/select_data_template", select: %>
+<% end %>

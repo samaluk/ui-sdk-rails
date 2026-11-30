@@ -1,0 +1,11 @@
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::DialogComponent.new(labelled_by_title: true, described_by_description: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Shipping") %>
+    <%= dialog.render_part(:backdrop, as: :aside, html: {class: "dialog-backdrop"}) %>
+    <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+      <%= dialog.render_part(:title, "Shipping", as: :h3) %>
+      <%= dialog.render_part(:description, "Arrives in two days.", as: :p) %>
+      <%= dialog.render_part(:close, "Done", as: :a, html: {href: "#done", data: {turbo: false}}) %>
+    <% end %>
+  <% end %>
+<% end %>

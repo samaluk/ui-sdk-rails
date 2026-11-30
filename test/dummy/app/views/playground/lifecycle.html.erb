@@ -1,0 +1,37 @@
+<% content_for :head do %>
+  <meta name="turbo-refresh-method" content="morph">
+  <meta name="turbo-refresh-scroll" content="preserve">
+<% end %>
+<div class="playground">
+  <h1>Turbo lifecycle</h1>
+  <nav aria-label="Playground"><%= link_to "Playground", root_path %> · <%= link_to "Go elsewhere", elsewhere_path %></nav>
+  <section>
+    <h2>Drive and morphing</h2>
+    <p>Use Left and Right Arrow to select a tab. Navigate away and return to see the server defaults restored.</p>
+    <p>Revision <span id="revision"><%= @revision %></span></p>
+    <%= render "tabs", key: "drive-tabs", label: "Drive", default: "general" %>
+    <%= render "tabs", key: "morph-tabs", label: "Morph", default: @revision == "updated" ? "security" : "general" %>
+    <%= button_to "Refresh by morphing", lifecycle_morph_path %>
+  </section>
+  <section>
+    <h2>Frames</h2>
+    <%= render "frame", version: "one" %>
+  </section>
+  <section>
+    <h2>Streams</h2>
+    <div class="controls">
+      <% PlaygroundController::STREAM_OPERATIONS.each do |operation| %>
+        <%= button_to operation.humanize, lifecycle_stream_path(operation) %>
+      <% end %>
+    </div>
+    <div id="stream-tabs">
+      <%= render "stream_tab", key: "replaceable" %>
+    </div>
+    <h3>Changing parts in place</h3>
+    <%= render "tabs", key: "dynamic-tabs", list_id: "dynamic-tab-list", label: "Dynamic", default: "general" %>
+    <div class="controls">
+      <%= button_to "Add advanced tab", lifecycle_part_path("add") %>
+      <%= button_to "Remove advanced tab", lifecycle_part_path("remove") %>
+    </div>
+  </section>
+</div>

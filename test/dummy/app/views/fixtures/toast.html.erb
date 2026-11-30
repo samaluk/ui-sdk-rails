@@ -1,0 +1,47 @@
+<% content_for :fixture_script, "platform" %>
+<% host = fixture_enabled?(:host) %>
+<% region_options = {
+    side: fixture_value(:side, "bottom"),
+    align: fixture_value(:align, "end"),
+    max_visible: fixture_value("max-visible", "3").to_i,
+    expanded: fixture_enabled?(:expanded),
+    shortcut: fixture_value(:shortcut, "F6") == "none" ? nil : fixture_value(:shortcut, "F6")
+} %>
+<%= render layout: "fixtures/frame" do %>
+  <button type="button" data-show="basic">Show toast</button>
+  <button type="button" data-show="success">Show success</button>
+  <button type="button" data-show="error">Show error</button>
+  <button type="button" data-show="promise">Save with promise</button>
+  <%= render UI::DialogComponent.new do |dialog| %>
+    <%= dialog.render_part(:trigger, "Open dialog") %>
+    <%= dialog.render_part(:content, class: "dialog") do %>
+      <%= dialog.render_part(:title, "Edit profile", class: "title") %>
+      <button type="button" data-show="basic">Notify from dialog</button>
+      <%= dialog.render_part(:close, "Close") %>
+    <% end %>
+  <% end %>
+  <% if host %>
+    <button type="button" data-confirm>Delete project</button>
+    <%= render UI::OverlayHostComponent.new(toast_options: region_options) do %>
+      <template>
+        <li class="toast" data-ui-part="root">
+          <div class="toast-title" data-ui-part="title"></div>
+          <div class="toast-description" data-ui-part="description"></div>
+          <button type="button" class="toast-action" data-ui-part="action"></button>
+          <button type="button" class="toast-close" data-ui-part="close"></button>
+        </li>
+      </template>
+    <% end %>
+  <% else %>
+    <%= render UI::ToastRegionComponent.new(options: region_options, html: {class: "toast-region"}) do |region| %>
+      <template>
+        <%= region.render_part(:toast, class: "toast") do %>
+          <%= region.render_part(:title, class: "toast-title") %>
+          <%= region.render_part(:description, class: "toast-description") %>
+          <%= region.render_part(:action, class: "toast-action") %>
+          <%= region.render_part(:close, "Dismiss", class: "toast-close") %>
+        <% end %>
+      </template>
+    <% end %>
+  <% end %>
+<% end %>

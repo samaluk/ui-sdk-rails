@@ -1,0 +1,56 @@
+@import "@ui-sdk/core/web.css";
+@import "../../../../vendor/ui/tests/fixtures/styles.css";
+@import "./popup-fixtures.css";
+@import "./menu-fixtures.css";
+
+@layer fixtures {
+  .fixture
+    :is(
+      [data-ui-primitive-value="dialog"],
+      [data-ui-primitive-value="alert-dialog"],
+      [data-ui-primitive-value="drawer"],
+      [data-ui-primitive-value="popover"],
+      [data-ui-primitive-value="hover-card"],
+      [data-ui-primitive-value="tooltip"]
+    ):not([hidden]) {
+    display: contents;
+  }
+}
+
+.list-fixture-fieldset {
+  border: 0;
+  display: contents;
+}
+
+@layer fixtures {
+  /* The disabled calendar keeps a readable heading while its controls dim. */
+  .fixture .calendar[data-disabled] {
+    opacity: 1;
+  }
+}
+
+.list-kitchen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+.list-kitchen-card {
+  min-height: 8rem;
+  border: 1px solid #ccd0d5;
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+}
+
+/* Use the fixture track geometry when the demo theme is also present. */
+.fixture .scroll-area-scrollbar {
+  visibility: visible;
+}
+
+.fixture .scroll-area-scrollbar[data-orientation="vertical"] {
+  flex-direction: row;
+}
+
+.resizable-perf .resizable-panel {
+  padding: 0;
+}

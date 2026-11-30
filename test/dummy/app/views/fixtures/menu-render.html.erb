@@ -1,0 +1,17 @@
+<% provide :fixture_script, "menus" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new do |menu| %>
+    <%= menu.render_part(:trigger, "File") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= menu.render_part(:item, "Docs", as: :a, value: "docs", html: { href: "#docs", class: "item", data: { turbo: false } }) %>
+      <%= menu.render_part(:item, value: "watched", html: {class: "item", data: {watched: true}}) do %>
+        Watched<span data-highlight-arrow aria-hidden="true"></span>
+      <% end %>
+      <%= menu.render_part(:item, "Plain", value: "plain", html: {class: "item"}) %>
+      <%= menu.render_part(:checkbox_item, "Pinned", value: "pinned", html: {class: "item is-unchecked"}) %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

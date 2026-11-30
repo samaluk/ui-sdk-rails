@@ -1,0 +1,28 @@
+<% content_for :fixture_script, "platform" %>
+<% popup = fixture_value(:popup, "dialog") %>
+<% component = {"alert-dialog" => UI::AlertDialogComponent, "drawer" => UI::DrawerComponent, "popover" => UI::PopoverComponent}.fetch(popup, UI::DialogComponent) %>
+<% container = fixture_value(:container) == "portal-root" ? "#portal-root" : nil %>
+<% sheet = fixture_value(:presentation) == "sheet" && %w[dialog popover].include?(popup) %>
+<% options = {container: container, presentation: ("sheet" if sheet), modal: true}.compact %>
+<%= render layout: "fixtures/frame" do %>
+  <section data-cached-profile>
+    <%= render component.new(labelled_by_title: true, **options) do |panel| %>
+      <%= panel.render_part(:trigger, "Edit profile") %>
+      <%= panel.render_part(:backdrop, class: "dialog-backdrop") if popup != "popover" %>
+      <% fields = capture do %>
+        <%= panel.render_part(:content, class: (popup == "popover" ? "popup" : "dialog")) do %>
+          <%= panel.render_part(:title, "Edit profile", class: "title") %>
+          <label class="field">Name <input type="text"></label>
+          <div class="actions">
+            <button type="button" data-leave-profile>Leave page</button>
+            <%= panel.render_part(:close, "Close") %>
+          </div>
+        <% end %>
+      <% end %>
+      <%= sheet || popup == "drawer" ? panel.render_part(:viewport, fields) : fields %>
+    <% end %>
+  </section>
+  <section data-cached-away hidden>
+    <button type="button" data-restore-profile>Back to profile</button>
+  </section>
+<% end %>

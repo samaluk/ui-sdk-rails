@@ -1,0 +1,44 @@
+<% provide :fixture_script, "dates" %>
+<%
+  shared = {
+    locale: fixture_value(:locale, "en-US"),
+    hour_cycle: Integer(fixture_value("hour-cycle", ""), exception: false),
+    disabled: fixture_enabled?(:disabled),
+    read_only: fixture_enabled?(:readonly),
+    required: fixture_enabled?(:required)
+  }.compact
+  date_options = {
+    default_value: fixture_value(:date),
+    granularity: fixture_value(:granularity),
+    min: fixture_value(:min),
+    max: fixture_value(:max),
+    unavailable: ({weekday: [0, 6]} if fixture_enabled?(:weekdays))
+  }.compact
+%>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form aria-label="Schedule">
+    <%= render UI::FieldComponent.new(id: "date-field", name: "start", html: {class: "field"}) do |field| %>
+      <%= field.render_part(:label, "Start date", html: {id: "date-label", for: "date"}) %>
+      <%= render UI::DateInputComponent.new(
+        id: "date", name: "start", html: {class: "date-input", aria: {labelledby: "date-label"}},
+        **shared, **date_options
+      ) %>
+      <%= field.render_part(:error, html: {class: "field-error"}) %>
+    <% end %>
+    <%= render UI::FieldComponent.new(id: "time-field", name: "time", html: {class: "field"}) do |field| %>
+      <%= field.render_part(:label, "Meeting time", html: {id: "time-label", for: "time"}) %>
+      <%= render UI::TimeInputComponent.new(
+        id: "time", name: "time", default_value: fixture_value(:time),
+        html: {class: "date-input", aria: {labelledby: "time-label"}}, **shared
+      ) %>
+    <% end %>
+    <button type="submit">Save</button>
+    <button type="reset">Reset</button>
+  </form>
+  <button id="set" type="button">Set date</button>
+  <button id="clear" type="button">Clear date</button>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output id="submitted" aria-label="Submitted"></output>
+</div>

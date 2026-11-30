@@ -1,0 +1,19 @@
+<% count = (Integer(fixture_value(:n), exception: false) || 10).clamp(1, 10_000) %>
+<div class="fixture" style="flex-wrap: wrap">
+  <button type="button">Before</button>
+  <% 1.upto(count) do |index| %>
+    <%= render UI::DialogComponent.new(labelled_by_title: true, described_by_description: true) do |dialog| %>
+      <%= dialog.render_part(:trigger, "Delete Item #{index}") %>
+      <%= dialog.render_part(:backdrop, html: {class: "dialog-backdrop"}) %>
+      <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+        <%= dialog.render_part(:title, "Delete Item #{index}?", html: {class: "title"}) %>
+        <%= dialog.render_part(:description, "This can't be undone.", html: {class: "description"}) %>
+        <div class="actions">
+          <%= dialog.render_part(:close, "Cancel") %>
+          <button type="button">Delete</button>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

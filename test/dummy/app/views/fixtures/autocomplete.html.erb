@@ -1,0 +1,39 @@
+<% provide :fixture_script, "lists" %>
+<%
+  f = JSON.parse(File.read(Rails.root.join("config/fixtures/lists.json")), symbolize_names: true).fetch(:autocomplete)
+  remote = fixture_enabled?(:async)
+  data = params[:framework] == "rails-data" || fixture_enabled?(:data) || remote || fixture_enabled?(:recent)
+  entries = fixture_enabled?(:grouped) ? f[:groups].map { |group| group.merge(type: "group") } : f[:items]
+  entries = [] if remote || fixture_enabled?(:late)
+  highlight = fixture_enabled?(:highlight)
+  options = {
+    name: f[:name], default_value: fixture_value(:value), inline_complete: fixture_enabled?(:inline),
+    auto_highlight: fixture_enabled?(:auto), open_on_focus: fixture_enabled?(:focus), submit_on_select: fixture_enabled?(:submit),
+    required: fixture_enabled?(:required), read_only: fixture_enabled?(:readonly), disabled: fixture_enabled?(:disabled),
+    presentation: fixture_value(:presentation), container: ("##{fixture_value(:container)}" if fixture_enabled?(:container)),
+    empty_items: fixture_enabled?(:recent) ? f[:recent] : nil, filter: remote ? false : nil, items: data ? entries : nil
+  }.compact
+%>
+<%= render layout: "fixtures/frame" do %>
+  <form class="select-form" aria-label="<%= f[:formLabel] %>">
+    <%= tag.fieldset disabled: fixture_enabled?(:fieldset), class: "list-fixture-fieldset" do %>
+      <%= render UI::AutocompleteComponent.new(options: options) do |autocomplete| %>
+        <%= autocomplete.render_part :label, f[:label], class: "label" %>
+        <%= autocomplete.render_part :input, class: "input" %>
+        <%= autocomplete.render_part :trigger, "▾", aria: { label: f[:trigger] } %>
+        <%= autocomplete.render_part :clear, f[:clear] %>
+        <%= autocomplete.render_part :content, class: "popup list-popup" do %>
+          <%= autocomplete.render_part :status, class: "status" unless fixture_enabled?(:nostatus) %>
+          <%= autocomplete.render_part :empty, f[:empty], class: "empty" %>
+          <%= autocomplete.render_part :list do %>
+            <% unless data %><%= render "fixtures/list_items", component: autocomplete, entries: entries, kind: :autocomplete, highlight: highlight %><% end %>
+          <% end %>
+        <% end %>
+        <%= render "fixtures/list_template", component: autocomplete, kind: :autocomplete, highlight: highlight %>
+      <% end %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

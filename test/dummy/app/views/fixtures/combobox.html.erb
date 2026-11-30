@@ -1,0 +1,62 @@
+<% provide :fixture_script, "lists" %>
+<%
+  f = JSON.parse(File.read(Rails.root.join("config/fixtures/lists.json")), symbolize_names: true).fetch(:combobox)
+  grouped = fixture_enabled?(:grouped)
+  remote = fixture_enabled?(:async) || fixture_enabled?(:pages)
+  long = fixture_enabled?(:long) || fixture_value(:fixture) == "combobox-virtual"
+  data = params[:framework] == "rails-data" || fixture_enabled?(:data) || remote || long || fixture_enabled?(:recent)
+  multiple = fixture_enabled?(:multiple)
+  value = fixture_value(:value)
+  value = value.split(",").reject(&:empty?) if multiple && value
+  entries = grouped ? f[:groups].map { |group| group.merge(type: "group") } : f[:items]
+  entries = [] if remote || fixture_enabled?(:late)
+  entries = (1..10_000).map { |index| { value: "item-#{index}", label: "Item #{index}" } } if long
+  initial_label = f[:items].find { |entry| entry[:value] == value }&.fetch(:label, nil)
+  select_all = fixture_enabled?("select-all")
+  overflow = fixture_enabled?(:overflow)
+  highlight = fixture_enabled?(:highlight)
+  options = {
+    name: f[:name], multiple: multiple, default_value: value, max_selected: fixture_value(:max)&.to_i,
+    required: fixture_enabled?(:required), read_only: fixture_enabled?(:readonly), disabled: fixture_enabled?(:disabled),
+    auto_highlight: fixture_enabled?(:auto), presentation: fixture_value(:presentation), container: ("##{fixture_value(:container)}" if fixture_enabled?(:container)),
+    empty_items: fixture_enabled?(:recent) ? f[:recent] : nil, filter: remote ? false : nil,
+    items: data ? entries : nil, **(fixture_value(:modal) == "false" ? { modal: false } : {})
+  }.compact
+  component = UI::ComboboxComponent.new(initial_label: initial_label, options: options)
+%>
+<%= render layout: "fixtures/frame" do %>
+  <form class="select-form" aria-label="<%= f[:formLabel] %>">
+    <%= tag.fieldset disabled: fixture_enabled?(:fieldset), class: "list-fixture-fieldset" do %>
+      <%= render component do |combobox| %>
+        <%= combobox.render_part :label, f[:label], class: "label" %>
+        <% if multiple %>
+          <%= combobox.render_part :chips, class: overflow ? "chips chips-line" : "chips" do %>
+            <%= render "fixtures/initial_chips", component: combobox, entries: f[:items], values: value %>
+            <%= combobox.render_part :chips_overflow, class: "chips-overflow" if overflow %>
+            <%= combobox.render_part :input, class: "input" %>
+          <% end %>
+        <% else %>
+          <%= combobox.render_part :input, class: "input" %>
+        <% end %>
+        <%= combobox.render_part :trigger, "▾", aria: { label: f[:trigger] } %>
+        <%= combobox.render_part :clear, f[:clear] %>
+        <%= combobox.render_part :content, class: ["popup", "list-popup", ("list-short" if fixture_enabled?(:pages))] do %>
+          <%= combobox.render_part :status, class: "status" unless fixture_enabled?(:nostatus) %>
+          <%= combobox.render_part :empty, f[:empty], class: "empty" %>
+          <%= combobox.render_part :list do %>
+            <%= combobox.render_part :select_all, f[:selectAll], class: "item" if select_all && (data || !grouped) %>
+            <% unless data %><%= render "fixtures/list_items", component: combobox, entries: entries, kind: :combobox, highlight: highlight, select_all: select_all %><% end %>
+            <%= combobox.render_part :create, class: "item" if fixture_enabled?(:create) %>
+          <% end %>
+        <% end %>
+        <% if fixture_enabled?(:summary) %>
+          <%= combobox.render_part :value, status: nil, max_labels: fixture_value(:summary, "2").to_i, role: "status", aria: { label: f[:summary] } %>
+        <% end %>
+        <%= render "fixtures/list_template", component: combobox, kind: :combobox, highlight: highlight %>
+      <% end %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

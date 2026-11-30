@@ -1,0 +1,41 @@
+<% provide :fixture_script, "menus" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form class="composer" aria-label="Prompt">
+    <% options = {
+      name: "prompt",
+      default_value: fixture_value(:value),
+      token_deletion: fixture_value(:deletion),
+      submit_shortcut: fixture_value(:shortcut),
+      copy: fixture_value(:copy),
+      read_only: params.key?(:readonly),
+      disabled: params.key?(:disabled),
+      form: params.key?(:"other-form") ? "other" : nil
+    }.compact %>
+    <% initial_segments = if fixture_value(:framework) == "rails-ssr" && options[:default_value].present?
+      # The fixture's mention example is authored in the same format an app would
+      # obtain from a model that stores structured segments. Escape via ViewComponent.
+      text = options[:default_value]
+      match = /\[@([^\]\\]+)\]\(([\w-]+):([^()\\]+)\)/.match(text)
+      match ? [match.pre_match, {label: match[1], type: match[2], value: match[3]}, match.post_match].reject(&:blank?) : nil
+    end %>
+    <%= render UI::TokenInputComponent.new(initial_segments:, **options) do |input| %>
+      <label class="label" id="prompt-label">Prompt</label>
+      <%= input.render_part(:editor, placeholder: "Ask anything", html: {class: "editor", aria: {labelledby: "prompt-label"}}) %>
+      <template data-ui-token-template><%= input.render_part(:token,
+        safe_join([tag.span(data: { token_label: "" }), input.render_part(:token_remove, " ×")]),
+        html: { class: "token" }) %></template>
+      <%= render UI::TriggerMenuComponent.new do |menu| %>
+        <%= render "fixtures/trigger_menu_popup", menu:, empty: false, status: false %>
+      <% end %>
+    <% end %>
+    <button type="submit">Send</button>
+  </form>
+  <% if params.key?(:"other-form") %>
+    <form id="other" aria-label="Other"></form>
+  <% end %>
+  <textarea aria-label="Scratch"></textarea>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Submitted"></output>
+</div>

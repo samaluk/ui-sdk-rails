@@ -1,0 +1,26 @@
+<% provide :fixture_script, "dates" %>
+<% disabled = fixture_enabled?(:disabled) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form>
+    <%= render UI::FieldComponent.new(id: "due-field", name: "due", disabled: disabled, html: {class: "field"}) do |field| %>
+      <%= field.render_part(:label, "Due date", html: {for: "due"}) %>
+      <%= render UI::DatePickerComponent.new(
+        id: "due-picker", today: "2026-10-16", required: fixture_enabled?(:required),
+        html: {class: "date-picker"}
+      ) do |picker| %>
+        <%= picker.render_picker(
+          input: {id: "due", aria: {label: nil}},
+          hint: {class: "date-picker-hint"},
+          content: {class: "date-picker-content"}
+        ) %>
+      <% end %>
+      <%= field.render_part(:description, "When the invoice is due.") %>
+      <%= field.render_part(:error, html: {class: "field-error"}) %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="button" class="remove">Remove date picker</button>
+  </form>
+  <button type="button">After</button>
+  <output role="status" aria-label="Submitted"></output>
+</div>

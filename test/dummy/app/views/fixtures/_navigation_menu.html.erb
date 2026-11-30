@@ -1,0 +1,66 @@
+<%
+  links = {
+    "products" => [["Analytics", "#analytics"], ["Engagement", "#engagement"], ["Security", "#security"]],
+    "resources" => [["Blog", "#blog"], ["Guides", "#guides"]]
+  }
+  viewport = fixture_value(:viewport) != "none"
+  placement = {side: fixture_value(:side), align: fixture_value(:align)}.compact
+  findable = fixture_enabled?("hidden-until-found")
+  keep_mounted = fixture_enabled?("keep-mounted")
+  orientation = fixture_value(:orientation)
+  timing = bound ? {delay: 0, close_delay: 0} : {
+    delay: fixture_value(:delay, "50").to_i, close_delay: fixture_value(:closeDelay, "50").to_i
+  }
+  initial = if bound
+    { value: nil }
+  elsif fixture_enabled?(:open)
+    { default_value: fixture_value(:open).presence || "products" }
+  else
+    {}
+  end
+%>
+<%= render UI::NavigationMenuComponent.new(
+  **timing, **initial, orientation: orientation, open_on_hover: fixture_value(:hover) != "false",
+  close_on_select: fixture_value("close-on-select") != "false", container: ("##{fixture_value(:container)}" if fixture_value(:container)),
+  html: {class: "nav-menu", aria: {label: "Main"}}
+) do |menu| %>
+  <%= menu.render_part(:list, class: ["nav-list", ("vertical" if orientation == "vertical")]) do %>
+    <% links.each do |value, items| %>
+      <%= menu.render_part(:item, value: value) do %>
+        <%= menu.render_part(:trigger, value.capitalize, class: "nav-trigger") %>
+        <%= menu.render_part(:content, **placement, class: ["nav-content", ("narrow" if !bound && value == "resources")],
+          keep_mounted: keep_mounted, hidden_until_found: findable) do %>
+          <ul>
+            <% items.each do |label, href| %>
+              <li><%= menu.render_part(:link, label, href: href) %></li>
+            <% end %>
+          </ul>
+          <% if fixture_enabled?(:nested) && value == "resources" %>
+            <%= render UI::NavigationMenuComponent.new(as: :div, orientation: "vertical") do |nested| %>
+              <%= nested.render_part(:list, class: "nav-list vertical") do %>
+                <%= nested.render_part(:item, value: "learn") do %>
+                  <%= nested.render_part(:trigger, "Learn", class: "nav-trigger") %>
+                  <%= nested.render_part(:content, class: "nav-content narrow") do %>
+                    <ul>
+                      <li><%= nested.render_part(:link, "Tutorials", href: "#tutorials") %></li>
+                      <li><%= nested.render_part(:link, "Courses", href: "#courses") %></li>
+                    </ul>
+                  <% end %>
+                <% end %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <% unless bound %>
+      <%= menu.render_part(:item, value: "pricing") do %>
+        <%= menu.render_part(:link, "Pricing", href: "#pricing", current: true, class: "nav-link") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <% unless bound %>
+    <%= menu.render_part(:indicator, follow_hover: fixture_enabled?("follow-hover"), class: "nav-indicator") %>
+  <% end %>
+  <%= menu.render_part(:viewport, **placement, class: "nav-viewport") if viewport %>
+<% end %>

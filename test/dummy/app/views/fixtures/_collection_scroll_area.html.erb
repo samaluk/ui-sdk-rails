@@ -1,0 +1,24 @@
+<% options = local_assigns.fetch(:options, { type: params[:type], scroll_hide_delay: params[:delay]&.to_i }) %>
+<%= render UI::ScrollAreaComponent.new(
+  html: { class: ["scroll-area", ("is-wide" if wide), ("is-chat" if chat)] },
+  options: options, stick_to_end: chat
+) do |area| %>
+  <%= area.render_part(:viewport, html: { class: "scroll-area-viewport", role: "region", "aria-label": label }) do %>
+    <%= area.render_part(:content, html: { class: wide ? "scroll-area-grid" : nil }) do %>
+      <% items.each do |item| %>
+        <% if wide %>
+          <%= link_to item, "##{item}" %>
+        <% else %>
+          <%= tag.p item, class: chat ? "scroll-area-message" : "scroll-area-item" %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <% (native ? [] : wide ? %w[vertical horizontal] : ["vertical"]).each do |orientation| %>
+    <%= area.render_part(:scrollbar, orientation: orientation, html: { class: "scroll-area-scrollbar" }) do %>
+      <%= area.render_part(:thumb, orientation: orientation, html: { class: "scroll-area-thumb" }) %>
+    <% end %>
+  <% end %>
+  <%= area.render_part(:corner, html: { class: "scroll-area-corner" }) if wide %>
+  <%= area.render_part(:scroll_to_end, "Jump to latest", html: { class: "scroll-area-end" }) if chat %>
+<% end %>

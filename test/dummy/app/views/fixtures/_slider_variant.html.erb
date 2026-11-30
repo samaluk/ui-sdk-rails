@@ -1,0 +1,19 @@
+<% options = variant.fetch("options", {}).symbolize_keys %>
+<% label = variant.fetch("title") %>
+<% field = variant["place"] == "field" %>
+<% options[:name] ||= "level" if field %>
+<% options[:form] = variant.fetch("id") if variant["place"] == "outside" %>
+<% labels = variant.fetch("displayLabels").map { |name| name || "Level" } %>
+<% slider_id = "#{variant.fetch("id")}-slider" %>
+<% custom = variant["custom"] ? "Between" : nil %>
+<%= render UI::SliderComponent.new(id: slider_id, **options, html: {aria: {label: label}}) do |slider| %>
+  <%= slider.render_part(:value, custom, class: "slider-value") %>
+  <%= render "fixtures/slider_controls", slider: slider, labels: labels %>
+  <%= slider.render_part(:input) %>
+<% end %>
+<% Array(variant["presets"]).each do |preset| %>
+  <button type="button" data-slider-preset="<%= preset.to_json %>">Set <%= Array(preset).join("–") %></button>
+<% end %>
+<% if variant["controller"] %>
+  <button type="button" data-slider-focus>Focus last thumb</button>
+<% end %>

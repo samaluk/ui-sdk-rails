@@ -1,0 +1,52 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/scroll-area-variants.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <% content = variant.fetch(:content) %>
+    <% wide = %w[grid wide].include?(content) %>
+    <% overflow = content != "short" %>
+    <% chat = content == "chat" %>
+    <% items = (1..(overflow ? 40 : 2)).map { |index| "#{chat ? "Message" : "Item"} #{index}" } %>
+    <% axes = { "vertical" => ["vertical"], "horizontal" => ["horizontal"], "both" => %w[vertical horizontal], "none" => [] }.fetch(variant[:scrollbars]) %>
+    <section data-variant="<%= variant[:id] %>" data-overflows="<%= overflow %>" dir="<%= "rtl" if variant[:place] == "rtl" %>">
+      <h2><%= variant[:title] %></h2>
+      <%= render UI::ScrollAreaComponent.new(options: variant[:options], html: {
+        class: ["scroll-area", ("is-wide" if wide), ("is-chat" if chat)],
+        style: ("transform:scale(1.1);transform-origin:top left" if variant[:place] == "scaled")
+      }) do |area| %>
+        <%= area.render_part(:viewport, html: {
+          class: "scroll-area-viewport", role: "region", "aria-label": variant[:title],
+          style: ("scroll-behavior:smooth" if variant[:smooth])
+        }) do %>
+          <%= area.render_part(:content, html: { class: wide ? "scroll-area-grid" : nil }) do %>
+            <% items.each do |item| %>
+              <% if content == "links" || wide %>
+                <%= link_to item, "##{item.parameterize}" %>
+              <% else %>
+                <%= tag.p item, class: chat ? "scroll-area-message" : "scroll-area-item" %>
+              <% end %>
+            <% end %>
+            <% if content == "nested" %>
+              <%= render "fixtures/collection_scroll_area", label: "Nested", items: items, wide: false, chat: false, native: false %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% axes.each do |orientation| %>
+          <%= area.render_part(:scrollbar, orientation: orientation, html: { class: "scroll-area-scrollbar" }) do %>
+            <%= area.render_part(:thumb, html: { class: "scroll-area-thumb" }) %>
+          <% end %>
+        <% end %>
+        <%= area.render_part(:corner, html: { class: "scroll-area-corner" }) if axes.length == 2 %>
+        <%= area.render_part(:scroll_to_end, "Jump to latest", html: { class: "scroll-area-end" }) if variant[:jump] %>
+      <% end %>
+      <% if variant[:controller] %>
+        <% if chat %><button type="button" data-collection-call="addMessage">add message</button><% end %>
+        <button type="button" data-collection-call="scrollToStart">scrollToStart()</button>
+        <button type="button" data-collection-call="scrollToEnd">scrollToEnd()</button>
+      <% end %>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

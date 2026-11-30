@@ -1,0 +1,12 @@
+<% primitive_class = { "dialog" => UI::DialogComponent, "drawer" => UI::DrawerComponent, "popover" => UI::PopoverComponent }.fetch(primitive) %>
+<%= render primitive_class.new(labelled_by_title: true) do |popup| %>
+  <%= popup.render_part(:trigger, "More") %>
+  <% content = capture do %>
+    <%= popup.render_part(:content, class: primitive == "popover" ? "popup" : primitive) do %>
+      <%= popup.render_part(:title, "More options", class: "title") %>
+      <%= render "fixtures/popup_sink_nested", primitive:, levels: levels - 1 if levels > 1 %>
+      <%= popup.render_part(:close, "Done") %>
+    <% end %>
+  <% end %>
+  <%= primitive == "drawer" ? popup.render_part(:viewport, content) : content %>
+<% end %>

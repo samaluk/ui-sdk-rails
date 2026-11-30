@@ -1,0 +1,18 @@
+<% provide :fixture_script, "disclosure" %>
+<div class="fixture" data-turbo="false">
+  <button type="button">Before</button>
+  <%= render UI::TabsComponent.new(default_value: "overview", activation: fixture_value(:activation), html: { class: "tabs" }) do |tabs| %>
+    <%= tabs.render_part(:list, class: "tablist", aria: { label: "Project" }) do %>
+      <%= tabs.render_part(:tab, "Overview", as: :a, value: "overview", class: "tab", href: "#overview") %>
+      <%= tabs.render_part(:tab, "Activity", as: :a, value: "activity", class: "tab", href: "#activity") %>
+      <%= tabs.render_part(:tab, "Watched", value: "watched", class: "tab") %>
+      <%= tabs.render_part(:tab, "Plain", value: "plain", class: "tab") %>
+    <% end %>
+    <% %w[overview activity watched plain].each do |value| %>
+      <%= tabs.render_part(:panel, "The #{value} panel.", value: value, class: "panel") %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Reason"></output>
+</div>

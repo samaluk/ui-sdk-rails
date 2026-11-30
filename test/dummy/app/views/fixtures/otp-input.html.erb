@@ -1,0 +1,32 @@
+<% provide :fixture_script, "inputs" %>
+<% code = fixture_value(:default, "").gsub(/[^0-9]/, "")[0, 6] %>
+<%= render layout: "fixtures/frame" do %>
+  <form aria-label="Verify">
+    <%= render UI::OTPInputComponent.new(id: "code", max_length: 6, name: "code", default_value: code,
+          required: fixture_enabled?(:required), disabled: fixture_enabled?(:disabled), html: { class: "otp" }) do |otp| %>
+      <% 2.times do |group| %>
+        <%= otp.render_part :separator, "-", html: { class: "otp-separator" } if group.positive? %>
+        <%= otp.render_part :group, html: { class: "otp-group" } do %>
+          <% 3.times do |index| %>
+            <% position = group * 3 + index %>
+            <%= otp.render_part :slot, code[position], index: position, html: { class: "otp-slot" } %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= otp.render_part :control, html: { aria: { label: "Verification code" } } %>
+    <% end %>
+    <button type="submit">Verify</button>
+    <button type="reset">Reset</button>
+  </form>
+  <%= render UI::OTPInputComponent.new(id: "recovery", max_length: 4, pattern: "alphanumeric", html: { class: "otp" }) do |otp| %>
+    <%= otp.render_part :group, html: { class: "otp-group" } do %>
+      <% 4.times do |index| %>
+        <%= otp.render_part :slot, index: index, html: { class: "otp-slot" } %>
+      <% end %>
+    <% end %>
+    <%= otp.render_part :control, html: { aria: { label: "Recovery code" } } %>
+  <% end %>
+  <button type="button" id="fill">Fill code</button>
+  <button type="button" id="clear">Clear code</button>
+  <output id="submitted" aria-label="Submitted"></output>
+<% end %>

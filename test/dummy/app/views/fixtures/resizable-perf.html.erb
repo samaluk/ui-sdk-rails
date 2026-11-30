@@ -1,0 +1,14 @@
+<% count = params.fetch(:n, 10).to_i.clamp(1, 1000) %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::ResizableComponent.new(html: { class: "resizable-perf" }) do |resize| %>
+    <% (1..count).each do |index| %>
+      <% if index > 1 %>
+        <%= resize.render_part(:handle, html: { class: "resizable-perf-handle", "aria-label": "Handle #{index - 1}" }) %>
+      <% end %>
+      <%= resize.render_part(:panel, "Item #{index}", html: { id: "item-#{index}", class: "resizable-panel" },
+        **(index < 3 ? { default_size: 25 } : {})) %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+</div>

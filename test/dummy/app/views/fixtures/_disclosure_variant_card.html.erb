@@ -1,0 +1,8 @@
+<article class="disclosure-card" data-variant="<%= variant.fetch(:id) %>" data-cancels="<%= variant[:cancel] || variant[:itemCancel] %>">
+  <h2><%= variant.fetch(:title) %></h2>
+  <% if variant[:note] %><p><%= variant[:note] %></p><% end %>
+  <div class="disclosure-stage" data-stage-kind="<%= variant[:place] %>" <%= 'dir="rtl"'.html_safe if variant[:place] == "rtl" %>>
+    <%= yield %>
+  </div>
+  <output aria-live="polite" data-variant-output></output>
+</article>

@@ -1,0 +1,18 @@
+<% items.each_with_index do |item, index| %>
+  <% value, label, status, children = item.values_at(:value, :label, :status, :children) %>
+  <%= waterfall.render_part(:row, value: value, html: {
+    "aria-level": level, "aria-posinset": index + 1, "aria-setsize": items.size,
+    hidden: !ancestors_visible, tabindex: (value == selected ? 0 : -1)
+  }) do %>
+    <%= waterfall.render_part(:row_header, value: value) do %>
+      <%= waterfall.render_part(:indicator, value: value) if children %>
+      <%= label %>
+    <% end %>
+    <%= waterfall.render_part(:cell, status, value: value) %>
+    <%= waterfall.render_part(:bar, value: value) %>
+  <% end %>
+  <% if children %>
+    <%= render "fixtures/collection_waterfall_rows", waterfall: waterfall, items: children,
+      level: level + 1, ancestors_visible: ancestors_visible && expanded.include?(value), expanded: expanded, selected: selected %>
+  <% end %>
+<% end %>

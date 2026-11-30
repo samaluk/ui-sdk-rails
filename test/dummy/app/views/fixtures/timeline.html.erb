@@ -1,0 +1,28 @@
+<% provide :fixture_script, "collections" %>
+<% events = [
+  ["placed", "Order placed", "2026-11-01", "Nov 1", "We received your order.", "complete"],
+  ["packed", "Packed", "2026-11-02", "Nov 2", "Your items left the shelf.", "complete"],
+  ["shipped", "Shipped", "2026-11-03", "Nov 3", "On its way with the carrier.", "current", "Track package"],
+  ["delivered", "Delivered", "2026-11-05", "Nov 5", "Expected by Thursday.", "upcoming"]
+] %>
+<% added = ["confirmed", "Payment confirmed", "2026-10-31", "Oct 31", "Your card was charged.", "complete"] %>
+<% feed = params.key?(:feed) %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::TimelineComponent.new(as: feed ? :div : :ol, feed: feed, busy: params.key?(:busy),
+    orientation: params[:orientation], loop: params[:loop] != "false", html: { class: "timeline", "aria-label": "Order history" }
+  ) do |timeline| %>
+    <% events.each do |event| %>
+      <%= render "fixtures/collection_timeline_event", timeline: timeline, event: event, feed: feed, selected: event[5] == "current" %>
+    <% end %>
+    <template data-added-event>
+      <%= render "fixtures/collection_timeline_event", timeline: timeline, event: added, feed: feed, selected: false %>
+    </template>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="add">Add Event</button>
+  <button id="reverse">Reverse</button>
+  <button id="focus">Focus Current</button>
+  <button id="advance">Advance</button>
+</div>

@@ -1,0 +1,6 @@
+<% Array(values).each do |value| %>
+  <% label = entries.find { |entry| entry[:value] == value }&.fetch(:label, nil) || value %>
+  <%= component.render_part :chip, value: value, class: "chip", data: { ui_auto_chip: "" } do %>
+    <%= label %><%= component.render_part :chip_remove, "×", aria: { label: "Remove #{label}" } %>
+  <% end %>
+<% end %>

@@ -1,0 +1,9 @@
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::PopoverComponent.new(labelled_by_title: true) do |popover| %>
+    <%= popover.render_part(:trigger, "Details") %>
+    <%= popover.render_part(:content, html: {class: "popup"}) do %>
+      <%= popover.render_part(:title, "Shipping", as: :h3) %>
+      <%= popover.render_part(:close, "Done", as: :a, html: {href: "#done", data: {turbo: false}}) %>
+    <% end %>
+  <% end %>
+<% end %>

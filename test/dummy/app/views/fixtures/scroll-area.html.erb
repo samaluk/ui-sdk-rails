@@ -1,0 +1,15 @@
+<% provide :fixture_script, "collections" %>
+<div class="fixture scroll-fixture">
+  <button>Before</button>
+  <%= render "fixtures/collection_scroll_area", label: "Tags", items: (1..50).map { |i| "Tag #{i}" }, wide: false, chat: false, native: params.key?(:native) %>
+  <%= render "fixtures/collection_scroll_area", label: "Gallery", items: (1..36).map { |i| "Artwork #{i}" }, wide: true, chat: false, native: false %>
+  <%= render "fixtures/collection_scroll_area", label: "Short", items: %w[One Two], wide: false, chat: false, native: false %>
+  <%= render "fixtures/collection_scroll_area", label: "Messages", items: (1..20).map { |i| "Message #{i}" }, wide: false, chat: true, native: false %>
+  <button id="add">Add message</button>
+  <button id="stream">Stream</button>
+  <button id="image">Add image</button>
+  <button id="load">Load images</button>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+  <div class="scroll-fixture-spacer"></div>
+</div>

@@ -1,0 +1,18 @@
+<% kitchen_sink_variants(kind).group_by { |variant| variant[:section] }.each do |section, variants| %>
+  <section class="sink-section">
+    <h2><%= section %></h2>
+    <div class="sink-grid">
+      <% variants.each do |variant| %>
+        <%= tag.article class: "sink-variant", data: {variant: variant[:id], controlled: variant[:controlled], list: variant[:list]} do %>
+          <h3><%= variant[:title] %></h3>
+          <% if variant[:note].present? %><p><%= variant[:note] %></p><% end %>
+          <%= tag.div class: ["sink-stage", "sink-stage-#{variant[:place]}"], dir: ("rtl" if variant[:place] == "rtl") do %>
+            <%= tag.div id: "#{variant[:id]}-anchor", class: "sink-anchor" if variant[:anchor] %>
+            <%= render "fixtures/kitchen_sink_#{kind}", variant: %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+<output role="status" aria-label="Last action"></output>

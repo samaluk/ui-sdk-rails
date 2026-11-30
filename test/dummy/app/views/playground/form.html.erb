@@ -1,0 +1,29 @@
+<div class="playground">
+  <h1>Rails forms</h1>
+  <nav aria-label="Playground"><%= link_to "Playground", root_path %></nav>
+  <% if @settings.errors.any? %>
+    <p class="playground-alert" role="alert"><%= @settings.errors.full_messages.to_sentence %></p>
+  <% end %>
+  <%= form_with model: @settings, url: forms_path(native: params[:native]), builder: UI::FormBuilder, data: {turbo: params[:native] == "1" ? false : nil} do |form| %>
+    <p>
+      <%= form.label :name, "Display name" %>
+      <%= form.text_field :name, required: true, aria: {invalid: form.object.errors[:name].any?.presence} %>
+    </p>
+    <p><%= form.ui_component(UI::SwitchComponent, :enabled) { "Enable notifications" } %></p>
+    <p><%= form.ui_component(UI::SwitchComponent, :locked, disabled: true) { "Managed by your administrator" } %></p>
+    <%= form.fields_for :profile do |profile_form| %>
+      <fieldset>
+        <legend>Delivery channels</legend>
+        <%= profile_form.ui_component(UI::CheckboxGroupComponent, :channels, multiple: true, required: true) do |group| %>
+          <%= group.check(value: "email") { "Email" } %>
+          <%= group.check(value: "sms") { "SMS" } %>
+          <%= group.check(value: "pager", disabled: true) { "Pager" } %>
+        <% end %>
+      </fieldset>
+    <% end %>
+    <div class="controls">
+      <button type="reset">Reset</button>
+      <%= form.submit "Save settings" %>
+    </div>
+  <% end %>
+</div>

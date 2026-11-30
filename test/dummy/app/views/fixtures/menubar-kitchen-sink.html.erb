@@ -1,0 +1,22 @@
+<% provide :fixture_script, "disclosure" %>
+<% content_for :head do %><link rel="stylesheet" href="/disclosure-demo.css"><% end %>
+<% data = JSON.parse(File.read(Rails.root.join("config/fixtures/menubar-variants.json")), symbolize_names: true) %>
+<h1>Toolbars and menubars</h1>
+<div class="disclosure-sink">
+  <% data.fetch(:variants).each do |variant| %>
+    <%= render layout: "fixtures/disclosure_variant_card", locals: {variant: variant} do %>
+      <% if variant[:section] == "Toolbar" %>
+        <%= render "fixtures/menubar_kitchen_toolbar", variant: variant %>
+      <% else %>
+        <%= render "fixtures/menubar_kitchen_menubar", variant: variant, menus: data.fetch(:menus) %>
+      <% end %>
+      <% if variant[:controller] %>
+        <button type="button" data-kit-action="focus">focus()</button>
+        <% if variant[:section] == "Menubar" %>
+          <button type="button" data-kit-action="isOpen">isOpen()</button>
+          <button type="button" data-kit-action="close">close()</button>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

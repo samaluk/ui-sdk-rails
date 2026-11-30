@@ -1,0 +1,198 @@
+.disclosure-sink {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.disclosure-card {
+  min-width: 0;
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.disclosure-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.disclosure-card h3 {
+  margin: 0;
+}
+.disclosure-card p {
+  margin: 0.25rem 0;
+}
+.disclosure-stage button {
+  margin: 0.2rem;
+}
+.disclosure-stage [data-slot="accordion-trigger"] {
+  width: 100%;
+  text-align: start;
+}
+.disclosure-stage[data-stage-kind="scroll"] {
+  max-height: 10rem;
+  overflow-y: auto;
+}
+.disclosure-stage[data-stage-kind="clip"] {
+  max-height: 10rem;
+  overflow: hidden;
+}
+.disclosure-stage[data-stage-kind="transform"] {
+  transform: scale(0.94);
+}
+.disclosure-stage[data-stage-kind="row"] {
+  display: flex;
+}
+.disclosure-sink-panel {
+  overflow: hidden;
+}
+.disclosure-sink-folder,
+.disclosure-sink-file {
+  padding-inline-start: 0.75rem;
+}
+
+.disclosure-sink-panel[data-slot="accordion-panel"] {
+  --disclosure-height: var(--accordion-panel-height);
+}
+.disclosure-sink-panel[data-slot="collapsible-panel"] {
+  --disclosure-height: var(--collapsible-panel-height);
+}
+
+.disclosure-sink-panel:is(
+  [data-animation="height"],
+  [data-animation="slow"],
+  [data-animation="reduced"],
+  [data-animation="infinite"]
+) {
+  height: var(--disclosure-height, auto);
+  transition: height 180ms ease-out;
+}
+.disclosure-sink-panel[data-animation="slow"] {
+  transition-duration: 700ms;
+}
+.disclosure-sink-panel[data-animation="fade"] {
+  transition: opacity 240ms ease-out;
+}
+.disclosure-sink-panel[data-animation="keyframes"][data-open][data-starting-style] {
+  animation: disclosure-in 240ms both;
+}
+.disclosure-sink-panel[data-animation="keyframes"][data-closed][data-ending-style] {
+  animation: disclosure-out 240ms both;
+}
+.disclosure-sink-panel[data-animation="infinite"][data-ending-style] {
+  animation: disclosure-out 180ms infinite;
+}
+.disclosure-sink-panel:is([data-starting-style], [data-ending-style]):not(
+    [data-animation="none"],
+    [data-animation="fade"]
+  ) {
+  height: 0;
+}
+.disclosure-sink-panel[data-animation="fade"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+@keyframes disclosure-in {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--disclosure-height);
+  }
+}
+@keyframes disclosure-out {
+  from {
+    height: var(--disclosure-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-sink-panel[data-animation="reduced"] {
+    transition: none;
+  }
+}
+
+.navigation-sink .disclosure-card {
+  min-height: 6rem;
+}
+.nav-content[data-size="products"] {
+  width: 22rem;
+}
+.nav-content[data-size="resources"] {
+  width: 14rem;
+}
+.nav-content[data-size="company"] {
+  width: 18rem;
+}
+.nav-content[data-size="nested"] {
+  width: 12rem;
+}
+.nav-content[data-grown] {
+  width: 28rem;
+}
+.nav-content[data-long="true"] {
+  max-height: 18rem;
+  overflow: auto;
+}
+.navigation-sink .nav-list > li {
+  margin: 0;
+}
+.kitchen-nav-link {
+  padding: 0.4rem 0.5rem;
+  display: block;
+  text-decoration: none;
+}
+.kitchen-nav-link small {
+  display: block;
+}
+.kitchen-nav-indicator {
+  opacity: 0;
+  pointer-events: none;
+}
+.kitchen-nav-indicator[data-visible] {
+  opacity: 1;
+}
+.kitchen-nav-indicator[data-orientation="vertical"] {
+  top: var(--active-item-top);
+  height: var(--active-item-height);
+  left: calc(var(--active-item-left) - 4px);
+  width: 2px;
+}
+:is(
+  [data-nav-animation="slide"],
+  [data-nav-animation="slow"],
+  [data-nav-animation="move"],
+  [data-nav-animation="reduced"]
+) {
+  transition:
+    opacity 200ms ease-out,
+    scale 200ms ease-out,
+    width 200ms ease-out,
+    height 200ms ease-out;
+  transform-origin: var(--transform-origin);
+}
+[data-nav-animation="slow"] {
+  transition-duration: 700ms;
+}
+[data-nav-animation="move"] {
+  transition-property: opacity, scale, width, height, left, top;
+  transition-duration: 300ms;
+}
+[data-nav-animation]:not([data-nav-animation="none"]):is(
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+  opacity: 0;
+}
+:is(.nav-viewport, .nav-content[popover])[data-nav-animation]:not([data-nav-animation="none"]):is(
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+  scale: 0.95;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-nav-animation="reduced"] {
+    transition: none;
+  }
+}

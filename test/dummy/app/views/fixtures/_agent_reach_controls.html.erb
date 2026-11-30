@@ -1,0 +1,2 @@
+<%= render UI::InputComponent.new(html: {aria: {label: "#{name} field"}, data: {agent_record: "#{name} set"}}) %>
+<%= render UI::ButtonComponent.new(html: {data: {agent_record: "#{name} pressed"}}).with_content("#{name} button") %>

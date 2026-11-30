@@ -1,0 +1,22 @@
+<% provide :fixture_script, "inputs" %>
+<%= render layout: "fixtures/frame" do %>
+  <div role="toolbar" aria-label="Tools" class="row">
+    <span data-ui-part="scrub-area" data-ui-for="width" class="number-input-scrub">Toolbar width</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th data-ui-part="scrub-area" data-ui-for="width" class="number-input-scrub">Width column</th></tr>
+    </thead>
+  </table>
+  <%= render UI::NumberInputComponent.new(id: "width", default_value: 100, min: 0, max: 1000, locale: "en-US") do |number| %>
+    <%= number.render_part :group, html: { class: "number-input-group" } do %>
+      <%= number.render_part :scrub_area, "W", html: { class: "number-input-scrub" } %>
+      <%= number.render_part :control, html: { class: "number-input-control", aria: { label: "Width" } } %>
+    <% end %>
+    <div><div><div>
+      <%= number.render_part :scrub_area, "Drag width", html: { class: "number-input-scrub" } %>
+    </div></div></div>
+    <%= number.render_part :scrub_area_cursor, "↔" %>
+  <% end %>
+  <output role="status" aria-label="Committed"></output>
+<% end %>

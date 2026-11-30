@@ -1,0 +1,17 @@
+<% count = (Integer(fixture_value(:n), exception: false) || 10).clamp(1, 10_000) %>
+<% manual = fixture_value(:mount) == "manual" %>
+<% provide :fixture_script, "popups" if manual %>
+<% if manual %><button id="mount-tips" type="button">Mount</button><template id="tooltip-rows"><% end %>
+<div class="fixture tooltip-page" style="flex-wrap: wrap">
+  <button type="button">Before</button>
+  <% 1.upto(count) do |index| %>
+    <div class="tooltip-row">
+      <%= render UI::TooltipComponent.new(delay: 0) do |tooltip| %>
+        <%= tooltip.render_part(:trigger, "Tip #{index}", html: {class: "tooltip-trigger"}) %>
+        <%= tooltip.render_part(:content, "Hint #{index}", html: {class: "tooltip"}) %>
+      <% end %>
+    </div>
+  <% end %>
+  <button type="button">After</button>
+</div>
+<% if manual %></template><% end %>

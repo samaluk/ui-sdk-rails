@@ -1,0 +1,46 @@
+<% provide :fixture_script, "popups" %>
+<% data = JSON.parse(Rails.root.join("config/fixtures/popup_kitchen_sinks.json").read).fetch(primitive) %>
+<% title = primitive.split("-").map(&:capitalize).join(" ") %>
+<div class="popup-kitchen-sink" data-popup-kitchen-sink>
+  <h1><%= title.sub("Hover Card", "Hover card") %> kitchen sink</h1>
+  <div class="sink-grid">
+    <% data.fetch("variants").each do |variant| %>
+      <% variant_name = variant.fetch("id") %>
+      <% id = "#{primitive}-sink-#{variant_name}" %>
+      <% options = variant.fetch("options", {}).transform_keys(&:underscore).symbolize_keys %>
+      <% props = variant.fetch("content", {}).transform_keys(&:underscore).symbolize_keys %>
+      <% if fixture_enabled?(:delay) && %w[hover-card tooltip].include?(primitive) %>
+        <% options[:delay] ||= Float(fixture_value(:delay), exception: false) %>
+      <% end %>
+      <% options[:container] = "#portal-#{id}" if variant["portal"] %>
+      <% props[:anchor] = "#anchor-#{id}" if variant["anchor"] %>
+      <% controlled = variant["controlled"] == true || (variant["controlled"].is_a?(Hash) && variant["controlled"]["open"]) %>
+      <% options[:open] = false if controlled %>
+      <article dir="<%= "rtl" if variant["place"] == "rtl" %>" data-variant="<%= variant_name %>">
+        <div>
+          <div class="sink-title"><%= variant.fetch("title") %></div>
+          <p><%= variant["note"] %></p>
+        </div>
+        <div class="fixture sink-example" data-placement="<%= variant["place"] %>" data-animation="<%= variant["animation"] %>">
+          <%= tag.span("Anchor", id: "anchor-#{id}", class: "sink-anchor") if variant["anchor"] %>
+          <% if %w[dialog drawer popover].include?(primitive) %>
+            <%= render "fixtures/popup_sink_press", variant:, primitive:, id:, options:, props:, controlled: %>
+          <% else %>
+            <%= render "fixtures/popup_sink_hover", variant:, primitive:, id:, options:, props:, data:, controlled: %>
+          <% end %>
+          <% if variant["controller"] %>
+            <button type="button" data-popup-operation="open" data-popup-owner="<%= id %>">Open</button>
+            <button type="button" data-popup-operation="close" data-popup-owner="<%= id %>">Close</button>
+          <% end %>
+          <% if variant["outlet"] %>
+            <div data-ui-part="outlet" data-ui-for="<%= id %>" data-ui-props="<%= { keyframes: variant.dig("outlet", "keyframes") }.to_json %>">Page behind</div>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+  <aside><output role="status" aria-label="Last action"></output></aside>
+</div>
+<% data.fetch("variants").select { |variant| variant["portal"] }.each do |variant| %>
+  <div id="portal-<%= "#{primitive}-sink-#{variant.fetch("id")}" %>"></div>
+<% end %>

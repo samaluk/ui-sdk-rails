@@ -1,0 +1,41 @@
+<%
+  employees = [
+    { value: "employee-ada", label: "Ada Chen", keywords: ["engineering"] },
+    { value: "employee-celeste", label: "Celeste Young", keywords: ["finance"] },
+    { value: "employee-ezra", label: "Ezra Weber", keywords: ["support"] },
+    { value: "employee-leo", label: "Leo Malik", keywords: ["engineering"] },
+    { value: "employee-maya", label: "Maya Ochoa", keywords: ["design"] },
+    { value: "employee-santi", label: "Santi James", keywords: ["design"] }
+  ]
+  assignment = params[:assignment]
+  submitted = assignment.is_a?(ActionController::Parameters) ? Array(assignment[:employee_ids]) : []
+  chosen = employees.map { |employee| employee[:value] } & submitted
+  initial = assignment ? chosen : ["employee-ada"]
+%>
+<p><%= link_to "All examples", root_path %></p>
+<h1>Employee picker</h1>
+<p>Search by employee or team. Use the arrow keys to move through results and Enter to choose an employee.</p>
+<%= form_with scope: :assignment, url: root_path, method: :get, builder: UI::FormBuilder, html: { class: "select-form", aria: { label: "Assign employees" } } do |form| %>
+  <%= hidden_field_tag :fixture, "employee-picker" %>
+  <%= form.ui_component EmployeePickerComponent, :employee_ids, multiple: true, default_value: initial, items: employees, required: true do |picker| %>
+    <%= picker.render_part :label, "Employees", class: "label" %>
+    <%= picker.render_part :chips, class: "chips" do %>
+      <%= render "fixtures/initial_chips", component: picker, entries: employees, values: initial %>
+      <%= picker.render_part :input, class: "input" %>
+    <% end %>
+    <%= picker.render_part :trigger, "Show employees" %>
+    <%= picker.render_part :content, class: "popup list-popup" do %>
+      <%= picker.render_part :empty, "No employees found", class: "empty" %>
+      <%= picker.render_part :list %>
+    <% end %>
+    <%= picker.render_part :selection_summary,
+          "#{initial.length} #{initial.one? ? "employee" : "employees"} selected",
+          singular: "employee", plural: "employees", aria: { label: "Selection summary" } %>
+    <%= render "fixtures/list_template", component: picker, kind: :combobox, highlight: true %>
+  <% end %>
+  <%= form.submit "Assign employees" %>
+  <button type="reset">Reset</button>
+<% end %>
+<% if assignment %>
+  <p role="status" aria-label="Submitted employees"><%= employees.filter_map { |employee| employee[:label] if chosen.include?(employee[:value]) }.join(", ") %></p>
+<% end %>

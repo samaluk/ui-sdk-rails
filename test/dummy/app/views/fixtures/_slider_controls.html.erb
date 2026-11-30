@@ -1,0 +1,10 @@
+<%= slider.render_part(:control, class: ["slider-control", local_assigns[:control_class]]) do %>
+  <%= slider.render_part(:track, class: "slider-track") do %>
+    <%= slider.render_part(:indicator, class: "slider-indicator") %>
+    <% labels.each_with_index do |label, index| %>
+      <%= slider.render_part(:thumb, index: index, class: "slider-thumb") do %>
+        <%= slider.render_part(:thumb_input, index: index, aria: {label: label, describedby: local_assigns[:described_by]}) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,14 @@
+<% provide :fixture_script, "lists" %>
+<% items = (1..10_000).map { |index| { value: "item-#{index}", label: "Item #{index}" } } %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::ComboboxComponent.new(items: items) do |combo| %>
+    <%= combo.render_part :label, "Item", class: "label" %>
+    <%= combo.render_part :input, class: "input" %>
+    <%= combo.render_part :content, class: "popup" do %>
+      <div class="long-list" style="height: 240px">
+        <%= combo.render_part :list, data: { ui_virtual_rows: 32 }, style: "position: relative; max-height: none; overflow: visible" %>
+      </div>
+    <% end %>
+    <%= render "fixtures/list_template", component: combo, kind: :combobox %>
+  <% end %>
+<% end %>

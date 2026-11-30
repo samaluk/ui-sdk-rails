@@ -1,0 +1,29 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/waterfall-variants.json").read, symbolize_names: true) %>
+<% items = JSON.parse(Rails.root.join("fixtures/waterfall-items.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <% options = variant[:options].merge(items: items, range: variant[:range]) %>
+    <section data-variant="<%= variant[:id] %>" data-rows="<%= variant[:rows] %>" <%= tag.attributes(data: { bar: variant[:bar] }) %>
+      lang="<%= variant[:lang] %>" dir="<%= "rtl" if variant[:place] == "rtl" %>">
+      <h2><%= variant[:title] %></h2>
+      <%= render UI::WaterfallComponent.new(options: options, html: {
+        "aria-label": "Requests", "data-format": variant[:format], "data-bar-label": variant[:barLabel]
+      }) do |waterfall| %>
+        <% if variant[:columns] %>
+          <%= render "fixtures/collection_waterfall_columns", waterfall: waterfall %>
+          <%= render "fixtures/collection_waterfall_rows", waterfall: waterfall, items: items,
+            level: 1, ancestors_visible: true, expanded: options.fetch(:defaultExpanded, []), selected: options.fetch(:defaultValue, "document") %>
+        <% end %>
+      <% end %>
+      <% if variant[:controller] %>
+        <button type="button" data-collection-call="expandAll">expandAll()</button>
+        <button type="button" data-collection-call="collapseAll">collapseAll()</button>
+        <button type="button" data-collection-call="reveal" data-value="flags">reveal('flags')</button>
+      <% end %>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

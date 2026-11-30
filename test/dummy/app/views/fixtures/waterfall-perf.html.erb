@@ -1,0 +1,16 @@
+<% count = params.fetch(:n, 200).to_i.clamp(1, 1000) %>
+<% items = (1..count).map do |index|
+  start = (index - 1) * 10
+  { value: "request-#{index}", label: "Request #{index}", start: start, duration: 40, status: "200", children: [
+    { value: "request-#{index}-dns", label: "DNS #{index}", start: start, duration: 5, status: "200" },
+    { value: "request-#{index}-body", label: "Body #{index}", start: start + 5, duration: 35, status: "200" }
+  ] }
+end %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::WaterfallComponent.new(items: items, html: { "aria-label": "Long trace" }) do |waterfall| %>
+    <%= render "fixtures/collection_waterfall_rows", waterfall: waterfall, items: items,
+      level: 1, ancestors_visible: true, expanded: [], selected: "request-1" %>
+  <% end %>
+  <button>After</button>
+</div>

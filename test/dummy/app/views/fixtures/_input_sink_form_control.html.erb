@@ -1,0 +1,14 @@
+<% component = variant["kind"] == "textarea" ? UI::TextareaComponent : UI::InputComponent %>
+<% options = variant.fetch("options", {}).transform_keys { |key| key.underscore.to_sym } %>
+<% type = options.delete(:type) %>
+<% options[:value] = options.delete(:default_value) || "" if variant["controlled"] %>
+<% attrs = { class: (component == UI::TextareaComponent ? "textarea" : "input"), type: type, aria: { label: ("Value" unless variant["field"]) } } %>
+<% if variant["kind"] == "group" %>
+  <%= render UI::InputGroupComponent.new(html: { class: "input-group" }) do |group| %>
+    <% if variant["prefix"] %><span><%= variant["prefix"] %></span><% end %>
+    <%= render component.new(id: id, name: "value", **options, html: attrs) %>
+    <%= group.render_part :clear, "×", html: { aria: { label: "Clear value" } } %>
+  <% end %>
+<% else %>
+  <%= render component.new(id: id, name: "value", **options, html: attrs) %>
+<% end %>

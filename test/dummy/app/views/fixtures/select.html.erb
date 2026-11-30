@@ -1,0 +1,47 @@
+<% provide :fixture_script, "menus" %>
+<% entries = %w[Apple Banana Blueberry Cherry Grape Lemon Mango Orange].map { |fruit| {value: fruit.downcase, label: fruit, disabled: fruit == "Grape"} } %>
+<% if params.key?(:grouped) %>
+  <% entries = [
+    {type: :group, label: "Fruits", items: entries.values_at(0, 1, 7)},
+    {type: :separator},
+    {type: :group, label: "Vegetables", items: %w[Carrot Lettuce Pepper].map { |vegetable| {value: vegetable.downcase, label: vegetable} }}
+  ] %>
+<% end %>
+<% data = params[:framework].to_s.end_with?("-data") || params.key?(:long) || params.key?(:recent) || params.key?(:data) %>
+<% value = fixture_value(:value) %>
+<% options = {
+  id: "fruit-select",
+  name: "fruit",
+  placeholder: "Pick a fruit",
+  default_open: params.key?(:open),
+  default_value: params.key?(:multiple) ? value.to_s.split(",").compact_blank : value,
+  multiple: params.key?(:multiple),
+  read_only: params.key?(:readonly),
+  disabled: params.key?(:disabled),
+  required: params.key?(:required),
+  virtual_focus: params.key?(:"virtual-focus"),
+  modal: params[:modal].nil? ? nil : params[:modal] == "true",
+  presentation: params[:presentation],
+  container: fixture_value(:container).presence && "##{fixture_value(:container)}",
+  field: params.key?(:field),
+  search: params.key?(:search),
+  select_all: params.key?(:"select-all"),
+  max_labels: Integer(fixture_value(:max), exception: false),
+  data: data
+}.compact %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form class="select-form" aria-label="Order">
+    <% if params.key?(:fieldset) %>
+      <fieldset disabled><%= render "fixtures/select_control", entries:, options: %></fieldset>
+    <% else %>
+      <%= render "fixtures/select_control", entries:, options: %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Submitted"></output>
+  <button id="controller" type="button">Open with controller</button>
+</div>

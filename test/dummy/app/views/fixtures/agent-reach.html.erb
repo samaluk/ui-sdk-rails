@@ -1,0 +1,23 @@
+<% content_for :fixture_script, "platform" %>
+<%= render layout: "fixtures/frame" do %>
+  <section><%= render "fixtures/agent_reach_controls", name: "Shown" %></section>
+  <section style="display: none"><%= render "fixtures/agent_reach_controls", name: "Display none" %></section>
+  <section style="visibility: hidden"><%= render "fixtures/agent_reach_controls", name: "Visibility hidden" %></section>
+  <section style="content-visibility: hidden"><%= render "fixtures/agent_reach_controls", name: "Content visibility" %></section>
+  <section hidden><%= render "fixtures/agent_reach_controls", name: "Hidden attribute" %></section>
+  <section aria-hidden="true"><%= render "fixtures/agent_reach_controls", name: "Aria hidden" %></section>
+  <section data-agent-hidden><%= render "fixtures/agent_reach_controls", name: "Agent hidden" %></section>
+  <details>
+    <summary>More</summary>
+    <%= render "fixtures/agent_reach_controls", name: "Details" %>
+  </details>
+  <section inert><%= render "fixtures/agent_reach_controls", name: "Inert" %></section>
+  <%= render UI::DialogComponent.new do |dialog| %>
+    <%= dialog.render_part(:trigger, "Open dialog") %>
+    <%= dialog.render_part(:content, class: "dialog") do %>
+      <%= dialog.render_part(:title, "Dialog", class: "title") %>
+      <%= render "fixtures/agent_reach_controls", name: "Dialog" %>
+      <%= dialog.render_part(:close, "Close") %>
+    <% end %>
+  <% end %>
+<% end %>

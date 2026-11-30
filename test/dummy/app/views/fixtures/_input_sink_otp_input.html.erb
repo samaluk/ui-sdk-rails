@@ -1,0 +1,32 @@
+<% options = variant.fetch("options", {}).transform_keys { |key| key.underscore.to_sym } %>
+<% code = options[:default_value].to_s %>
+<% options[:value] = options.delete(:default_value) || "" if variant["controlled"] %>
+<% cursor = 0 %>
+<form>
+  <fieldset <%= "disabled" if variant["place"] == "fieldset" %>>
+    <%= render UI::OTPInputComponent.new(id: id, max_length: variant.fetch("groups").sum, pattern: variant["pattern"], **options, html: { class: "otp" }) do |otp| %>
+      <% variant.fetch("groups").each_with_index do |size, group| %>
+        <%= otp.render_part :separator, "-", html: { class: "otp-separator" } if group.positive? %>
+        <%= otp.render_part :group, html: { class: "otp-group" } do %>
+          <% size.times do %>
+            <% char = variant["masked"] && code[cursor] ? "•" : code[cursor] %>
+            <%= otp.render_part :slot, char, index: cursor, html: { class: "otp-slot", data: { otp_mask: (true if variant["masked"]) } } %>
+            <% cursor += 1 %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= otp.render_part :control, html: { aria: { label: "Verification code", invalid: (true if variant["invalid"]) } } %>
+    <% end %>
+  </fieldset>
+  <% if variant["controller"] %>
+    <button type="button" data-ui-action="set" data-next-value='"123456"'>setValue(123456)</button>
+    <button type="button" data-ui-action="clear">clear()</button>
+  <% elsif variant["controlled"] %>
+    <button type="button" data-ui-action="set" data-next-value='"123456"'>set 123456</button>
+    <button type="button" data-ui-action="clear">clear</button>
+  <% end %>
+  <% if variant["form"] %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  <% end %>
+</form>

@@ -1,0 +1,36 @@
+<% provide :fixture_script, "collections" %>
+<% items = [
+  { value: "document", label: "GET /", start: 0, duration: 1000, status: "200", children: [
+    { value: "styles", label: "GET /app.css", start: 120, duration: 340, status: "200" },
+    { value: "script", label: "GET /app.js", start: 120, duration: 480, status: "200", children: [
+      { value: "user", label: "GET /api/user", start: 600, duration: 300, status: "200" },
+      { value: "flags", label: "GET /api/flags", start: 620, duration: 180, status: "404" }
+    ] }
+  ] },
+  { value: "font", label: "GET /font.woff2", start: 1000, duration: 1000, status: "200" }
+] %>
+<% range = params[:range]&.split(",")&.map(&:to_f) %>
+<% expanded = params[:expanded].to_s.split(",") %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::WaterfallComponent.new(html: { "aria-label": "Requests" }, items: items,
+    range: range, default_expanded: expanded, default_value: params[:default]
+  ) do |waterfall| %>
+    <%= waterfall.render_part(:header_row) do %>
+      <%= waterfall.render_part(:column_header, "Name") %>
+      <%= waterfall.render_part(:column_header, "Status") %>
+      <%= waterfall.render_part(:column_header, html: { "aria-label": "Timeline" }) do %>
+        <%= waterfall.render_part(:axis) %>
+        <%= waterfall.render_part(:mark, "DOMContentLoaded", time: 820) %>
+      <% end %>
+    <% end %>
+    <%= render "fixtures/collection_waterfall_rows", waterfall: waterfall, items: items,
+      level: 1, ancestors_visible: true, expanded: expanded, selected: params[:default] || "document" %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button data-call="expandAll">Expand all</button>
+  <button data-call="collapseAll">Collapse all</button>
+  <button data-call="reveal">Reveal flags</button>
+  <button data-call="zoom">Zoom</button>
+</div>

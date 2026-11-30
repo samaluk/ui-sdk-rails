@@ -1,0 +1,49 @@
+<% provide :fixture_script, "disclosure" %>
+<% content_for :head do %><link rel="stylesheet" href="/disclosure-demo.css"><% end %>
+<%
+  data = JSON.parse(File.read(Rails.root.join("config/fixtures/navigation-menu-variants.json")), symbolize_names: true)
+  corners = {
+    "top-left" => ["top", "left", 64], "top-right" => ["top", "right", 64],
+    "bottom-left" => ["bottom", "left", 16], "bottom-right" => ["bottom", "right", 16]
+  }
+  offsets = Hash.new(0)
+%>
+<div data-turbo="false">
+  <h1>Navigation menu kitchen sink</h1>
+  <div class="disclosure-sink navigation-sink">
+    <% data.fetch(:variants).each do |variant| %>
+      <% id = "nav-#{variant.fetch(:id)}" %>
+      <% css = if (corner = corners[variant[:place]])
+        vertical, horizontal, start = corner
+        offset = offsets[variant[:place]]
+        offsets[variant[:place]] += 48
+        "position: fixed; z-index: 3; #{vertical}: #{start + offset}px; #{horizontal}: 16px; background: white;"
+      end %>
+      <article class="disclosure-card">
+        <h2><%= variant.fetch(:title) %></h2>
+        <% if variant[:note] %><p><%= variant[:note] %></p><% end %>
+        <%= tag.div class: "disclosure-stage", dir: ("rtl" if variant[:place] == "rtl"),
+          data: {variant: variant.fetch(:id), stage_kind: variant[:place]}, style: css do %>
+          <%= render "fixtures/navigation_kitchen_menu", variant: variant, data: data, id: id %>
+        <% end %>
+        <% if variant[:controlled] %>
+          <label>
+            Open item
+            <select aria-label="Open item" data-nav-control="<%= id %>">
+              <option value="">None</option>
+              <% data.fetch(:items).each do |item| %>
+                <%= tag.option item.fetch(:label), value: item.fetch(:value) %>
+              <% end %>
+            </select>
+          </label>
+        <% elsif variant[:controller] %>
+          <button type="button" data-nav-action="company" data-nav-owner="<%= id %>">Open Company</button>
+          <button type="button" data-nav-action="" data-nav-owner="<%= id %>">Close</button>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+  <% data.fetch(:variants).select { |variant| variant[:portal] }.each do |variant| %>
+    <%= tag.div id: "portal-#{variant.fetch(:id)}", data: {portal: variant.fetch(:id)} %>
+  <% end %>
+</div>

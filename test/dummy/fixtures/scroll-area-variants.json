@@ -1,0 +1,243 @@
+[
+  {
+    "id": "type-hover",
+    "section": "Scrollbar types",
+    "title": "type=\"hover\"",
+    "options": {
+      "type": "hover"
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "type-scroll",
+    "section": "Scrollbar types",
+    "title": "type=\"scroll\"",
+    "options": {
+      "type": "scroll"
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "type-auto",
+    "section": "Scrollbar types",
+    "title": "type=\"auto\"",
+    "options": {
+      "type": "auto"
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "type-always",
+    "section": "Scrollbar types",
+    "title": "type=\"always\"",
+    "options": {
+      "type": "always"
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "type-always-short",
+    "section": "Scrollbar types",
+    "title": "always, content fits",
+    "note": "The track shows with no thumb.",
+    "options": {
+      "type": "always"
+    },
+    "content": "short",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "delay-0",
+    "section": "Hide delay",
+    "title": "scrollHideDelay=0",
+    "options": {
+      "type": "scroll",
+      "scrollHideDelay": 0
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "delay-2000",
+    "section": "Hide delay",
+    "title": "scrollHideDelay=2000",
+    "options": {
+      "type": "scroll",
+      "scrollHideDelay": 2000
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "axes-horizontal",
+    "section": "Axes",
+    "title": "Horizontal",
+    "options": {
+      "type": "auto"
+    },
+    "content": "wide",
+    "scrollbars": "horizontal"
+  },
+  {
+    "id": "axes-both",
+    "section": "Axes",
+    "title": "Both, with a corner",
+    "options": {
+      "type": "auto"
+    },
+    "content": "grid",
+    "scrollbars": "both"
+  },
+  {
+    "id": "axes-native",
+    "section": "Axes",
+    "title": "No Scrollbar parts",
+    "note": "Native scrollbars stay.",
+    "options": {},
+    "content": "text",
+    "scrollbars": "none"
+  },
+  {
+    "id": "focus-links",
+    "section": "Keyboard",
+    "title": "Focusable content",
+    "note": "Tab reaches the links; the viewport is no tab stop.",
+    "options": {
+      "type": "auto"
+    },
+    "content": "links",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "focus-text",
+    "section": "Keyboard",
+    "title": "Text only",
+    "note": "The viewport is the tab stop.",
+    "options": {
+      "type": "auto"
+    },
+    "content": "text",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "stick-chat",
+    "section": "Sticking to the end",
+    "title": "stickToEnd",
+    "note": "Stream adds words; scroll up to let go.",
+    "options": {
+      "stickToEnd": true,
+      "type": "auto"
+    },
+    "content": "chat",
+    "scrollbars": "vertical",
+    "jump": true,
+    "controller": true
+  },
+  {
+    "id": "stick-smooth",
+    "section": "Sticking to the end",
+    "title": "With scroll-behavior: smooth",
+    "options": {
+      "stickToEnd": true,
+      "type": "auto"
+    },
+    "content": "chat",
+    "scrollbars": "vertical",
+    "smooth": true,
+    "jump": true
+  },
+  {
+    "id": "stick-native",
+    "section": "Sticking to the end",
+    "title": "Native scrollbars",
+    "options": {
+      "stickToEnd": true
+    },
+    "content": "chat",
+    "scrollbars": "none",
+    "jump": true
+  },
+  {
+    "id": "place-rtl",
+    "section": "Placement",
+    "title": "Right to left",
+    "options": {
+      "type": "auto"
+    },
+    "content": "grid",
+    "scrollbars": "both",
+    "place": "rtl"
+  },
+  {
+    "id": "place-max-height",
+    "section": "Placement",
+    "title": "max-height on the root",
+    "options": {
+      "type": "auto"
+    },
+    "content": "text",
+    "scrollbars": "vertical",
+    "place": "max-height"
+  },
+  {
+    "id": "place-scaled",
+    "section": "Placement",
+    "title": "Inside scale(1.5)",
+    "note": "Drags follow the pointer.",
+    "options": {
+      "type": "auto"
+    },
+    "content": "text",
+    "scrollbars": "vertical",
+    "place": "scaled"
+  },
+  {
+    "id": "content-snap",
+    "section": "Content",
+    "title": "Scroll snapping",
+    "note": "Snapping pauses while dragging the thumb.",
+    "options": {
+      "type": "auto"
+    },
+    "content": "snap",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "content-fade",
+    "section": "Content",
+    "title": "Edge fades",
+    "note": "From --scroll-area-overflow-y-start and -end.",
+    "options": {
+      "type": "hover"
+    },
+    "content": "text",
+    "scrollbars": "vertical",
+    "fade": true
+  },
+  {
+    "id": "content-nested",
+    "section": "Content",
+    "title": "Nested",
+    "note": "A wheel over the inner area scrolls it first.",
+    "options": {
+      "type": "auto"
+    },
+    "content": "nested",
+    "scrollbars": "vertical"
+  },
+  {
+    "id": "controller",
+    "section": "Controller",
+    "title": "createScrollAreaController()",
+    "options": {
+      "type": "auto"
+    },
+    "content": "text",
+    "scrollbars": "vertical",
+    "controller": true
+  }
+]

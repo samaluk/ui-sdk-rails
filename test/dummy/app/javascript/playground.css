@@ -1,0 +1,80 @@
+.playground {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+}
+
+.playground section + section {
+  margin-top: 2rem;
+}
+
+.playground-examples {
+  columns: 16rem;
+}
+
+.playground button,
+.playground input,
+.playground select {
+  font: inherit;
+}
+
+.playground .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.playground :focus-visible {
+  outline: 2px solid #245a91;
+  outline-offset: 2px;
+}
+
+.playground-alert {
+  color: #962e26;
+}
+
+.demo-tabs {
+  margin-block: 0.75rem;
+}
+
+.demo-tabs [role="tablist"] {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.demo-tabs [role="tab"][aria-selected="true"] {
+  font-weight: 700;
+}
+
+.demo-tabs [role="tabpanel"] {
+  padding: 0.75rem 0;
+}
+
+.demo-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: 1px solid #666;
+  padding: 1.5rem;
+}
+
+.playground-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.playground-banner h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.demo-separator {
+  height: 1px;
+  background: #aaa;
+  margin-block: 1.5rem;
+}

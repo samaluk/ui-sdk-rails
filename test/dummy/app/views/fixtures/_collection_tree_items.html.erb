@@ -1,0 +1,21 @@
+<% items.each_with_index do |entry, index| %>
+  <% value, children = entry.values_at(:value, :children) %>
+  <% item_html = { class: "tree-item", "aria-level": level, "aria-posinset": index + 1, "aria-setsize": items.size } %>
+  <% item_html[:tabindex] = value == tab_stop ? 0 : -1 %>
+  <% item_html["aria-checked"] = "false" if checkable %>
+  <%= tree.render_part(:item, value: value, branch: !!children, disabled: entry[:disabled], html: item_html) do %>
+    <% if children %>
+      <%= tree.render_part(:indicator, "▸", value: value, html: { class: "tree-indicator" }) %>
+    <% end %>
+    <% if checkable %>
+      <%= tree.render_part(:checkbox, value: value, html: { class: "tree-checkbox" }) %>
+    <% end %>
+    <% link = entry[:href] %>
+    <%= tree.render_part(:label, entry[:label], as: link ? :a : :span, value: value, html: { class: "tree-label", href: link, tabindex: link ? -1 : nil }) %>
+    <% if children %>
+      <%= tree.render_part(:group, value: value, html: { class: "tree-group" }) do %>
+        <%= render "fixtures/collection_tree_items", tree: tree, items: children, level: level + 1, checkable: checkable, tab_stop: tab_stop %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

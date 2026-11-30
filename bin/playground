@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+npm run build:playground
+exec bundle exec ruby test/dummy/bin/rails server -b 127.0.0.1 -p "${PLAYGROUND_PORT:-5300}" "$@"

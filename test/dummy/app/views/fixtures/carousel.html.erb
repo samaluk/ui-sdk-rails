@@ -1,0 +1,64 @@
+<% provide :fixture_script, "collections" %>
+<% content_for :head do %>
+  <style>
+    .carousel-fixture { flex-wrap: wrap; }
+    .carousel-fixture .carousel { flex: none; }
+    .fixture :is([data-slot="carousel-next"], [data-slot="carousel-previous"], [data-slot="carousel-indicator"])::after { content: none; }
+    .fixture .carousel-step { inline-size: auto; min-inline-size: max-content; padding-inline: 0.5rem; }
+    .fixture .carousel-content { gap: 0; }
+    .fixture .carousel-slide a { overflow-wrap: anywhere; }
+    .carousel-toggle[data-playing] .when-stopped,
+    .carousel-toggle:not([data-playing]) .when-playing { display: none; }
+  </style>
+<% end %>
+<% slides = ["Desk lamp", "Armchair", "Bookshelf", "Rug", "Plant stand"].first(params.fetch(:slides, 5).to_i.clamp(1, 5)) %>
+<% per_page = params["slides-per-page"] %>
+<% per_view = params.fetch("per-view", 1).to_f.clamp(1, slides.length) %>
+<% page = params.fetch("default-page", 1).to_i.clamp(1, slides.length) %>
+<% playing = params.key?(:playing) %>
+<% options = {
+  orientation: params[:orientation], slides_per_page: per_page == "auto" ? per_page : per_page&.to_i,
+  default_playing: playing, interval: params[:interval]&.to_i, align: params[:align],
+  loop: params.key?(:loop), drag: !params.key?("no-drag"), skip_snaps: params.key?("skip-snaps"),
+  drag_free: params.key?("drag-free")
+}.compact %>
+<% options[params.key?(:controlled) ? :page : :default_page] = page %>
+<div class="fixture carousel-fixture">
+  <button>Before</button>
+  <%= render UI::CarouselComponent.new(id: "carousel", options: options, html: {
+    class: "carousel", "aria-label": "Featured products", style: "--per-view:#{per_view}"
+  }) do |carousel| %>
+    <% if playing || params.key?("play-toggle") %>
+      <%= carousel.render_part(:play_toggle, html: { class: "carousel-toggle" }) do %>
+        <span class="when-playing">Stop slide rotation</span><span class="when-stopped">Start slide rotation</span>
+      <% end %>
+    <% end %>
+    <%= carousel.render_part(:viewport, html: { class: "carousel-viewport" }) do %>
+      <%= carousel.render_part(:content, html: { class: "carousel-content" }) do %>
+        <% slides.each_with_index do |slide, index| %>
+          <%= carousel.render_part(:item, html: { class: "carousel-slide" }) do %>
+            <p><%= slide %></p>
+            <%= link_to "View #{slide.downcase}", "?product=#{index + 1}" %>
+            <% if index == 2 %><label> Gift note <input></label><% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <div class="carousel-controls">
+      <%= carousel.render_part(:previous, "Previous slide", html: { class: "carousel-step" }) %>
+      <%= carousel.render_part(:next, "Next slide", html: { class: "carousel-step" }) %>
+    </div>
+    <%= carousel.render_part(:indicator_group, html: { class: "carousel-controls", "aria-label": "Choose a slide" }) do %>
+      <% slides.each_index do |index| %>
+        <%= carousel.render_part(:indicator, (index + 1).to_s, page: index + 1, html: { class: "carousel-indicator", "aria-label": "Slide #{index + 1}" }) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Last reason"></output>
+  <output aria-label="Rested on"></output>
+  <button id="controller">Show page 4</button>
+  <% if params.key?(:controlled) %><button id="prop">Show page 3 by prop</button><% end %>
+  <button class="carousel-step" type="button" data-ui-for="carousel" data-ui-part="next" data-ui-props='{"id":"external-next"}'>Next from outside</button>
+</div>

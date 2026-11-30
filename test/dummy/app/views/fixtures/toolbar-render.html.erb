@@ -1,0 +1,10 @@
+<% provide :fixture_script, "disclosure" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::ToolbarComponent.new(html: {class: "toolbar", aria: {label: "Tools"}}) do |toolbar| %>
+    <%= toolbar.render_part(:button, "Span tool", as: :span, data: {action_name: "span"}) %>
+    <%= toolbar.render_part(:button, "Cut", data: {action_name: "cut"}) %>
+    <%= toolbar.render_part(:button, "Copy", data: {action_name: "copy"}) %>
+    <%= toolbar.render_part(:separator, as: :hr, class: "rule") %>
+    <%= toolbar.render_part(:button, "Old docs", as: :a, disabled: true, href: "#old") %>
+  <% end %>
+<% end %>

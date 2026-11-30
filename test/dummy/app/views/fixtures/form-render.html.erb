@@ -1,0 +1,15 @@
+<% provide :fixture_script, "inputs" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::FieldSetComponent.new(html: { class: "form" }) do |set| %>
+    <%= set.render_part :legend, "Legend as a div", as: :div %>
+    <label for="render-function">Render function</label>
+    <%= render UI::InputComponent.new(id: "render-function", html: { class: "input", data: { state: "empty" } }) %>
+    <label for="render-class">Class from state</label>
+    <%= render UI::TextareaComponent.new(id: "render-class", auto_resize: true, html: { class: "textarea is-empty" }) %>
+    <%= render UI::InputGroupComponent.new(html: { class: "input-group" }) do |group| %>
+      <%= render UI::InputComponent.new(html: { class: "input", aria: { label: "Search" } }) %>
+      <%= group.render_part :clear, "×", as: :span, html: { role: "button", tabindex: 0, aria: { label: "Clear search" } } %>
+    <% end %>
+  <% end %>
+  <button type="button" id="render-again">Render again (0)</button>
+<% end %>

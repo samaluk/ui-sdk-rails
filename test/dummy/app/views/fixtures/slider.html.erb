@@ -1,0 +1,39 @@
+<% provide :fixture_script, "visuals" %>
+<% volume = Float(fixture_value(:volume, "50"), exception: false) || 50 %>
+<% price = fixture_value(:price, "20,80").split(",").filter_map { |value| Float(value, exception: false) }.presence || [20, 80] %>
+<% common = {
+  disabled: fixture_enabled?(:disabled),
+  orientation: fixture_value(:orientation),
+  locale: fixture_value(:locale),
+  large_step: fixture_value("large-step")&.to_f
+}.compact %>
+<%= render layout: "fixtures/frame" do %>
+  <form class="form" aria-label="Booking">
+    <% volume_options = common.merge(value: (volume if fixture_enabled?(:controlled)), format: ({style: "unit", unit: "percent"} if fixture_enabled?(:percent))).compact %>
+    <% price_options = common.merge(min_steps_between_thumbs: fixture_value("min-steps")&.to_f, format: ({style: "currency", currency: "EUR"} if fixture_enabled?(:currency))).compact %>
+    <div>
+      <label for="volume-thumb-0">Volume</label>
+      <%= render UI::SliderComponent.new(id: "volume", name: "volume", **(fixture_enabled?(:controlled) ? {} : {default_value: volume}),
+        **volume_options,
+        html: {name: "volume"}) do |slider| %>
+        <%= slider.render_part(:value, class: "slider-value") %>
+        <%= render "fixtures/slider_controls", slider: slider, labels: [nil], described_by: "volume-description" %>
+        <%= slider.render_part(:input) %>
+      <% end %>
+      <span id="volume-description">How loud the room is.</span>
+    </div>
+    <div>
+      <label id="price-label" for="price-thumb-0">Price</label>
+      <%= render UI::SliderComponent.new(id: "price", name: "price", default_value: price, **price_options,
+        html: {name: "price", aria: {labelledby: "price-label"}}) do |slider| %>
+        <%= slider.render_part(:value, class: "slider-value") %>
+        <%= render "fixtures/slider_controls", slider: slider, labels: ["Minimum price", "Maximum price"] %>
+        <%= slider.render_part(:input) %>
+      <% end %>
+    </div>
+    <button type="submit">Save</button>
+    <button type="reset">Reset</button>
+  </form>
+  <output role="status" aria-label="Committed"></output>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

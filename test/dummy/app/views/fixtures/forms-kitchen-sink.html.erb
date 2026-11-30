@@ -1,0 +1,43 @@
+<% provide :fixture_script, "choice" %>
+<% content_for :head do %>
+  <style>
+    .choice-fixture-animated { transition: transform 200ms; }
+    .choice-fixture-animated:is([data-starting-style], [data-ending-style]) { transform: scale(0); }
+  </style>
+<% end %>
+<% variants = JSON.parse(Rails.root.join("config/choice-fixtures.json").read).fetch("forms") %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <h1>Form controls</h1>
+  <% variants.group_by { |variant| variant.fetch("section") }.each do |section, examples| %>
+    <section>
+      <h2><%= section %></h2>
+      <% examples.each do |variant| %>
+        <% id = variant.fetch("id") %>
+        <article data-variant="<%= id %>">
+          <h3><%= variant.fetch("title") %></h3>
+          <form class="form" id="<%= id %>">
+            <% case variant["place"] %>
+            <% when "fieldset" %>
+              <fieldset disabled><%= render "fixtures/choice/form_control", variant: variant %></fieldset>
+            <% when "rtl" %>
+              <div dir="rtl"><%= render "fixtures/choice/form_control", variant: variant %></div>
+            <% when "outside" %>
+            <% else %>
+              <%= render "fixtures/choice/form_control", variant: variant %>
+            <% end %>
+            <div class="row">
+              <button type="submit">Submit</button>
+              <button type="reset">Reset</button>
+            </div>
+          </form>
+          <% if variant["place"] == "outside" %>
+            <%= render "fixtures/choice/form_control", variant: variant %>
+          <% end %>
+          <output aria-label="Last action"></output>
+        </article>
+      <% end %>
+    </section>
+  <% end %>
+  <button type="button">After</button>
+</div>

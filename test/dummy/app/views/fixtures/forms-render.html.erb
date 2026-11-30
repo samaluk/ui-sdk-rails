@@ -1,0 +1,40 @@
+<% provide :fixture_script, "choice" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form class="form" aria-label="Rendering">
+    <div class="row">
+      <%= render UI::CheckboxComponent.new(
+        id: "span", name: "span", control_as: :span, input_html: { id: "span-input" }, control_html: { class: "checkbox", aria: { labelledby: "span-label" } }
+      ) do |checkbox| %>
+        <% checkbox.with_indicator(html: { class: "checkbox-indicator" }) %>
+      <% end %>
+      <%= label_tag "span-input", "Rendered as a span", id: "span-label" %>
+    </div>
+    <div class="row">
+      <%= render UI::CheckboxComponent.new(id: "rendered-check", control_html: { class: "checkbox", aria: { label: "Render function" } }) do %>
+        <span data-checked-text>Off</span>
+      <% end %>
+      <%= render UI::CheckboxComponent.new(id: "styled-check", control_html: { class: "checkbox is-unchecked", aria: { label: "Class from state" } }) %>
+    </div>
+    <div class="row">
+      <%= render UI::SwitchComponent.new(id: "thumb", default_checked: true, control_html: { class: "switch" }) do |switch| %>
+        <% switch.with_thumb(html: { class: "switch-thumb" }) { "I" } %>
+      <% end %>
+      <%= label_tag "thumb" do %><span data-slot="visually-hidden" data-thumb-label>I </span>Labelled thumb<% end %>
+    </div>
+    <%= render UI::RadioGroupComponent.new(name: "size", default_value: "small", html: { aria: { label: "Size" } }) do |group| %>
+      <% %w[Small Large].each do |label| %>
+        <div class="row">
+          <%= group.render_part(:item, label, as: :span, value: label.downcase, html: { class: "radio" }) %>
+          <%= group.render_part(:input, value: label.downcase) %>
+        </div>
+      <% end %>
+    <% end %>
+    <%= render UI::FieldComponent.new do |field| %>
+      <%= field.render_part(:label, "Nickname", html: { for: "nickname" }) %>
+      <input id="nickname" type="text">
+    <% end %>
+  </form>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

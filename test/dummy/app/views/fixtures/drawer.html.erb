@@ -1,0 +1,59 @@
+<% provide :fixture_script, "popups" %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% content_for(:head) { tag.meta(name: "theme-color", content: "#ffffff") } if fixture_enabled?(:"theme-color") %>
+<% modal = fixture_value(:modal) %>
+<% modal = modal == "true" unless modal.nil? || modal == "trap-focus" %>
+<% snap_point = ->(value) { Float(value, exception: false) || value if value.present? } %>
+<% backdrop = fixture_value(:backdrop) != "none" %>
+<% opts = {default_open: fixture_enabled?(:open), side: fixture_value(:side), modal:, snap_points: fixture_value(:snap)&.split(",")&.map(&snap_point), default_snap_point: snap_point.call(fixture_value(:"default-snap")), modal_above: snap_point.call(fixture_value(:"modal-above")), driver: fixture_value(:driver), dismissible: (false if fixture_value(:dismissible) == "false"), expand_on_scroll: (false if fixture_value(:"expand-on-scroll") == "false"), theme_color: fixture_enabled?(:"theme-color"), container: portal}.compact %>
+<% drawer = UI::DrawerComponent.new(id: "drawer", labelled_by_title: true, described_by_description: true, **opts) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render drawer do |view| %>
+    <%= view.render_part(:trigger, "Move goal") %>
+    <%= view.render_part(:backdrop, html: {class: "drawer-backdrop"}) if backdrop %>
+    <%= view.render_part(:viewport) do %>
+      <%= view.render_part(:content, html: {class: "drawer"}) do %>
+        <%= view.render_part(:handle, html: {class: "handle", aria: {label: "Resize"}}) %>
+        <%= view.render_part(:title, "Move goal", html: {class: "title"}) %>
+        <%= view.render_part(:description, "Set your daily activity goal.", html: {class: "description"}) %>
+        <% if fixture_enabled?(:field) %><label class="field">Goal <input></label><% end %>
+        <% if fixture_enabled?(:scroll) %>
+          <ul class="scroll" aria-label="Activity" tabindex="0">
+            <% 1.upto(40) do |day| %><li>Day <%= day %></li><% end %>
+          </ul>
+        <% end %>
+        <% if fixture_enabled?(:grow) %><button id="grow" type="button">Show more</button><% end %>
+        <div class="actions">
+          <button id="submit" type="button">Submit</button>
+          <%= view.render_part(:close, "Cancel") %>
+        </div>
+        <% if fixture_enabled?(:nested) %>
+          <%= render UI::DrawerComponent.new(id: "nested", labelled_by_title: true) do |nested| %>
+            <%= nested.render_part(:trigger, "More options") %>
+            <%= nested.render_part(:backdrop, html: {class: "drawer-backdrop"}) if backdrop %>
+            <%= nested.render_part(:viewport) do %>
+              <%= nested.render_part(:content, html: {class: "drawer"}) do %>
+                <%= nested.render_part(:title, "More options", html: {class: "title"}) %>
+                <%= nested.render_part(:close, "Done") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="controller" type="button">Open with controller</button>
+  <button id="page" type="button">Page action</button>
+  <% if fixture_enabled?(:shortcut) %>
+    <%= drawer.render_part(:trigger, shortcut: "mod+g", html: {data: {ui_for: "drawer"}}) do %>
+      Quick goal <%= drawer.render_part(:shortcut, shortcut: "mod+g", html: {data: {ui_for: "drawer"}}) %>
+    <% end %>
+  <% end %>
+  <% if fixture_enabled?(:outlet) %>
+    <%= drawer.render_part(:outlet, keyframes: {scale: [1, 0.9]}, html: {class: "outlet", role: "region", aria: {label: "Page"}, data: {ui_for: "drawer"}}) %>
+  <% end %>
+</div>

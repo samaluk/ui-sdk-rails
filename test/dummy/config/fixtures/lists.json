@@ -1,0 +1,356 @@
+{
+  "autocomplete": {
+    "recent": [
+      {
+        "type": "group",
+        "label": "Recent searches",
+        "items": [
+          {
+            "value": "lemon",
+            "label": "Lemon"
+          },
+          {
+            "value": "mango",
+            "label": "Mango"
+          }
+        ]
+      }
+    ],
+    "label": "Fruit",
+    "name": "fruit",
+    "formLabel": "Search",
+    "trigger": "Show fruits",
+    "clear": "Clear",
+    "empty": "No fruits found",
+    "items": [
+      {
+        "value": "apple",
+        "label": "Apple"
+      },
+      {
+        "value": "apricot",
+        "label": "Apricot"
+      },
+      {
+        "value": "avocado",
+        "label": "Avocado"
+      },
+      {
+        "value": "banana",
+        "label": "Banana"
+      },
+      {
+        "value": "blackberry",
+        "label": "Blackberry"
+      },
+      {
+        "value": "blueberry",
+        "label": "Blueberry",
+        "keywords": [
+          "bilberry"
+        ]
+      },
+      {
+        "value": "cherry",
+        "label": "Cherry",
+        "disabled": true
+      },
+      {
+        "value": "grape",
+        "label": "Grape"
+      },
+      {
+        "value": "lemon",
+        "label": "Lemon"
+      },
+      {
+        "value": "mango",
+        "label": "Mango"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Tree fruits",
+        "items": [
+          {
+            "value": "apple",
+            "label": "Apple"
+          },
+          {
+            "value": "apricot",
+            "label": "Apricot"
+          },
+          {
+            "value": "lemon",
+            "label": "Lemon"
+          }
+        ]
+      },
+      {
+        "label": "Berries",
+        "items": [
+          {
+            "value": "blackberry",
+            "label": "Blackberry"
+          },
+          {
+            "value": "blueberry",
+            "label": "Blueberry"
+          },
+          {
+            "value": "grape",
+            "label": "Grape"
+          }
+        ]
+      }
+    ]
+  },
+  "combobox": {
+    "label": "Country",
+    "name": "country",
+    "formLabel": "Profile",
+    "trigger": "Show countries",
+    "clear": "Clear",
+    "empty": "No countries found",
+    "selectAll": "Select all",
+    "summary": "Summary",
+    "recent": [
+      {
+        "type": "group",
+        "label": "Recent",
+        "items": [
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "cl",
+            "label": "Chile"
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "value": "ar",
+        "label": "Argentina"
+      },
+      {
+        "value": "au",
+        "label": "Australia"
+      },
+      {
+        "value": "at",
+        "label": "Austria"
+      },
+      {
+        "value": "be",
+        "label": "Belgium"
+      },
+      {
+        "value": "br",
+        "label": "Brazil"
+      },
+      {
+        "value": "ca",
+        "label": "Canada"
+      },
+      {
+        "value": "cl",
+        "label": "Chile"
+      },
+      {
+        "value": "dk",
+        "label": "Denmark",
+        "disabled": true
+      },
+      {
+        "value": "fr",
+        "label": "France"
+      },
+      {
+        "value": "de",
+        "label": "Germany",
+        "keywords": [
+          "deutschland"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "label": "Americas",
+        "items": [
+          {
+            "value": "ar",
+            "label": "Argentina"
+          },
+          {
+            "value": "br",
+            "label": "Brazil"
+          },
+          {
+            "value": "ca",
+            "label": "Canada"
+          }
+        ]
+      },
+      {
+        "label": "Europe",
+        "items": [
+          {
+            "value": "at",
+            "label": "Austria"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "de",
+            "label": "Germany"
+          }
+        ]
+      }
+    ]
+  },
+  "command": {
+    "input": "Search commands",
+    "empty": "No results found.",
+    "groups": [
+      {
+        "label": "Suggestions",
+        "items": [
+          {
+            "value": "calendar",
+            "label": "Calendar"
+          },
+          {
+            "value": "emoji",
+            "label": "Search Emoji",
+            "keywords": [
+              "smiley"
+            ]
+          },
+          {
+            "value": "calculator",
+            "label": "Calculator",
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "label": "Settings",
+        "items": [
+          {
+            "value": "profile",
+            "label": "Profile",
+            "shortcut": "mod+p"
+          },
+          {
+            "value": "billing",
+            "label": "Billing",
+            "shortcut": "mod+b"
+          },
+          {
+            "value": "theme",
+            "label": "Change theme…",
+            "page": "theme"
+          },
+          {
+            "value": "settings",
+            "label": "Settings",
+            "shortcut": "mod+s"
+          }
+        ]
+      }
+    ],
+    "theme": [
+      {
+        "value": "light",
+        "label": "Light"
+      },
+      {
+        "value": "dark",
+        "label": "Dark"
+      },
+      {
+        "value": "system",
+        "label": "System"
+      }
+    ]
+  },
+  "listbox": {
+    "label": "Toppings",
+    "name": "toppings",
+    "formLabel": "Order",
+    "items": [
+      {
+        "value": "basil",
+        "label": "Basil"
+      },
+      {
+        "value": "cheese",
+        "label": "Cheese"
+      },
+      {
+        "value": "garlic",
+        "label": "Garlic"
+      },
+      {
+        "value": "mushroom",
+        "label": "Mushroom"
+      },
+      {
+        "value": "olive",
+        "label": "Olive",
+        "disabled": true
+      },
+      {
+        "value": "onion",
+        "label": "Onion"
+      },
+      {
+        "value": "pepper",
+        "label": "Pepper"
+      },
+      {
+        "value": "tomato",
+        "label": "Tomato"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Herbs",
+        "items": [
+          {
+            "value": "basil",
+            "label": "Basil"
+          },
+          {
+            "value": "garlic",
+            "label": "Garlic"
+          }
+        ]
+      },
+      {
+        "label": "Vegetables",
+        "items": [
+          {
+            "value": "mushroom",
+            "label": "Mushroom"
+          },
+          {
+            "value": "onion",
+            "label": "Onion"
+          },
+          {
+            "value": "pepper",
+            "label": "Pepper"
+          }
+        ]
+      }
+    ],
+    "clear": "Clear with controller",
+    "selectAll": "Select all with controller"
+  }
+}

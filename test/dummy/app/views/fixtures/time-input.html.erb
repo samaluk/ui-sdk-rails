@@ -1,0 +1,16 @@
+<% provide :fixture_script, "dates" %>
+<%= render layout: "fixtures/frame" do %>
+  <form>
+    <%= render UI::FieldComponent.new(id: "meeting-time-field", name: "meeting_time") do |field| %>
+      <%= field.render_part(:label, "Meeting time", html: {id: "meeting-time-label"}) %>
+      <%= render UI::TimeInputComponent.new(
+        id: "meeting-time", name: "meeting_time", default_value: "09:30",
+        html: {aria: {labelledby: "meeting-time-label", describedby: "meeting-time-help"}}
+      ) %>
+      <p id="meeting-time-help">Use the arrow keys to move between segments and adjust the time.</p>
+    <% end %>
+    <button type="submit">Save</button>
+    <button type="reset">Reset</button>
+  </form>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

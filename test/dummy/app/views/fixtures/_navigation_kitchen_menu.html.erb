@@ -1,0 +1,68 @@
+<%
+  has_viewport = variant[:viewport] != false
+  options = variant.fetch(:options, {}).except(:debug)
+  options = options.merge(value: nil) if variant[:controlled]
+  placement = has_viewport ? variant[:viewport].presence || {} : {}
+  anchor = "##{id}" if variant[:anchorNav]
+  animation = variant.fetch(:animation, "slide")
+%>
+<%= render UI::NavigationMenuComponent.new(
+  id: id, **options, container: ("#portal-#{variant[:id]}" if variant[:portal]),
+  html: {class: "nav-menu", aria: {label: "Main #{variant[:id]}"}}
+) do |menu| %>
+  <%= menu.render_part(:list, class: ["nav-list", ("vertical" if options[:orientation] == "vertical")]) do %>
+    <% data.fetch(:items).each do |item| %>
+      <% value = item.fetch(:value) %>
+      <% first = value == "products" %>
+      <%= menu.render_part(:item, value: value) do %>
+        <%= menu.render_part(:trigger, item.fetch(:label), class: "nav-trigger", disabled: variant[:disabled] == value) %>
+        <%= menu.render_part(:content, **variant.fetch(:content, {}), anchor: (anchor unless has_viewport),
+          class: "nav-content kitchen-nav-content",
+          data: {size: value, nav_animation: animation, long: first && variant[:body] == "long"}) do %>
+          <ul data-nav-links>
+            <% links = first && variant[:body] == "long" ? (1..30).map { |index| {label: "Product #{index}"} } : item.fetch(:links) %>
+            <% links.each_with_index do |entry, index| %>
+              <li>
+                <%= menu.render_part(:link, class: "kitchen-nav-link",
+                  href: "##{variant[:id]}-#{entry.fetch(:label).parameterize}",
+                  **(variant[:linkCloseOnSelect] && index.zero? ? {close_on_select: !options.fetch(:closeOnSelect, true)} : {})) do %>
+                  <span><%= entry.fetch(:label) %></span>
+                  <% if entry[:description] %><small><%= entry[:description] %></small><% end %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+          <% if first && variant[:body] == "dynamic" %>
+            <button type="button" data-nav-more>Show more</button>
+            <template data-nav-more-links>
+              <% data.fetch(:moreLinks).each do |label| %>
+                <li data-added><%= menu.render_part(:link, label, class: "kitchen-nav-link", href: "##{variant[:id]}-#{label.parameterize}") %></li>
+              <% end %>
+            </template>
+          <% end %>
+          <% if first && variant[:body] == "nested" %>
+            <%= render UI::NavigationMenuComponent.new(as: :div, orientation: "vertical") do |nested| %>
+              <%= nested.render_part(:list, class: "nav-list vertical") do %>
+                <%= nested.render_part(:item, value: "learn") do %>
+                  <%= nested.render_part(:trigger, "Learn", class: "nav-trigger") %>
+                  <%= nested.render_part(:content, class: "nav-content kitchen-nav-content", data: {size: "nested"}) do %>
+                    <ul>
+                      <% data.fetch(:nestedLinks).each do |label| %>
+                        <li><%= nested.render_part(:link, label, class: "kitchen-nav-link", href: "##{variant[:id]}-#{label.parameterize}") %></li>
+                      <% end %>
+                    </ul>
+                  <% end %>
+                <% end %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= menu.render_part(:item, value: "pricing") do %>
+      <%= menu.render_part(:link, "Pricing", href: "##{variant[:id]}-pricing", current: variant.fetch(:activeLink, true), class: "nav-link") %>
+    <% end %>
+  <% end %>
+  <%= menu.render_part(:indicator, class: "nav-indicator kitchen-nav-indicator") %>
+  <%= menu.render_part(:viewport, **placement, anchor: anchor, class: "nav-viewport", data: {nav_animation: animation}) if has_viewport %>
+<% end %>

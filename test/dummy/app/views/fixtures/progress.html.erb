@@ -1,0 +1,10 @@
+<% provide :fixture_script, "visuals" %>
+<%= render layout: "fixtures/frame" do %>
+  <% component = UI::ProgressComponent %>
+  <%= render "fixtures/gauge", component: component, id: "upload", options: {value: 40}, label: "Uploading" %>
+  <%= render "fixtures/gauge", component: component, options: {}, label: "Loading" %>
+  <%= render "fixtures/gauge", component: component, id: "files", options: {value: 3, max: 12}, label: "Files" %>
+  <%= render "fixtures/gauge", component: component, id: "disk", options: {value: 128, max: 512, format: {style: "unit", unit: "gigabyte"}}, label: "Disk" %>
+  <button type="button" id="advance">Advance</button>
+  <button type="button" id="restart">Restart</button>
+<% end %>

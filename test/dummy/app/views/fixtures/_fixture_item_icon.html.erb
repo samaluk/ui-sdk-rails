@@ -1,0 +1,8 @@
+<% if entry["icon"] %>
+  <% glyph = icons.fetch(entry["icon"]) %>
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor">
+    <title><%= glyph.fetch("title") %></title><path d="<%= glyph.fetch("path") %>"></path>
+  </svg>
+<% elsif entry["emoji"] %>
+  <%= entry["emoji"] %>
+<% end %>

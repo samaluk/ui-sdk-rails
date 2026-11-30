@@ -1,0 +1,15 @@
+<% provide :fixture_script, "disclosure" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::NavigationMenuComponent.new(html: {class: "nav-menu", aria: {label: "Docs"}}) do |menu| %>
+    <%= menu.render_part(:list, class: "nav-list") do %>
+      <%= menu.render_part(:item, value: "guides") do %>
+        <%= menu.render_part(:trigger, "Guides", class: "nav-trigger") %>
+        <%= menu.render_part(:content, as: :section, class: "nav-content", aria: {label: "Guides panel"}) do %>
+          <%= menu.render_part(:link, "Introduction", href: "#intro", current: true, data: {router: true}) %>
+          <%= menu.render_part(:link, "Install", href: "#install", data: {router: true}) %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= menu.render_part(:viewport, class: "nav-viewport") %>
+  <% end %>
+<% end %>

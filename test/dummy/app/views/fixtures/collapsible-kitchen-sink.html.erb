@@ -1,0 +1,36 @@
+<% provide :fixture_script, "disclosure" %>
+<% content_for :head do %><link rel="stylesheet" href="/disclosure-demo.css"><% end %>
+<% data = JSON.parse(File.read(Rails.root.join("config/fixtures/collapsible-variants.json")), symbolize_names: true) %>
+<h1>Collapsible kitchen sink</h1>
+<div class="disclosure-sink">
+  <% data.fetch(:variants).each do |variant| %>
+    <%= render layout: "fixtures/disclosure_variant_card", locals: {variant: variant} do %>
+      <% if variant[:body] == "tree" %>
+        <%= render "fixtures/collapsible_folder", node: data.fetch(:tree) %>
+      <% else %>
+        <% options = variant.fetch(:options, {}).except(:debug) %>
+        <% options = options.merge(open: false) if variant[:controlled] %>
+        <% trigger = variant.dig(:render, :trigger) %>
+        <% href = "#collapsible-link" if trigger == "link" %>
+        <%= render UI::CollapsibleComponent.new(**options) do |collapsible| %>
+          <%= collapsible.render_part(:trigger, data.dig(:content, :trigger),
+            as: (trigger == "link" ? :a : trigger), href: href, tabindex: (0 if trigger == "div")) %>
+          <%= collapsible.render_part(:panel, **variant.fetch(:panel, {}),
+            as: variant.dig(:render, :panel), class: "disclosure-sink-panel", data: {animation: variant[:animation]}) do %>
+            <div><%= render "fixtures/accordion_panel_body", kind: variant[:body], text: data.dig(:content, :text) %></div>
+          <% end %>
+        <% end %>
+        <% if variant[:controller] %>
+          <% {"open()" => "open", "close()" => "close", "toggle()" => "toggle", "setOpen(true)" => "open",
+               "isOpen()" => "isOpen", "focus()" => "focus"}.each do |label, action| %>
+            <%= tag.button label, type: "button", data: {kit_action: action} %>
+          <% end %>
+        <% elsif variant[:controlled] %>
+          <% %w[Open Close Toggle].each do |label| %>
+            <%= tag.button label, type: "button", data: {kit_action: label.downcase} %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

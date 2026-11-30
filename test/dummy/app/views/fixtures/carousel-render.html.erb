@@ -1,0 +1,29 @@
+<% provide :fixture_script, "collections" %>
+<% content_for :head do %>
+  <style>
+    .fixture :is([data-slot="carousel-next"], [data-slot="carousel-previous"], [data-slot="carousel-indicator"])::after { content: none; }
+    .fixture [data-slot="carousel-next"] { inline-size: auto; min-inline-size: max-content; padding-inline: 0.5rem; }
+  </style>
+<% end %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::CarouselComponent.new(html: { class: "carousel", "aria-label": "Photos" }) do |carousel| %>
+    <%= carousel.render_part(:viewport, html: { class: "carousel-viewport" }) do %>
+      <%= carousel.render_part(:content) do %>
+        <% %w[One Two Three].each do |word| %>
+          <%= carousel.render_part(:item, word, html: { class: "carousel-slide" }) %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= carousel.render_part(:next, "Next photo") %>
+    <%= carousel.render_part(:indicator_group, html: { "aria-label": "Choose a photo" }) do %>
+      <% (1..3).each do |index| %>
+        <%= carousel.render_part(:indicator, index.to_s, as: :a, page: index, html: {
+          href: "#photo-#{index}", "aria-label": "Photo #{index}"
+        }) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

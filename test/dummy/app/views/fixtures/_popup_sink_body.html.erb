@@ -1,0 +1,24 @@
+<% case variant["body"] %>
+<% when "text", "short" %>
+<% when "long", "tall" %>
+  <% (variant["body"] == "tall" ? 60 : 30).times do |line| %><p>Line <%= line + 1 %></p><% end %>
+<% when "scroll" %>
+  <ul class="scroll" tabindex="0" aria-label="Activity"><% 1.upto(40) do |day| %><li>Day <%= day %></li><% end %></ul>
+<% when "form" %>
+  <label class="field">Name <input value="Ada"></label>
+  <label class="field">Email <input type="email"></label>
+  <label class="field">Notes <textarea></textarea></label>
+<% when "dialog-form" %>
+  <form method="dialog"><button value="draft">Save draft</button><button value="publish">Publish</button></form>
+<% when "snap-buttons" %>
+  <% Array(options[:snap_points]).each do |point| %>
+    <button type="button" data-drawer-snap="<%= point %>"><%= point %></button>
+  <% end %>
+<% when "nested" %>
+  <%= render "fixtures/popup_sink_nested", primitive:, levels: 1 %>
+<% else %>
+  <label class="field">Name <input value="Ada"></label>
+<% end %>
+<% if variant["nested"] %>
+  <%= render "fixtures/popup_sink_nested", primitive:, levels: variant["nested"] %>
+<% end %>

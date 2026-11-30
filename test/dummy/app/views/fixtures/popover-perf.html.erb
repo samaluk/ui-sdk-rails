@@ -1,0 +1,14 @@
+<% count = (Integer(fixture_value(:n), exception: false) || 10).clamp(1, 10_000) %>
+<div class="fixture" style="flex-wrap: wrap">
+  <button type="button">Before</button>
+  <% 1.upto(count) do |index| %>
+    <%= render UI::PopoverComponent.new(modal: fixture_enabled?(:modal)) do |popover| %>
+      <%= popover.render_part(:trigger, "Item #{index}") %>
+      <%= popover.render_part(:content, html: {class: "popup", aria: {label: "Item #{index}"}}) do %>
+        Item <%= index %> details.
+        <%= popover.render_part(:close, "Close") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

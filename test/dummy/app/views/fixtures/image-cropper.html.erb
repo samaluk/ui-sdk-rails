@@ -1,0 +1,31 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<% crop_points = fixture_value(:default)&.split(",")&.map(&:to_f) %>
+<% default_crop = [:x, :y, :width, :height].zip(crop_points).to_h if crop_points&.size == 4 %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <% options = {
+    src: "/fixtures/cropper-squares.svg",
+    mode: fixture_value(:mode, "box"), shape: fixture_value(:shape, "rectangle"),
+    disabled: fixture_enabled?(:disabled),
+    aspect_ratio: fixture_value(:aspect)&.to_f, default_crop: default_crop
+  }.compact %>
+  <%= render UI::ImageCropperComponent.new(id: "cropper", html: {aria: {label: "Photo"}}, **options) do |cropper| %>
+    <%= cropper.render_part(:viewport) do %>
+      <%= cropper.render_part(:image, alt: "Four colored squares") %>
+      <%= cropper.render_part(:selection) do %>
+        <%= cropper.render_part(:grid) %>
+      <% end %>
+      <% %w[nw ne se sw e].each do |position| %>
+        <%= cropper.render_part(:handle, position: position) %>
+      <% end %>
+    <% end %>
+    <%= cropper.render_part(:zoom) %>
+    <%= cropper.render_part(:rotate, "Rotate") %>
+    <%= cropper.render_part(:flip, "Flip") %>
+  <% end %>
+  <button type="button">After</button>
+  <button type="button" id="controller">Use corner</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Committed"></output>
+</div>

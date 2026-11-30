@@ -1,0 +1,22 @@
+<% items = [{value: "apple", label: "Apple"}, {value: "banana", label: "Banana"}, {value: "cherry", label: "Cherry"}] %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::SelectComponent.new(items: items) do |select| %>
+    <%= select.render_part(:label, "Select fruit") %>
+    <%= select.render_part(:trigger) { select.render_part(:value) } %>
+    <div><%= select.render_part(:content, class: "popup") { select.render_part(:list) } %></div>
+  <% end %>
+  <%= render UI::ComboboxComponent.new(items: items) do |combobox| %>
+    <%= combobox.render_part(:label, "Combobox fruit") %>
+    <%= combobox.render_part(:input) %>
+    <div><%= combobox.render_part(:content, class: "popup") { combobox.render_part(:list) } %></div>
+  <% end %>
+  <%= render UI::AutocompleteComponent.new(items: items) do |autocomplete| %>
+    <%= autocomplete.render_part(:label, "Autocomplete fruit") %>
+    <%= autocomplete.render_part(:input) %>
+    <div><%= autocomplete.render_part(:content, class: "popup") { autocomplete.render_part(:list) } %></div>
+  <% end %>
+  <%= render UI::TriggerMenuComponent.new(triggers: [{char: "@", items: items}]) do |menu| %>
+    <%= menu.render_part(:input, html: {aria: {label: "Message"}}) %>
+    <div><%= menu.render_part(:content, class: "popup") { menu.render_part(:list) } %></div>
+  <% end %>
+<% end %>

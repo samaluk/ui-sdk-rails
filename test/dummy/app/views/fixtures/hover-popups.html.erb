@@ -1,0 +1,21 @@
+<% provide :fixture_script, "popups" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::TooltipComponent.new(delay: 0) do |tooltip| %>
+    <% %w[Mon Tue].each do |day| %>
+      <%= tooltip.render_part(:trigger, day, payload: day.downcase) %>
+    <% end %>
+    <%= tooltip.render_part(:content, html: {class: "tooltip"}) %>
+  <% end %>
+  <%= render UI::HoverCardComponent.new(as: :div, delay: 0, close_delay: 0) do |card| %>
+    <% %w[Ada Grace].each do |person| %>
+      <%= card.render_part(:trigger, person, payload: person.downcase, html: {href: "#"+person}) %>
+    <% end %>
+    <%= card.render_part(:content, html: {class: "hover-card"}) %>
+  <% end %>
+  <%= render UI::PopoverComponent.new(open_on_hover: true, delay: 0, close_delay: 0) do |popover| %>
+    <%= popover.render_part(:trigger, "Settings") %>
+    <%= popover.render_part(:content, "Settings popover", html: {class: "popup"}) %>
+  <% end %>
+  <output role="status" aria-label="Last change"></output>
+</div>

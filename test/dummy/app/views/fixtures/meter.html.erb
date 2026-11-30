@@ -1,0 +1,10 @@
+<% provide :fixture_script, "visuals" %>
+<%= render layout: "fixtures/frame" do %>
+  <% component = UI::MeterComponent %>
+  <%= render "fixtures/gauge", component: component, id: "storage", options: {value: 60}, label: "Storage" %>
+  <%= render "fixtures/gauge", component: component, id: "requests", options: {value: 750, max: 1000}, label: "Requests" %>
+  <%= render "fixtures/gauge", component: component, id: "disk", options: {value: 128, max: 512, format: {style: "unit", unit: "gigabyte"}}, label: "Disk" %>
+  <%= render "fixtures/gauge", component: component, options: {value: 3, min: 1, max: 5}, label: "Score" %>
+  <button type="button" id="fill">Fill</button>
+  <button type="button" id="reset">Reset</button>
+<% end %>

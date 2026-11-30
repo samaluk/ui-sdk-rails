@@ -1,0 +1,13 @@
+<%= menu.render_part(:hint, text: true, html: {class: "hint"}) %>
+<% if status %>
+  <%= menu.render_part(:status, text: true, html: {class: "status"}) %>
+<% end %>
+<%= menu.render_part(:content, html: {class: "popup list-popup"}) do %>
+  <% if empty %>
+    <%= menu.render_part(:empty, "No matches", stash: true, html: {class: "empty"}) %>
+  <% end %>
+  <%= menu.render_part(:list) %>
+<% end %>
+<template data-ui-list-template>
+  <%= menu.render_part(:item, html: {class: "item"}) %>
+</template>

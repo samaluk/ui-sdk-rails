@@ -1,0 +1,13 @@
+<% provide :fixture_script, "lists" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::ListboxComponent.new(as: :ul, activation: "manual", initial_tab_stop: "docs", html: { class: "listbox", aria: { label: "Toppings" } }) do |list| %>
+    <li role="none"><%= list.render_part :item, "Docs", as: :a, href: "#docs", data: { turbo: false }, value: "docs", class: "item" %></li>
+    <%= list.render_part :item, as: :li, value: "star", class: "item is-unselected" do %>
+      <span data-fixture-selection>☆</span> Star
+    <% end %>
+    <% %w[Basil Cheese Garlic].each do |label| %>
+      <%= list.render_part :item, label, as: :li, value: label.downcase, class: "item" %>
+    <% end %>
+  <% end %>
+  <p id="docs">Documentation</p>
+<% end %>

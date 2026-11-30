@@ -1,0 +1,11 @@
+<% provide :fixture_script, "visuals" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::MeterComponent.new(id: "memory", as: :section, value: 40, html: {class: "gauge is-ok"}) do |gauge| %>
+    <%= gauge.render_part(:label, "Memory") %>
+    <%= gauge.render_part(:value, "40% used") %>
+    <%= gauge.render_part(:track, class: "gauge-track") do %>
+      <%= gauge.render_part(:indicator, class: "gauge-indicator") %>
+    <% end %>
+  <% end %>
+  <button type="button" id="fill">Fill</button>
+<% end %>

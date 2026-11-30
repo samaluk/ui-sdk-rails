@@ -1,0 +1,9 @@
+<template data-ui-menu-template>
+  <%= menu.render_part(:item, html: {class: "item"}) %>
+  <%= menu.render_part(:trigger, as: :div, html: {class: "item"}) %>
+  <%= menu.render_part(:content, html: {class: "popup"}) %>
+  <%= menu.render_part(:checkbox_item, html: {class: "item"}) %>
+  <%= menu.render_part(:radio_item, html: {class: "item"}) %>
+  <%= menu.render_part(:group_label, html: {class: "label"}) %>
+  <%= menu.render_part(:separator, html: {class: "separator"}) %>
+</template>

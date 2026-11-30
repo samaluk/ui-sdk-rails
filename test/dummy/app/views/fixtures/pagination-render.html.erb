@@ -1,0 +1,23 @@
+<% provide :fixture_script, "collections" %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::PaginationComponent.new(page_count: 5, html: {
+    "aria-label": "Results pages", "data-ui-href-template": "#results-{page}"
+  }) do |pagination| %>
+    <%= pagination.render_part(:list, html: { class: "pagination-list", "data-ui-pagination-range": "" }) do %>
+      <%= pagination.render_part(:item) do %>
+        <%= pagination.render_part(:previous, "Previous", as: :a, html: { class: "pagination-step" }) %>
+      <% end %>
+      <template data-ui-page-template>
+        <%= pagination.render_part(:item) do %>
+          <%= pagination.render_part(:link, as: :a, html: { class: "pagination-link" }) %>
+        <% end %>
+      </template>
+      <%= pagination.render_part(:item) do %>
+        <%= pagination.render_part(:next, "Next", as: :a, html: { class: "pagination-step" }) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

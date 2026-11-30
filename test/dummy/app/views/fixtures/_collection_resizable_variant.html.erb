@@ -1,0 +1,20 @@
+<% options = (spec[:options] || {}).dup %>
+<% options[:layout] = [25, 50, 25] if controlled %>
+<%= render UI::ResizableComponent.new(options: options, html: { class: nested ? "resizable-nested" : "resizable" }) do |resize| %>
+  <% spec[:panels].each_with_index do |panel, index| %>
+    <% unless index.zero? %>
+      <%= resize.render_part(:handle, html: {
+        class: "resizable-handle", "aria-label": "Resize #{spec[:panels][index - 1][:label]}"
+      }, disabled: Array(spec[:disabledHandles]).include?(index - 1)) %>
+    <% end %>
+    <%= resize.render_part(:panel, props: panel.except(:label, :nested, :id), html: {
+      "aria-label": panel[:label], role: "group", class: "resizable-panel", id: panel[:id] ? "#{tag_prefix}-#{panel[:id]}" : nil
+    }) do %>
+      <% if panel[:nested] %>
+        <%= render "fixtures/collection_resizable_variant", spec: panel[:nested], nested: true, controlled: false, tag_prefix: "#{tag_prefix}-sub" %>
+      <% else %>
+        <%= panel[:label] %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,32 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/carousel-variants.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <section data-variant="<%= variant[:id] %>" dir="<%= "rtl" if variant[:place] == "rtl" %>">
+      <h2><%= variant[:title] %></h2>
+      <% id = "kitchen-#{variant[:id]}" %>
+      <% options = (variant[:options] || {}).dup %>
+      <% options[:page] = 1 if variant[:controlled] %>
+      <% carousel = UI::CarouselComponent.new(id: id, options: options, html: { class: "carousel", "aria-label": variant[:title] }) %>
+      <%= render carousel do %>
+        <%= carousel.render_part(:viewport, html: { class: "carousel-viewport" }) do %>
+          <%= carousel.render_part(:content, html: { class: "carousel-content" }) do %>
+            <% (1..6).each do |page| %>
+              <% per_view = variant.fetch(:perView, 1) %>
+              <% basis = variant[:widths] ? "#{variant[:widths][page - 1]}px" : variant[:peek] ? "80%" : "calc((100% - #{per_view - 1} * 8px) / #{per_view})" %>
+              <%= carousel.render_part(:item, page.to_s, html: { class: "carousel-slide", style: "flex-basis:#{basis}" }) %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <%= render "fixtures/collection_carousel_controls", carousel: carousel, variant: variant, target: nil unless variant[:outside] %>
+      <% end %>
+      <%= render "fixtures/collection_carousel_controls", carousel: carousel, variant: variant, target: id if variant[:outside] %>
+      <% if variant[:controller] %>
+        <button type="button" data-controller="fixture-command" data-collection-call="setPage" data-value="4">Set page 4</button>
+      <% end %>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

@@ -1,0 +1,12 @@
+<% count = fixture_value(:n, "200").to_i.clamp(1, 1000) %>
+<div class="fixture" style="flex-direction: column; align-items: start">
+  <button type="button">Before</button>
+  <% (1..count).each do |index| %>
+    <%= render UI::CollapsibleComponent.new(html: { class: "collapsible-row" }) do |collapsible| %>
+      <%= collapsible.render_part(:trigger, "Folder #{index}", class: "collapsible-trigger") %>
+      <%= collapsible.render_part(:panel, "Files #{index}", class: "collapsible-panel",
+        hidden_until_found: fixture_enabled?(:found)) %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

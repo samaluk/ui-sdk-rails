@@ -1,0 +1,7 @@
+<% count = params.fetch(:n, 10).to_i.clamp(1, 1000) %>
+<div class="fixture scroll-fixture">
+  <button>Before</button>
+  <%= render "fixtures/collection_scroll_area", label: "Items", items: (1..count).map { |i| "Item #{i}" },
+    wide: false, chat: false, native: false, options: { type: "always" } %>
+  <button>After</button>
+</div>

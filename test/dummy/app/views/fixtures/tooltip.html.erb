@@ -1,0 +1,75 @@
+<% provide :fixture_script, "popups" %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% options = {delay: Float(fixture_value(:delay, "100"), exception: false), close_delay: Float(fixture_value(:closeDelay), exception: false), toggleable: (true if fixture_enabled?(:toggleable)), close_on_press: (false if fixture_value(:closeOnPress) == "false"), type: fixture_value(:type), disabled: (true if fixture_enabled?(:"disabled-tooltips")), container: portal}.compact %>
+<% content_options = {side: fixture_value(:side), align: fixture_value(:align)}.compact %>
+<% save = UI::TooltipComponent.new(id: "save", default_open: fixture_enabled?(:open), shortcut: "mod+s", **options) %>
+<div class="fixture tooltip-page">
+  <button type="button">Before</button>
+  <%= render save do |tip| %>
+    <%= tip.render_part(:trigger, "Save", html: {id: "save-button", disabled: fixture_enabled?(:"native-disabled")}) %>
+    <%= tip.render_part(:content, **content_options, html: {class: "tooltip"}) do %>
+      <%= tip.render_part(:arrow, html: {class: "arrow"}) %>
+      Save your changes <%= tip.render_part(:shortcut) %>
+    <% end %>
+  <% end %>
+  <div class="toolbar" role="group" aria-label="Formatting">
+    <% {"B" => "Bold", "I" => "Italic", "U" => "Underline"}.each do |icon, label| %>
+      <%= render UI::TooltipComponent.new(label_trigger: true, **options) do |tip| %>
+        <%= tip.render_part(:trigger, tag.span(icon, aria: {hidden: true})) %>
+        <%= tip.render_part(:content, label, html: {class: "tooltip"}) %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render UI::PopoverComponent.new(id: "tooltip-profile", labelled_by_title: true, container: options[:container]) do |popover| %>
+    <%= render UI::TooltipComponent.new(**options) do |tip| %>
+      <%= tip.render_part(:trigger, as: :span, html: {data: {ui_bind: "button"}}) do %>
+        <%= popover.render_part(:trigger, "Profile", html: {data: {ui_for: "tooltip-profile"}}) %>
+      <% end %>
+      <%= tip.render_part(:content, "Edit your profile", html: {class: "tooltip"}) %>
+    <% end %>
+    <%= popover.render_part(:content, side_offset: 8, html: {class: "popup"}) do %>
+      <%= popover.render_part(:title, "Profile settings", html: {class: "title"}) %>
+      <div class="actions">
+        <%= render UI::TooltipComponent.new(**options) do |tip| %>
+          <%= tip.render_part(:trigger, "Help") %>
+          <%= tip.render_part(:content, "Opens the help center", html: {class: "tooltip"}) %>
+        <% end %>
+        <%= popover.render_part(:close, "Close") %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= render UI::TooltipComponent.new(**options.merge(toggleable: true)) do |tip| %>
+    <%= tip.render_part(:trigger, tag.span("i", aria: {hidden: true}), html: {aria: {label: "About billing"}}) %>
+    <%= tip.render_part(:content, "Billing runs on the first of the month.", html: {class: "tooltip"}) %>
+  <% end %>
+  <% if fixture_enabled?(:disabled) %>
+    <%= render UI::TooltipComponent.new(**options) do |tip| %>
+      <%= tip.render_part(:trigger, "Publish", html: {id: "publish", aria: {disabled: "true"}}) %>
+      <%= tip.render_part(:content, "Add a title to publish", html: {class: "tooltip"}) %>
+    <% end %>
+  <% end %>
+  <% if fixture_enabled?(:"icon-popover") %>
+    <%= render UI::PopoverComponent.new(id: "tooltip-notifications") do |popover| %>
+      <%= render UI::TooltipComponent.new(label_trigger: true, **options) do |tip| %>
+        <%= tip.render_part(:trigger, as: :span, html: {data: {ui_bind: "button"}}) do %>
+          <%= popover.render_part(:trigger, tag.span("N", aria: {hidden: true}), html: {data: {ui_for: "tooltip-notifications"}}) %>
+        <% end %>
+        <%= tip.render_part(:content, "Notifications", html: {class: "tooltip"}) %>
+      <% end %>
+      <%= popover.render_part(:content, "All caught up", html: {class: "popup"}) %>
+    <% end %>
+    <%= render UI::PopoverComponent.new do |popover| %>
+      <%= popover.render_part(:trigger, tag.span("?", aria: {hidden: true})) %>
+      <%= popover.render_part(:content, "All caught up", html: {class: "popup"}) %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="controller" type="button">Open with controller</button>
+  <% if fixture_enabled?(:shortcut) %>
+    <%= save.render_part(:trigger, html: {data: {ui_for: "save"}}) do %>
+      Save copy <%= save.render_part(:shortcut, html: {data: {ui_for: "save"}}) %>
+    <% end %>
+  <% end %>
+</div>

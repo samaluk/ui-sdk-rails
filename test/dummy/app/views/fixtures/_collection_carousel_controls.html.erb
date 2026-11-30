@@ -1,0 +1,18 @@
+<% ownership = target ? { "data-ui-for": target } : {} %>
+<div class="carousel-controls">
+  <%= carousel.render_part(:previous, "Previous", html: ownership.merge(class: "carousel-step")) %>
+  <%= carousel.render_part(:next, "Next", html: ownership.merge(class: "carousel-step")) %>
+</div>
+<% if variant[:toggle] %>
+  <%= carousel.render_part(:play_toggle, html: ownership.merge(class: "carousel-toggle")) do %>
+    <span class="when-playing">Stop rotation</span><span class="when-stopped">Start rotation</span>
+  <% end %>
+<% end %>
+<%= carousel.render_part(:indicator_group, html: ownership.merge(class: "carousel-controls", "aria-label": "Choose a slide")) do %>
+  <% (1..6).each do |page| %>
+    <%= carousel.render_part(:indicator, page.to_s, as: variant[:links] ? :a : :button, page: page, html: {
+      class: "carousel-indicator", "aria-label": "Slide #{page}",
+      href: variant[:links] ? "#kitchen-#{variant[:id]}-#{page}" : nil
+    }.merge(ownership)) %>
+  <% end %>
+<% end %>

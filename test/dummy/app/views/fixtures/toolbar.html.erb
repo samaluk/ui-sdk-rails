@@ -1,0 +1,62 @@
+<% provide :fixture_script, "disclosure" %>
+<% locked = fixture_enabled?(:locked) %>
+<% style = [["bold", "Bold"], ["italic", "Italic"], ["underline", "Underline", true]] %>
+<% alignment = [["left", "Left"], ["center", "Center"], ["right", "Right"]] %>
+<div class="fixture" data-turbo="false">
+  <button type="button">Before</button>
+  <%= render UI::ToolbarComponent.new(
+    orientation: fixture_value(:orientation), loop: fixture_value(:loop) != "false", disabled: fixture_enabled?(:disabled),
+    html: {class: "toolbar", aria: {label: "Formatting"}}
+  ) do |toolbar| %>
+    <% if locked %>
+      <%= toolbar.render_part(:group, disabled: true, class: "locked", aria: {label: "Locked style"}) do %>
+        <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: style, label: "Text style", multiple: true %>
+      <% end %>
+    <% else %>
+      <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: style, label: "Text style", multiple: true %>
+    <% end %>
+    <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: alignment, label: "Alignment", multiple: false %>
+    <%= toolbar.render_part(:button, as: :div, data: {ui_bind: 'button[data-slot="menu-trigger"]'}) do %>
+      <%= render UI::MenuComponent.new do |menu| %>
+        <%= menu.render_part(:trigger, "Font") %>
+        <%= menu.render_part(:content, class: "popup") do %>
+          <% %w[Sans Serif Mono].each do |font| %>
+            <%= menu.render_part(:item, font, value: font, class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= toolbar.render_part(:input, as: :div, data: {ui_bind: 'input[data-slot="number-input-control"]'}) do %>
+      <%= render UI::NumberInputComponent.new(id: "size", default_value: 14) do |size| %>
+        <%= size.render_part(:control, aria: {label: "Font size"}) %>
+      <% end %>
+    <% end %>
+    <%= toolbar.render_part(:input, value: "Draft", aria: {label: "Comment"}) %>
+    <%= toolbar.render_part(:group, disabled: locked, class: ["toolbar-group", ("locked" if locked)], aria: {label: "History"}) do %>
+      <%= toolbar.render_part(:button, "Undo", data: {action_name: "undo"}) %>
+      <%= toolbar.render_part(:button, "Redo", data: {action_name: "redo"}, disabled: true) %>
+    <% end %>
+    <% spellcheck = capture do %>
+      <%= render UI::ToggleComponent.new(id: "spellcheck", html: {class: "toggle"}) do %>Spellcheck<% end %>
+    <% end %>
+    <% if locked %>
+      <%= toolbar.render_part(:group, spellcheck, disabled: true, class: "locked", aria: {label: "Locked proofing"}) %>
+    <% elsif fixture_enabled?("rendered-toggle") %>
+      <%= toolbar.render_part(:button, spellcheck, as: :div, data: {ui_bind: "#spellcheck"}) %>
+    <% else %>
+      <%= spellcheck %>
+    <% end %>
+    <% help = capture do %>
+      <%= toolbar.render_part(:link, "Help", href: "#help") %>
+    <% end %>
+    <% if locked %>
+      <%= toolbar.render_part(:group, help, disabled: true, class: "locked", aria: {label: "Locked help"}) %>
+    <% else %>
+      <%= help %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button type="button" id="focus">Focus toolbar</button>
+  <button type="button" id="unlock">Unlock</button>
+</div>

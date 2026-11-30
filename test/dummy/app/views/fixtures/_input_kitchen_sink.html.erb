@@ -1,0 +1,25 @@
+<% provide :fixture_script, "inputs" %>
+<% variants = JSON.parse(File.read(Rails.root.join("config/input_fixture_variants.json"))).fetch(kind) %>
+<%= render layout: "fixtures/frame" do %>
+  <h1><%= kind.humanize %> examples</h1>
+  <% variants.group_by { |variant| variant.fetch("section") }.each do |section, cards| %>
+    <h2><%= section %></h2>
+    <% cards.each do |variant| %>
+      <% id = variant.fetch("id") %>
+      <section class="input-example" data-variant="<%= id %>" data-variant-options="<%= variant.to_json %>"
+        data-type="<%= variant["type"] %>" data-expect="<%= variant["expect"] %>" <%= "data-masked" if variant["masked"] %>
+        dir="<%= "rtl" if variant["place"] == "rtl" %>">
+        <h3><%= variant.fetch("title") %></h3>
+        <% if variant["note"] %><p><%= variant["note"] %></p><% end %>
+        <%= render "fixtures/input_sink_#{kind.tr("-", "_")}", id: id, variant: variant %>
+        <% if kind == "file-input" %>
+          <output data-log>none</output>
+          <output data-submitted>nothing yet</output>
+        <% elsif kind == "number-input" %>
+          <output data-commit>none</output>
+        <% end %>
+      </section>
+    <% end %>
+  <% end %>
+  <output data-log></output>
+<% end %>

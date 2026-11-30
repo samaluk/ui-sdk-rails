@@ -1,0 +1,23 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<% data = JSON.parse(File.read(Rails.root.join("app/views/fixtures/visuals_data.json"))) %>
+<%= render layout: "fixtures/frame" do %>
+  <div class="visual-variants">
+    <% data.fetch("avatar").each do |variant| %>
+      <section data-variant="<%= variant.fetch("id") %>" data-settles="<%= variant.fetch("settles") %>"
+        data-avatar-arrives="<%= variant["arrivesAfter"] %>" data-avatar-alt="<%= variant.fetch("people").first.fetch("name") %>"
+        data-avatar-source="<%= variant.fetch("people").first["arrivesWith"] %>" dir="<%= variant["place"] %>">
+        <h2><%= variant.fetch("title") %></h2>
+        <% variant.fetch("people").each do |person| %>
+          <% image = {src: person.fetch("src"), alt: person.fetch("name")}.merge((variant["imageProps"] || {}).transform_keys(&:downcase)) if person["src"] %>
+          <%= render "fixtures/avatar_card", initials: person.fetch("initials"), image: person["src"] ? image : nil, delay: variant["delay"] %>
+        <% end %>
+        <% if variant["sources"] %>
+          <% data.fetch("avatarSources").each do |label, source| %>
+            <button type="button" data-avatar-action="<%= label %>" data-avatar-next="<%= source %>"><%= label %></button>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+<% end %>

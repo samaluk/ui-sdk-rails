@@ -1,0 +1,47 @@
+<% provide :fixture_script, "dates" %>
+<%
+  range = fixture_value(:mode) == "range"
+  values = fixture_value(:value, "").split(",").reject(&:empty?)
+  value = range ? (values if values.size == 2) : values.first
+  preset, preset_value = range ? ["Last 7 days", %w[2026-10-10 2026-10-16]] : ["Christmas", "2026-12-25"]
+  options = {
+    today: "2026-10-16",
+    mode: (range ? "range" : "single"),
+    name: ("due" unless range),
+    start_name: ("start" if range),
+    end_name: ("end" if range),
+    default_value: value,
+    min: fixture_value(:min),
+    max: fixture_value(:max),
+    unavailable: fixture_value(:unavailable)&.split(","),
+    required: fixture_enabled?(:required),
+    disabled: fixture_enabled?(:disabled),
+    read_only: fixture_enabled?(:readonly),
+    close_on_select: !fixture_enabled?(:keepOpen),
+    min_days: Integer(fixture_value(:minDays, ""), exception: false),
+    max_days: Integer(fixture_value(:maxDays, ""), exception: false),
+    container: fixture_value(:container)
+  }.compact
+%>
+<%= tag.div class: "fixture", lang: fixture_value(:lang) do %>
+  <button type="button">Before</button>
+  <form>
+    <label for="date-start"><%= range ? "Stay" : "Due date" %></label>
+    <%= render UI::DatePickerComponent.new(id: "date-picker", html: {class: "date-picker"}, **options) do |picker| %>
+      <%= picker.render_picker(
+        input: {id: "date-start", aria: {label: ("Start date" if range)}},
+        end_input: {aria: {label: "End date"}},
+        hint: {class: "date-picker-hint"},
+        content: {class: "date-picker-content"},
+        clear: "Clear"
+      ) do %>
+        <%= picker.render_part(:preset, preset, value: preset_value) %>
+      <% end %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

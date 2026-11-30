@@ -1,0 +1,22 @@
+<% case kind %>
+<% when "long" %>
+  <% (1..20).each do |index| %><p>Line <%= index %></p><% end %>
+<% when "form" %>
+  <label><%= text %> <input value="Ada" aria-label="Name"></label>
+<% when "grow" %>
+  <p>Line 1</p>
+  <button type="button" data-grow>Add a line</button>
+<% when "nested", "nested-deep" %>
+  <%= render UI::AccordionComponent.new(multiple: true) do |nested| %>
+    <% %w[one two].each do |name| %>
+      <%= nested.render_part(:item, value: name) do %>
+        <%= nested.render_part(:header) { nested.render_part(:trigger, "Nested #{name}") } %>
+        <%= nested.render_part(:panel) do %>
+          <%= render "fixtures/accordion_panel_body", kind: (kind == "nested-deep" ? "nested" : "text"), text: "Inside #{name}." %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= text %>
+<% end %>

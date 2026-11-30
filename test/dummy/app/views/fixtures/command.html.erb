@@ -1,0 +1,41 @@
+<% provide :fixture_script, "lists" %>
+<%
+  f = JSON.parse(File.read(Rails.root.join("config/fixtures/lists.json")), symbolize_names: true).fetch(:command)
+  data = params[:framework] == "rails-data" || fixture_enabled?(:long) || fixture_value(:fixture) == "command-virtual"
+  groups = f[:groups].map { |group| group.merge(type: "group") }.flat_map.with_index { |group, index| index.zero? ? [group] : [{ type: "separator" }, group] }
+  entries = if fixture_enabled?(:long) || fixture_value(:fixture) == "command-virtual"
+    (1..10_000).map { |index| { value: "item-#{index}", label: "Item #{index}" } }
+  else
+    groups.map do |group|
+      if group[:items]
+        group.merge(items: group[:items].map { |item| item[:page] ? item.except(:page).merge(items: f[:theme]) : item })
+      else
+        group
+      end
+    end
+  end
+  highlight = fixture_enabled?(:highlight)
+  loading = fixture_enabled?(:loading)
+  options = { default_value: fixture_value(:value), default_pages: fixture_value(:pages)&.split(","),
+              filter: fixture_value(:filter), status: loading ? "loading" : nil,
+              auto_highlight: !fixture_enabled?(:noauto), items: data ? entries : nil }.compact
+%>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::CommandComponent.new(options: options, html: { class: "command" }) do |command| %>
+    <%= command.render_part :input, aria: { label: f[:input] }, class: "input" %>
+    <%= command.render_part :empty, f[:empty], class: "empty" %>
+    <%= command.render_part :status, ("Loading…" if loading), class: "status" %>
+    <%= command.render_part :list, class: "command-list" do %>
+      <% unless data %>
+        <%= command.render_part :page do %>
+          <%= render "fixtures/list_items", component: command, entries: groups, kind: :command, highlight: highlight %>
+        <% end %>
+        <%= command.render_part :page, value: "theme" do %>
+          <%= render "fixtures/list_items", component: command, entries: f[:theme], kind: :command, highlight: highlight %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render "fixtures/list_template", component: command, kind: :command, highlight: highlight %>
+  <% end %>
+  <output role="status" aria-label="Last highlight"></output>
+<% end %>

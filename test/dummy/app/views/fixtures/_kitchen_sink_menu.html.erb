@@ -1,0 +1,15 @@
+<% data = variant[:mode] == "data" %>
+<% options = variant.fetch(:options, {}).merge(container: variant[:portal] ? "##{variant[:id]}-portal" : nil).compact %>
+<% options[:items] = variant[:items] if data %>
+<%= render UI::MenuComponent.new(id: "menu-#{variant[:id]}", **options) do |menu| %>
+  <%= menu.render_part(:trigger, variant.fetch(:trigger, "Open")) %>
+  <%= menu.render_part(:content, props: variant.fetch(:content, {}), html: {class: kitchen_popup_class(variant, "popup")}) do %>
+    <%= render("fixtures/menu_items", menu:, items: kitchen_menu_items(variant[:items])) unless data %>
+  <% end %>
+  <%= render("fixtures/menu_data_template", menu:) if data %>
+<% end %>
+<%= tag.div id: "#{variant[:id]}-portal" if variant[:portal] %>
+<% if variant[:controlled] %>
+  <label><input type="checkbox" data-sink-open> Open</label>
+<% end %>
+<%= tag.button "Open from controller", type: "button", data: {sink_controller: true} if variant[:controller] %>

@@ -1,0 +1,27 @@
+<form>
+  <% if variant["kind"] == "set" %>
+    <fieldset <%= "disabled" if variant["place"] == "disabled-fieldset" %>>
+      <%= render UI::FieldSetComponent.new(disabled: variant.dig("options", "disabled")) do |set| %>
+        <%= set.render_part :legend, (variant["legendAsDiv"] ? "Address" : "Contact"), as: (variant["legendAsDiv"] ? :div : :legend) %>
+        <%= set.render_part :description, "Address information" %>
+        <%= render UI::InputComponent.new(name: "value", html: { class: "input", aria: { label: "Value" } }) %>
+      <% end %>
+    </fieldset>
+  <% elsif variant["field"] %>
+    <%= render UI::FieldComponent.new(id: id, invalid: (true if variant["invalid"])) do |field| %>
+      <%= field.render_part :label, "Value" %>
+      <%= render "fixtures/input_sink_form_control", variant: variant, id: "#{id}-control" %>
+      <%= field.render_part :description, "Enter a value." %>
+      <%= field.render_part :error, variant["invalid"], html: { class: "field-error" } %>
+    <% end %>
+  <% else %>
+    <%= render "fixtures/input_sink_form_control", variant: variant, id: "#{id}-control" %>
+  <% end %>
+  <% if variant["controller"] %>
+    <button type="button" data-ui-action="set">setValue(Ada)</button>
+    <button type="button" data-ui-action="clear">clear()</button>
+    <button type="button" data-ui-action="focus">focus()</button>
+  <% end %>
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>

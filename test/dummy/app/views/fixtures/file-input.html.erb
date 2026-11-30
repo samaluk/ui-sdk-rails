@@ -1,0 +1,46 @@
+<% provide :fixture_script, "inputs" %>
+<%= render layout: "fixtures/frame" do %>
+  <form aria-label="Message" id="message" class="form" enctype="multipart/form-data">
+    <%= render UI::FieldComponent.new(id: "attachments-field") do |field| %>
+      <%= field.render_part :label, "Attachments", html: { class: "label", for: "attachments-control" } %>
+      <%= render UI::FileInputComponent.new(id: "attachments", name: (fixture_enabled?(:unnamed) ? nil : "attachments"),
+            accept: "image/*,.pdf", max_files: Integer(fixture_value("max-files", "3"), exception: false) || 3, max_size: 1000, min_size: 1,
+            multiple: !fixture_enabled?(:single), disabled: fixture_enabled?(:disabled), required: fixture_enabled?(:required),
+            html: { class: "file-input" }) do |files| %>
+        <%= files.render_part :dropzone, paste_target: "#note", html: { class: "zone file-zone", role: "group", style: ("opacity:1" if fixture_enabled?(:disabled)), aria: { label: "Attachments drop zone" } } do %>
+          <p class="file-prompt">Drop files here</p>
+          <%= files.render_part :trigger, html: { class: "file-trigger", id: "attachments-control", aria: { labelledby: "attachments-field-label attachments-browse-text", describedby: "attachments-field-description" } } do %>
+            <span id="attachments-browse-text" aria-hidden="true">Browse files</span>
+          <% end %>
+        <% end %>
+        <%= files.render_part :list, html: { class: "file-list", aria: { label: "Attached files" } } do %>
+          <template>
+            <%= files.render_part :item, html: { class: "file-item" } do %>
+              <span data-file="name"></span>
+              <%= files.render_part :item_remove, "×", html: { class: "file-remove" } %>
+            <% end %>
+          </template>
+        <% end %>
+      <% end %>
+      <%= field.render_part :description, "Images or PDFs, up to 1 KB.", html: { class: "description" } %>
+      <%= field.render_part :error, "Add at least one file.", match: "valueMissing", html: { class: "field-error" } %>
+    <% end %>
+    <label for="note">Note</label>
+    <textarea id="note" name="note" class="textarea"></textarea>
+    <button type="submit">Send</button>
+    <button type="reset">Reset</button>
+  </form>
+  <%= render UI::FileInputComponent.new(id: "avatar", accept: "image/*", capture: "user") do |files| %>
+    <%= files.render_part :trigger, "Upload avatar" %>
+  <% end %>
+  <%= render UI::FileInputComponent.new(id: "folder", directory: true) do |files| %>
+    <%= files.render_part :trigger, "Upload folder" %>
+  <% end %>
+  <% if fixture_enabled?(:page) %>
+    <%= render UI::FileInputComponent.new(id: "page", multiple: true) do |files| %>
+      <%= files.render_part :dropzone, "Drop to attach", target: "document", html: { role: "group", aria: { label: "Drop anywhere" }, class: "page-zone" } %>
+    <% end %>
+  <% end %>
+  <output role="status" aria-label="Actions">0</output>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

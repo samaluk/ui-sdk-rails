@@ -1,0 +1,17 @@
+<% count = fixture_value(:n, "200").to_i.clamp(1, 1000) %>
+<div class="fixture" style="flex-direction: column; align-items: start">
+  <button type="button">Before</button>
+  <%= render UI::AccordionComponent.new(
+    hidden_until_found: fixture_enabled?(:found), html: { class: "accordion" }
+  ) do |accordion| %>
+    <% (1..count).each do |index| %>
+      <%= accordion.render_part(:item, class: "accordion-item", value: "item-#{index}") do %>
+        <%= accordion.render_part(:header, class: "accordion-header") do %>
+          <%= accordion.render_part(:trigger, "Question #{index}", class: "accordion-trigger") %>
+        <% end %>
+        <%= accordion.render_part(:panel, "Answer #{index}", class: "accordion-panel") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

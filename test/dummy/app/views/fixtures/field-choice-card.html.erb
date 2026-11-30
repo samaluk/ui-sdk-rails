@@ -1,0 +1,13 @@
+<% provide :fixture_script, "inputs" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render "fixtures/field_choice_card", name: "backups", title: "Daily backups", description: "Keep a copy of every database each night." %>
+  <%= render "fixtures/field_choice_card", name: "alerts", title: "Usage alerts", description: "Email the team when usage passes its limit." %>
+  <% if fixture_enabled?(:later) %>
+    <template id="later">
+      <%= render "fixtures/field_choice_card", name: "reports", title: "Weekly reports", description: "Send a summary every Monday." %>
+    </template>
+  <% end %>
+  <% if fixture_enabled?(:alone) %>
+    <span data-slot="field-label">Orphan label</span>
+  <% end %>
+<% end %>

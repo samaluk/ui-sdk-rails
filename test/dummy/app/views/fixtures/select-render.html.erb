@@ -1,0 +1,17 @@
+<% provide :fixture_script, "menus" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::SelectComponent.new(placeholder: "Pick a fruit") do |select| %>
+    <%= select.render_part(:label, "Fruit", html: {class: "label"}) %>
+    <%= select.render_part(:trigger, html: {class: "trigger is-closed"}) do %>
+      <%= select.render_part(:value, "Pick a fruit", text: true) %>
+      <span data-select-arrow aria-hidden="true">▼</span>
+    <% end %>
+    <%= select.render_part(:content, html: {class: "popup list-popup"}) do %>
+      <%= select.render_part(:item, "Docs", as: :a, value: "docs", html: { href: "#docs", class: "item", data: { turbo: false } }) %>
+      <%= select.render_part(:item, "Apple", value: "apple", html: {class: "item"}) %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

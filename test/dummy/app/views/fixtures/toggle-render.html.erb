@@ -1,0 +1,15 @@
+<% provide :fixture_script, "choice" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::ButtonComponent.new(as: :span, html: { class: "button", data: { fixture_action: "span" } }) do %>Span button<% end %>
+  <%= render UI::ButtonComponent.new(as: :a, disabled: true, html: { class: "button", href: "#old" }) do %>Old docs<% end %>
+  <%= render UI::ToggleComponent.new(id: "star", html: { class: "toggle" }) do %>Star<% end %>
+  <%= render UI::ToggleGroupComponent.new(default_value: ["grid"], html: { class: "toggle-group", aria: { label: "View" } }) do |group| %>
+    <% %w[Grid List].each do |label| %>
+      <%= group.choice(value: label.downcase, as: :span, html: { class: "toggle" }) { label } %>
+    <% end %>
+  <% end %>
+  <%= render UI::SeparatorComponent.new(as: :hr, html: { class: "rule" }) %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

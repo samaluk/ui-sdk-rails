@@ -1,0 +1,80 @@
+<% provide :fixture_script, "popups" %>
+<% rows = %w[One Two Three] %>
+<% sections = %w[Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel] %>
+<% menu = UI::MenuComponent.new(id: "row-menu") %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <ul class="rows">
+    <% rows.each do |row| %>
+      <li>Row <%= row %>
+        <button type="button" aria-label="Actions for <%= row %>" data-ui-part="trigger" data-ui-for="row-menu" data-ui-props="<%= {payload: row}.to_json %>">…</button>
+      </li>
+    <% end %>
+  </ul>
+  <%= render menu do |parts| %>
+    <%= parts.render_part(:content, class: "popup", keep_mounted: fixture_enabled?(:"keep-mounted")) do %>
+      <div class="payload"></div>
+      <%= parts.render_part(:item, "Rename", value: "rename", class: "item") %>
+      <%= parts.render_part(:item, "Open details", value: "details", class: "item") %>
+    <% end %>
+  <% end %>
+  <%= render UI::PopoverComponent.new(id: "details", modal: "trap-focus", labelled_by_title: true) do |popover| %>
+    <%= popover.render_part(:content, class: "popup") do %>
+      <form method="dialog">
+        <%= popover.render_part(:title, "Details", class: "title") %>
+        <p class="payload"></p>
+        <button value="save">Save</button>
+        <button value="cancel">Cancel</button>
+      </form>
+    <% end %>
+  <% end %>
+  <button id="show-details" type="button">Show details</button>
+  <%= render UI::MenuComponent.new(id: "canvas-menu") do |parts| %>
+    <%= parts.render_part(:context_trigger, "Canvas", class: "canvas") %>
+    <%= parts.render_part(:content, class: "popup") do %>
+      <% %w[Cut Copy Paste].each do |name| %>
+        <%= parts.render_part(:item, name, value: name.downcase, class: "item") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::MenuComponent.new(id: "data-menu") do |parts| %>
+    <%= parts.render_part(:trigger, "Data") %>
+    <%= parts.render_part(:content, class: "popup") do %>
+      <%= parts.render_part(:checkbox_item, value: "grid", html: {class: "item", data: {item_value: "grid"}}) do %>
+        <%= parts.render_part(:item_indicator, "✓", class: "indicator") %> Grid
+      <% end %>
+      <%= parts.render_part(:radio_group, id: "sort", unnamed: true, html: {data: {item_value: "sort"}}) do %>
+        <% %w[Name Date].each do |name| %>
+          <%= parts.render_part(:radio_item, name, value: name.downcase, group: "sort", class: "item") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::MenuComponent.new do |parts| %>
+    <%= parts.render_part(:trigger, "View") %>
+    <%= parts.render_part(:content, class: "popup") do %>
+      <% %w[Ruler Guides].each do |name| %>
+        <%= parts.render_part(:checkbox_item, value: name.downcase, class: "item") do %>
+          <%= parts.render_part(:item_indicator, "✓", class: "indicator") %> <%= name %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::TabsComponent.new(id: "alignment-tabs", hidden_until_found: true, first_enabled_value: "alpha", html: {class: "tabs"}) do |tabs| %>
+    <%= tabs.render_part(:list, class: "tablist scrolling", html: {aria: {label: "Sections"}}) do %>
+      <% sections.each do |name| %>
+        <%= tabs.render_part(:tab, name, value: name.downcase, class: "tab") %>
+      <% end %>
+    <% end %>
+    <% sections.each do |name| %>
+      <%= tabs.render_part(:panel, "The #{name} section", value: name.downcase, class: "panel") %>
+    <% end %>
+  <% end %>
+  <button id="last-section" type="button">Show the last section</button>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Last result"></output>
+  <output aria-label="Last complete"></output>
+  <output aria-label="Last change"></output>
+  <output aria-label="Tab changes">0</output>
+</div>

@@ -1,0 +1,7 @@
+<%= render component.new(id: local_assigns[:id], html: {class: "gauge"}, **options) do |gauge| %>
+  <% gauge.with_label(label) %>
+  <% gauge.with_value(class: "gauge-value") %>
+  <% gauge.with_track(class: "gauge-track") do %>
+    <%= gauge.render_part(:indicator, class: "gauge-indicator") %>
+  <% end %>
+<% end %>

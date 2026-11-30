@@ -1,0 +1,14 @@
+<% count = (Integer(fixture_value(:n), exception: false) || 10).clamp(1, 10_000) %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::DrawerComponent.new(driver: fixture_value(:driver), labelled_by_title: true) do |drawer| %>
+    <%= drawer.render_part(:trigger, "Open") %>
+    <%= drawer.render_part(:backdrop, html: {class: "drawer-backdrop"}) %>
+    <%= drawer.render_part(:viewport) do %>
+      <%= drawer.render_part(:content, html: {class: "drawer"}) do %>
+        <%= drawer.render_part(:title, "Drawer", html: {class: "title"}) %>
+        <% 1.upto(count) do |index| %><p>Item <%= index %></p><% end %>
+        <%= drawer.render_part(:close, "Close") %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

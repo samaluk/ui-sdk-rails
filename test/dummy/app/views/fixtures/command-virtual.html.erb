@@ -1,0 +1,11 @@
+<% provide :fixture_script, "lists" %>
+<% items = (1..10_000).map { |index| { value: "item-#{index}", label: "Item #{index}" } } %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::CommandComponent.new(items: items, html: { class: "command" }) do |command| %>
+    <%= command.render_part :input, aria: { label: "Search items" }, class: "input" %>
+    <div class="long-list" style="height: 240px">
+      <%= command.render_part :list, data: { ui_virtual_rows: 32 }, style: "position: relative; max-height: none; overflow: visible" %>
+    </div>
+    <%= render "fixtures/list_template", component: command, kind: :command %>
+  <% end %>
+<% end %>

@@ -1,0 +1,33 @@
+<% entries.each_with_index do |entry, index| %>
+  <% entry = { value: entry, label: entry } if entry.is_a?(String) %>
+  <% if entry[:type] == "separator" %>
+    <%= component.render_part :separator, class: "separator" %>
+  <% elsif entry[:items] && entry[:label] && entry[:value].nil? %>
+    <%= component.render_part :group, id: "group-#{index}" do %>
+      <%= component.render_part :group_label, entry[:label], class: "label" %>
+      <% if local_assigns[:select_all] %>
+        <%= component.render_part :select_all, "Select all #{entry[:label]}", class: "item" %>
+      <% end %>
+      <%= render "fixtures/list_items", component: component, entries: entry[:items], kind: kind,
+            highlight: local_assigns[:highlight] %>
+    <% end %>
+  <% else %>
+    <% props = entry.slice(:value, :label, :disabled, :keywords, :shortcut, :page, :index) %>
+    <% props[:page] ||= entry[:value] if kind == :command && entry[:items] %>
+    <% props.merge!(as: :a, href: "##{entry[:value]}") if local_assigns[:links] %>
+    <%= component.render_part :item, class: "item", **props do %>
+      <% if kind == :listbox %><%= component.render_part :item_icon, class: "icon" %><% end %>
+      <% if local_assigns[:highlight] %>
+        <%= component.render_part :item_text, entry[:label] %>
+      <% else %>
+        <%= entry[:label] %>
+      <% end %>
+      <% if [:listbox, :combobox].include?(kind) %>
+        <%= component.render_part :item_indicator, "✓", class: "indicator", item: entry[:value] %>
+      <% end %>
+      <% if entry[:shortcut] %>
+        <%= component.render_part :shortcut, class: "shortcut" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

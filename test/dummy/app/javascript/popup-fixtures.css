@@ -1,0 +1,63 @@
+@layer fixtures {
+  /* Match the upstream fixture's full-width vertical drawer surface. */
+  .fixture .drawer:is([data-side="bottom"], [data-side="top"]) {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .popup-kitchen-sink {
+    padding: 2rem;
+  }
+
+  .popup-kitchen-sink .sink-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+  }
+
+  .popup-kitchen-sink article {
+    border: 1px solid #d4d4d4;
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+
+  .popup-kitchen-sink .sink-title {
+    font-weight: bold;
+  }
+
+  .popup-kitchen-sink .sink-example {
+    justify-content: center;
+    min-height: 8rem;
+    padding: 1rem;
+  }
+
+  .popup-kitchen-sink [data-placement="clip"] {
+    overflow: hidden;
+  }
+
+  .popup-kitchen-sink [data-placement="transform"] {
+    transform: translateZ(0);
+  }
+
+  .popup-kitchen-sink [data-placement="scroll"] {
+    max-height: 7rem;
+    overflow: auto;
+  }
+
+  .popup-kitchen-sink .sink-anchor {
+    border: 1px dashed;
+    padding: 0.25em;
+  }
+
+  .sink-drawer-full:is([data-side="bottom"], [data-side="top"]) {
+    height: 100dvh;
+  }
+
+  .sink-drawer-full:is([data-side="left"], [data-side="right"]) {
+    width: 100dvw;
+  }
+
+  .sink-drawer-unbounded {
+    max-height: none;
+  }
+}

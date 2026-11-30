@@ -1,0 +1,12 @@
+<% if node[:children] %>
+  <%= render UI::CollapsibleComponent.new(html: {data: {folder_name: node.fetch(:name)}}) do |collapsible| %>
+    <%= collapsible.render_part(:trigger, "#{node.fetch(:name)}/") %>
+    <%= collapsible.render_part(:panel, class: "disclosure-sink-folder") do %>
+      <% node.fetch(:children).each do |child| %>
+        <%= render "fixtures/collapsible_folder", node: child %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <div class="disclosure-sink-file"><%= node.fetch(:name) %></div>
+<% end %>

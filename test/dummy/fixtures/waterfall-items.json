@@ -1,0 +1,48 @@
+[
+  {
+    "value": "document",
+    "label": "GET /",
+    "start": 0,
+    "duration": 1000,
+    "status": "200",
+    "children": [
+      {
+        "value": "styles",
+        "label": "GET /app.css",
+        "start": 120,
+        "duration": 340,
+        "status": "200"
+      },
+      {
+        "value": "script",
+        "label": "GET /app.js",
+        "start": 120,
+        "duration": 480,
+        "status": "200",
+        "children": [
+          {
+            "value": "user",
+            "label": "GET /api/user",
+            "start": 600,
+            "duration": 300,
+            "status": "200"
+          },
+          {
+            "value": "flags",
+            "label": "GET /api/flags",
+            "start": 620,
+            "duration": 180,
+            "status": "404"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "value": "font",
+    "label": "GET /font.woff2",
+    "start": 1000,
+    "duration": 1000,
+    "status": "200"
+  }
+]

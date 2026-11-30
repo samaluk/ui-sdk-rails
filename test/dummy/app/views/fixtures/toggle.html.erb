@@ -1,0 +1,52 @@
+<% provide :fixture_script, "choice" %>
+<% group_options = {
+  orientation: fixture_value(:orientation),
+  deselectable: fixture_value(:deselectable) != "false",
+  loop: fixture_value(:loop) != "false"
+} %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::ToggleComponent.new(id: "bookmark", default_pressed: fixture_enabled?(:pressed), html: { class: "toggle" }) do %>
+    Bookmark
+  <% end %>
+  <%= render UI::ToggleGroupComponent.new(
+    id: "alignment", default_value: fixture_value(:alignment, "left").split(","),
+    html: { class: "toggle-group", aria: { label: "Text alignment" } }, **group_options
+  ) do |group| %>
+    <% %w[Left Center Right].each do |label| %>
+      <%= group.choice(value: label.downcase, html: { class: "toggle" }) { label } %>
+    <% end %>
+  <% end %>
+  <%= render UI::SeparatorComponent.new(orientation: :vertical, html: { class: "rule" }) %>
+  <%= render UI::ToggleGroupComponent.new(
+    id: "formatting", multiple: true, default_value: ["bold"], disabled: fixture_enabled?(:disabled),
+    html: { class: "toggle-group", aria: { label: "Text formatting" } }, **group_options
+  ) do |group| %>
+    <% %w[Bold Italic Underline Strikethrough].each do |label| %>
+      <%= group.choice(value: label.downcase, disabled: label == "Strikethrough", html: { class: "toggle" }) { label } %>
+    <% end %>
+  <% end %>
+  <form aria-label="Profile">
+    <label>Name <input name="name" value="Ada"></label>
+    <%= render UI::ButtonComponent.new(id: "submit", type: :submit, html: { class: "button" }) do %>Submit<% end %>
+    <%= render UI::ButtonComponent.new(type: :reset, html: { class: "button" }) do %>Reset<% end %>
+    <%= render UI::ButtonComponent.new(disabled: true, html: { class: "button", data: { fixture_action: "delete" } }) do %>Delete<% end %>
+    <%= render UI::ButtonComponent.new(
+      type: :submit, disabled: true, focusable_when_disabled: true, html: { class: "button", data: { fixture_action: "archive" } }
+    ) do %>Archive<% end %>
+  </form>
+  <%= render UI::ButtonComponent.new(html: { class: "button", data: { fixture_action: "save" } }) do %>Save<% end %>
+  <%= render UI::ButtonComponent.new(id: "publish", html: { class: "button" }) do %>Publish<% end %>
+  <button type="button" id="clear">Clear formatting</button>
+  <button type="button" id="finish-saving">Finish saving</button>
+  <button type="button" id="finish-publishing">Finish publishing</button>
+  <button type="button" id="fail-publishing">Fail publishing</button>
+  <%= render UI::ButtonComponent.new(as: :a, html: { class: "button", href: "#docs" }) do %>Docs<% end %>
+  <%= render UI::ButtonComponent.new(as: :a, disabled: true, html: { class: "button", href: "#changelog" }) do %>Changelog<% end %>
+  <%= render UI::SeparatorComponent.new(html: { class: "rule" }) %>
+  <%= render UI::SeparatorComponent.new(decorative: true, html: { class: "rule" }) %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Submissions">0</output>
+  <output aria-label="Pressed with"></output>
+</div>

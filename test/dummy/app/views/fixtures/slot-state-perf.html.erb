@@ -1,0 +1,13 @@
+<% provide :fixture_script, "slot-state-perf" %>
+<% count = fixture_value(:n, "10").to_i.clamp(1, 1_000) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <button type="button" data-fixture-render-again>Render again</button>
+  <output aria-label="Renders">0</output>
+  <div role="menu" aria-label="Items" data-controller="ui" data-ui-primitive-value="slot-state-perf">
+    <% 1.upto(count) do |index| %>
+      <%= tag.div "Item #{index}", data: { ui_part: "item", ui_props: { value: "item-#{index}" } } %>
+    <% end %>
+  </div>
+  <button type="button">After</button>
+</div>

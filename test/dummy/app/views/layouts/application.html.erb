@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<%= tag.html lang: "en", dir: ("rtl" if params[:dir] == "rtl") do %>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= [@page_title, "UI SDK for Rails"].compact.join(" · ") %></title>
+    <%= csrf_meta_tags %>
+    <%= yield :head %>
+    <link rel="stylesheet" href="/assets/application.css" data-turbo-track="reload">
+    <% if @fixture %>
+      <link rel="stylesheet" href="/assets/fixtures.css" data-turbo-track="dynamic">
+    <% end %>
+    <script type="module" src="/assets/application.js" data-turbo-track="reload"></script>
+  </head>
+  <%= tag.body(data: {fixture: @fixture, fixture_script: content_for(:fixture_script), layout: params[:layout].presence, animate: params[:animate]}) do %>
+    <% if @fixture && params[:demo] == "1" %>
+      <header class="playground-banner">
+        <%= link_to "All examples", root_path %>
+        <h1><%= @page_title %></h1>
+      </header>
+    <% end %>
+    <main id="root"><%= yield %></main>
+    <% if params[:container].is_a?(String) && params[:container].match?(/\A[a-zA-Z][\w-]*\z/) %>
+      <%= tag.div id: params[:container] %>
+    <% end %>
+  <% end %>
+<% end %>

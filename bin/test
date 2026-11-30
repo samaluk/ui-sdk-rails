@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bundle exec rubocop
+bin/test-rails
+npm run lint
+npm run format
+npm run build
+npm run test:unit
+
+mkdir -p .build
+bundle exec gem build ui-sdk-rails.gemspec --output .build/ui-sdk-rails-0.1.0.gem
+npm pack --workspace @ui-sdk-rails/stimulus --pack-destination .build --silent
+
+bin/test-e2e
+bin/test-upstream --reference

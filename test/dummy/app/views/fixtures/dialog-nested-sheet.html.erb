@@ -1,0 +1,26 @@
+<% provide :fixture_script, "dialog-nested-sheet" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::DialogComponent.new(id: "filters", presentation: "sheet", container: "body", labelled_by_title: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Open filters") %>
+    <%= dialog.render_part(:viewport) do %>
+      <%= dialog.render_part(:content, html: {class: "popup", style: "height: 60dvh; width: 100%"}) do %>
+        <%= dialog.render_part(:title, "Filters") %>
+        <%= render UI::SelectComponent.new(id: "date-range", presentation: "sheet", default_value: "all", initial_list: true) do |select| %>
+          <%= select.render_part(:trigger, html: {aria: {label: "Date range"}}) do %>
+            <%= select.render_part(:value, "All time") %>
+          <% end %>
+          <%= select.render_part(:viewport) do %>
+            <%= select.render_part(:content, html: {class: "popup", style: "width: 100%"}) do %>
+              <%= select.render_part(:list) do %>
+                <%= select.render_part(:item, "All time", value: "all") %>
+                <%= select.render_part(:item, "Last 7 days", value: "week") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

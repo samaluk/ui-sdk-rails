@@ -1,0 +1,18 @@
+<% provide :fixture_script, "choice" %>
+<form class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::RatingComponent.new(
+    id: "quality", default_value: 3, name: "quality", disabled: fixture_enabled?(:disabled),
+    html: { aria: { label: "Quality" } }, star_html: { class: "star" }
+  ) %>
+  <button type="button">After</button>
+  <%= render UI::RatingComponent.new(
+    step: 0.5, deselectable: true, name: "value", html: { aria: { label: "Value for money" } }, star_html: { class: "star" }
+  ) %>
+  <%= render UI::RatingComponent.new(id: "average", value: 4.2, read_only: true, value_label: "Average rating: 4.2 out of 5", star_html: { class: "star" }) %>
+  <button type="submit">Save</button>
+  <button type="reset">Reset</button>
+  <button type="button" id="controller">Rate five</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Submitted"></output>
+</form>

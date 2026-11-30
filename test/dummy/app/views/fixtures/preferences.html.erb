@@ -1,0 +1,18 @@
+<% content_for :fixture_script, "platform" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::PreferencesComponent.new(name: "playground-density", html: {id: "density", data: {density: "comfortable"}}) do %>
+    <h1>Display density</h1>
+    <label>
+      Density
+      <select data-density-choice>
+        <option value="comfortable">Comfortable</option>
+        <option value="compact">Compact</option>
+      </select>
+    </label>
+    <ul class="density-preview">
+      <li>Profile</li>
+      <li>Notifications</li>
+      <li>Connected accounts</li>
+    </ul>
+  <% end %>
+<% end %>

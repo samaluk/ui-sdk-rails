@@ -1,0 +1,26 @@
+<% items.each do |entry| %>
+  <% case entry.fetch(:type, :item) %>
+  <% when :item %>
+    <% props = entry.slice(:value, :label, :disabled, :shortcut, :close_on_select).compact %>
+    <%= menu.render_part(:item, entry[:label], props:, html: {class: "item"}) %>
+  <% when :separator %>
+    <%= menu.render_part(:separator, html: {class: "separator"}) %>
+  <% when :group, :radio_group %>
+    <% props = entry.slice(:id, :value, :default_value).compact %>
+    <% props[:name] = entry[:id] if entry[:type] == :radio_group %>
+    <%= menu.render_part(entry[:type], props:, html: {data: {label: entry[:label]}}) do %>
+      <%= menu.render_part(:group_label, entry[:label], group: entry[:id], html: {class: "label"}) %>
+      <%= render "fixtures/menu_items", menu:, items: entry[:items] %>
+    <% end %>
+  <% when :checkbox_item, :radio_item %>
+    <% props = entry.slice(:value, :label, :default_checked, :checked, :close_on_select, :group).compact %>
+    <%= menu.render_part(entry[:type], entry[:label], props:, html: {class: "item"}) %>
+  <% when :submenu %>
+    <%= render UI::MenuComponent.new(submenu: true, loop: entry.fetch(:loop, true), html: {role: "none", style: "display:contents"}) do |sub| %>
+      <%= sub.render_part(:trigger, entry[:label], as: :div, disabled: !!entry[:disabled], html: {class: "item"}) %>
+      <%= sub.render_part(:content, html: {class: "popup"}) do %>
+        <%= render "fixtures/menu_items", menu: sub, items: entry[:items] %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

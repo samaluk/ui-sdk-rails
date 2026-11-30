@@ -1,0 +1,34 @@
+<% provide :fixture_script, "dates" %>
+<%
+  mode = fixture_value(:mode, "single")
+  values = fixture_value(:value, "").split(",").reject(&:empty?)
+  value = case mode
+          when "range" then values if values.size == 2
+          when "multiple" then values
+          else values.first
+          end
+  uncontrolled = !fixture_enabled?(:controlled)
+  unavailable = fixture_value(:unavailable)
+  numbers = { months: :months, week_starts_on: :weekStart, min_days: :minDays, max_days: :maxDays }
+  numeric_options = numbers.transform_values { |key| Integer(fixture_value(key, ""), exception: false) }.compact
+  options = {
+    (uncontrolled ? :default_value : :value) => value,
+    (uncontrolled ? :default_month : :month) => fixture_value(:month),
+    min: fixture_value(:min), max: fixture_value(:max),
+    mode: mode, today: "2026-10-16", page_by: ("page" if fixture_enabled?(:page)),
+    unavailable: (unavailable == "weekends" ? {weekday: [0, 6]} : unavailable&.split(",")),
+    fixed_weeks: fixture_enabled?(:fixed), show_outside_days: !fixture_enabled?(:hideOutside),
+    allow_unavailable: fixture_enabled?(:allowUnavailable),
+    disabled: fixture_enabled?(:disabled), read_only: fixture_enabled?(:readonly)
+  }.compact.merge(numeric_options)
+%>
+<%= tag.div class: "fixture", lang: fixture_value(:lang) do %>
+  <button type="button">Before</button>
+  <%= render UI::CalendarComponent.new(
+    id: "calendar", selects: fixture_enabled?(:selects),
+    html: {class: "calendar", data: {fixture_controlled: !uncontrolled}}, **options
+  ) %>
+  <button id="go" type="button">Show January 5, 2027</button>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+<% end %>

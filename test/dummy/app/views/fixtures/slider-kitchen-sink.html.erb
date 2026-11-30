@@ -1,0 +1,26 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<% variants = JSON.parse(File.read(Rails.root.join("app/views/fixtures/visuals_data.json"))).fetch("slider") %>
+<%= render layout: "fixtures/frame" do %>
+  <div class="visual-variants">
+    <% variants.each do |variant| %>
+      <% place = variant["place"] %>
+      <section <%= tag.attributes(data: {variant: variant.fetch("id")}, dir: ("rtl" if place == "rtl"), style: ("transform:scale(1)" if place == "transformed")) %>>
+        <h2><%= variant.fetch("title") %></h2>
+        <form class="form" id="<%= variant.fetch("id") %>">
+          <% if place == "fieldset" %>
+            <fieldset disabled><%= render "fixtures/slider_variant", variant: variant %></fieldset>
+          <% elsif place != "outside" %>
+            <%= render "fixtures/slider_variant", variant: variant %>
+          <% end %>
+          <div>
+            <button type="submit">Save</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+        <%= render "fixtures/slider_variant", variant: variant if place == "outside" %>
+        <output data-commit>none</output>
+      </section>
+    <% end %>
+  </div>
+<% end %>

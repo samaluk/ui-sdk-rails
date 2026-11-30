@@ -1,0 +1,37 @@
+<% provide :fixture_script, "collections" %>
+<%= render "fixtures/collection_kitchen_style" %>
+<% variants = JSON.parse(Rails.root.join("fixtures/resizable-variants.json").read, symbolize_names: true) %>
+<button>Before</button>
+<div class="collection-kitchen">
+  <% variants.each do |variant| %>
+    <section data-variant="<%= variant[:id] %>" data-controlled="<%= variant[:controlled] %>">
+      <h2><%= variant[:title] %></h2>
+      <div dir="<%= "rtl" if variant[:place] == "rtl" %>" data-direction="<%= "scaled" if variant[:place] == "transformed" %>" class="<%= "resizable-scroll" if variant[:place] == "scroll" %>">
+        <%= render "fixtures/collection_resizable_variant", spec: variant.fetch(:group),
+          nested: false, controlled: variant[:controlled], tag_prefix: variant[:id] %>
+      </div>
+      <output data-change>none</output>
+      <output data-commit>none</output>
+      <div class="flex-wrap">
+        <% if variant[:controller] %>
+          <button type="button" data-collection-call="collapse">Collapse</button>
+          <button type="button" data-collection-call="expand">Expand</button>
+          <button type="button" data-collection-call="resize">160px</button>
+        <% end %>
+        <% if variant[:controlled] %>
+          <button type="button" data-collection-call="layout" data-value="[20,60,20]">Set 20,60,20</button>
+        <% end %>
+        <% if variant[:conditional] %>
+          <button type="button" data-collection-call="togglePanel">Add panel</button>
+          <template>
+            <%= render UI::ResizableComponent.new do |resize| %>
+              <%= resize.render_part(:handle, html: { class: "resizable-handle", "aria-label": "Resize new panel" }) %>
+              <%= resize.render_part(:panel, "New panel", html: { class: "resizable-panel" }) %>
+            <% end %>
+          </template>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
+<button>After</button>

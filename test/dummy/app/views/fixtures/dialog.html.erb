@@ -1,0 +1,72 @@
+<% provide :fixture_script, "popups" %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% modal = fixture_value(:modal) %>
+<% modal = modal == "true" unless modal.nil? || modal == "trap-focus" %>
+<% sheet = fixture_value(:presentation) == "sheet" %>
+<% titled = !fixture_enabled?(:untitled) %>
+<% backdrop = fixture_value(:backdrop) != "none" %>
+<% container = portal unless fixture_enabled?(:inline) %>
+<% opts = {modal:, default_open: fixture_enabled?(:open), presentation: fixture_value(:presentation), close_on_outside_press: (false if fixture_value(:outside) == "false"), container:}.compact %>
+<% dialog = UI::DialogComponent.new(id: "dialog", labelled_by_title: titled, described_by_description: true, **opts) %>
+<% content_options = {initial_focus: fixture_value(:initialFocus), final_focus: fixture_value(:finalFocus), inline: fixture_enabled?(:inline)}.compact %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render dialog do |view| %>
+    <% if fixture_enabled?(:removable) %>
+      <%= view.render_part(:trigger, as: :span, html: {data: {ui_bind: ":scope > button"}}) do %>
+        <button type="button">Edit profile</button>
+      <% end %>
+    <% else %>
+      <%= view.render_part(:trigger, "Edit profile") %>
+    <% end %>
+    <%= view.render_part(:backdrop, html: {class: "dialog-backdrop"}) if backdrop %>
+    <% dialog_content = capture do %>
+      <%= view.render_part(:content, **content_options, html: {class: "dialog"}) do %>
+        <%= view.render_part(:title, "Profile settings", html: {class: "title"}) if titled %>
+        <%= view.render_part(:description, "Make changes to your profile.", html: {class: "description"}) %>
+        <label class="field">Display name <input value="Ada"></label>
+        <% if fixture_enabled?(:long) %><p class="long">Terms</p><% end %>
+        <div class="actions">
+          <button id="save" type="button">Save</button>
+          <%= view.render_part(:close, "Close") %>
+          <% if fixture_enabled?(:removable) %><button id="remove" type="button">Remove trigger</button><% end %>
+        </div>
+        <% if fixture_enabled?(:form) %>
+          <form method="dialog"><button value="archive">Archive</button></form>
+        <% end %>
+        <% if fixture_enabled?(:nested) || fixture_enabled?(:"nested-open") %>
+          <%= render UI::DialogComponent.new(id: "nested", default_open: fixture_enabled?(:"nested-open"), labelled_by_title: true) do |nested| %>
+            <%= nested.render_part(:trigger, "Advanced") %>
+            <%= nested.render_part(:backdrop, html: {class: "dialog-backdrop"}) if backdrop %>
+            <%= nested.render_part(:content, html: {class: "dialog"}) do %>
+              <%= nested.render_part(:title, "Advanced settings", html: {class: "title"}) %>
+              <%= nested.render_part(:close, "Done") %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= sheet ? view.render_part(:viewport, dialog_content) : dialog_content %>
+  <% end %>
+  <%= render UI::AlertDialogComponent.new(id: "alert", default_open: fixture_enabled?(:"alert-open"), container: portal, labelled_by_title: true, described_by_description: true) do |alert| %>
+    <%= alert.render_part(:trigger, "Delete project") %>
+    <%= alert.render_part(:backdrop, html: {class: "dialog-backdrop"}) if backdrop %>
+    <%= alert.render_part(:content, html: {class: "dialog"}) do %>
+      <%= alert.render_part(:title, "Delete project?", html: {class: "title"}) %>
+      <%= alert.render_part(:description, "This permanently deletes the project and its files.", html: {class: "description"}) %>
+      <div class="actions">
+        <%= alert.render_part(:close, "Cancel") %>
+        <%= alert.render_part(:close, "Delete", value: "confirm", html: {id: "delete"}) %>
+      </div>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="controller" type="button">Open with controller</button>
+  <% if fixture_enabled?(:shortcut) %>
+    <%= dialog.render_part(:trigger, shortcut: "mod+e", html: {data: {ui_for: "dialog"}}) do %>
+      Quick edit <%= dialog.render_part(:shortcut, shortcut: "mod+e", html: {data: {ui_for: "dialog"}}) %>
+    <% end %>
+  <% end %>
+</div>

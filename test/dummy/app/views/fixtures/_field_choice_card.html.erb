@@ -1,0 +1,9 @@
+<%= render UI::FieldLabelComponent.new(html: { class: "choice-card" }) do %>
+  <%= render UI::FieldComponent.new do |field| %>
+    <%= render UI::CheckboxComponent.new(name: name, html: { class: "checkbox" }) do |checkbox| %>
+      <%= checkbox.render_part :indicator, html: { class: "checkbox-indicator" } %>
+    <% end %>
+    <span><%= title %></span>
+    <%= field.render_part :description, description %>
+  <% end %>
+<% end %>

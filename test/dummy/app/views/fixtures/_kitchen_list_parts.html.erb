@@ -1,0 +1,45 @@
+<% popup = [:combobox, :autocomplete].include?(kind) %>
+<%= render component do |owner| %>
+  <% if popup %>
+    <%= owner.render_part :label, variant[:title], class: "label" %>
+    <% if kind == :combobox && variant[:chips] %>
+      <%= owner.render_part :chips, class: variant[:overflow] ? "chips chips-line" : "chips" do %>
+        <%= owner.render_part :chips_overflow, class: "chips-overflow" if variant[:overflow] %>
+        <%= owner.render_part :input, class: "input" %>
+      <% end %>
+    <% else %>
+      <%= owner.render_part :input, class: "input" %>
+    <% end %>
+    <%= owner.render_part :trigger, "Show choices" if variant[:trigger] %>
+    <%= owner.render_part :clear, "Clear", keep_mounted: variant[:clear] == "keep-mounted" if variant[:clear] %>
+    <%= owner.render_part :content, class: ["popup", "list-popup"], **(variant[:content] || {}) do %>
+      <%= owner.render_part :arrow, class: "arrow" if variant[:arrow] %>
+      <%= owner.render_part :empty, "No results found", class: "empty" %>
+      <%= owner.render_part :status, class: "status" if variant[:async] %>
+      <%= owner.render_part :list do %>
+        <%= owner.render_part :select_all, "Select all", class: "item" if variant[:selectAll] %>
+        <%= render "fixtures/list_items", component: owner, entries: entries, kind: kind, highlight: true unless data %>
+        <%= owner.render_part :create, class: "item" if variant[:create] %>
+      <% end %>
+    <% end %>
+  <% elsif kind == :command %>
+    <%= owner.render_part :input, aria: { label: "Search commands" }, class: "input" %>
+    <%= owner.render_part :empty, "No results found.", class: "empty" %>
+    <%= owner.render_part :status, ("Loading…" if variant.dig(:options, :status) == "loading"), class: "status" %>
+    <%= owner.render_part :list, class: "command-list" do %>
+      <% unless data %>
+        <%= owner.render_part :page do %>
+          <%= render "fixtures/list_items", component: owner, entries: entries, kind: kind, highlight: true %>
+        <% end %>
+        <% Array(variant[:pages]).each do |page| %>
+          <%= owner.render_part :page, value: page[:value] do %>
+            <%= render "fixtures/list_items", component: owner, entries: page[:items], kind: kind, highlight: true %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% elsif !data %>
+    <%= render "fixtures/list_items", component: owner, entries: entries, kind: kind, links: variant[:links] %>
+  <% end %>
+  <%= render "fixtures/list_template", component: owner, kind: kind, highlight: kind != :listbox %>
+<% end %>

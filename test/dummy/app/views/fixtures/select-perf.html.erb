@@ -1,0 +1,16 @@
+<% provide :fixture_script, "menus" %>
+<% size = Integer(params[:n], exception: false).to_i.clamp(1, 10_000) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::SelectComponent.new(default_value: "item-1", items: (1..size).map { |n| {value: "item-#{n}", label: "Item #{n}"} }) do |select| %>
+    <%= select.render_part(:label, "Pick", html: {class: "label"}) %>
+    <%= select.render_part(:trigger, html: {class: "trigger"}) do %>
+      <%= select.render_part(:value, "Item 1", text: true) %>
+    <% end %>
+    <%= select.render_part(:content, html: {class: "popup list-popup"}) %>
+    <template data-ui-list-template>
+      <%= select.render_part(:item, html: {class: "item"}) %>
+    </template>
+  <% end %>
+  <button type="button">After</button>
+</div>

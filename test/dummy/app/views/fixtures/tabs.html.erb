@@ -1,0 +1,37 @@
+<% provide :fixture_script, "disclosure" %>
+<%
+  entries = [
+    { value: "account", label: "Account", panel: "Manage your account details." },
+    { value: "password", label: "Password", panel: "Change your password.", field: "Current password" },
+    { value: "billing", label: "Billing", panel: "Billing is managed by your organization.", disabled: true },
+    { value: "notifications", label: "Notifications", panel: "Choose what we email you about." }
+  ]
+%>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::TabsComponent.new(
+    default_value: ("account" unless fixture_value(:default) == "none"),
+    first_enabled_value: "account",
+    activation: fixture_value(:activation),
+    orientation: fixture_value(:orientation),
+    html: { class: "tabs" }
+  ) do |tabs| %>
+    <%= tabs.render_part(:list, class: "tablist", aria: { label: "Settings" }) do %>
+      <% entries.each do |entry| %>
+        <%= tabs.render_part(:tab, entry.fetch(:label), value: entry.fetch(:value), disabled: entry[:disabled], class: "tab") %>
+      <% end %>
+      <%= tabs.render_part(:indicator, class: "indicator", follow_hover: fixture_enabled?("follow-hover")) %>
+    <% end %>
+    <% entries.each do |entry| %>
+      <%= tabs.render_part(:panel, value: entry.fetch(:value), keep_mounted: fixture_enabled?("keep-mounted"), class: "panel") do %>
+        <%= entry.fetch(:panel) %>
+        <% if entry.key?(:field) %>
+          <label><%= entry.fetch(:field) %> <input type="password"></label>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button type="button" id="controller">Show notifications</button>
+</div>

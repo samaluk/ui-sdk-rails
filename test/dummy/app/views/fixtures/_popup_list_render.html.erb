@@ -1,0 +1,22 @@
+<% provide :fixture_script, "lists" %>
+<%
+  label = kind == :combobox ? "Country" : "Fruit"
+  option = kind == :combobox ? "Argentina" : "Apple"
+  button = kind == :combobox ? "Show countries" : "Show fruits"
+%>
+<%= render layout: "fixtures/frame" do %>
+  <%= render component do |owner| %>
+    <%= owner.render_part :label, label, class: "label" %>
+    <%= owner.render_part :input, class: "input is-closed", data: { fixture_open_classes: "" } %>
+    <%= owner.render_part :trigger, "▾", aria: { label: button } %>
+    <%= owner.render_part :content, class: "popup list-popup" do %>
+      <%= owner.render_part :list do %>
+        <%= owner.render_part :item, "Docs", as: :a, href: "#docs", data: { turbo: false }, value: "docs", label: "Docs", class: "item" %>
+        <%= owner.render_part :item, value: option.downcase, label: option, class: "item" do %>
+          <%= option %> <span data-fixture-highlighted hidden>←</span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <p id="docs">Documentation</p>
+<% end %>

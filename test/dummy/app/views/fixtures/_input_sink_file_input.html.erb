@@ -1,0 +1,44 @@
+<% options = variant.fetch("props").transform_keys { |key| key.underscore.to_sym } %>
+<% options[:accept] = options[:accept].join(",") if options[:accept].is_a?(Array) %>
+<% input = capture do %>
+  <%= render UI::FileInputComponent.new(id: id, **options) do |files| %>
+    <% if variant["dropzone"] %>
+      <%= files.render_part :dropzone, target: (variant["dropzone"]["target"] if variant["dropzone"].is_a?(Hash)),
+            paste_target: ("##{id}-note" if variant["pasteTarget"]),
+            html: { class: variant["dropzone"].is_a?(Hash) ? "page-zone" : "zone", role: "group", aria: { label: "File drop zone" } } do %>
+        <span>Drop files here</span>
+        <%= files.render_part :trigger, "Choose files" if variant["trigger"] %>
+        <% if variant["nested"] %>
+          <%= render UI::FileInputComponent.new(id: "#{id}-nested", multiple: true) do |nested| %>
+            <%= nested.render_part :dropzone, "Drop into nested list", html: { class: "zone" } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% elsif variant["trigger"] %>
+      <%= files.render_part :trigger, "Choose files" %>
+    <% end %>
+    <%= files.render_part :list, html: { class: "file-list", aria: { label: "Files" } } if variant["list"] %>
+  <% end %>
+<% end %>
+<form enctype="multipart/form-data">
+  <% if variant["field"] %>
+    <%= render UI::FieldComponent.new do |field| %>
+      <%= field.render_part :label, "Files" %>
+      <%= input %>
+      <%= field.render_part :description, "Required." %>
+      <%= field.render_part :error, html: { class: "field-error" } %>
+    <% end %>
+  <% else %>
+    <%= input %>
+  <% end %>
+  <% if variant["pasteTarget"] %>
+    <textarea id="<%= id %>-note" aria-label="Paste here"></textarea>
+  <% end %>
+  <% if variant["controller"] %>
+    <button type="button" data-ui-action="add">Add a sample file</button>
+    <button type="button" data-ui-action="open">Open the picker</button>
+    <button type="button" data-ui-action="clear">Clear</button>
+  <% end %>
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>

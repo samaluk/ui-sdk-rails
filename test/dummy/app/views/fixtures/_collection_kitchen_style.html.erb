@@ -1,0 +1,14 @@
+<% content_for :head do %>
+  <style>
+    .collection-kitchen { display: grid; gap: 1rem; }
+    .collection-kitchen [data-variant] { padding: 1rem; border: 1px solid #bbb; min-width: 0; }
+    .collection-kitchen [data-variant] h2 { margin-top: 0; }
+    .collection-kitchen [data-variant] .resizable { width: min(650px, 100%); height: 190px; }
+    .collection-kitchen [data-variant] [data-direction="scaled"] { transform: scale(1.1); transform-origin: top left; }
+    .collection-kitchen [data-variant] .resizable-scroll { max-height: 150px; overflow: auto; }
+    .collection-kitchen .carousel-toggle[data-playing] .when-stopped,
+    .collection-kitchen .carousel-toggle:not([data-playing]) .when-playing { display: none; }
+    .collection-kitchen :is([data-slot="carousel-next"], [data-slot="carousel-previous"], [data-slot="carousel-indicator"])::after { content: none; }
+    .collection-kitchen .carousel-step { inline-size: auto; min-inline-size: max-content; padding-inline: 0.5rem; }
+  </style>
+<% end %>

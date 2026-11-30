@@ -1,0 +1,65 @@
+<% provide :fixture_script, "list-kitchens" %>
+<%
+  kitchen = JSON.parse(File.read(Rails.root.join("config/fixtures/list-kitchens.json")), symbolize_names: true).fetch(kind)
+  kind_classes = { combobox: UI::ComboboxComponent, autocomplete: UI::AutocompleteComponent, command: UI::CommandComponent, listbox: UI::ListboxComponent }
+%>
+<h1><%= kind.to_s.capitalize %> examples</h1>
+<div class="list-kitchen">
+  <% kitchen[:variants].each do |variant| %>
+    <%
+      entries = kitchen[:collections].fetch(variant[:collection])
+      options = (variant[:options] || {}).dup
+      options.delete(:filter) if options[:filter] == "function"
+      options[:default_value] = variant[:initialValue] if variant.key?(:initialValue)
+      options[:empty_items] = variant[:recentItems] if variant[:recentItems]
+      data = variant[:data] || variant[:mode] == "data" || variant[:async]
+      if variant[:async]
+        options[:filter] = false
+        options[:items] = []
+      elsif data
+        options[:items] = entries
+      end
+      controlled = variant[:controlled]
+      controlled = "value" if kind == :listbox && controlled
+      if controlled
+        key = :"default_#{controlled}"
+        camel_key = :"default#{controlled.capitalize}"
+        fallback = { "open" => false, "pages" => [], "query" => "" }.fetch(controlled, options[:multiple] ? [] : nil)
+        options[controlled.to_sym] = options.delete(key) || options.delete(camel_key) || fallback
+      end
+      options[:container] = "#portal-#{variant[:id]}" if variant[:portal]
+      html = { class: kind == :listbox ? "listbox" : ("command" if kind == :command) }
+      html[:aria] = { label: "Toppings" } if kind == :listbox
+      component = kind_classes.fetch(kind).new(options: options, html: html)
+      heading = variant[:title]
+    %>
+    <%= tag.section class: "list-kitchen-card", dir: ("rtl" if variant[:rtl] || variant[:place] == "rtl"),
+          data: { variant: variant[:id], cancels: ("" if variant[:cancel]), list_controlled: controlled } do %>
+      <h2><%= heading %></h2>
+      <p><%= variant[:note] %></p>
+      <% if variant[:dialog] %>
+        <%= render UI::DialogComponent.new do |dialog| %>
+          <%= dialog.render_part :trigger, "Open command palette", shortcut: "mod+k" %>
+          <%= dialog.render_part :content, class: "dialog" do %>
+            <%= dialog.render_part :title, "Command palette", class: "title" %>
+            <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
+          <% end %>
+        <% end %>
+      <% elsif variant[:form] %>
+        <form class="select-form" aria-label="<%= heading %>">
+          <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </form>
+      <% else %>
+        <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
+      <% end %>
+      <% if variant[:portal] %><%= tag.div id: "portal-#{variant[:id]}" %><% end %>
+      <% if variant[:controller] && kind == :listbox %>
+        <button type="button" data-controller="fixture-list-action" data-list-method="clear">Clear</button>
+        <button type="button" data-controller="fixture-list-action" data-list-method="selectAll">Select all</button>
+      <% end %>
+      <output aria-label="Last action"></output>
+    <% end %>
+  <% end %>
+</div>

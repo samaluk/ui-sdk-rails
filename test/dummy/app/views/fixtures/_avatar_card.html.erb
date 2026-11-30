@@ -1,0 +1,6 @@
+<%= render UI::AvatarComponent.new(html: { class: "avatar" }) do |avatar| %>
+  <% if image %>
+    <% avatar.with_image(class: "avatar-image", **image) %>
+  <% end %>
+  <% avatar.with_fallback(initials, class: "avatar-fallback", delay: local_assigns[:delay]) %>
+<% end %>

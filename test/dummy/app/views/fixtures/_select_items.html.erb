@@ -1,0 +1,20 @@
+<% if select_all && !grouped %>
+  <%= select.render_part(:select_all, "Select all", html: {class: "item"}) %>
+<% end %>
+<% entries.each_with_index do |item, index| %>
+  <% case item[:type] %>
+  <% when :group %>
+    <%= select.render_part(:group, id: item[:id] || "group-#{index}") do %>
+      <%= select.render_part(:group_label, item[:label], html: {class: "label"}) %>
+      <%= select.render_part(:select_all, "Select all #{item[:label]}", html: {class: "item"}) if select_all %>
+      <%= render "fixtures/select_items", select:, entries: item[:items], select_all: false, grouped: false %>
+    <% end %>
+  <% when :separator %>
+    <%= select.render_part(:separator, html: {class: "separator"}) %>
+  <% else %>
+    <%= select.render_part(:item, value: item[:value], label: item[:label], disabled: item[:disabled], html: {class: "item"}) do %>
+      <%= select.render_part(:item_text, item[:label], text: item[:label], write: true) %>
+      <%= select.render_part(:item_indicator, "✓", item: item[:value], html: {class: "indicator"}) %>
+    <% end %>
+  <% end %>
+<% end %>

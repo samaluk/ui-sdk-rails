@@ -1,0 +1,74 @@
+<% owner_data = {popup_reports: true, popup_controlled: controlled ? "true" : nil, popup_payload: variant["controller"] ? primitive : nil} %>
+<% if primitive == "hover-card" %>
+  <%= render UI::HoverCardComponent.new(id:, html: {data: owner_data}, **options) do |card| %>
+    <% if variant["controller"] %>
+      <% data.fetch("authors").each do |author| %>
+        <%= card.render_part(:trigger, "@#{author}", payload: author, href: "##{author}") %>
+      <% end %>
+    <% else %>
+      <%= card.render_part(:trigger, variant.fetch("trigger", "@#{variant.fetch('id')}"), href: "##{variant.fetch('id')}") %>
+    <% end %>
+    <%= card.render_part(:content, **{side_offset: 8}.merge(props), class: "hover-card") do %>
+      <%= card.render_part(:arrow, class: "arrow") if variant["arrow"] != false %>
+      <strong data-sink-payload><%= variant["controller"] ? "nobody" : variant.fetch("id") %></strong>
+      <p><%= variant.fetch("note", "Writes about headless components.") %></p>
+      <% if variant["body"] == "long" %>
+        <% 30.times do |index| %><p>Line <%= index + 1 %></p><% end %>
+      <% elsif variant["body"] == "tooltip" %>
+        <%= render UI::TooltipComponent.new(delay: 100) do |tooltip| %>
+          <%= tooltip.render_part(:trigger, "Follow") %>
+          <%= tooltip.render_part(:content, "Get updates", class: "tooltip") %>
+        <% end %>
+      <% elsif variant["body"] != "text" %>
+        <a href="#profile">View profile</a><button type="button">Follow</button>
+      <% end %>
+    <% end %>
+  <% end %>
+<% elsif variant["compose"] == "toolbar" %>
+  <div role="toolbar" aria-label="Formatting">
+    <% data.fetch("toolbar").each do |item| %>
+      <%= render UI::TooltipComponent.new(label_trigger: true, **options.merge(shortcut: item["shortcut"])) do |tip| %>
+        <%= tip.render_part(:trigger, tag.span(item["icon"], aria: {hidden: true})) %>
+        <%= render "fixtures/popup_sink_tip", tip:, text: item["text"], options:, props:, variant: %>
+      <% end %>
+    <% end %>
+  </div>
+<% elsif %w[in-popover popover-trigger].include?(variant["compose"]) %>
+  <%= render UI::PopoverComponent.new(id: "#{id}-popover", labelled_by_title: true) do |popover| %>
+    <% if variant["compose"] == "popover-trigger" %>
+      <%= render UI::TooltipComponent.new(id:, **options) do |tip| %>
+        <%= tip.render_part(:trigger, as: :span, html: {data: {ui_bind: "button"}}) do %>
+          <%= popover.render_part(:trigger, variant["trigger"], html: {data: {ui_for: "#{id}-popover"}}) %>
+        <% end %>
+        <%= render "fixtures/popup_sink_tip", tip:, text: variant["text"], options:, props:, variant: %>
+      <% end %>
+    <% else %>
+      <%= popover.render_part(:trigger, variant.fetch("trigger", "Formatting")) %>
+    <% end %>
+    <%= popover.render_part(:content, class: "popup") do %>
+      <%= popover.render_part(:title, variant["compose"] == "in-popover" ? "Formatting" : "Profile settings", class: "title") %>
+      <% if variant["compose"] == "in-popover" %>
+        <%= render UI::TooltipComponent.new(**options) do |tip| %>
+          <%= tip.render_part(:trigger, "Help") %>
+          <%= render "fixtures/popup_sink_tip", tip:, text: "Opens the help center", options:, props:, variant: %>
+        <% end %>
+      <% end %>
+      <%= popover.render_part(:close, "Close") %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render UI::TooltipComponent.new(id:, label_trigger: variant["icon"] && !variant["label"], html: {data: owner_data}, **options) do |tip| %>
+    <% if variant["controller"] %>
+      <% data.fetch("rows").each do |row| %>
+        <%= tip.render_part(:trigger, row, payload: row) %>
+      <% end %>
+    <% elsif variant["compose"] == "link" %>
+      <%= tip.render_part(:trigger, variant.fetch("trigger", "Docs"), as: :a, href: "#docs") %>
+    <% else %>
+      <% trigger_label = variant.fetch("trigger", "Hover me") %>
+      <% label = variant["icon"] ? tag.span(trigger_label, aria: {hidden: true}) : trigger_label %>
+      <%= tip.render_part(:trigger, label, html: {aria: {label: variant["label"], disabled: variant["ariaDisabled"] ? "true" : nil}, data: {sink_copy: variant["copy"] ? "true" : nil}}) %>
+    <% end %>
+    <%= render "fixtures/popup_sink_tip", tip:, text: variant.fetch("text", variant.fetch("title")), options:, props:, variant: %>
+  <% end %>
+<% end %>

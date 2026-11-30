@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+upstream=vendor/ui
+if [[ ! -f "$upstream/tests/fixture-files.ts" ]]; then
+  printf '%s\n' 'The pinned UI SDK checkout is absent. Run bin/setup first.' >&2
+  exit 1
+fi
+if [[ "$(git -C "$upstream" rev-parse HEAD)" != "$(git rev-parse ":$upstream")" ]]; then
+  printf '%s\n' 'The UI SDK checkout differs from the Git submodule pin. Run git submodule update --init.' >&2
+  exit 1
+fi
+
+if [[ "${1:-}" == --reference ]]; then
+  shift
+  if [[ -z "${UI_SDK_REFERENCE_URL:-}" ]]; then
+    export UI_SDK_MANAGED_REFERENCE_PORT="${UI_SDK_REFERENCE_PORT:-5302}"
+    export UI_SDK_REFERENCE_URL="http://127.0.0.1:$UI_SDK_MANAGED_REFERENCE_PORT"
+
+    list_only=false
+    for argument in "$@"; do
+      if [[ "$argument" == --list ]]; then list_only=true; fi
+    done
+    if [[ "$list_only" == false && ",${BROWSERS:-chromium}," == *,chromium,* ]]; then
+      package_manager="$(node -p 'require("./vendor/ui/package.json").packageManager')"
+      npx --yes "$package_manager" -C "$upstream" --filter 'playground...' install --frozen-lockfile --prefer-offline
+    fi
+  fi
+fi
+
+mkdir -p test/e2e/.upstream
+UI_SDK_STAGED_TESTS="$(mktemp -d "$PWD/test/e2e/.upstream/run.XXXXXX")"
+export UI_SDK_STAGED_TESTS
+trap 'rm -rf -- "$UI_SDK_STAGED_TESTS"' EXIT
+
+node test/e2e/prepare-upstream.mjs "$upstream" "$UI_SDK_STAGED_TESTS"
+./node_modules/.bin/playwright test --config test/e2e/upstream.config.ts "$@"

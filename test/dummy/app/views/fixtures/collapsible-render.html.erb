@@ -1,0 +1,7 @@
+<% provide :fixture_script, "disclosure" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::CollapsibleComponent.new(html: { class: "collapsible" }) do |collapsible| %>
+    <%= collapsible.render_part(:trigger, "Files", as: :div, class: "collapsible-trigger", tabindex: 0) %>
+    <%= collapsible.render_part(:panel, "The files panel.", as: :section, class: "collapsible-panel") %>
+  <% end %>
+<% end %>

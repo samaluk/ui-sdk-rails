@@ -1,0 +1,68 @@
+<% provide :fixture_script, "popups" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new(id: "file") do |menu| %>
+    <%= menu.render_part(:trigger, "File", shortcut: "mod+u") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= menu.render_part(:item, "Rename", value: "rename", html: {class: "item"}) %>
+      <%= menu.render_part(:item, "Close file", value: "close", html: {class: "item"}) %>
+    <% end %>
+  <% end %>
+  <%= render UI::DialogComponent.new(id: "rename", persistent_elements: ["#chat"], labelled_by_title: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, shortcut: "mod+k") do %>
+      Rename <%= dialog.render_part(:shortcut, shortcut: "mod+k", html: {class: "shortcut"}) %>
+    <% end %>
+    <%= dialog.render_part(:backdrop, html: {class: "dialog-backdrop"}) %>
+    <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+      <%= dialog.render_part(:title, "Rename file", html: {class: "title"}) %>
+      <label class="field">Name <input value="notes.txt"></label>
+      <%= dialog.render_part(:close, "Cancel") %>
+    <% end %>
+  <% end %>
+  <%= render UI::MenuComponent.new(id: "edit") do |menu| %>
+    <%= menu.render_part(:trigger, "Edit") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= menu.render_part(:item, "Details", value: "details", html: {class: "item"}) %>
+    <% end %>
+  <% end %>
+  <%= render UI::DialogComponent.new(id: "details", open: false, labelled_by_title: true) do |dialog| %>
+    <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+      <%= dialog.render_part(:title, "File details", html: {class: "title"}) %>
+      <%= dialog.render_part(:close, "Done") %>
+    <% end %>
+  <% end %>
+  <%= render UI::AlertDialogComponent.new(id: "delete", labelled_by_title: true, described_by_description: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Delete") %>
+    <%= dialog.render_part(:backdrop, html: {class: "dialog-backdrop"}) %>
+    <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+      <%= dialog.render_part(:title, "Delete file?", html: {class: "title"}) %>
+      <%= dialog.render_part(:description, "This can't be undone.", html: {class: "description"}) %>
+      <%= dialog.render_part(:close, "Cancel") %>
+      <%= dialog.render_part(:close, "Delete", value: "confirm", html: {id: "delete-action", data: {ui_action: true}}) %>
+    <% end %>
+  <% end %>
+  <label>Search <input></label>
+  <button type="button" id="chat">Chat</button>
+  <%= render UI::PopoverComponent.new(id: "share", container: "#popover-root", labelled_by_title: true) do |popover| %>
+    <%= popover.render_part(:trigger, "Share", shortcut: "mod+i") %>
+    <%= popover.render_part(:content, html: {class: "popup"}) do %>
+      <%= popover.render_part(:title, "Share", html: {class: "title"}) %>
+      <%= render UI::MenuComponent.new(container: "#popover-root") do |menu| %>
+        <%= menu.render_part(:trigger, "Options") %>
+        <%= menu.render_part(:content, html: {class: "popup"}) do %>
+          <%= menu.render_part(:item, "Copy link", value: "copy", html: {class: "item"}) %>
+        <% end %>
+      <% end %>
+      <%= render UI::DialogComponent.new(container: "#popover-root", labelled_by_title: true) do |dialog| %>
+        <%= dialog.render_part(:trigger, "Invite") %>
+        <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+          <%= dialog.render_part(:title, "Invite people", html: {class: "title"}) %>
+          <%= dialog.render_part(:close, "Done") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>
+<div id="popover-root"></div>

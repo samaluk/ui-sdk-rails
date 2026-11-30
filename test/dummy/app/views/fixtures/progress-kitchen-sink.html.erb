@@ -1,0 +1,18 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<% variants = JSON.parse(File.read(Rails.root.join("app/views/fixtures/visuals_data.json"))).fetch("progress") %>
+<%= render layout: "fixtures/frame" do %>
+  <div class="visual-variants">
+    <% variants.each do |variant| %>
+      <section <%= tag.attributes(data: {variant: variant.fetch("id"), text: variant["text"]}, lang: variant["lang"], dir: variant["place"]) %>>
+        <h2><%= variant.fetch("title") %></h2>
+        <%= render "fixtures/gauge", component: UI::ProgressComponent, options: variant.fetch("options").symbolize_keys, label: variant.fetch("label") %>
+        <% if variant["steps"] %>
+          <% ["advance +20", "restart", "indeterminate", "complete"].each do |step| %>
+            <button type="button" data-progress-step="<%= step %>"><%= step %></button>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+<% end %>

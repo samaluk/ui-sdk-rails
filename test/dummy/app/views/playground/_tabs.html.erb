@@ -1,0 +1,8 @@
+<%= render UI::TabsComponent.new(id: key, default_value: default, html: {class: "demo-tabs"}) do |tabs| %>
+  <%= tabs.render_part(:list, html: {id: local_assigns.fetch(:list_id, "#{key}-list"), aria: {label: label}}) do %>
+    <%= tabs.render_part(:tab, value: "general") { "General" } %>
+    <%= tabs.render_part(:tab, value: "security") { "Security" } %>
+  <% end %>
+  <%= tabs.render_part(:panel, value: "general") { "General #{label} settings" } %>
+  <%= tabs.render_part(:panel, value: "security") { "Security #{label} settings" } %>
+<% end %>

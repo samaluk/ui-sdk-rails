@@ -1,0 +1,12 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<%= render layout: "fixtures/frame" do %>
+  <span id="first"><%= render "fixtures/avatar_card", initials: "AL", image: {src: "/avatars/ada.png", alt: "Ada Lovelace"} %></span>
+  <%= render "fixtures/avatar_card", initials: "GH", image: {src: "/avatars/missing.png", alt: "Grace Hopper"} %>
+  <%= render "fixtures/avatar_card", initials: "AT", image: nil %>
+  <%= render "fixtures/avatar_card", initials: "KJ", image: {src: "/avatars/slow.png", alt: "Katherine Johnson"}, delay: 600 %>
+  <%= render "fixtures/avatar_card", initials: "HL", image: {src: "/avatars/private.png", alt: "Hedy Lamarr", referrerpolicy: "no-referrer", crossorigin: "anonymous"} %>
+  <button type="button" id="change">Change image</button>
+  <button type="button" id="remove">Remove image</button>
+  <button type="button" id="remount">Remount</button>
+<% end %>

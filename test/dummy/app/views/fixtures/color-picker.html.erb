@@ -1,0 +1,43 @@
+<% provide :fixture_script, "visuals" %>
+<% content_for :head, tag.link(rel: "stylesheet", href: "/fixtures/visuals.css") %>
+<% space = fixture_value(:space) %>
+<% gamut = fixture_value(:gamut) %>
+<div class="fixture">
+  <form>
+    <button type="button">Before</button>
+    <% options = {
+      name: "color",
+      default_value: fixture_value(:default, "#3b82f6"),
+      disabled: fixture_enabled?(:disabled), read_only: fixture_enabled?(:readonly),
+      space: space, format: fixture_value(:format), gamut: gamut == "false" ? false : gamut
+    }.compact %>
+    <%= render UI::ColorPickerComponent.new(id: "picker", html: {aria: {label: "Brand color"}}, **options) do |picker| %>
+      <%= picker.render_part(:area) do %>
+        <%= picker.render_part(:area_canvas) if space == "oklch" %>
+        <%= picker.render_part(:area_thumb) %>
+      <% end %>
+      <% ["hue", "alpha"].each do |channel| %>
+        <%= picker.render_part(:slider, channel: channel) do %>
+          <%= picker.render_part(:slider_thumb) %>
+        <% end %>
+      <% end %>
+      <%= picker.render_part(:input, aria: {label: "Color value"}) %>
+      <%= picker.render_part(:channel_input, channel: "alpha") %>
+      <%= picker.render_part(:swatch) %>
+      <%= picker.render_part(:eye_dropper, "Pick from screen") %>
+      <%= picker.render_part(:swatches, aria: {label: "Presets"}) do %>
+        <% ["#ef4444", "#22c55e", "oklch(0.7 0.2 250)"].each do |color| %>
+          <%= picker.render_part(:swatch_item, value: color) %>
+        <% end %>
+      <% end %>
+      <%= picker.render_part(:hidden_input) %>
+    <% end %>
+    <button type="button">After</button>
+    <button type="submit">Save</button>
+    <button type="reset">Reset</button>
+    <button type="button" id="controller">Use purple</button>
+    <output aria-label="Committed"></output>
+    <output aria-label="Submitted"></output>
+  </form>
+  <output role="status" aria-label="Last action"></output>
+</div>

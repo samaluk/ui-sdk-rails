@@ -1,0 +1,17 @@
+<% provide :fixture_script, "disclosure" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::AccordionComponent.new(default_value: ["overview"], html: { class: "accordion" }) do |accordion| %>
+    <%= accordion.render_part(:item, value: "overview", class: "accordion-item") do %>
+      <%= accordion.render_part(:header, as: :h2, value: "overview", class: "accordion-header") do %>
+        <%= accordion.render_part(:trigger, "Overview", value: "overview", class: "accordion-trigger") %>
+      <% end %>
+      <%= accordion.render_part(:panel, "The overview panel.", as: :section, value: "overview", class: "accordion-panel") %>
+    <% end %>
+    <%= accordion.render_part(:item, value: "details", class: "accordion-item") do %>
+      <%= accordion.render_part(:header, value: "details", class: "accordion-header") do %>
+        <%= accordion.render_part(:trigger, "Details", as: :div, value: "details", class: "accordion-trigger", tabindex: 0) %>
+      <% end %>
+      <%= accordion.render_part(:panel, "The details panel.", value: "details", class: "accordion-panel") %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,23 @@
+<% provide :fixture_script, "vue-updates" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::FileInputComponent.new(multiple: true) do |file_input| %>
+    <%= file_input.render_part(:list) %>
+  <% end %>
+  <button type="button" data-next-file>Next file</button>
+  <%= render UI::NavigationMenuComponent.new(html: {aria: {label: "Site"}}) do |navigation| %>
+    <%= navigation.render_part(:list) do %>
+      <%= navigation.render_part(:item, value: "products") do %>
+        <%= navigation.render_part(:trigger, "Products") %>
+        <%= navigation.render_part(:content, "Every product", class: "popup") %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button" data-rename-item>Rename item</button>
+  <%= render UI::ToastRegionComponent.new(html: {aria: {label: "Notifications"}}) %>
+  <button type="button" data-show-toast>Show toast</button>
+  <button type="button" data-rename-region>Rename region</button>
+  <input type="text" aria-label="Search">
+  <button type="button" data-arm-shortcut>Arm shortcut</button>
+  <output role="status" aria-label="Presses">0</output>
+</div>

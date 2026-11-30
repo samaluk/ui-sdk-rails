@@ -1,0 +1,106 @@
+<% provide :fixture_script, "choice" %>
+<% read_only = fixture_enabled?(:readonly) %>
+<% terms_control = { class: "checkbox" } %>
+<% terms_options = fixture_enabled?(:controlled) ? { checked: false } : {} %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form class="form" id="preferences" aria-label="Preferences">
+    <%= render UI::FieldComponent.new do |field| %>
+      <div class="row">
+        <%= render UI::CheckboxComponent.new(id: "terms", name: "terms", value: "yes", required: true, read_only: read_only, control_html: terms_control, **terms_options) do |checkbox| %>
+          <% checkbox.with_indicator(html: { class: "checkbox-indicator" }) %>
+        <% end %>
+        <%= field.render_part(:label, "Accept the terms", html: { for: "terms" }) %>
+      </div>
+      <%= field.render_part(:description, "You must accept them to continue.") %>
+      <%= field.render_part(:error, "Accept the terms to continue.", match: "valueMissing", html: { class: "field-error" }) %>
+    <% end %>
+
+    <fieldset>
+      <legend id="toppings-legend">Toppings</legend>
+      <%= render UI::CheckboxGroupComponent.new(
+        html: { class: "form", aria: { labelledby: "toppings-legend" } },
+        name: "toppings", default_value: ["cheese"], all_values: %w[cheese mushrooms olives],
+        required: fixture_enabled?("toppings-required")
+      ) do |group| %>
+        <% [["all", "All toppings"], ["cheese", "Cheese"], ["mushrooms", "Mushrooms"], ["olives", "Olives"]].each do |value, label| %>
+          <% control_id = "topping-#{value}" %>
+          <div class="row">
+            <%= group.check(id: control_id, value: (value unless value == "all"), parent: value == "all", control_html: { class: "checkbox" }) do |checkbox| %>
+              <% checkbox.with_indicator(html: { class: "checkbox-indicator" }) %>
+            <% end %>
+            <%= label_tag control_id, label %>
+          </div>
+        <% end %>
+      <% end %>
+    </fieldset>
+
+    <% [["wifi", "Wi-Fi", true], ["airplane", "Airplane mode", false]].each do |name, label, checked| %>
+      <div class="row">
+        <%= render UI::SwitchComponent.new(id: name, name: name, default_checked: checked, control_html: { class: "switch" }) do |switch| %>
+          <% switch.with_thumb(html: { class: "switch-thumb" }) %>
+        <% end %>
+        <%= label_tag name, label %>
+      </div>
+    <% end %>
+
+    <%= render UI::FieldComponent.new do |field| %>
+      <%= field.render_part(:label, "Plan") %>
+      <%= render UI::RadioGroupComponent.new(
+        html: { class: "form" }, name: "plan", default_value: fixture_value(:plan), required: true,
+        read_only: read_only, disabled: fixture_enabled?(:disabled), loop: fixture_value(:loop) != "false"
+      ) do |group| %>
+        <% %w[Free Pro Team Enterprise].each do |label| %>
+          <% control_id = "plan-#{label.downcase}" %>
+          <div class="row">
+            <%= group.choice(value: label.downcase, label: label, disabled: label == "Team", html: { class: "radio", id: control_id },
+              indicator_html: { class: "radio-indicator" }) %>
+          </div>
+        <% end %>
+      <% end %>
+      <%= field.render_part(:description, "You can change it later.") %>
+      <%= field.render_part(:error, html: { class: "field-error" }) %>
+    <% end %>
+
+    <% invalid = fixture_enabled?(:invalid) ? fixture_value(:invalid) != "false" : nil %>
+    <%= render UI::FieldComponent.new(id: "email-field", invalid: invalid) do |field| %>
+      <%= field.render_part(:label, "Email", html: { for: "email" }) %>
+      <input type="email" name="email" id="email" required>
+      <%= field.render_part(:description, "We never share it.") %>
+      <%= field.render_part(:error, html: { class: "field-error" }) %>
+    <% end %>
+
+    <% if fixture_enabled?(:nickname) %>
+      <%= render UI::FieldComponent.new do |field| %>
+        <%= field.render_part(:label, "Nickname", html: { for: "nickname" }) %>
+        <input name="nickname" id="nickname" required>
+      <% end %>
+    <% end %>
+
+    <fieldset id="shipping">
+      <legend>Shipping</legend>
+      <div class="row">
+        <%= render UI::CheckboxComponent.new(id: "gift", name: "gift", control_html: { class: "checkbox" }) do |checkbox| %>
+          <% checkbox.with_indicator(html: { class: "checkbox-indicator" }) %>
+        <% end %>
+        <%= label_tag "gift", "Gift wrap" %>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <button type="submit">Save</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+  <div class="row">
+    <%= render UI::CheckboxComponent.new(id: "newsletter", form: "preferences", name: "newsletter", value: "weekly", control_html: { class: "checkbox", form: "preferences" }) do |checkbox| %>
+      <% checkbox.with_indicator(html: { class: "checkbox-indicator" }) %>
+    <% end %>
+    <%= label_tag "newsletter", "Newsletter" %>
+  </div>
+  <button type="button" id="toggle-shipping">Toggle shipping</button>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Last source"></output>
+  <output role="status" aria-label="Submitted" id="submitted"></output>
+</div>

@@ -1,0 +1,409 @@
+[
+  {
+    "id": "two",
+    "section": "Layout",
+    "title": "Two panels",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "three",
+    "section": "Layout",
+    "title": "Three panels",
+    "group": {
+      "panels": [
+        {
+          "label": "One",
+          "defaultSize": 20
+        },
+        {
+          "label": "Two"
+        },
+        {
+          "label": "Three",
+          "defaultSize": 20
+        }
+      ]
+    }
+  },
+  {
+    "id": "vertical",
+    "section": "Layout",
+    "title": "Vertical",
+    "group": {
+      "options": {
+        "orientation": "vertical"
+      },
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nested",
+    "section": "Layout",
+    "title": "Nested, handles meet",
+    "group": {
+      "panels": [
+        {
+          "label": "Left",
+          "defaultSize": 40
+        },
+        {
+          "label": "Right",
+          "nested": {
+            "options": {
+              "orientation": "vertical"
+            },
+            "panels": [
+              {
+                "label": "Top"
+              },
+              {
+                "label": "Bottom"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "many",
+    "section": "Layout",
+    "title": "Five panels, cascading",
+    "group": {
+      "panels": [
+        {
+          "label": "A",
+          "minSize": 10
+        },
+        {
+          "label": "B",
+          "minSize": 10
+        },
+        {
+          "label": "C",
+          "minSize": 10
+        },
+        {
+          "label": "D",
+          "minSize": 10
+        },
+        {
+          "label": "E",
+          "minSize": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "min-max",
+    "section": "Sizes",
+    "title": "Min and max in percent",
+    "group": {
+      "panels": [
+        {
+          "label": "Sidebar",
+          "id": "sidebar",
+          "defaultSize": 30,
+          "minSize": 15,
+          "maxSize": 50,
+          "collapsible": true
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pixels",
+    "section": "Sizes",
+    "title": "Min and max in pixels",
+    "group": {
+      "panels": [
+        {
+          "label": "Rail",
+          "defaultSize": "120px",
+          "minSize": "80px",
+          "maxSize": "200px"
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rem",
+    "section": "Sizes",
+    "title": "Sizes in rem",
+    "group": {
+      "panels": [
+        {
+          "label": "Rail",
+          "defaultSize": "8rem",
+          "minSize": "5rem"
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    }
+  },
+  {
+    "id": "collapsed-size",
+    "section": "Sizes",
+    "title": "Collapses to an icon rail",
+    "group": {
+      "panels": [
+        {
+          "label": "Rail",
+          "defaultSize": 30,
+          "minSize": 20,
+          "collapsible": true,
+          "collapsedSize": "40px"
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    }
+  },
+  {
+    "id": "collapsible-last",
+    "section": "Sizes",
+    "title": "Collapsible last panel",
+    "group": {
+      "panels": [
+        {
+          "label": "Main"
+        },
+        {
+          "label": "Panel",
+          "defaultSize": 30,
+          "minSize": 20,
+          "collapsible": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "default-layout",
+    "section": "Sizes",
+    "title": "defaultLayout",
+    "group": {
+      "options": {
+        "defaultLayout": [70, 30]
+      },
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "disabled",
+    "section": "Behavior",
+    "title": "Disabled group",
+    "group": {
+      "options": {
+        "disabled": true
+      },
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "disabled-handle",
+    "section": "Behavior",
+    "title": "One disabled handle",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        },
+        {
+          "label": "Three"
+        }
+      ],
+      "disabledHandles": [0]
+    }
+  },
+  {
+    "id": "steps",
+    "section": "Behavior",
+    "title": "Step 5, large step 25",
+    "group": {
+      "options": {
+        "step": 5,
+        "largeStep": 25
+      },
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    }
+  },
+  {
+    "id": "controlled",
+    "section": "Behavior",
+    "title": "Controlled",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    },
+    "controlled": true
+  },
+  {
+    "id": "controller",
+    "section": "Behavior",
+    "title": "Controller",
+    "group": {
+      "panels": [
+        {
+          "label": "Sidebar",
+          "id": "sidebar",
+          "defaultSize": 30,
+          "minSize": 15,
+          "maxSize": 50,
+          "collapsible": true
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    },
+    "controller": true
+  },
+  {
+    "id": "autosave",
+    "section": "Behavior",
+    "title": "Saved across reloads",
+    "group": {
+      "options": {
+        "autoSaveId": "kitchen-sink"
+      },
+      "panels": [
+        {
+          "label": "Sidebar",
+          "id": "saved-sidebar",
+          "defaultSize": 30,
+          "minSize": 15,
+          "maxSize": 50,
+          "collapsible": true
+        },
+        {
+          "label": "Main",
+          "id": "saved-main"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conditional",
+    "section": "Behavior",
+    "title": "A panel that comes and goes",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    },
+    "conditional": true
+  },
+  {
+    "id": "rtl",
+    "section": "Containers",
+    "title": "Right to left",
+    "group": {
+      "panels": [
+        {
+          "label": "Sidebar",
+          "id": "sidebar",
+          "defaultSize": 30,
+          "minSize": 15,
+          "maxSize": 50,
+          "collapsible": true
+        },
+        {
+          "label": "Main"
+        }
+      ]
+    },
+    "place": "rtl"
+  },
+  {
+    "id": "transformed",
+    "section": "Containers",
+    "title": "Transformed ancestor",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    },
+    "place": "transformed"
+  },
+  {
+    "id": "scroll",
+    "section": "Containers",
+    "title": "Inside a scrolling box",
+    "group": {
+      "panels": [
+        {
+          "label": "One"
+        },
+        {
+          "label": "Two"
+        }
+      ]
+    },
+    "place": "scroll"
+  }
+]

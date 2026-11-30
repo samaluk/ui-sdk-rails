@@ -1,0 +1,7 @@
+<% provide :fixture_script, "disclosure" %>
+<div class="fixture" data-turbo="false">
+  <button type="button">Before</button>
+  <%= render "fixtures/navigation_menu", bound: false %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

@@ -1,0 +1,9 @@
+<% size = fixture_value(:n, "10").to_i.clamp(1, 2000) %>
+<% values = Array.new(size) { |index| (index * 500.0 / size).round } %>
+<% labels = Array.new(size) { |index| "Thumb #{index + 1}" } %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::SliderComponent.new(id: "perf-slider", max: 1000, default_value: values,
+                                    html: {aria: {label: "Range"}}) do |slider| %>
+    <%= render "fixtures/slider_controls", slider: slider, labels: labels, control_class: "is-wide" %>
+  <% end %>
+<% end %>

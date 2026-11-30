@@ -1,0 +1,16 @@
+<% provide :fixture_script, "popups" %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% options = {default_open: fixture_enabled?(:open), delay: Float(fixture_value(:delay, "100"), exception: false), close_delay: Float(fixture_value(:closeDelay, "100"), exception: false), container: portal}.compact %>
+<% content_options = {side: fixture_value(:side), align: fixture_value(:align)}.compact %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::HoverCardComponent.new(id: "fixture-hover-card", as: :div, **options) do |card| %>
+    <%= card.render_part(:trigger, "@ada", html: {href: "#ada"}) %>
+    <%= card.render_part(:content, html: {class: "hover-card"}, **content_options) do %>
+      <%= card.render_part(:arrow, html: {class: "arrow"}) %>
+      <p><strong>Ada Lovelace</strong></p>
+      <p>Wrote the first program for the Analytical Engine.</p>
+      <a href="#profile">View profile</a>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,104 @@
+<% provide :fixture_script, "item-icons" %>
+<% fixture = JSON.parse(Rails.root.join("config/fixtures/item-icons.json").read) %>
+<% glyph = ->(entry) { render("fixture_item_icon", entry: entry, icons: fixture.fetch("icons")).strip.html_safe } %>
+<% icon = ->(component, slot, entry) do
+     next unless entry["icon"] || entry["emoji"]
+     component.render_part(slot, glyph.call(entry), props: {mirror: entry["mirror"]}.compact)
+   end %>
+<div class="fixture icons-fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new do |menu| %>
+    <%= menu.render_part(:trigger, fixture.dig("menu", "trigger"), class: "trigger") %>
+    <%= menu.render_part(:content, class: "popup") do %>
+      <% fixture.dig("menu", "items").each do |item| %>
+        <%= menu.render_part(:item, value: item["value"]) do %><%= icon.call(menu, :item_icon, item) %><%= item["label"] %><% end %>
+      <% end %>
+      <% item = fixture.dig("menu", "iconOnly") %>
+      <%= menu.render_part(:item, icon.call(menu, :item_icon, item), value: item["value"], aria: {label: item["label"]}) %>
+      <% if fixture_enabled?(:unnamed) %>
+        <% item = fixture.fetch("unnamed") %>
+        <%= menu.render_part(:item, icon.call(menu, :item_icon, item), value: item["value"]) %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% selected = fixture_enabled?(:selected) %>
+  <%= render UI::SelectComponent.new(default_value: (fixture.dig("select", "items", 0, "value") if selected),
+      placeholder: fixture.dig("select", "placeholder")) do |select| %>
+    <%= select.render_part(:label, fixture.dig("select", "label"), class: "label") %>
+    <%= select.render_part(:trigger, class: "trigger") do %>
+      <%= select.render_part(:value_icon, class: "value-icon") %>
+      <%= select.render_part(:value, class: "value") %>
+    <% end %>
+    <%= select.render_part(:content, class: "popup list-popup") do %>
+      <% fixture.dig("select", "items").each do |item| %>
+        <%= select.render_part(:item, value: item["value"], class: "item") do %><%= icon.call(select, :item_icon, item) %><%= select.render_part(:item_text, item["label"]) %><% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= render UI::ComboboxComponent.new(default_value: (fixture.dig("combobox", "items", 0, "value") if selected)) do |combo| %>
+    <%= combo.render_part(:label, fixture.dig("combobox", "label"), class: "label") %>
+    <%= combo.render_part(:value_icon, class: "value-icon") %>
+    <%= combo.render_part(:input, class: "input") %>
+    <%= combo.render_part(:content, class: "popup list-popup") do %>
+      <%= combo.render_part(:list) do %>
+        <% fixture.dig("combobox", "items").each do |item| %>
+          <%= combo.render_part(:item, value: item["value"], class: "item") do %><%= icon.call(combo, :item_icon, item) %><%= combo.render_part(:item_text, item["label"]) %><% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= render UI::AutocompleteComponent.new do |autocomplete| %>
+    <%= autocomplete.render_part(:label, fixture.dig("autocomplete", "label"), class: "label") %>
+    <%= autocomplete.render_part(:input, class: "input") %>
+    <%= autocomplete.render_part(:content, class: "popup list-popup") do %>
+      <%= autocomplete.render_part(:empty, "No results", class: "empty") %>
+      <%= autocomplete.render_part(:list) do %>
+        <% fixture.dig("autocomplete", "items").each do |item| %>
+          <%= autocomplete.render_part(:item, value: item["label"], class: "item") do %><%= icon.call(autocomplete, :item_icon, item) %><%= autocomplete.render_part(:item_text, item["label"]) %><% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= render UI::CommandComponent.new(html: {class: "command"}) do |command| %>
+    <%= command.render_part(:input, class: "input", aria: {label: fixture.dig("command", "label")}) %>
+    <%= command.render_part(:empty, "No results", class: "empty") %>
+    <%= command.render_part(:list, class: "command-list") do %>
+      <% fixture.dig("command", "items").each do |item| %>
+        <%= command.render_part(:item, value: item["value"], class: "item") do %><%= icon.call(command, :item_icon, item) %><%= command.render_part(:item_text, item["label"]) %><% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= render UI::TabsComponent.new(first_enabled_value: "overview", html: {class: "tabs"}) do |tabs| %>
+    <%= tabs.render_part(:list, class: "tablist", aria: {label: fixture.dig("tabs", "label")}) do %>
+      <% fixture.dig("tabs", "tabs").each do |item| %>
+        <%= tabs.render_part(:tab, value: item["value"], class: "tab") do %><%= icon.call(tabs, :tab_icon, item) %><%= item["label"] %><% end %>
+      <% end %>
+      <% item = fixture.dig("tabs", "iconOnly") %>
+      <%= tabs.render_part(:tab, icon.call(tabs, :tab_icon, item), value: item["value"], class: "tab", aria: {label: item["label"]}) %>
+    <% end %>
+  <% end %>
+
+  <%= render UI::ToggleGroupComponent.new(html: {class: "toggle-group", aria: {label: fixture.dig("toggles", "label")}}) do |group| %>
+    <% item = fixture.dig("toggles", "bold") %>
+    <%= group.choice(value: item["value"], html: {class: "toggle"}) do |toggle| %><%= icon.call(toggle, :icon, item) %><%= item["label"] %><% end %>
+    <% item = fixture.dig("toggles", "iconOnly") %>
+    <%= group.choice(value: item["value"], html: {class: "toggle", aria: {label: item["label"]}}) do |toggle| %><%= icon.call(toggle, :icon, item) %><% end %>
+  <% end %>
+
+  <%= render UI::NavigationMenuComponent.new(html: {class: "nav-menu", aria: {label: fixture.dig("navigation", "label")}}) do |navigation| %>
+    <%= navigation.render_part(:list, class: "nav-list") do %>
+      <% fixture.dig("navigation", "links").each do |link| %>
+        <%= navigation.render_part(:item, value: link["value"]) do %>
+          <%= navigation.render_part(:link, class: "nav-link", href: "##{link['value']}") do %><%= icon.call(navigation, :link_icon, link) %><%= link["label"] %><% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

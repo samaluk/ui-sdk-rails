@@ -1,0 +1,38 @@
+<% provide :fixture_script, "inputs" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::LabelComponent.new(id: "label-email", html: { for: "email" }) do %>Email<% end %>
+  <input id="email">
+  <% [
+    ["plan", "Plan", "pro", false, nil, [["free", "Free"], ["pro", "Pro"]]],
+    ["region", "Region", nil, true, nil, [["east", "East"], ["west", "West"]]],
+    ["delivery", "Delivery", nil, false, "Delivery speed", [["standard", "Standard"], ["express", "Express"]]]
+  ].each do |key, label, initial, disabled, own_name, choices| %>
+    <%= render UI::LabelComponent.new(id: "label-#{key}", html: { for: key }) do %><%= label %><% end %>
+    <%= render UI::RadioGroupComponent.new(id: key, default_value: initial, disabled: disabled, html: { class: "radio-group", aria: { label: own_name, labelledby: ("label-#{key}" unless own_name) } }) do |radio| %>
+      <% choices.each do |value, title| %>
+        <%= radio.render_part :item, title, value: value, html: { class: "radio" } %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::LabelComponent.new(id: "label-volume", html: { for: "volume" }) do %>Volume<% end %>
+  <%= render UI::SliderComponent.new(id: "volume", default_value: 40, html: { class: "slider" }) do |slider| %>
+    <%= slider.render_part :control do %>
+      <%= slider.render_part :track, html: { class: "slider-track" } do %>
+        <%= slider.render_part :thumb, index: 0, html: { class: "slider-thumb" } do %>
+          <%= slider.render_part :thumb_input, html: { aria: { labelledby: "label-volume" } } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::LabelComponent.new(id: "label-terms") do %>
+    <%= render UI::CheckboxComponent.new(html: { class: "checkbox" }) %>
+    Accept terms
+  <% end %>
+  <%= render UI::LabelComponent.new(id: "label-quantity", html: { for: "late-quantity" }) do %>Quantity<% end %>
+  <button id="show" type="button">Show quantity</button>
+  <template id="late-quantity-template">
+    <%= render UI::NumberInputComponent.new(id: "late-quantity", default_value: 1) do |number| %>
+      <%= number.render_part :control %>
+    <% end %>
+  </template>
+<% end %>

@@ -1,0 +1,16 @@
+<div class="playground">
+  <h2>Text fields</h2>
+  <p><%= render(UI::LabelComponent.new(html: {for: "nickname"})) { "Nickname" } %></p>
+  <%= render UI::InputComponent.new(id: "nickname", default_value: "Taylor", required: true) %>
+  <p><%= render(UI::LabelComponent.new(html: {for: "notes"})) { "Notes" } %></p>
+  <%= render UI::TextareaComponent.new(id: "notes", default_value: "A native multiline field", html: {rows: 4}) %>
+
+  <%= render UI::SeparatorComponent.new(html: {class: "demo-separator"}) %>
+
+  <h2>Button states</h2>
+  <p>Tab through both buttons. The disabled button stays focusable, with its disabled state exposed to assistive technology.</p>
+  <div class="controls">
+    <%= render(UI::ButtonComponent.new) { "Available" } %>
+    <%= render(UI::ButtonComponent.new(disabled: true, focusable_when_disabled: true)) { "Unavailable" } %>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+<div class="playground">
+  <h1>Settings saved</h1>
+  <%= link_to "Edit settings", forms_path %>
+  <pre aria-label="Submitted parameters" data-testid="submitted-params"><%= JSON.pretty_generate(@submitted || {}) %></pre>
+</div>

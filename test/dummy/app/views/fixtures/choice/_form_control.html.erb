@@ -1,0 +1,10 @@
+<% if variant["field"] %>
+  <%= render UI::FieldComponent.new(options: variant["field"], html: { class: "form" }) do |field| %>
+    <%= field.render_part(:label, "Label") %>
+    <%= render "fixtures/choice/control", variant: variant %>
+    <%= field.render_part(:description, "Description") %>
+    <%= field.render_part(:error, html: { class: "field-error" }) %>
+  <% end %>
+<% else %>
+  <%= render "fixtures/choice/control", variant: variant %>
+<% end %>

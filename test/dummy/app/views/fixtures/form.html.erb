@@ -1,0 +1,52 @@
+<% provide :fixture_script, "inputs" %>
+<% errors = fixture_enabled?(:errors) ? { bio: "Too long. No links allowed.", email: "This email bounced." } : {} %>
+<%= render layout: "fixtures/frame" do %>
+  <form class="form" aria-label="Sign up">
+    <%= render UI::FieldSetComponent.new(id: "profile", disabled: fixture_enabled?(:disabled),
+          html: { class: "form", aria: { describedby: "profile-description" } }) do |set| %>
+      <%= set.render_part :legend, "Profile" %>
+      <%= set.render_part :description, "Shown on your public page.", id: "profile-description" %>
+      <%= render UI::FieldComponent.new(id: "username-field", name: "username", html: { data: { field_name: "username" } }) do |field| %>
+        <%= field.render_part :label, "Username", html: { class: "label" } %>
+        <%= render UI::InputComponent.new(id: "username-field-control", name: "username", required: true,
+              **(fixture_enabled?(:controlled) ? { value: "" } : {}),
+              html: { class: "input", minlength: 3, aria: { describedby: "username-field-description" } }) %>
+        <%= field.render_part :description, "Letters and numbers, at least 3." %>
+        <%= field.render_part :error, html: { class: "field-error" } %>
+      <% end %>
+      <%= render UI::FieldComponent.new(id: "bio-field", name: "bio", invalid: (true if errors[:bio]),
+            html: { data: { field_name: "bio" } }) do |field| %>
+        <%= field.render_part :label, "Bio", html: { class: "label" } %>
+        <%= render UI::TextareaComponent.new(id: "bio-field-control", name: "bio", auto_resize: true,
+              submit_shortcut: fixture_value("submit-shortcut"),
+              html: { class: "textarea", aria: { describedby: errors[:bio] ? "bio-field-description bio-field-error" : "bio-field-description", invalid: ("true" if errors[:bio]) } }) %>
+        <%= field.render_part :description, "A few words about you." %>
+        <%= field.render_part :error, errors[:bio], html: { class: "field-error" } %>
+      <% end %>
+    <% end %>
+    <%= render UI::FieldSetComponent.new(id: "contact", html: { class: "form" }) do |set| %>
+      <%= set.render_part :legend, "Contact" %>
+      <%= render UI::FieldComponent.new(id: "email-field", name: "email", invalid: (true if errors[:email]),
+            html: { data: { field_name: "email" } }) do |field| %>
+        <%= field.render_part :label, "Email", html: { class: "label" } %>
+        <%= render UI::InputComponent.new(id: "email-field-control", name: "email", default_value: "ada@example.com",
+              html: { class: "input", type: "email", aria: { describedby: ("email-field-error" if errors[:email]), invalid: ("true" if errors[:email]) } }) %>
+        <%= field.render_part :error, errors[:email], html: { class: "field-error" } %>
+      <% end %>
+      <%= render UI::FieldComponent.new(id: "website-field", name: "website", html: { data: { field_name: "website" } }) do |field| %>
+        <%= field.render_part :label, "Website", html: { class: "label" } %>
+        <%= render UI::InputGroupComponent.new(html: { class: "input-group" }) do |group| %>
+          <span>https://</span>
+          <%= render UI::InputComponent.new(id: "website-field-control", name: "website", html: { class: "input" }) %>
+          <%= group.render_part :clear, "×", html: { aria: { label: "Clear website" } } %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <div class="row">
+      <button type="submit">Save</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+  <button type="button" id="toggle-contact">Toggle contact</button>
+  <output role="status" aria-label="Submitted"></output>
+<% end %>

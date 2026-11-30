@@ -1,0 +1,8 @@
+<%= waterfall.render_part(:header_row) do %>
+  <%= waterfall.render_part(:column_header, "Name") %>
+  <%= waterfall.render_part(:column_header, "Status") %>
+  <%= waterfall.render_part(:column_header, html: { "aria-label": "Timeline" }) do %>
+    <%= waterfall.render_part(:axis, max_ticks: 4) %>
+    <%= waterfall.render_part(:mark, "DOMContentLoaded", time: 820) %>
+  <% end %>
+<% end %>

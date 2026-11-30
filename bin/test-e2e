@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec ./node_modules/.bin/playwright test --config test/e2e/rails.config.ts "$@"

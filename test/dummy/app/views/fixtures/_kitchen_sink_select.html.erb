@@ -1,0 +1,17 @@
+<% if variant[:form] %>
+  <form>
+    <%= render "fixtures/kitchen_sink_select_control", variant: %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+<% else %>
+  <%= render "fixtures/kitchen_sink_select_control", variant: %>
+<% end %>
+<%= tag.div id: "#{variant[:id]}-portal" if variant[:portal] %>
+<% if variant[:controlled] == "open" %>
+  <label><input type="checkbox" data-sink-open> Open</label>
+<% elsif variant[:controlled] == "value" %>
+  <%= tag.button "Set", type: "button", data: {sink_value: variant[:sample].to_json} %>
+  <%= tag.button "Null", type: "button", data: {sink_value: "null"} %>
+<% end %>
+<%= tag.button "Open from controller", type: "button", data: {sink_controller: true} if variant[:controller] %>

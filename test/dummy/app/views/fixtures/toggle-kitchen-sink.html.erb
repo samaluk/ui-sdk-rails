@@ -1,0 +1,63 @@
+<% provide :fixture_script, "choice" %>
+<% data = JSON.parse(Rails.root.join("config/choice-fixtures.json").read) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <h1>Buttons and toggles</h1>
+  <% data.fetch("toggles").group_by { |variant| variant.fetch("section") }.each do |section, variants| %>
+    <section>
+      <h2><%= section %></h2>
+      <% variants.each do |variant| %>
+        <%= tag.article data: { variant: variant.fetch("id"), cancels: (true if variant["cancel"]) }, dir: ("rtl" if variant["place"] == "rtl") do %>
+          <h3><%= variant.fetch("title") %></h3>
+          <% if variant["note"] %><p><%= variant["note"] %></p><% end %>
+          <% options = variant.fetch("options", {}).dup %>
+          <% component_html = { data: { controlled: (true if variant["controlled"]) } } %>
+          <% case section %>
+          <% when "Toggle" %>
+            <% options["pressed"] = false if variant["controlled"] %>
+            <%= render UI::ToggleComponent.new(
+              as: variant["render"] == "span" ? :span : :button, options: options, html: component_html.merge(class: "toggle")
+            ) do %>Bookmark<% end %>
+            <% if variant["controller"] %>
+              <button type="button" data-controller="fixture-action" data-fixture-control="toggle">Toggle bookmark</button>
+            <% end %>
+          <% when "Toggle Group" %>
+            <% options["value"] = [] if variant["controlled"] %>
+            <%= render UI::ToggleGroupComponent.new(
+              options: options, html: component_html.merge(class: "toggle-group", aria: { label: variant.fetch("title") })
+            ) do |group| %>
+              <% data.fetch("items").fetch(variant.fetch("items", "alignment")).each do |item| %>
+                <%= group.choice(value: item.fetch("value"), disabled: item["disabled"], html: { class: "toggle" }) { item.fetch("label") } %>
+              <% end %>
+            <% end %>
+            <% if variant["controller"] %>
+              <button type="button" data-controller="fixture-action" data-fixture-toggle-value="bold,italic">Select Bold and Italic</button>
+              <button type="button" data-controller="fixture-action" data-fixture-toggle-value="underline">Toggle Underline</button>
+            <% end %>
+          <% when "Button" %>
+            <% label = variant["form"] == "reset" ? "Reset" : "Save" %>
+            <% button_html = { class: "button", data: { fixture_async: (variant["action"] unless variant["action"] == "log") } } %>
+            <% if variant["form"] %>
+              <form>
+                <input aria-label="Name" value="Ada">
+                <%= render UI::ButtonComponent.new(type: variant["form"], options: options, html: button_html) do %><%= label %><% end %>
+              </form>
+            <% elsif variant["render"] == "link" %>
+              <%= render UI::ButtonComponent.new(as: :a, options: options, html: button_html.merge(href: "#kitchen-sink-link")) do %>Docs<% end %>
+            <% else %>
+              <%= render UI::ButtonComponent.new(as: variant["render"] || :button, options: options, html: button_html) do %><%= label %><% end %>
+            <% end %>
+          <% else %>
+            <div class="row">
+              <span>Blog</span>
+              <%= render UI::SeparatorComponent.new(as: variant["render"] || :div, options: options, html: { class: "rule" }) %>
+              <span>Docs</span>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+  <button type="button">After</button>
+  <output aria-label="Last action"></output>
+</div>

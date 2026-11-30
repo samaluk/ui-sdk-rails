@@ -1,0 +1,11 @@
+<% count = params.fetch(:n, 10).to_i.clamp(1, 1000) %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::TimelineComponent.new(html: { "aria-label": "Activity" }) do |timeline| %>
+    <% (1..count).each do |index| %>
+      <%= render "fixtures/collection_timeline_event", timeline: timeline,
+        event: ["item-#{index}", "Item #{index}", "2026-11-10", "Nov 10", "Something happened.", nil], feed: false, selected: index == 1 %>
+    <% end %>
+  <% end %>
+  <button>After</button>
+</div>

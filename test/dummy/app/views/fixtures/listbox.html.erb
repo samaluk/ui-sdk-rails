@@ -1,0 +1,39 @@
+<% provide :fixture_script, "lists" %>
+<%
+  f = JSON.parse(File.read(Rails.root.join("config/fixtures/lists.json")), symbolize_names: true).fetch(:listbox)
+  data = params[:framework] == "rails-data"
+  multiple = fixture_enabled?(:multiple)
+  value = fixture_value(:value)
+  value = value.split(",").reject(&:empty?) if multiple && value
+  entries = if fixture_enabled?(:long)
+    (1..300).map { |index| { value: "topping-#{index}", label: "Topping #{index}" } }
+  elsif fixture_enabled?(:grouped)
+    f[:groups].map { |group| group.merge(type: "group") }.flat_map.with_index { |group, index| index.zero? ? [group] : [{ type: "separator" }, group] }
+  else
+    f[:items]
+  end
+  selectable = entries.flat_map { |entry| entry[:items] || [entry] }.select { |entry| entry[:value] && !entry[:disabled] }
+  tab_stop = selectable.find { |entry| Array(value).include?(entry[:value]) } || selectable.first
+  options = {
+    multiple: multiple, name: f[:name], activation: fixture_value(:activation), orientation: fixture_value(:orientation),
+    disabled: fixture_enabled?(:disabled), read_only: fixture_enabled?(:readonly), required: fixture_enabled?(:required),
+    virtual_focus: fixture_enabled?("virtual-focus"), deselectable: fixture_enabled?(:deselectable), loop: fixture_value(:loop) != "false",
+    (fixture_enabled?(:controlled) ? :value : :default_value) => value, items: data ? entries : nil
+  }.compact
+%>
+<%= render layout: "fixtures/frame" do %>
+  <form class="select-form" aria-label="<%= f[:formLabel] %>">
+    <%= tag.fieldset disabled: fixture_enabled?(:fieldset), class: "list-fixture-fieldset" do %>
+      <%= render UI::ListboxComponent.new(options: options, initial_tab_stop: tab_stop&.fetch(:value), html: { class: "listbox", aria: { label: f[:label] } }) do |listbox| %>
+        <% unless data %><%= render "fixtures/list_items", component: listbox, entries: entries, kind: :listbox %><% end %>
+        <%= render "fixtures/list_template", component: listbox, kind: :listbox %>
+      <% end %>
+    <% end %>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+  <output role="status" aria-label="Reason"></output>
+  <output role="status" aria-label="Submitted"></output>
+  <button id="clear" type="button"><%= f[:clear] %></button>
+  <button id="select-all" type="button"><%= f[:selectAll] %></button>
+<% end %>

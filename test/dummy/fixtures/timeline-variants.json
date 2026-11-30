@@ -1,0 +1,377 @@
+[
+  {
+    "id": "default",
+    "section": "Layout",
+    "title": "Default",
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order."
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf."
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier."
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday."
+      }
+    ]
+  },
+  {
+    "id": "horizontal",
+    "section": "Layout",
+    "title": "Horizontal",
+    "options": {
+      "orientation": "horizontal"
+    },
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order."
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf."
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier."
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday."
+      }
+    ]
+  },
+  {
+    "id": "no-loop",
+    "section": "Layout",
+    "title": "loop false",
+    "options": {
+      "loop": false
+    },
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order."
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf."
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier."
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday."
+      }
+    ]
+  },
+  {
+    "id": "rtl",
+    "section": "Layout",
+    "title": "Horizontal, right to left",
+    "place": "rtl",
+    "options": {
+      "orientation": "horizontal"
+    },
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order."
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf."
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier."
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday."
+      }
+    ]
+  },
+  {
+    "id": "one-event",
+    "section": "Layout",
+    "title": "One event",
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order."
+      }
+    ]
+  },
+  {
+    "id": "status",
+    "section": "Status",
+    "title": "Status",
+    "note": "The current event takes the tab stop and says it's the current step.",
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order.",
+        "status": "complete"
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf.",
+        "status": "complete"
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier.",
+        "status": "current",
+        "link": "Track package"
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday.",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "controller",
+    "section": "Status",
+    "title": "Controller",
+    "controller": true,
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order.",
+        "status": "complete"
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf.",
+        "status": "complete"
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier.",
+        "status": "current",
+        "link": "Track package"
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday.",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "feed",
+    "section": "Feed",
+    "title": "Feed",
+    "note": "Page Down and Page Up move between articles.",
+    "options": {
+      "feed": true
+    },
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order.",
+        "status": "complete"
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf.",
+        "status": "complete"
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier.",
+        "status": "current",
+        "link": "Track package"
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday.",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "feed-busy",
+    "section": "Feed",
+    "title": "Busy feed",
+    "options": {
+      "feed": true,
+      "busy": true
+    },
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order.",
+        "status": "complete"
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf.",
+        "status": "complete"
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier.",
+        "status": "current",
+        "link": "Track package"
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday.",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "details",
+    "section": "Content",
+    "title": "Expandable details",
+    "details": true,
+    "events": [
+      {
+        "value": "placed",
+        "title": "Order placed",
+        "dateTime": "2026-11-01",
+        "time": "Nov 1",
+        "description": "We received your order.",
+        "status": "complete"
+      },
+      {
+        "value": "packed",
+        "title": "Packed",
+        "dateTime": "2026-11-02",
+        "time": "Nov 2",
+        "description": "Your items left the shelf.",
+        "status": "complete"
+      },
+      {
+        "value": "shipped",
+        "title": "Shipped",
+        "dateTime": "2026-11-03",
+        "time": "Nov 3",
+        "description": "On its way with the carrier.",
+        "status": "current",
+        "link": "Track package"
+      },
+      {
+        "value": "delivered",
+        "title": "Delivered",
+        "dateTime": "2026-11-05",
+        "time": "Nov 5",
+        "description": "Expected by Thursday.",
+        "status": "upcoming"
+      }
+    ]
+  }
+]

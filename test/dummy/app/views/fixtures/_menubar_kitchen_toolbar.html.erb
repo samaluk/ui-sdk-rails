@@ -1,0 +1,50 @@
+<%= render UI::ToolbarComponent.new(**variant.fetch(:options, {}), html: {class: "toolbar", aria: {label: variant[:title]}}) do |toolbar| %>
+  <% case variant[:content] %>
+  <% when "composed" %>
+    <%= toolbar.render_part(:button, as: :div, data: {ui_bind: 'button[data-slot="menu-trigger"]'}) do %>
+      <%= render UI::MenuComponent.new do |menu| %>
+        <%= menu.render_part(:trigger, "Font") %>
+        <%= menu.render_part(:content, class: "popup") do %>
+          <% %w[Sans Serif Mono].each do |font| %>
+            <%= menu.render_part(:item, font, value: font, class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= toolbar.render_part(:button, as: :div, data: {ui_bind: 'button[data-slot="select-trigger"]'}) do %>
+      <%= render UI::SelectComponent.new(default_value: "100") do |select| %>
+        <%= select.render_part(:trigger, named: true, aria: {label: "Zoom"}) do %>
+          <%= select.render_part(:value, "100%", text: true) %>
+        <% end %>
+        <%= select.render_part(:content, class: "popup") do %>
+          <% %w[50 100 200].each do |zoom| %>
+            <%= select.render_part(:item, "#{zoom}%", value: zoom, label: "#{zoom}%", class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= toolbar.render_part(:input, as: :div, data: {ui_bind: 'input[data-slot="number-input-control"]'}) do %>
+      <%= render UI::NumberInputComponent.new(default_value: 14) do |number| %>
+        <%= number.render_part(:control, aria: {label: "Size"}) %>
+      <% end %>
+    <% end %>
+    <%= toolbar.render_part(:input, placeholder: "Find", aria: {label: "Find"}) %>
+  <% when "groups" %>
+    <%= toolbar.render_part(:group, class: "toolbar-group", aria: {label: "Clipboard"}) do %>
+      <%= toolbar.render_part(:button, "Cut") %>
+      <%= toolbar.render_part(:button, "Copy") %>
+    <% end %>
+    <%= toolbar.render_part(:separator) %>
+    <%= toolbar.render_part(:group, disabled: true, class: "toolbar-group", aria: {label: "History"}) do %>
+      <%= toolbar.render_part(:button, "Undo") %>
+      <%= toolbar.render_part(:button, "Redo") %>
+    <% end %>
+    <%= render UI::ToggleComponent.new do %>Wrap<% end %>
+  <% else %>
+    <%= render "fixtures/toolbar_toggle_group", toolbar: toolbar, items: [["bold", "Bold"], ["italic", "Italic"]],
+      label: "Style", multiple: true %>
+    <%= toolbar.render_part(:button, "Undo") %>
+    <%= toolbar.render_part(:button, "Redo", disabled: true, focusable_when_disabled: !variant[:skipDisabled]) %>
+    <%= toolbar.render_part(:link, "Help", href: "#kitchen-sink-help") %>
+  <% end %>
+<% end %>

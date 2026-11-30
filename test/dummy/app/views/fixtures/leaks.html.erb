@@ -1,0 +1,145 @@
+<% content_for :fixture_script, "platform" %>
+<% options = 1.upto(3).map { |index| ["item-#{index}", "Item #{index}"] } %>
+<% popup_classes = {
+  "dialog" => UI::DialogComponent,
+  "drawer" => UI::DrawerComponent,
+  "popover" => UI::PopoverComponent,
+  "tooltip" => UI::TooltipComponent,
+  "hover-card" => UI::HoverCardComponent
+} %>
+<% choice_classes = {
+  "menu" => UI::MenuComponent,
+  "select" => UI::SelectComponent,
+  "combobox" => UI::ComboboxComponent,
+  "autocomplete" => UI::AutocompleteComponent
+} %>
+<% name = fixture_value(:component, "menu") %>
+<% markup = capture do %>
+  <% if (component = choice_classes[name]) %>
+    <%= render component.new(**(name == "select" ? {default_value: options.first.first} : {})) do |control| %>
+      <% if name == "select" %>
+        <%= control.render_part(:trigger, named: true, html: {class: "trigger", aria: {label: "Open"}}) { control.render_part(:value) } %>
+      <% elsif name == "menu" %>
+        <%= control.render_part(:trigger, "Open") %>
+      <% else %>
+        <%= control.render_part(:input, html: {class: "input", aria: {label: "Open"}}) %>
+      <% end %>
+      <%= control.render_part(:content, class: (name == "menu" ? "popup" : "popup list-popup")) do %>
+        <% items = capture do %>
+          <% options.each do |value, label| %>
+            <%= control.render_part(:item, label, value: (name == "autocomplete" ? label : value), label: label, class: "item") %>
+          <% end %>
+        <% end %>
+        <%= name == "menu" ? items : control.render_part(:list, items) %>
+      <% end %>
+    <% end %>
+  <% elsif (component = popup_classes[name]) %>
+    <% props = {labelled_by_title: %w[dialog drawer].include?(name)} %>
+    <% props[:delay] = 0 if name == "hover-card" %>
+    <%= render component.new(**props) do |control| %>
+      <%= control.render_part(:trigger, "Open", html: (name == "hover-card" ? {href: "#profile"} : {})) %>
+      <%= control.render_part(:backdrop, class: "dialog-backdrop") if name == "drawer" %>
+      <% fields = capture do %>
+        <% case name %>
+        <% when "tooltip" %>
+          <%= control.render_part(:content, "A hint.", class: "tooltip") %>
+        <% when "hover-card" %>
+          <%= control.render_part(:content, "A profile.", class: "hover-card-content") %>
+        <% when "popover" %>
+          <%= control.render_part(:content, class: "popup", html: {aria: {label: "Details"}}) do %>
+            Details.
+            <%= control.render_part(:close, "Close") %>
+          <% end %>
+        <% else %>
+          <%= control.render_part(:content, class: "dialog") do %>
+            <%= control.render_part(:title, name == "drawer" ? "Move goal" : "Delete it?", class: "title") %>
+            <%= control.render_part(:description, name == "drawer" ? "Set your daily goal." : "This can't be undone.", class: "description") %>
+            <%= control.render_part(:close, "Cancel") %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= name == "drawer" ? control.render_part(:viewport, fields) : fields %>
+    <% end %>
+  <% elsif name == "slider" %>
+    <%= render UI::SliderComponent.new(name: "volume", default_value: 50) do |slider| %>
+      <%= slider.render_part(:control, class: "slider-control") do %>
+        <%= slider.render_part(:track, class: "slider-track") do %>
+          <%= slider.render_part(:indicator, class: "slider-indicator") %>
+          <%= slider.render_part(:thumb, class: "slider-thumb", html: {aria: {label: "Volume"}}) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% elsif name == "accordion" %>
+    <%= render UI::AccordionComponent.new do |accordion| %>
+      <% [["first", "Open", "An answer."], ["second", "Second", "Another answer."]].each do |value, trigger, panel| %>
+        <%= accordion.render_part(:item, value: value) do %>
+          <%= accordion.render_part(:header) { accordion.render_part(:trigger, trigger, value: value, class: "accordion-trigger") } %>
+          <%= accordion.render_part(:panel, panel, value: value, class: "accordion-panel") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% elsif name == "collapsible" %>
+    <%= render UI::CollapsibleComponent.new do |collapsible| %>
+      <%= collapsible.render_part(:trigger, "Open") %>
+      <%= collapsible.render_part(:panel, "Details.", class: "collapsible-panel") %>
+    <% end %>
+  <% elsif name == "tabs" %>
+    <%= render UI::TabsComponent.new(default_value: options.first.first, html: {class: "tabs"}) do |tabs| %>
+      <%= tabs.render_part(:list, html: {class: "tablist", aria: {label: "Pages"}}) do %>
+        <% options.each do |value, label| %>
+          <%= tabs.render_part(:tab, label, value: value, class: "tab") %>
+        <% end %>
+        <%= tabs.render_part(:indicator, class: "indicator") %>
+      <% end %>
+      <% options.each do |value, label| %>
+        <%= tabs.render_part(:panel, "#{label} content.", value: value, class: "panel") %>
+      <% end %>
+    <% end %>
+  <% elsif name == "toolbar" %>
+    <%= render UI::ToolbarComponent.new(html: {class: "toolbar", aria: {label: "Formatting"}}) do |toolbar| %>
+      <% options.each do |value, label| %>
+        <%= toolbar.render_part(:button, label, value: value) %>
+      <% end %>
+    <% end %>
+  <% elsif name == "tree" %>
+    <%= render UI::TreeComponent.new(html: {class: "tree", aria: {label: "Files"}}) do |tree| %>
+      <% options.each do |value, label| %>
+        <%= tree.render_part(:item, value: value, branch: true) do %>
+          <%= tree.render_part(:label, label) %>
+          <%= tree.render_part(:group) do %>
+            <%= tree.render_part(:item, value: "#{value}-file", parent: value) { tree.render_part(:label, "#{label} file") } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% elsif name == "waterfall" %>
+    <% traces = options.map.with_index do |(value, label), index|
+      {value: value, label: label, start: index * 100, duration: 100,
+       children: [{value: "#{value}-step", label: "#{label} step", start: index * 100, duration: 50}]}
+    end %>
+    <%= render UI::WaterfallComponent.new(items: traces, html: {class: "waterfall", aria: {label: "Trace"}}) %>
+  <% elsif name == "resizable" %>
+    <%= render UI::ResizableComponent.new(html: {class: "resizable"}) do |resizable| %>
+      <%= resizable.render_part(:panel, default_size: 50, html: {class: "resizable-panel", id: "first"}) %>
+      <%= resizable.render_part(:handle, html: {class: "resizable-handle", aria: {label: "Handle"}}) %>
+      <%= resizable.render_part(:panel, default_size: 50, html: {class: "resizable-panel", id: "second"}) %>
+    <% end %>
+  <% elsif name == "scroll-area" %>
+    <%= render UI::ScrollAreaComponent.new(scroll_hide_delay: 50, html: {class: "scroll-area"}) do |area| %>
+      <%= area.render_part(:viewport, html: {class: "scroll-area-viewport", role: "region", aria: {label: "Items"}}) do %>
+        <%= area.render_part(:content) do %>
+          <% 1.upto(30) do |index| %>
+            <p class="scroll-area-item">Item <%= index %></p>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= area.render_part(:scrollbar, class: "scroll-area-scrollbar") { area.render_part(:thumb, class: "scroll-area-thumb") } %>
+    <% end %>
+  <% end %>
+<% end %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <div class="slot" style="display: contents" data-leak-mount><%= markup %></div>
+  <button type="button" data-leak-toggle>Toggle</button>
+  <template data-leak-template><%= markup %></template>
+</div>

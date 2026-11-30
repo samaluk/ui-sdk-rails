@@ -1,0 +1,36 @@
+<% rows = fixture_value(:n, "200").to_i.clamp(1, 2000) %>
+<% option_count = fixture_value(:options, "3").to_i.clamp(1, 100) %>
+<% manual = fixture_value(:mount) == "manual" %>
+<% provide :fixture_script, "rows-perf" if manual %>
+<% if manual %><button type="button" data-mount-rows>Mount</button><template data-rows-perf><% end %>
+<div class="fixture" style="flex-direction: column; align-items: flex-start">
+  <button type="button">Before</button>
+  <% (1..rows).each do |index| %>
+    <div class="row" style="display: flex; gap: 8px">
+      <%= render UI::MenuComponent.new do |menu| %>
+        <%= menu.render_part(:trigger, "Menu #{index}") %>
+        <%= menu.render_part(:content, class: "popup") do %>
+          <% %w[Rename Duplicate Delete].each do |action| %>
+            <%= menu.render_part(:item, action, value: action, class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= render UI::SelectComponent.new(default_value: "item-1") do |select| %>
+        <%= select.render_part(:trigger, class: "trigger", aria: {label: "Select #{index}"}) do %>
+          <%= select.render_part(:value, props: {text: true}) %>
+        <% end %>
+        <%= select.render_part(:content, class: "popup list-popup") do %>
+          <% (1..option_count).each do |option| %>
+            <%= select.render_part(:item, "Item #{option}", value: "item-#{option}", class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= render UI::TooltipComponent.new do |tooltip| %>
+        <%= tooltip.render_part(:trigger, "Tip #{index}") %>
+        <%= tooltip.render_part(:content, "Hint #{index}", class: "tooltip") %>
+      <% end %>
+    </div>
+  <% end %>
+  <button type="button">After</button>
+</div>
+<% if manual %></template><% end %>

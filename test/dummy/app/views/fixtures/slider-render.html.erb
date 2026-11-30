@@ -1,0 +1,21 @@
+<% provide :fixture_script, "visuals" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::SliderComponent.new(name: "brightness", default_value: 40, html: {name: "brightness"}) do |slider| %>
+    <%= slider.render_part(:value, "Brightness 40", class: "slider-value") %>
+    <%= slider.render_part(:control, class: "slider-control") do %>
+      <%= slider.render_part(:track, class: "slider-track") do %>
+        <%= slider.render_part(:indicator, class: "slider-indicator") %>
+        <%= slider.render_part(:thumb, as: :span, class: "slider-thumb") do %>
+          <span class="thumb-label">40</span>
+          <%= slider.render_part(:thumb_input, aria: {label: "Brightness"}) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render UI::NumberInputComponent.new(id: "count", max: 9, default_value: 8) do |number| %>
+    <%= number.render_part(:group) do %>
+      <%= number.render_part(:control, aria: {label: "Count"}) %>
+      <%= number.render_part(:increment, "More", aria: {label: "Increase count"}) %>
+    <% end %>
+  <% end %>
+<% end %>

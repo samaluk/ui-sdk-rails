@@ -1,0 +1,38 @@
+<% provide :fixture_script, "menus" %>
+<% items = [
+  {value: "new", label: "New file", shortcut: "mod+n"},
+  {value: "open", label: "Open…", shortcut: "mod+o"},
+  {value: "save", label: "Save", disabled: true},
+  {type: :separator},
+  {type: :group, label: "View", id: "view", items: [
+    {type: :checkbox_item, value: "sidebar", label: "Show sidebar", default_checked: true},
+    {type: :checkbox_item, value: "statusbar", label: "Show status bar"}
+  ]},
+  {type: :separator},
+  {type: :radio_group, label: "Sort by", id: "sort-by", default_value: "name", items: [
+    {type: :radio_item, group: "sort-by", value: "name", label: "Name"},
+    {type: :radio_item, group: "sort-by", value: "date", label: "Date"},
+    {type: :radio_item, group: "sort-by", value: "size", label: "Size"}
+  ]},
+  {type: :separator},
+  {type: :submenu, label: "Share", items: [
+    {value: "email", label: "Email"},
+    {value: "link", label: "Copy link"},
+    {type: :submenu, label: "More", items: [{value: "embed", label: "Embed"}]}
+  ]},
+  {value: "delete", label: "Delete"}
+] %>
+<% data = params[:framework].to_s.end_with?("-data") %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new(default_open: params.key?(:open), modal: params[:modal] && params[:modal] == "true", presentation: params[:presentation], container: fixture_value(:container).presence && "##{fixture_value(:container)}", html: {style: "display:contents"}) do |menu| %>
+    <%= menu.render_part(:trigger, "File") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= render("fixtures/menu_items", menu:, items:) unless data %>
+    <% end %>
+    <%= render("fixtures/menu_data_template", menu:) if data %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="controller" type="button">Open with controller</button>
+</div>

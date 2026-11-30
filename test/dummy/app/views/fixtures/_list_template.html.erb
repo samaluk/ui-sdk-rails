@@ -1,0 +1,14 @@
+<template data-ui-list-template>
+  <%= component.render_part :item, class: "item" do %>
+    <% if local_assigns[:highlight] %><%= component.render_part :item_text %><% end %>
+    <% if kind == :listbox %><%= component.render_part :item_icon, class: "icon" %><% end %>
+    <% if [:listbox, :combobox].include?(kind) %>
+      <%= component.render_part :item_indicator, "✓", class: "indicator" %>
+    <% end %>
+    <% if kind == :command %><%= component.render_part :shortcut, class: "shortcut" %><% end %>
+  <% end %>
+  <%= component.render_part :group, class: "group" %>
+  <%= component.render_part :group_label, class: "label" %>
+  <%= component.render_part :separator, class: "separator" %>
+  <% if kind == :combobox %><%= component.render_part :chip, class: "chip" %><% end %>
+</template>

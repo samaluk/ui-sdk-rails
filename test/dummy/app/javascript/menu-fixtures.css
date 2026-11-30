@@ -1,0 +1,60 @@
+.sink-fixture {
+  display: grid;
+  width: min(70rem, 100% - 2rem);
+  margin-inline: auto;
+  grid-template-columns: 1fr;
+}
+
+.sink-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+}
+
+.sink-variant {
+  padding: 0.75rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 0.375rem;
+  min-width: 0;
+}
+
+.sink-variant h3 {
+  margin-block: 0 0.75rem;
+}
+
+.sink-stage-scroll {
+  height: 6rem;
+  overflow: auto;
+  padding-top: 2.5rem;
+}
+
+.sink-stage-clip {
+  height: 3rem;
+  overflow: hidden;
+}
+
+.sink-stage-transform {
+  transform: scale(0.95);
+}
+
+.sink-anchor {
+  width: 4rem;
+  height: 0.75rem;
+  background: #d4d4d4;
+}
+
+.sink-popup-default,
+.sink-popup-slow {
+  transition:
+    opacity 180ms ease,
+    translate 180ms ease;
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+}
+
+.sink-popup-slow {
+  transition-duration: 700ms;
+}

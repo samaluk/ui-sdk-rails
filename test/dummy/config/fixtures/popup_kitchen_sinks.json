@@ -1,0 +1,2321 @@
+{
+  "dialog": {
+    "variants": [
+      {
+        "id": "modal",
+        "section": "Modality",
+        "title": "modal (default)",
+        "note": "The page is inert and doesn't scroll."
+      },
+      {
+        "id": "trap-focus",
+        "section": "Modality",
+        "title": "trap-focus",
+        "note": "Tab stays inside. The page still scrolls and takes clicks.",
+        "options": {
+          "modal": "trap-focus"
+        },
+        "backdrop": "none"
+      },
+      {
+        "id": "non-modal",
+        "section": "Modality",
+        "title": "modal false",
+        "note": "Beside the page. Tab leaves it, outside presses don't close it.",
+        "options": {
+          "modal": false
+        },
+        "backdrop": "none"
+      },
+      {
+        "id": "outside-false",
+        "section": "Dismissal",
+        "title": "closeOnOutsidePress false",
+        "note": "The backdrop does nothing. Escape still closes.",
+        "options": {
+          "closeOnOutsidePress": false
+        }
+      },
+      {
+        "id": "guard",
+        "section": "Dismissal",
+        "title": "Confirm before discarding",
+        "note": "Type in the field, then press Escape or the backdrop.",
+        "guard": true
+      },
+      {
+        "id": "dismissible-false",
+        "section": "Dismissal",
+        "title": "dismissible false",
+        "note": "Escape, the backdrop and back do nothing, and each attempt is logged.",
+        "options": {
+          "dismissible": false
+        }
+      },
+      {
+        "id": "persistent",
+        "section": "Dismissal",
+        "title": "persistentElements",
+        "note": "The events panel stays usable while the dialog is modal.",
+        "options": {
+          "persistentElements": [
+            "aside"
+          ]
+        }
+      },
+      {
+        "id": "dialog-form",
+        "section": "Dismissal",
+        "title": "form method=\"dialog\"",
+        "note": "Each button closes it with its value.",
+        "body": "dialog-form"
+      },
+      {
+        "id": "focus-auto",
+        "section": "Focus",
+        "title": "initialFocus auto",
+        "content": {
+          "initialFocus": "auto"
+        }
+      },
+      {
+        "id": "focus-content",
+        "section": "Focus",
+        "title": "initialFocus content",
+        "note": "For long content: screen readers start at the top.",
+        "content": {
+          "initialFocus": "content"
+        }
+      },
+      {
+        "id": "focus-none",
+        "section": "Focus",
+        "title": "initialFocus none",
+        "content": {
+          "initialFocus": "none"
+        }
+      },
+      {
+        "id": "focus-selector",
+        "section": "Focus",
+        "title": "initialFocus selector",
+        "content": {
+          "initialFocus": "[data-save]"
+        }
+      },
+      {
+        "id": "final-none",
+        "section": "Focus",
+        "title": "finalFocus none",
+        "content": {
+          "finalFocus": "none"
+        }
+      },
+      {
+        "id": "long",
+        "section": "Content",
+        "title": "Long content",
+        "note": "Scrolls inside the dialog.",
+        "body": "long"
+      },
+      {
+        "id": "nested",
+        "section": "Content",
+        "title": "Nested dialog",
+        "note": "data-nested and data-nested-open.",
+        "body": "nested"
+      },
+      {
+        "id": "untitled",
+        "section": "Content",
+        "title": "No title",
+        "note": "Named after its trigger.",
+        "titled": false
+      },
+      {
+        "id": "pseudo",
+        "section": "Content",
+        "title": "::backdrop only",
+        "note": "Styled with backdrop:, no Backdrop part.",
+        "backdrop": "pseudo"
+      },
+      {
+        "id": "keep-mounted",
+        "section": "Content",
+        "title": "keepMounted",
+        "content": {
+          "keepMounted": true
+        }
+      },
+      {
+        "id": "alert",
+        "section": "Alert dialog",
+        "title": "Alert dialog",
+        "note": "Starts on Cancel. Outside presses never close it.",
+        "alert": true,
+        "trigger": "Delete project"
+      },
+      {
+        "id": "alert-action",
+        "section": "Alert dialog",
+        "title": "Async action",
+        "note": "Delete stays pending for a second. Every other try fails and stays open.",
+        "alert": true,
+        "action": true,
+        "trigger": "Delete project"
+      },
+      {
+        "id": "alert-controller",
+        "section": "Alert dialog",
+        "title": "createConfirm()",
+        "note": "await confirm() resolves true or false.",
+        "alert": true,
+        "controller": true,
+        "trigger": "Delete project"
+      },
+      {
+        "id": "portal",
+        "section": "Containers",
+        "title": "container",
+        "note": "Renders into a container outside the card.",
+        "portal": true
+      },
+      {
+        "id": "clip",
+        "section": "Containers",
+        "title": "Inside overflow hidden",
+        "note": "The top layer escapes clipping.",
+        "place": "clip"
+      },
+      {
+        "id": "transform",
+        "section": "Containers",
+        "title": "Inside a transform",
+        "place": "transform"
+      },
+      {
+        "id": "table",
+        "section": "Containers",
+        "title": "Inside a table cell",
+        "note": "Declared in a table cell, rendered in place.",
+        "place": "table"
+      },
+      {
+        "id": "rtl",
+        "section": "Containers",
+        "title": "Right to left",
+        "place": "rtl"
+      },
+      {
+        "id": "animation-none",
+        "section": "Animation",
+        "title": "No animation",
+        "animation": "none"
+      },
+      {
+        "id": "animation-slow",
+        "section": "Animation",
+        "title": "Slow",
+        "note": "Focus returns as soon as it starts closing.",
+        "animation": "slow"
+      },
+      {
+        "id": "controlled",
+        "section": "State",
+        "title": "Controlled",
+        "controlled": true
+      },
+      {
+        "id": "shortcut",
+        "section": "State",
+        "title": "shortcut",
+        "note": "The trigger opens with mod+shift+k. A modal pauses the page's shortcuts.",
+        "shortcut": "mod+shift+k",
+        "trigger": "Search"
+      },
+      {
+        "id": "controller",
+        "section": "State",
+        "title": "Controller",
+        "controller": true
+      },
+      {
+        "id": "debug",
+        "section": "State",
+        "title": "debug",
+        "note": "Logs changes to the console.",
+        "options": {
+          "debug": true
+        }
+      }
+    ]
+  },
+  "popover": {
+    "variants": [
+      {
+        "id": "place-top-start",
+        "section": "Placement",
+        "title": "top start",
+        "trigger": "top / start",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-top-center",
+        "section": "Placement",
+        "title": "top center",
+        "trigger": "top / center",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-top-end",
+        "section": "Placement",
+        "title": "top end",
+        "trigger": "top / end",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-right-start",
+        "section": "Placement",
+        "title": "right start",
+        "trigger": "right / start",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-right-center",
+        "section": "Placement",
+        "title": "right center",
+        "trigger": "right / center",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-right-end",
+        "section": "Placement",
+        "title": "right end",
+        "trigger": "right / end",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-bottom-start",
+        "section": "Placement",
+        "title": "bottom start",
+        "trigger": "bottom / start",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-bottom-center",
+        "section": "Placement",
+        "title": "bottom center",
+        "trigger": "bottom / center",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-bottom-end",
+        "section": "Placement",
+        "title": "bottom end",
+        "trigger": "bottom / end",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-left-start",
+        "section": "Placement",
+        "title": "left start",
+        "trigger": "left / start",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-left-center",
+        "section": "Placement",
+        "title": "left center",
+        "trigger": "left / center",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-left-end",
+        "section": "Placement",
+        "title": "left end",
+        "trigger": "left / end",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "end"
+        }
+      },
+      {
+        "id": "offset-0",
+        "section": "Offsets",
+        "title": "sideOffset 0",
+        "body": "text",
+        "content": {
+          "sideOffset": 0
+        }
+      },
+      {
+        "id": "offset-16",
+        "section": "Offsets",
+        "title": "sideOffset 16",
+        "body": "text",
+        "content": {
+          "sideOffset": 16
+        }
+      },
+      {
+        "id": "align-16",
+        "section": "Offsets",
+        "title": "alignOffset 16",
+        "body": "text",
+        "content": {
+          "align": "start",
+          "alignOffset": 16
+        }
+      },
+      {
+        "id": "align-neg",
+        "section": "Offsets",
+        "title": "alignOffset -16",
+        "body": "text",
+        "content": {
+          "align": "start",
+          "alignOffset": -16
+        }
+      },
+      {
+        "id": "padding-48",
+        "section": "Offsets",
+        "title": "collisionPadding 48",
+        "note": "Bottom-right corner. Stays 48px from the edges.",
+        "trigger": "↘ padding 48",
+        "place": "bottom-right",
+        "content": {
+          "collisionPadding": 48
+        }
+      },
+      {
+        "id": "corner-tl",
+        "section": "Collisions",
+        "title": "Top-left corner",
+        "trigger": "↖",
+        "place": "top-left"
+      },
+      {
+        "id": "corner-tr",
+        "section": "Collisions",
+        "title": "Top-right corner",
+        "note": "Shifts left to stay on screen. The arrow follows the trigger.",
+        "trigger": "↗",
+        "place": "top-right"
+      },
+      {
+        "id": "corner-bl",
+        "section": "Collisions",
+        "title": "Bottom-left corner",
+        "note": "Flips above the trigger.",
+        "trigger": "↙",
+        "place": "bottom-left"
+      },
+      {
+        "id": "long",
+        "section": "Collisions",
+        "title": "Long content",
+        "note": "Capped by --available-height. Scrolls.",
+        "body": "long"
+      },
+      {
+        "id": "arrow-none",
+        "section": "Arrow",
+        "title": "No arrow",
+        "arrow": false
+      },
+      {
+        "id": "arrow-padding",
+        "section": "Arrow",
+        "title": "arrowPadding 24, align start",
+        "note": "Keeps the arrow away from the corner.",
+        "content": {
+          "align": "start",
+          "arrowPadding": 24
+        }
+      },
+      {
+        "id": "arrow-clamped",
+        "section": "Arrow",
+        "title": "Clamped",
+        "note": "alignOffset pushes the popover past the trigger. data-arrow-clamped is set.",
+        "content": {
+          "align": "start",
+          "alignOffset": 120
+        }
+      },
+      {
+        "id": "modal-false",
+        "section": "Modal",
+        "title": "modal false",
+        "note": "Default. Outside clicks close and reach what they hit. Tab out closes.",
+        "options": {
+          "modal": false
+        }
+      },
+      {
+        "id": "modal-true",
+        "section": "Modal",
+        "title": "modal true",
+        "note": "Traps focus, locks scroll, the page is inert.",
+        "options": {
+          "modal": true
+        }
+      },
+      {
+        "id": "modal-trap",
+        "section": "Modal",
+        "title": "modal trap-focus",
+        "note": "Traps focus. The page still scrolls and clicks.",
+        "options": {
+          "modal": "trap-focus"
+        }
+      },
+      {
+        "id": "hover",
+        "section": "Hover",
+        "title": "openOnHover",
+        "note": "300ms delay. Pressing still opens it.",
+        "body": "text",
+        "options": {
+          "openOnHover": true
+        }
+      },
+      {
+        "id": "hover-instant",
+        "section": "Hover",
+        "title": "delay 0, closeDelay 300",
+        "body": "text",
+        "options": {
+          "openOnHover": true,
+          "delay": 0,
+          "closeDelay": 300
+        }
+      },
+      {
+        "id": "hover-form",
+        "section": "Hover",
+        "title": "openOnHover with a form",
+        "note": "Tab from the trigger moves in and keeps it open.",
+        "options": {
+          "openOnHover": true,
+          "delay": 100
+        }
+      },
+      {
+        "id": "focus-content",
+        "section": "Focus",
+        "title": "initialFocus content",
+        "content": {
+          "initialFocus": "content"
+        }
+      },
+      {
+        "id": "focus-none",
+        "section": "Focus",
+        "title": "initialFocus none",
+        "content": {
+          "initialFocus": "none"
+        }
+      },
+      {
+        "id": "focus-selector",
+        "section": "Focus",
+        "title": "initialFocus selector",
+        "note": "initialFocus=\"[data-save]\" focuses Save.",
+        "content": {
+          "initialFocus": "[data-save]"
+        }
+      },
+      {
+        "id": "final-none",
+        "section": "Focus",
+        "title": "finalFocus none",
+        "note": "Escape leaves focus on the page.",
+        "content": {
+          "finalFocus": "none"
+        }
+      },
+      {
+        "id": "untitled",
+        "section": "Focus",
+        "title": "No title",
+        "note": "The trigger names it.",
+        "titled": false
+      },
+      {
+        "id": "portal",
+        "section": "Containers",
+        "title": "Portaled",
+        "note": "Tab order still follows the trigger.",
+        "portal": true
+      },
+      {
+        "id": "scroll",
+        "section": "Containers",
+        "title": "Inside a scroll area",
+        "note": "Scroll the box.",
+        "place": "scroll"
+      },
+      {
+        "id": "clip",
+        "section": "Containers",
+        "title": "Inside overflow hidden",
+        "place": "clip"
+      },
+      {
+        "id": "transform",
+        "section": "Containers",
+        "title": "Inside a transform",
+        "place": "transform"
+      },
+      {
+        "id": "rtl",
+        "section": "Containers",
+        "title": "Right to left",
+        "place": "rtl",
+        "content": {
+          "align": "start"
+        }
+      },
+      {
+        "id": "anchor",
+        "section": "Containers",
+        "title": "Custom anchor",
+        "note": "Positions against the dashed box, not the trigger.",
+        "anchor": true
+      },
+      {
+        "id": "nested",
+        "section": "Containers",
+        "title": "Nested popover",
+        "body": "nested"
+      },
+      {
+        "id": "controlled",
+        "section": "Behavior",
+        "title": "Controlled open",
+        "controlled": true
+      },
+      {
+        "id": "controller",
+        "section": "Behavior",
+        "title": "Controller",
+        "controller": true
+      },
+      {
+        "id": "debug",
+        "section": "Behavior",
+        "title": "debug",
+        "note": "Logs state changes.",
+        "options": {
+          "debug": true
+        }
+      },
+      {
+        "id": "anim-none",
+        "section": "Animation",
+        "title": "None",
+        "animation": "none"
+      },
+      {
+        "id": "anim-default",
+        "section": "Animation",
+        "title": "Scale and fade",
+        "animation": "default"
+      },
+      {
+        "id": "anim-slow",
+        "section": "Animation",
+        "title": "Slow slide",
+        "note": "700ms.",
+        "animation": "slow"
+      }
+    ]
+  },
+  "drawer": {
+    "variants": [
+      {
+        "id": "bottom",
+        "section": "Sides",
+        "title": "bottom (default)"
+      },
+      {
+        "id": "top",
+        "section": "Sides",
+        "title": "top",
+        "options": {
+          "side": "top"
+        }
+      },
+      {
+        "id": "left",
+        "section": "Sides",
+        "title": "left",
+        "options": {
+          "side": "left"
+        }
+      },
+      {
+        "id": "right",
+        "section": "Sides",
+        "title": "right",
+        "options": {
+          "side": "right"
+        }
+      },
+      {
+        "id": "start",
+        "section": "Sides",
+        "title": "start",
+        "note": "The left in left-to-right text.",
+        "options": {
+          "side": "start"
+        }
+      },
+      {
+        "id": "end",
+        "section": "Sides",
+        "title": "end",
+        "note": "The right in left-to-right text.",
+        "options": {
+          "side": "end"
+        }
+      },
+      {
+        "id": "start-rtl",
+        "section": "Sides",
+        "title": "start, right to left",
+        "note": "Declared under dir=rtl, so it comes from the right.",
+        "options": {
+          "side": "start"
+        },
+        "place": "rtl"
+      },
+      {
+        "id": "end-rtl",
+        "section": "Sides",
+        "title": "end, right to left",
+        "note": "Declared under dir=rtl, so it comes from the left.",
+        "options": {
+          "side": "end"
+        },
+        "place": "rtl"
+      },
+      {
+        "id": "top-snaps",
+        "section": "Sides",
+        "title": "top with snap points",
+        "note": "Drag down to expand. The handle steps.",
+        "options": {
+          "side": "top",
+          "snapPoints": [
+            0.3,
+            0.7
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "right-snaps",
+        "section": "Sides",
+        "title": "right with snap points",
+        "note": "Drag left to expand.",
+        "options": {
+          "side": "right",
+          "snapPoints": [
+            "240px",
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-content",
+        "section": "Snap points",
+        "title": "\"content\" (default)",
+        "note": "Rests at its own size."
+      },
+      {
+        "id": "snap-fractions",
+        "section": "Snap points",
+        "title": "Fractions",
+        "note": "A quarter, half and all of the screen.",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-px",
+        "section": "Snap points",
+        "title": "Pixels",
+        "note": "A number above 1 is pixels, like 160px.",
+        "options": {
+          "snapPoints": [
+            160,
+            "360px"
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-rem",
+        "section": "Snap points",
+        "title": "rem",
+        "options": {
+          "snapPoints": [
+            "10rem",
+            "24rem"
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-percent",
+        "section": "Snap points",
+        "title": "Percentages",
+        "note": "Of the screen.",
+        "options": {
+          "snapPoints": [
+            "30%",
+            "70%"
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-mixed",
+        "section": "Snap points",
+        "title": "Mixed units",
+        "options": {
+          "snapPoints": [
+            "120px",
+            0.4,
+            "20rem",
+            "content"
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-duplicates",
+        "section": "Snap points",
+        "title": "Duplicates merge",
+        "note": "0.5 and 50% are one snap point, and so are 1 and content on a full sheet.",
+        "options": {
+          "snapPoints": [
+            0.5,
+            "50%",
+            1,
+            "content"
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "snap-too-large",
+        "section": "Snap points",
+        "title": "Larger than the content",
+        "note": "2000px caps at the sheet's own size.",
+        "options": {
+          "snapPoints": [
+            100,
+            2000
+          ]
+        }
+      },
+      {
+        "id": "snap-default",
+        "section": "Snap points",
+        "title": "defaultSnapPoint",
+        "note": "Opens at the half, every time.",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ],
+          "defaultSnapPoint": 0.5
+        },
+        "size": "full"
+      },
+      {
+        "id": "controlled-open",
+        "section": "Controlled",
+        "title": "open",
+        "note": "The checkbox drives it.",
+        "controlled": {
+          "open": true
+        }
+      },
+      {
+        "id": "controlled-snap",
+        "section": "Controlled",
+        "title": "snapPoint",
+        "note": "The buttons inside set it. Drags report back.",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "controlled": {
+          "snapPoint": true
+        },
+        "body": "snap-buttons",
+        "size": "full"
+      },
+      {
+        "id": "controlled-both",
+        "section": "Controlled",
+        "title": "open and snapPoint",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "controlled": {
+          "open": true,
+          "snapPoint": true
+        },
+        "body": "snap-buttons",
+        "size": "full"
+      },
+      {
+        "id": "refuse-snap",
+        "section": "Controlled",
+        "title": "Canceling a snap change",
+        "note": "onSnapPointChange cancels moves to 1, so it springs back.",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "refuseSnap": 1,
+        "body": "snap-buttons",
+        "size": "full"
+      },
+      {
+        "id": "dismissible-false",
+        "section": "Behavior",
+        "title": "dismissible false",
+        "note": "Escape, the backdrop and swipes resist, and each attempt is logged.",
+        "options": {
+          "dismissible": false
+        }
+      },
+      {
+        "id": "dismissible-false-snaps",
+        "section": "Behavior",
+        "title": "dismissible false with snap points",
+        "note": "Swiping below the smallest one rubber-bands.",
+        "options": {
+          "dismissible": false,
+          "snapPoints": [
+            0.3,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "non-modal",
+        "section": "Behavior",
+        "title": "modal false",
+        "note": "The page stays usable. Outside presses don't close it.",
+        "options": {
+          "modal": false
+        },
+        "pageButton": true
+      },
+      {
+        "id": "trap-focus",
+        "section": "Behavior",
+        "title": "modal \"trap-focus\"",
+        "note": "Tab stays inside. The page scrolls and takes presses.",
+        "options": {
+          "modal": "trap-focus"
+        },
+        "pageButton": true
+      },
+      {
+        "id": "modal-above",
+        "section": "Behavior",
+        "title": "modalAbove",
+        "note": "At the smallest snap point the page is usable and undimmed. Drag up and it turns modal.",
+        "options": {
+          "snapPoints": [
+            0.2,
+            0.6,
+            1
+          ],
+          "modalAbove": 0.2
+        },
+        "size": "full",
+        "pageButton": true
+      },
+      {
+        "id": "outside-false",
+        "section": "Behavior",
+        "title": "closeOnOutsidePress false",
+        "note": "The backdrop does nothing. Escape still closes.",
+        "options": {
+          "closeOnOutsidePress": false
+        }
+      },
+      {
+        "id": "expand-on-scroll-false",
+        "section": "Behavior",
+        "title": "expandOnScroll false",
+        "note": "Dragging the list scrolls it, at any snap point.",
+        "options": {
+          "snapPoints": [
+            0.5,
+            1
+          ],
+          "expandOnScroll": false
+        },
+        "body": "scroll",
+        "size": "full"
+      },
+      {
+        "id": "expand-on-scroll",
+        "section": "Behavior",
+        "title": "expandOnScroll (default)",
+        "note": "Dragging the list up expands the drawer first.",
+        "options": {
+          "snapPoints": [
+            0.5,
+            1
+          ]
+        },
+        "body": "scroll",
+        "size": "full"
+      },
+      {
+        "id": "keep-mounted",
+        "section": "Behavior",
+        "title": "keepMounted",
+        "content": {
+          "keepMounted": true
+        }
+      },
+      {
+        "id": "scroll",
+        "section": "Content",
+        "title": "Scroll area",
+        "note": "A list that scrolls under a fixed header.",
+        "body": "scroll"
+      },
+      {
+        "id": "form",
+        "section": "Content",
+        "title": "Form",
+        "note": "Fields scroll into view above the keyboard.",
+        "body": "form"
+      },
+      {
+        "id": "tall",
+        "section": "Content",
+        "title": "Very tall",
+        "note": "Content taller than the screen, with no max-height.",
+        "body": "tall",
+        "size": "unbounded"
+      },
+      {
+        "id": "short",
+        "section": "Content",
+        "title": "Very short",
+        "note": "One line.",
+        "body": "short"
+      },
+      {
+        "id": "action",
+        "section": "Content",
+        "title": "Async Close action",
+        "note": "Save stays pending for a second. Every other try fails and stays open.",
+        "action": true
+      },
+      {
+        "id": "nested-2",
+        "section": "Nesting",
+        "title": "Two levels",
+        "note": "The parent pushes back with --drawer-stack.",
+        "nested": 1
+      },
+      {
+        "id": "nested-3",
+        "section": "Nesting",
+        "title": "Three levels",
+        "nested": 2
+      },
+      {
+        "id": "nested-snaps",
+        "section": "Nesting",
+        "title": "Nested with snap points",
+        "options": {
+          "snapPoints": [
+            0.5,
+            1
+          ]
+        },
+        "size": "full",
+        "nested": 1
+      },
+      {
+        "id": "driver-pointer",
+        "section": "Drivers",
+        "title": "driver \"pointer\"",
+        "options": {
+          "driver": "pointer"
+        }
+      },
+      {
+        "id": "driver-scroll-snap",
+        "section": "Drivers",
+        "title": "driver \"scroll-snap\"",
+        "note": "Native scrolling moves it. Use a touch screen or a trackpad.",
+        "options": {
+          "driver": "scroll-snap",
+          "snapPoints": [
+            0.3,
+            0.6,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "driver-scroll-snap-area",
+        "section": "Drivers",
+        "title": "\"scroll-snap\" with a scroll area",
+        "note": "The list scrolls once the drawer is at its largest.",
+        "options": {
+          "driver": "scroll-snap",
+          "snapPoints": [
+            0.5,
+            1
+          ]
+        },
+        "body": "scroll",
+        "size": "full"
+      },
+      {
+        "id": "driver-scroll-snap-side",
+        "section": "Drivers",
+        "title": "\"scroll-snap\" on the right",
+        "note": "Scroll snap moves bottom drawers only, so this one uses the pointer.",
+        "options": {
+          "driver": "scroll-snap",
+          "side": "right"
+        }
+      },
+      {
+        "id": "outlet",
+        "section": "Effects",
+        "title": "Outlet with keyframes",
+        "note": "The panel above scales back as the drawer expands. Connected through the controller.",
+        "options": {
+          "snapPoints": [
+            0.4,
+            1
+          ]
+        },
+        "size": "full",
+        "outlet": {
+          "keyframes": {
+            "scale": [
+              1,
+              0.94
+            ],
+            "borderRadius": [
+              "0px",
+              "16px"
+            ]
+          }
+        }
+      },
+      {
+        "id": "outlet-inside",
+        "section": "Effects",
+        "title": "Outlet inside the root",
+        "note": "Connected by context, no controller.",
+        "outlet": {
+          "keyframes": {
+            "opacity": [
+              1,
+              0.4
+            ]
+          },
+          "inside": true
+        }
+      },
+      {
+        "id": "theme-color",
+        "section": "Effects",
+        "title": "themeColor",
+        "note": "Dims the page's theme-color meta tag, logged at rest.",
+        "options": {
+          "themeColor": true,
+          "snapPoints": [
+            0.4,
+            1
+          ]
+        },
+        "size": "full",
+        "themeMeta": true
+      },
+      {
+        "id": "edge-swipe",
+        "section": "Effects",
+        "title": "preventEdgeSwipe",
+        "note": "Keeps iOS Safari's back swipe from starting on the drawer.",
+        "options": {
+          "preventEdgeSwipe": true,
+          "side": "left"
+        }
+      },
+      {
+        "id": "soft-spring",
+        "section": "Effects",
+        "title": "A soft spring",
+        "note": "Overshoots when it settles.",
+        "options": {
+          "physics": {
+            "response": 0.6,
+            "dampingRatio": 0.7
+          },
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "no-skipping",
+        "section": "Effects",
+        "title": "No skipping",
+        "note": "A fast fling stops at the next snap point.",
+        "options": {
+          "physics": {
+            "skipSnapPoints": false
+          },
+          "snapPoints": [
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "portal",
+        "section": "Containers",
+        "title": "container",
+        "note": "Renders into a container outside the card.",
+        "portal": true
+      },
+      {
+        "id": "transform",
+        "section": "Containers",
+        "title": "Inside a transform",
+        "place": "transform"
+      },
+      {
+        "id": "transform-snaps",
+        "section": "Containers",
+        "title": "Inside a transform, with snap points",
+        "place": "transform",
+        "options": {
+          "snapPoints": [
+            0.4,
+            1
+          ]
+        },
+        "size": "full"
+      },
+      {
+        "id": "controller-open",
+        "section": "Controllers",
+        "title": "Open from outside",
+        "note": "The button opens it through createDrawerController().",
+        "controller": "open"
+      },
+      {
+        "id": "controller-await",
+        "section": "Controllers",
+        "title": "Await the result",
+        "note": "open() resolves when it closes, with the Close part's value.",
+        "controller": "await"
+      },
+      {
+        "id": "controller-snap",
+        "section": "Controllers",
+        "title": "setSnapPoint",
+        "note": "Set a snap point while closed and it opens there. The buttons inside move it.",
+        "options": {
+          "snapPoints": [
+            0.25,
+            0.5,
+            1
+          ]
+        },
+        "controller": "snap",
+        "body": "snap-buttons",
+        "size": "full"
+      }
+    ]
+  },
+  "hover-card": {
+    "variants": [
+      {
+        "id": "place-top-start",
+        "section": "Placement",
+        "title": "top start",
+        "trigger": "@top-start",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-top-center",
+        "section": "Placement",
+        "title": "top center",
+        "trigger": "@top-center",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-top-end",
+        "section": "Placement",
+        "title": "top end",
+        "trigger": "@top-end",
+        "body": "text",
+        "content": {
+          "side": "top",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-right-start",
+        "section": "Placement",
+        "title": "right start",
+        "trigger": "@right-start",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-right-center",
+        "section": "Placement",
+        "title": "right center",
+        "trigger": "@right-center",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-right-end",
+        "section": "Placement",
+        "title": "right end",
+        "trigger": "@right-end",
+        "body": "text",
+        "content": {
+          "side": "right",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-bottom-start",
+        "section": "Placement",
+        "title": "bottom start",
+        "trigger": "@bottom-start",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-bottom-center",
+        "section": "Placement",
+        "title": "bottom center",
+        "trigger": "@bottom-center",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-bottom-end",
+        "section": "Placement",
+        "title": "bottom end",
+        "trigger": "@bottom-end",
+        "body": "text",
+        "content": {
+          "side": "bottom",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-left-start",
+        "section": "Placement",
+        "title": "left start",
+        "trigger": "@left-start",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-left-center",
+        "section": "Placement",
+        "title": "left center",
+        "trigger": "@left-center",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-left-end",
+        "section": "Placement",
+        "title": "left end",
+        "trigger": "@left-end",
+        "body": "text",
+        "content": {
+          "side": "left",
+          "align": "end"
+        }
+      },
+      {
+        "id": "offset-0",
+        "section": "Offsets",
+        "title": "sideOffset 0",
+        "body": "text",
+        "content": {
+          "sideOffset": 0
+        }
+      },
+      {
+        "id": "offset-16",
+        "section": "Offsets",
+        "title": "sideOffset 16",
+        "body": "text",
+        "content": {
+          "sideOffset": 16
+        }
+      },
+      {
+        "id": "align-16",
+        "section": "Offsets",
+        "title": "alignOffset 16",
+        "body": "text",
+        "content": {
+          "align": "start",
+          "alignOffset": 16
+        }
+      },
+      {
+        "id": "align-neg",
+        "section": "Offsets",
+        "title": "alignOffset -16",
+        "body": "text",
+        "content": {
+          "align": "start",
+          "alignOffset": -16
+        }
+      },
+      {
+        "id": "padding-48",
+        "section": "Offsets",
+        "title": "collisionPadding 48",
+        "note": "Bottom-right corner. Stays 48px from the edges.",
+        "trigger": "↘ @padding",
+        "place": "bottom-right",
+        "content": {
+          "collisionPadding": 48
+        }
+      },
+      {
+        "id": "corner-tl",
+        "section": "Collisions",
+        "title": "Top-left corner, side top",
+        "note": "Flips below the link.",
+        "trigger": "↖ @corner",
+        "place": "top-left",
+        "content": {
+          "side": "top"
+        }
+      },
+      {
+        "id": "corner-tr",
+        "section": "Collisions",
+        "title": "Top-right corner",
+        "note": "Shifts left to stay on screen. The arrow follows the link.",
+        "trigger": "↗ @corner",
+        "place": "top-right"
+      },
+      {
+        "id": "corner-bl",
+        "section": "Collisions",
+        "title": "Bottom-left corner",
+        "note": "Flips above the link.",
+        "trigger": "↙ @corner",
+        "place": "bottom-left"
+      },
+      {
+        "id": "long",
+        "section": "Collisions",
+        "title": "Long content",
+        "note": "Capped by --available-height. Scrolls.",
+        "body": "long"
+      },
+      {
+        "id": "arrow-none",
+        "section": "Arrow",
+        "title": "No arrow",
+        "arrow": false
+      },
+      {
+        "id": "arrow-padding",
+        "section": "Arrow",
+        "title": "arrowPadding 24, align start",
+        "note": "Keeps the arrow away from the corner.",
+        "trigger": "@a-rather-long-handle",
+        "content": {
+          "align": "start",
+          "arrowPadding": 24
+        }
+      },
+      {
+        "id": "arrow-clamped",
+        "section": "Arrow",
+        "title": "Clamped",
+        "note": "alignOffset pushes the card past the link. data-arrow-clamped is set.",
+        "content": {
+          "align": "start",
+          "alignOffset": 120
+        }
+      },
+      {
+        "id": "delay-0",
+        "section": "Delays",
+        "title": "delay 0",
+        "note": "Opens as the pointer arrives.",
+        "body": "text",
+        "options": {
+          "delay": 0
+        }
+      },
+      {
+        "id": "delay-default",
+        "section": "Delays",
+        "title": "delay 600",
+        "note": "The default. Focus waits for it too.",
+        "body": "text",
+        "options": {
+          "delay": 600
+        }
+      },
+      {
+        "id": "delay-long",
+        "section": "Delays",
+        "title": "delay 1500",
+        "body": "text",
+        "options": {
+          "delay": 1500
+        }
+      },
+      {
+        "id": "close-delay-0",
+        "section": "Delays",
+        "title": "closeDelay 0",
+        "note": "Closes as the pointer leaves, unless it crosses to the card.",
+        "body": "text",
+        "options": {
+          "closeDelay": 0
+        }
+      },
+      {
+        "id": "close-delay-default",
+        "section": "Delays",
+        "title": "closeDelay 300",
+        "note": "The default.",
+        "body": "text",
+        "options": {
+          "closeDelay": 300
+        }
+      },
+      {
+        "id": "close-delay-long",
+        "section": "Delays",
+        "title": "closeDelay 1000",
+        "body": "text",
+        "options": {
+          "closeDelay": 1000
+        }
+      },
+      {
+        "id": "profile",
+        "section": "Content",
+        "title": "Profile with links",
+        "note": "Tab from the link moves into the card. Focus inside keeps it open.",
+        "body": "profile"
+      },
+      {
+        "id": "text",
+        "section": "Content",
+        "title": "Text only",
+        "note": "Tab moves past the card.",
+        "body": "text"
+      },
+      {
+        "id": "tooltip",
+        "section": "Content",
+        "title": "Tooltip inside",
+        "note": "A button in the card has its own tooltip.",
+        "body": "tooltip"
+      },
+      {
+        "id": "disabled",
+        "section": "Behavior",
+        "title": "disabled",
+        "note": "Never opens. The link still works.",
+        "options": {
+          "disabled": true
+        }
+      },
+      {
+        "id": "default-open",
+        "section": "Behavior",
+        "title": "defaultOpen",
+        "note": "Open on load.",
+        "body": "text",
+        "options": {
+          "defaultOpen": true
+        }
+      },
+      {
+        "id": "debug",
+        "section": "Behavior",
+        "title": "debug",
+        "note": "Logs state changes.",
+        "options": {
+          "debug": true
+        }
+      },
+      {
+        "id": "portal",
+        "section": "Containers",
+        "title": "Portaled",
+        "note": "Tab order still follows the link.",
+        "portal": true
+      },
+      {
+        "id": "scroll",
+        "section": "Containers",
+        "title": "Inside a scroll area",
+        "note": "Scroll the box.",
+        "place": "scroll"
+      },
+      {
+        "id": "clip",
+        "section": "Containers",
+        "title": "Inside overflow hidden",
+        "place": "clip"
+      },
+      {
+        "id": "transform",
+        "section": "Containers",
+        "title": "Inside a transform",
+        "place": "transform"
+      },
+      {
+        "id": "rtl",
+        "section": "Containers",
+        "title": "Right to left",
+        "place": "rtl",
+        "content": {
+          "align": "start"
+        }
+      },
+      {
+        "id": "anchor",
+        "section": "Containers",
+        "title": "Custom anchor",
+        "note": "Positions against the dashed box, not the link.",
+        "anchor": true
+      },
+      {
+        "id": "controlled",
+        "section": "State",
+        "title": "Controlled open",
+        "controlled": true
+      },
+      {
+        "id": "controller",
+        "section": "State",
+        "title": "Controller with payloads",
+        "note": "Three links share one card. Each passes its author as the payload.",
+        "controller": true
+      },
+      {
+        "id": "anim-none",
+        "section": "Animation",
+        "title": "None",
+        "animation": "none"
+      },
+      {
+        "id": "anim-default",
+        "section": "Animation",
+        "title": "Scale and fade",
+        "animation": "default"
+      },
+      {
+        "id": "anim-slow",
+        "section": "Animation",
+        "title": "Slow slide",
+        "note": "700ms.",
+        "animation": "slow"
+      },
+      {
+        "id": "keep-mounted",
+        "section": "Animation",
+        "title": "keepMounted",
+        "note": "Stays in the page, hidden, while closed.",
+        "content": {
+          "keepMounted": true
+        }
+      }
+    ],
+    "authors": [
+      "ada",
+      "grace",
+      "linus"
+    ]
+  },
+  "tooltip": {
+    "variants": [
+      {
+        "id": "place-top-start",
+        "section": "Placement",
+        "title": "top start",
+        "trigger": "top / start",
+        "content": {
+          "side": "top",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-top-center",
+        "section": "Placement",
+        "title": "top center",
+        "trigger": "top / center",
+        "content": {
+          "side": "top",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-top-end",
+        "section": "Placement",
+        "title": "top end",
+        "trigger": "top / end",
+        "content": {
+          "side": "top",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-right-start",
+        "section": "Placement",
+        "title": "right start",
+        "trigger": "right / start",
+        "content": {
+          "side": "right",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-right-center",
+        "section": "Placement",
+        "title": "right center",
+        "trigger": "right / center",
+        "content": {
+          "side": "right",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-right-end",
+        "section": "Placement",
+        "title": "right end",
+        "trigger": "right / end",
+        "content": {
+          "side": "right",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-bottom-start",
+        "section": "Placement",
+        "title": "bottom start",
+        "trigger": "bottom / start",
+        "content": {
+          "side": "bottom",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-bottom-center",
+        "section": "Placement",
+        "title": "bottom center",
+        "trigger": "bottom / center",
+        "content": {
+          "side": "bottom",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-bottom-end",
+        "section": "Placement",
+        "title": "bottom end",
+        "trigger": "bottom / end",
+        "content": {
+          "side": "bottom",
+          "align": "end"
+        }
+      },
+      {
+        "id": "place-left-start",
+        "section": "Placement",
+        "title": "left start",
+        "trigger": "left / start",
+        "content": {
+          "side": "left",
+          "align": "start"
+        }
+      },
+      {
+        "id": "place-left-center",
+        "section": "Placement",
+        "title": "left center",
+        "trigger": "left / center",
+        "content": {
+          "side": "left",
+          "align": "center"
+        }
+      },
+      {
+        "id": "place-left-end",
+        "section": "Placement",
+        "title": "left end",
+        "trigger": "left / end",
+        "content": {
+          "side": "left",
+          "align": "end"
+        }
+      },
+      {
+        "id": "offset-0",
+        "section": "Offsets",
+        "title": "sideOffset 0",
+        "content": {
+          "sideOffset": 0
+        }
+      },
+      {
+        "id": "offset-12",
+        "section": "Offsets",
+        "title": "sideOffset 12",
+        "content": {
+          "sideOffset": 12
+        }
+      },
+      {
+        "id": "align-16",
+        "section": "Offsets",
+        "title": "alignOffset 16",
+        "content": {
+          "align": "start",
+          "alignOffset": 16
+        }
+      },
+      {
+        "id": "align-neg",
+        "section": "Offsets",
+        "title": "alignOffset -16",
+        "content": {
+          "align": "start",
+          "alignOffset": -16
+        }
+      },
+      {
+        "id": "padding-48",
+        "section": "Offsets",
+        "title": "collisionPadding 48",
+        "note": "Bottom-right corner, side right. Stays 48px from the edges.",
+        "trigger": "↘ padding 48",
+        "place": "bottom-right",
+        "content": {
+          "side": "right",
+          "collisionPadding": 48
+        }
+      },
+      {
+        "id": "corner-tl",
+        "section": "Collisions",
+        "title": "Top-left corner",
+        "note": "Side top flips below the trigger.",
+        "trigger": "↖",
+        "place": "top-left"
+      },
+      {
+        "id": "corner-tr",
+        "section": "Collisions",
+        "title": "Top-right corner, side right",
+        "note": "Flips to the left. The arrow follows the trigger.",
+        "trigger": "↗",
+        "place": "top-right",
+        "content": {
+          "side": "right"
+        }
+      },
+      {
+        "id": "corner-bl",
+        "section": "Collisions",
+        "title": "Bottom-left corner, side left",
+        "note": "Flips to the right.",
+        "trigger": "↙",
+        "place": "bottom-left",
+        "content": {
+          "side": "left"
+        }
+      },
+      {
+        "id": "long",
+        "section": "Collisions",
+        "title": "Long text",
+        "note": "Wraps at the tooltip's max width.",
+        "text": "A long tooltip that wraps over several lines, because it explains something in more words than a tooltip should."
+      },
+      {
+        "id": "arrow-none",
+        "section": "Arrow",
+        "title": "No arrow",
+        "arrow": false
+      },
+      {
+        "id": "arrow-padding",
+        "section": "Arrow",
+        "title": "arrowPadding 12, align start",
+        "note": "Keeps the arrow away from the corner.",
+        "trigger": "Wide trigger for the arrow",
+        "content": {
+          "align": "start",
+          "arrowPadding": 12
+        }
+      },
+      {
+        "id": "arrow-clamped",
+        "section": "Arrow",
+        "title": "Clamped",
+        "note": "alignOffset pushes the tooltip past the trigger. data-arrow-clamped is set.",
+        "content": {
+          "align": "start",
+          "alignOffset": 80
+        }
+      },
+      {
+        "id": "type-inferred-text",
+        "section": "Type",
+        "title": "Inferred: description",
+        "note": "The trigger has text, so the tooltip describes it.",
+        "trigger": "Save",
+        "text": "Saves to your account"
+      },
+      {
+        "id": "type-inferred-icon",
+        "section": "Type",
+        "title": "Inferred: label, icon only",
+        "note": "The trigger has no name, so the tooltip names it.",
+        "trigger": "✎",
+        "text": "Edit",
+        "icon": true
+      },
+      {
+        "id": "type-aria-label",
+        "section": "Type",
+        "title": "Icon with aria-label",
+        "note": "The trigger has a name, so the tooltip describes it.",
+        "trigger": "⚙",
+        "text": "Opens the settings page",
+        "icon": true,
+        "label": "Settings"
+      },
+      {
+        "id": "type-label",
+        "section": "Type",
+        "title": "type label",
+        "note": "Names the trigger, replacing its text.",
+        "trigger": "⌫",
+        "text": "Delete",
+        "options": {
+          "type": "label"
+        }
+      },
+      {
+        "id": "type-description",
+        "section": "Type",
+        "title": "type description",
+        "note": "Describes an icon button that has no name.",
+        "trigger": "★",
+        "text": "Adds to favorites",
+        "icon": true,
+        "options": {
+          "type": "description"
+        }
+      },
+      {
+        "id": "shortcut",
+        "section": "Shortcut",
+        "title": "shortcut mod+s",
+        "note": "⌘S on Apple platforms, Ctrl+S elsewhere. The trigger gets aria-keyshortcuts.",
+        "trigger": "Save",
+        "text": "Save",
+        "options": {
+          "shortcut": "mod+s"
+        }
+      },
+      {
+        "id": "shortcut-shift",
+        "section": "Shortcut",
+        "title": "shortcut mod+shift+p",
+        "trigger": "⌘",
+        "text": "Command palette",
+        "icon": true,
+        "options": {
+          "shortcut": "mod+shift+p"
+        }
+      },
+      {
+        "id": "shortcut-part",
+        "section": "Shortcut",
+        "title": "TooltipShortcut shortcut alt+enter",
+        "note": "The part shows its own keys. The trigger gets no aria-keyshortcuts.",
+        "trigger": "Send",
+        "text": "Send",
+        "partShortcut": "alt+enter"
+      },
+      {
+        "id": "disabled",
+        "section": "Behavior",
+        "title": "disabled",
+        "note": "Never opens. The trigger still works.",
+        "options": {
+          "disabled": true
+        }
+      },
+      {
+        "id": "aria-disabled",
+        "section": "Behavior",
+        "title": "aria-disabled trigger",
+        "note": "Looks disabled and ignores presses, but keyboard users still reach it.",
+        "trigger": "Publish",
+        "text": "Add a title to publish",
+        "ariaDisabled": true
+      },
+      {
+        "id": "toggleable",
+        "section": "Behavior",
+        "title": "toggleable",
+        "note": "Pressing opens and closes it, for touch. A press announces the text.",
+        "trigger": "i",
+        "text": "Billing runs on the first of the month.",
+        "label": "About billing",
+        "icon": true,
+        "options": {
+          "toggleable": true
+        }
+      },
+      {
+        "id": "close-on-press",
+        "section": "Behavior",
+        "title": "closeOnPress true",
+        "note": "Default. A press closes it until the pointer leaves."
+      },
+      {
+        "id": "close-on-press-false",
+        "section": "Behavior",
+        "title": "closeOnPress false",
+        "note": "Pressing copies, and the tooltip turns into Copied.",
+        "trigger": "Copy link",
+        "text": "Copy to clipboard",
+        "copy": true,
+        "options": {
+          "closeOnPress": false
+        }
+      },
+      {
+        "id": "default-open",
+        "section": "Behavior",
+        "title": "defaultOpen",
+        "note": "Open on load, until another tooltip opens.",
+        "options": {
+          "defaultOpen": true
+        }
+      },
+      {
+        "id": "debug",
+        "section": "Behavior",
+        "title": "debug",
+        "note": "Logs state changes.",
+        "options": {
+          "debug": true
+        }
+      },
+      {
+        "id": "delay-0",
+        "section": "Delays",
+        "title": "delay 0",
+        "note": "Opens as the pointer arrives.",
+        "options": {
+          "delay": 0
+        }
+      },
+      {
+        "id": "delay-default",
+        "section": "Delays",
+        "title": "delay 600",
+        "note": "The default. Instant while another tooltip is warm.",
+        "options": {
+          "delay": 600
+        }
+      },
+      {
+        "id": "delay-long",
+        "section": "Delays",
+        "title": "delay 1500",
+        "options": {
+          "delay": 1500
+        }
+      },
+      {
+        "id": "close-delay",
+        "section": "Delays",
+        "title": "closeDelay 500",
+        "note": "Lingers after the pointer leaves.",
+        "options": {
+          "closeDelay": 500
+        }
+      },
+      {
+        "id": "toolbar",
+        "section": "Composition",
+        "title": "Toolbar group",
+        "note": "One tooltip each. Once one shows, the next opens at once with data-instant.",
+        "compose": "toolbar",
+        "options": {
+          "delay": 600
+        }
+      },
+      {
+        "id": "popover-trigger",
+        "section": "Composition",
+        "title": "On a popover trigger",
+        "note": "Hover shows the tooltip. Pressing opens the popover and closes it.",
+        "trigger": "Profile",
+        "text": "Edit your profile",
+        "compose": "popover-trigger"
+      },
+      {
+        "id": "in-popover",
+        "section": "Composition",
+        "title": "Inside a popover",
+        "note": "Escape closes the tooltip first, then the popover.",
+        "trigger": "Open popover",
+        "compose": "in-popover"
+      },
+      {
+        "id": "link",
+        "section": "Composition",
+        "title": "On a link",
+        "text": "Opens the docs",
+        "trigger": "Documentation",
+        "compose": "link"
+      },
+      {
+        "id": "portal",
+        "section": "Containers",
+        "title": "Portaled",
+        "note": "Renders in a container at the end of the page.",
+        "portal": true
+      },
+      {
+        "id": "scroll",
+        "section": "Containers",
+        "title": "Inside a scroll area",
+        "note": "Scroll the box.",
+        "place": "scroll"
+      },
+      {
+        "id": "clip",
+        "section": "Containers",
+        "title": "Inside overflow hidden",
+        "place": "clip"
+      },
+      {
+        "id": "transform",
+        "section": "Containers",
+        "title": "Inside a transform",
+        "place": "transform"
+      },
+      {
+        "id": "rtl",
+        "section": "Containers",
+        "title": "Right to left",
+        "place": "rtl",
+        "content": {
+          "align": "start"
+        }
+      },
+      {
+        "id": "anchor",
+        "section": "Containers",
+        "title": "Custom anchor",
+        "note": "Positions against the dashed box, not the trigger.",
+        "anchor": true
+      },
+      {
+        "id": "controlled",
+        "section": "State",
+        "title": "Controlled open",
+        "controlled": true
+      },
+      {
+        "id": "controller",
+        "section": "State",
+        "title": "Controller with payloads",
+        "note": "Three triggers share one tooltip. Each passes its row as the payload.",
+        "controller": true
+      },
+      {
+        "id": "anim-none",
+        "section": "Animation",
+        "title": "None",
+        "animation": "none"
+      },
+      {
+        "id": "anim-default",
+        "section": "Animation",
+        "title": "Scale and fade",
+        "note": "Skipped with data-instant.",
+        "animation": "default"
+      },
+      {
+        "id": "anim-slow",
+        "section": "Animation",
+        "title": "Slow slide",
+        "note": "700ms.",
+        "animation": "slow"
+      }
+    ],
+    "rows": [
+      "Inbox",
+      "Drafts",
+      "Archive"
+    ],
+    "toolbar": [
+      {
+        "icon": "B",
+        "text": "Bold",
+        "shortcut": "mod+b"
+      },
+      {
+        "icon": "I",
+        "text": "Italic",
+        "shortcut": "mod+i"
+      },
+      {
+        "icon": "U",
+        "text": "Underline",
+        "shortcut": "mod+u"
+      },
+      {
+        "icon": "S",
+        "text": "Strikethrough"
+      }
+    ]
+  }
+}

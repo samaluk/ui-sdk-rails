@@ -1,0 +1,43 @@
+<% provide :fixture_script, "disclosure" %>
+<%
+  modal = fixture_value(:modal)
+  file = [
+    {value: "new-tab", label: "New Tab", shortcut: "mod+t"},
+    {value: "new-window", label: "New Window"},
+    {type: :submenu, label: "Share", items: [{value: "email", label: "Email link"}, {value: "messages", label: "Messages"}]},
+    {type: :separator},
+    {value: "print", label: "Print…"}
+  ]
+  edit = [{value: "undo", label: "Undo"}, {value: "redo", label: "Redo", disabled: true}, {value: "cut", label: "Cut"}]
+  help = [{value: "docs", label: "Documentation"}]
+%>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::MenubarComponent.new(
+    disabled: fixture_enabled?(:disabled), loop: fixture_value(:loop) != "false", orientation: fixture_value(:orientation),
+    **(modal ? {modal: modal == "pointer" ? "pointer" : modal == "true"} : {}),
+    html: {class: "menubar", aria: {label: "Editor"}}
+  ) do %>
+    <% [["File", file], ["Edit", edit], ["View", nil], ["Profiles", nil], ["Help", help]].each do |trigger, items| %>
+      <%= render UI::MenuComponent.new(html: {role: "none"},
+        initial_trigger_attributes: {role: "menuitem", tabindex: trigger == "File" ? 0 : -1,
+          disabled: nil, aria: {disabled: trigger == "Help" ? true : nil}}) do |menu| %>
+        <%= menu.render_part(:trigger, trigger,
+          disabled: trigger == "Help", shortcut: ("alt+shift+v" if trigger == "View")) %>
+        <%= menu.render_part(:content, class: "popup") do %>
+          <% if items %>
+            <%= render "fixtures/menu_items", menu: menu, items: items %>
+          <% elsif trigger == "View" %>
+            <%= menu.render_part(:checkbox_item, "Show bookmarks", value: "bookmarks", default_checked: true, class: "item") %>
+            <%= menu.render_part(:checkbox_item, "Show full URLs", value: "urls", class: "item") %>
+          <% else %>
+            <%= menu.render_part(:radio_group, default_value: "ines") do %>
+              <% [["hollis", "Hollis"], ["ines", "Inès"], ["kofi", "Kofi"]].each do |value, label| %>
+                <%= menu.render_part(:radio_item, label, value: value, class: "item") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

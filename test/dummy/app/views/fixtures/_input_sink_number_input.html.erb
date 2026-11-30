@@ -1,0 +1,28 @@
+<% options = variant.fetch("options", {}).transform_keys { |key| key.underscore.to_sym } %>
+<% options[:format] = variant["format"] if variant["format"] %>
+<% options[:value] = options.delete(:default_value) if variant["controlled"] %>
+<form id="<%= id %>-form">
+  <fieldset <%= "disabled" if variant["place"] == "fieldset" %>>
+    <% if variant.dig("scrub", "outside") %>
+      <span data-ui-part="scrub-area" data-ui-for="<%= id %>" class="number-input-scrub">Adjust value</span>
+    <% end %>
+    <%= render UI::NumberInputComponent.new(id: id, name: "number", **options) do |number| %>
+      <% if (scrub = variant["scrub"]) && !scrub["outside"] %>
+        <%= number.render_part :scrub_area, "Adjust value", orientation: scrub["orientation"], pixels_per_step: scrub["pixelsPerStep"], html: { class: "number-input-scrub" } %>
+        <%= number.render_part :scrub_area_cursor, "↔" %>
+      <% end %>
+      <%= number.render_part :group, html: { class: "number-input-group" } do %>
+        <%= number.render_part :decrement, "−", html: { aria: { label: "Decrease" } } %>
+        <%= number.render_part :control, html: { class: "number-input-control", aria: { label: "Value" } } %>
+        <%= number.render_part :increment, "+", html: { aria: { label: "Increase" } } %>
+      <% end %>
+    <% end %>
+  </fieldset>
+  <% if variant["controlled"] || variant["controller"] %>
+    <% variant.fetch("presets", [2, 10]).each do |value| %>
+      <button type="button" data-ui-action="set" data-next-value="<%= value.to_json %>">Set <%= value || "empty" %></button>
+    <% end %>
+  <% end %>
+  <button type="submit">Save</button>
+  <button type="reset">Reset</button>
+</form>

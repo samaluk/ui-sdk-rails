@@ -1,0 +1,6 @@
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::HoverCardComponent.new(delay: 0) do |card| %>
+    <%= card.render_part(:trigger, "ui-sdk", html: {href: "#ui-sdk", data: {turbo: false}}) %>
+    <%= card.render_part(:content, "A headless UI kit.", as: :section, html: {class: "hover-card", aria: {label: "Repository"}}) %>
+  <% end %>
+<% end %>

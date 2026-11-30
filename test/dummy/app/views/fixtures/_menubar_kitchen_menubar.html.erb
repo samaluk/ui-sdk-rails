@@ -1,0 +1,35 @@
+<%= render UI::MenubarComponent.new(**variant.fetch(:options, {}),
+  html: {class: "menubar", aria: {label: variant[:title]}}) do %>
+  <% menus.each do |key, entry| %>
+    <%= render UI::MenuComponent.new(html: {role: "none"},
+      initial_trigger_attributes: {role: "menuitem", tabindex: key == :file ? 0 : -1}) do |menu| %>
+      <%= menu.render_part(:trigger, entry.fetch(:trigger)) %>
+      <%= menu.render_part(:content, class: "popup") do %>
+        <% case key %>
+        <% when :file, :edit %>
+          <%= render "fixtures/menu_items", menu: menu, items: entry.fetch(:items) %>
+          <% if entry[:share] %>
+            <%= render "fixtures/menu_items", menu: menu, items: [{
+              type: :submenu, label: "Share",
+              items: entry.fetch(:share).map { |label| {value: label, label: label} }
+            }] %>
+          <% end %>
+        <% when :view %>
+          <% entry.fetch(:checkboxes).each do |item| %>
+            <%= menu.render_part(:checkbox_item, item.fetch(:label), value: item.fetch(:value), class: "item") %>
+          <% end %>
+        <% when :profiles %>
+          <%= menu.render_part(:radio_group, default_value: "Benoit") do %>
+            <% entry.fetch(:radios).each do |item| %>
+              <%= menu.render_part(:radio_item, item, value: item, class: "item") %>
+            <% end %>
+          <% end %>
+          <% unless variant[:data] %>
+            <%= menu.render_part(:separator, class: "separator") %>
+            <%= menu.render_part(:item, "Manage…", value: "manage", class: "item") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

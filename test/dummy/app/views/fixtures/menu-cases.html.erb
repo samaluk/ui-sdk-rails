@@ -1,0 +1,57 @@
+<% provide :fixture_script, "menus" %>
+<% data = params[:framework].to_s.end_with?("-data") %>
+<% items = [
+  {value: "pin", label: "Pin"},
+  {value: "zoom", label: "Zoom in", close_on_select: false},
+  {value: "erase", label: "Erase", shortcut: "mod+backspace"},
+  {value: "window", label: "New window", shortcut: "alt+n"},
+  {type: :separator},
+  {type: :checkbox_item, value: "autosave", label: "Autosave", close_on_select: true},
+  {type: :checkbox_item, value: "pinned", label: "Pinned", checked: true},
+  {type: :radio_group, id: "align", value: "left", label: "Align", items: [
+    {type: :radio_item, group: "align", value: "left", label: "Left"},
+    {type: :radio_item, group: "align", value: "right", label: "Right"}
+  ]},
+  {type: :submenu, label: "Share", disabled: true, items: [{value: "email", label: "Email"}]},
+  {type: :submenu, label: "More", loop: false, items: [{value: "first", label: "First"}, {value: "last", label: "Last"}]}
+] %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new do |menu| %>
+    <%= menu.render_part(:trigger, "Edit") %>
+    <%= menu.render_part(:content, html: {class: "popup"}) do %>
+      <%= render("fixtures/menu_items", menu:, items:) unless data %>
+    <% end %>
+    <%= render("fixtures/menu_data_template", menu:) if data %>
+  <% end %>
+  <% if data %>
+    <button id="journal" type="button">Add journal</button>
+    <button id="shortcuts" type="button">Turn off shortcuts</button>
+    <input aria-label="Notes">
+    <%= render UI::DialogComponent.new do |dialog| %>
+      <%= dialog.render_part(:trigger, "Open dialog") %>
+      <%= dialog.render_part(:content, html: {class: "dialog"}) do %>
+        <%= dialog.render_part(:title, "Settings", html: {class: "title"}) %>
+        <%= dialog.render_part(:close, "Close") %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= render UI::MenuComponent.new(id: "offsets") do |menu| %>
+      <%= menu.render_part(:trigger, "Offsets") %>
+      <%= menu.render_part(:content, side_offset: 8, align_offset: -4, collision_padding: 24, html: {class: "popup"}) do %>
+        <%= menu.render_part(:item, "One", value: "one", html: {class: "item"}) %>
+        <%= menu.render_part(:item, "Two", value: "two", html: {class: "item"}) %>
+      <% end %>
+    <% end %>
+    <%= render UI::MenuComponent.new(id: "controlled-menu", open: false) do |menu| %>
+      <%= menu.render_part(:trigger, "Controlled") %>
+      <%= menu.render_part(:content, html: {class: "popup"}) do %>
+        <%= menu.render_part(:item, "Done", value: "done", html: {class: "item"}) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button id="align-right" type="button">Align right</button>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Selections">0</output>
+</div>

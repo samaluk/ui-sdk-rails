@@ -1,0 +1,60 @@
+<% provide :fixture_script, "popups" %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% modal = fixture_value(:modal) %>
+<% modal = modal == "true" unless modal.nil? || modal == "trap-focus" %>
+<% titled = !fixture_enabled?(:untitled) %>
+<% shortcuts = fixture_enabled?(:shortcut) %>
+<% presentation = fixture_value(:presentation) %>
+<% container = portal %>
+<% opts = {default_open: fixture_enabled?(:open), modal:, open_on_hover: fixture_enabled?(:hover), delay: (Float(fixture_value(:delay), exception: false) if fixture_enabled?(:delay)), close_delay: (Float(fixture_value(:closeDelay), exception: false) if fixture_enabled?(:closeDelay)), presentation:, container:, dismissible: (false if fixture_value(:dismissible) == "false")}.compact %>
+<% content_options = {side: fixture_value(:side), align: fixture_value(:align), initial_focus: fixture_value(:initialFocus), inline: fixture_enabled?(:inline), side_offset: 8}.compact %>
+<% popover = UI::PopoverComponent.new(id: "fixture-popover", labelled_by_title: titled, **opts) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render popover do |view| %>
+    <%= view.render_part(:trigger, shortcut: (shortcuts ? "mod+i" : nil)) do %>
+      Profile <% if shortcuts %><%= view.render_part(:shortcut, shortcut: "mod+i") %><% end %>
+    <% end %>
+    <% popover_content = capture do %>
+      <%= view.render_part(:content, **content_options, html: {class: "popup"}) do %>
+        <%= view.render_part(:arrow, html: {class: "arrow"}) %>
+        <%= view.render_part(:title, "Edit profile", html: {class: "title"}) if titled %>
+        <%= view.render_part(:description, "Your name appears on your posts.", html: {class: "description"}) %>
+        <label class="field">Display name <input value="Ada"></label>
+        <div class="actions">
+          <button id="save" type="button">Save <% if shortcuts %><%= view.render_part(:shortcut, shortcut: "mod+s") %><% end %></button>
+          <%= view.render_part(:close, "Close") %>
+          <% if fixture_enabled?(:removable) %><button id="remove" type="button">Remove trigger</button><% end %>
+        </div>
+        <% if fixture_enabled?(:nested) %>
+          <%= render UI::PopoverComponent.new(labelled_by_title: true) do |nested| %>
+            <%= nested.render_part(:trigger, "More") %>
+            <%= nested.render_part(:content, html: {class: "popup"}) do %>
+              <%= nested.render_part(:title, "More options", html: {class: "title"}) %>
+              <button id="archive" type="button">Archive</button>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% if fixture_enabled?(:menu) %>
+          <%= render UI::MenuComponent.new(id: "fixture-popover-menu", container:) do |menu| %>
+            <%= menu.render_part(:trigger, "Actions") %>
+            <%= menu.render_part(:content, html: {class: "popup"}) do %>
+              <%= menu.render_part(:item, "Duplicate", value: "duplicate", html: {class: "item"}) %>
+              <%= menu.render_part(:item, "Rename", value: "rename", html: {class: "item"}) %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= presentation == "sheet" ? view.render_part(:viewport, popover_content) : popover_content %>
+  <% end %>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <button id="controller" type="button">Open with controller</button>
+  <% if shortcuts %>
+    <%= popover.render_part(:trigger, shortcut: "mod+e", html: {data: {ui_for: "fixture-popover"}}) do %>
+      Share <%= popover.render_part(:shortcut, shortcut: "mod+e", html: {data: {ui_for: "fixture-popover"}}) %>
+    <% end %>
+  <% end %>
+</div>

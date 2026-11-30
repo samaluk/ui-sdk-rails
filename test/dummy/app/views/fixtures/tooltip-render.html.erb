@@ -1,0 +1,10 @@
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::TooltipComponent.new(delay: 0) do |tooltip| %>
+    <%= tooltip.render_part(:trigger, "Docs", as: :a, html: {href: "#docs", data: {turbo: false}}) %>
+    <%= tooltip.render_part(:content, "Read the docs", html: {class: "tooltip"}) %>
+  <% end %>
+  <%= render UI::TooltipComponent.new(delay: 0) do |tooltip| %>
+    <%= tooltip.render_part(:trigger, "Status") %>
+    <%= tooltip.render_part(:content, "Current status", html: {class: "tooltip"}) %>
+  <% end %>
+<% end %>

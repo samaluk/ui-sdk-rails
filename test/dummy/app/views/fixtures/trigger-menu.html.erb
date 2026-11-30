@@ -1,0 +1,25 @@
+<% provide :fixture_script, "menus" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <form class="composer" aria-label="Composer">
+    <% composers = params.key?(:twice) ? {"message" => "Message", "second" => "Second"} : {"message" => "Message"} %>
+    <% composers.each do |id, label| %>
+      <%= render UI::TriggerMenuComponent.new(auto_highlight: params[:auto] != "false") do |menu| %>
+        <%= label_tag id, label, class: "label" %>
+        <% if fixture_enabled?(:textarea) %>
+          <%= menu.render_part(:input, as: :div, html: {style: "display:contents", data: {ui_bind: "textarea"}}) do %>
+            <%= render UI::TextareaComponent.new(id:, name: "message", auto_resize: true, html: {class: "input"}) %>
+          <% end %>
+        <% else %>
+          <%= menu.render_part(:input, as: fixture_enabled?(:input) ? :input : :textarea, html: {id:, name: "message", class: "input"}) %>
+        <% end %>
+        <%= render "fixtures/trigger_menu_popup", menu:, empty: params.key?(:empty), status: true %>
+      <% end %>
+    <% end %>
+    <button type="submit">Send</button>
+  </form>
+  <button type="button">After</button>
+  <output role="status" aria-label="Last action"></output>
+  <output role="status" aria-label="Open"></output>
+  <output role="status" aria-label="Submitted"></output>
+</div>

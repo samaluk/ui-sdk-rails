@@ -1,0 +1,51 @@
+<% primitive_class = if variant["alert"]
+  UI::AlertDialogComponent
+elsif primitive == "drawer"
+  UI::DrawerComponent
+elsif primitive == "dialog"
+  UI::DialogComponent
+else
+  UI::PopoverComponent
+end %>
+<% popup_class = { "dialog" => "dialog", "drawer" => "drawer", "popover" => "popup" }.fetch(primitive) %>
+<% owner_data = { popup_reports: true, popup_controlled: controlled ? "true" : nil, popup_guard: variant["guard"] ? "true" : nil } %>
+<%= render primitive_class.new(id:, labelled_by_title: variant["titled"] != false, described_by_description: primitive != "popover", html: {data: owner_data}, **options) do |popup| %>
+  <%= popup.render_part(:trigger, shortcut: variant["shortcut"]) do %>
+    <%= variant.fetch("trigger", "Open") %>
+    <% if variant["shortcut"] %>
+      <%= popup.render_part(:shortcut, shortcut: variant["shortcut"], html: {class: "shortcut"}) %>
+    <% end %>
+  <% end %>
+  <% if primitive == "drawer" || (primitive == "dialog" && variant["backdrop"].nil?) %>
+    <%= popup.render_part(:backdrop, html: {class: "#{primitive}-backdrop"}) %>
+  <% end %>
+  <% props = {side_offset: 8}.merge(props) if primitive == "popover" %>
+  <% content = capture do %>
+    <%= popup.render_part(:content, **props, html: {class: [popup_class, variant["size"] && "sink-drawer-#{variant['size']}"]}) do %>
+      <% if primitive == "popover" && variant["arrow"] != false %>
+        <%= popup.render_part(:arrow, class: "arrow") %>
+      <% elsif primitive == "drawer" %>
+        <%= popup.render_part(:handle, html: {class: "handle", aria: {label: "Resize"}}) %>
+      <% end %>
+      <%= popup.render_part(:title, variant.fetch("title"), class: "title") if variant["titled"] != false %>
+      <%= popup.render_part(:description, variant.fetch("note", "Review your changes."), class: "description") %>
+      <% if !variant["alert"] %>
+        <%= render "fixtures/popup_sink_body", primitive:, variant:, options: %>
+      <% end %>
+      <div class="actions">
+        <% if variant["alert"] %>
+          <%= popup.render_part(:close, "Cancel") %>
+          <%= popup.render_part(:close, "Delete", value: "confirm", html: {data: {ui_action: variant["action"] ? "true" : nil, sink_async: variant["action"] ? "true" : nil}}) %>
+        <% else %>
+          <button type="button" data-sink-save>Save</button>
+          <% if primitive == "popover" %>
+            <%= popup.render_part(:close, "Close") %>
+          <% else %>
+            <%= popup.render_part(:close, "Close", value: "close", html: {data: {ui_action: variant["action"] ? "true" : nil, sink_async: variant["action"] ? "true" : nil}}) %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= primitive == "drawer" ? popup.render_part(:viewport, content) : content %>
+<% end %>

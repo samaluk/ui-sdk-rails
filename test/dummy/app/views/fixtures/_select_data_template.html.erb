@@ -1,0 +1,8 @@
+<template data-ui-list-template>
+  <%= select.render_part(:item, html: {class: "item"}) do %>
+    <%= select.render_part(:item_text, write: true) %>
+    <%= select.render_part(:item_indicator, "✓", html: {class: "indicator"}) %>
+  <% end %>
+  <%= select.render_part(:group_label, html: {class: "label"}) %>
+  <%= select.render_part(:separator, html: {class: "separator"}) %>
+</template>

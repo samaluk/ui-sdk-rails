@@ -1,0 +1,15 @@
+<% count = fixture_value(:n, "10").to_i.clamp(1, 1_000) %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::ComboboxComponent.new do |combobox| %>
+    <%= combobox.render_part(:input, class: "input", aria: { label: "Search" }) %>
+    <%= combobox.render_part(:content, class: "popup list-popup") do %>
+      <%= combobox.render_part(:list) do %>
+        <% 1.upto(count) do |index| %>
+          <%= combobox.render_part(:item, "Item #{index}", value: "item-#{index}", label: "Item #{index}", class: "item") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+</div>

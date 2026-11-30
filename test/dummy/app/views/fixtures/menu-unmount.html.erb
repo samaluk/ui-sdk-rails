@@ -1,0 +1,14 @@
+<% provide :fixture_script, "menus" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::MenuComponent.new(open: false) do |menu| %>
+    <%= menu.render_part(:trigger, "Actions") %>
+    <template data-unmountable-content>
+      <%= menu.render_part(:content, html: {class: "popup fill-in"}) do %>
+        <%= menu.render_part(:item, "Rename", value: "rename", html: {class: "item"}) %>
+        <%= menu.render_part(:item, "Delete", value: "delete", html: {class: "item"}) %>
+      <% end %>
+    </template>
+  <% end %>
+  <button type="button">After</button>
+</div>

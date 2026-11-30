@@ -1,0 +1,20 @@
+<% provide :fixture_script, "choice" %>
+<% selection = fixture_value(:default, "list") %>
+<form class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::SegmentedControlComponent.new(
+    id: "segmented", default_value: selection == "none" ? nil : selection, name: "view",
+    orientation: fixture_value(:orientation), disabled: fixture_enabled?(:disabled), html: { aria: { label: "View" } }
+  ) do |group| %>
+    <%= group.render_part(:indicator, follow_hover: fixture_enabled?("follow-hover")) %>
+    <% %w[List Grid Board Calendar].each do |label| %>
+      <%= group.choice(value: label.downcase, disabled: label == "Board") { label } %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <button type="submit">Save</button>
+  <button type="reset">Reset</button>
+  <button type="button" id="controller">Show calendar</button>
+  <output role="status" aria-label="Last action"></output>
+  <output aria-label="Submitted"></output>
+</form>

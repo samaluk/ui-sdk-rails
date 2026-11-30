@@ -1,0 +1,17 @@
+<% provide :fixture_script, "collections" %>
+<div class="fixture">
+  <button>Before</button>
+  <%= render UI::ResizableComponent.new(html: { class: "resizable" }) do |resize| %>
+    <%= resize.render_part(:panel, default_size: 30, min_size: 10, collapsible: true, html: {
+      class: "resizable-panel", role: "group", "aria-label": "Files"
+    }) do %>
+      <span class="panel-state">Open</span>
+    <% end %>
+    <%= resize.render_part(:handle, as: :span, html: { class: "resizable-handle", "aria-label": "Resize files" }) %>
+    <%= resize.render_part(:panel, html: { class: "resizable-panel", role: "group", "aria-label": "Editor" }) do %>
+      <span class="panel-size">70</span>
+    <% end %>
+  <% end %>
+  <button>After</button>
+  <output role="status" aria-label="Last action"></output>
+</div>

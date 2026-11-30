@@ -1,0 +1,23 @@
+<% provide :fixture_script, "choice" %>
+<div class="fixture">
+  <button type="button">Before</button>
+  <%= render UI::FieldComponent.new do |field| %>
+    <%= field.render_part(:label, "Size", html: { id: "size-label" }) %>
+    <%= render UI::RadioGroupComponent.new(
+      name: "size", html: { class: "form", aria: { labelledby: "size-label" } }
+    ) do |group| %>
+      <% %w[Small Medium Large].each do |label| %>
+        <% small = label == "Small" %>
+        <% disabled = small && fixture_enabled?("disabled-field") %>
+        <% input_id = "size-#{label.downcase}" %>
+        <%= render UI::FieldComponent.new(disabled: disabled, html: { class: "row" }) do |item_field| %>
+          <%= group.choice(value: label.downcase, disabled: disabled, through: true, html: { id: input_id, class: "radio", data: { fixture_small: (true if small) } },
+            input_html: { data: { fixture_small: (true if small) } }, indicator_html: { class: "radio-indicator" }) %>
+          <%= item_field.render_part(:label, label, html: { for: input_id }) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <button type="button">After</button>
+  <button type="button" id="disable-first">Disable Small</button>
+</div>
