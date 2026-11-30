@@ -9,8 +9,10 @@
       <%= form.label :name, "Display name" %>
       <%= form.text_field :name, required: true, aria: {invalid: form.object.errors[:name].any?.presence} %>
     </p>
-    <p><%= form.ui_component(UI::SwitchComponent, :enabled) { "Enable notifications" } %></p>
-    <p><%= form.ui_component(UI::SwitchComponent, :locked, disabled: true) { "Managed by your administrator" } %></p>
+    <%= render UI::FieldGroupComponent.new do %>
+      <p><%= form.ui_component(UI::SwitchComponent, :enabled) { "Enable notifications" } %></p>
+      <p><%= form.ui_component(UI::SwitchComponent, :locked, disabled: true) { "Managed by your administrator" } %></p>
+    <% end %>
     <%= form.fields_for :profile do |profile_form| %>
       <fieldset>
         <legend>Delivery channels</legend>
