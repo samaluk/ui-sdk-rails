@@ -37,6 +37,14 @@ class MenusTest < Minitest::Test
     assert_equal ["order[fruit][]"], document.css('input[type="hidden"]').map { |input| input["name"] }.uniq
   end
 
+  def test_inline_select_list_can_receive_focus_without_becoming_a_tab_stop
+    select = UI::SelectComponent.new(initial_list: true)
+    select.with_list("Options")
+
+    list = render(select).at_css("[role=listbox]")
+    assert_equal "-1", list["tabindex"]
+  end
+
   def test_trigger_menu_renders_a_native_textarea
     menu = UI::TriggerMenuComponent.new
     menu.with_input("Initial message", id: "message", name: "message")

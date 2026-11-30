@@ -64,7 +64,8 @@ module UI
           aria: { labelledby: @initial_list ? nil : "#{id}-label",
                   multiselectable: !@initial_list && option(:multiple) ? true : nil } }
       when :list
-        { id: "#{id}-list", role: "listbox",
+        # The core parks focus here if the focused option leaves the list.
+        { id: "#{id}-list", role: "listbox", tabindex: -1,
           aria: { labelledby: "#{id}-label", multiselectable: option(:multiple) ? true : nil } }
       when :item
         { role: "option", tabindex: -1,

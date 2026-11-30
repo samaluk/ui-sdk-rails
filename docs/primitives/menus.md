@@ -41,7 +41,9 @@ element. The server renders the trigger and the initial popup visibility.
 
 Use `UI::SelectComponent` to choose one or several form values. Provide a
 `label`, `trigger` and `content`. To add search, render an `input` and a
-`list` within the content and put the options under the list.
+`list` within the content and put the options under the list. In plain HTML,
+use `tabindex="-1"` on this inner list so focus can return there when the
+focused option is removed. The ViewComponent supplies this attribute.
 
 ```erb
 <%= form_with model: @order do |form| %>
