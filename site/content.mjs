@@ -24,6 +24,12 @@ export const sections = [
         description: "Work with component parts, DOM events, Turbo navigation, and Rails forms.",
       },
       {
+        slug: "typing",
+        title: "Sorbet and Tapioca",
+        file: "docs/typing.md",
+        description: "Type-check ViewComponent slots and form builder blocks in a Rails app.",
+      },
+      {
         slug: "agents",
         title: "Build with an agent",
         file: "docs/agents.md",

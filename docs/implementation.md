@@ -6,6 +6,7 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 | Deliverable | Verification |
 | --- | --- |
 | ViewComponent and Rails forms | 65 Ruby tests and 300 assertions passed on all four Ruby 3.3/3.4 and Rails 8.0/8.1 combinations |
+| Ruby typing | Sorbet and 3 Tapioca tests passed on Ruby 3.3 / Rails 8.0 and Ruby 3.4 / Rails 8.1. A separate Rails app verified gem and DSL RBIs, including inferred form builder blocks |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
 | Turbo, forms, SSR, accessibility and employee picker | All 72 Rails-specific cases passed in one run across Chromium, Firefox and WebKit. The 21 form and SSR cases also passed after the Field Group playground update |
 | Upstream performance | All 26 applicable Tabs, Slider, Menu and Combobox Chromium count gates passed, with two upstream render-callback skips |

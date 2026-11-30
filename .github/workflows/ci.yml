@@ -25,6 +25,7 @@ jobs:
       - run: bundle install
       - run: bundle exec rubocop
       - run: bin/test-rails
+      - run: bin/test-types
       - run: bundle exec gem build ui-sdk-rails.gemspec
 
   javascript:

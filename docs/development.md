@@ -27,6 +27,7 @@ includes system dependencies.
 | `bin/setup` | Fetch the Git submodule, install both lockfiles, build packages and install browsers |
 | `bin/playground` | Build and start the Rails demo app on port 5300 |
 | `bin/test-rails` | Run ViewComponent rendering and Rails form binding tests |
+| `bin/test-types` | Check Ruby signatures and verify Tapioca slot generation |
 | `npm run test:unit` | Run Stimulus adapter unit tests after a build |
 | `bin/test-e2e` | Run Rails-specific Playwright specs |
 | `bin/test-upstream --reference` | Run the pinned conformance suite with a pinned React comparator |
@@ -41,6 +42,13 @@ running the full browser matrix. The suites use separate localhost ports.
 Set `PLAYGROUND_PORT` when running multiple fixture servers. See
 [Upstream conformance](../test/e2e/UPSTREAM.md) for project names and report
 paths.
+
+Sorbet checks the shared renderer, form integration, and several helpers at
+`typed: true`. Ruby files can opt in incrementally. Add a focused RBI shim in
+`sorbet/rbi/shims/` when a typed implementation needs a Rails or ViewComponent
+method defined outside this repository. These shims serve the library's own
+check. Consumer types come from the gem and the Tapioca compiler. See
+[Sorbet and Tapioca](typing.md) for the application workflow.
 
 ## Packaging
 

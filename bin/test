@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 
 bundle exec rubocop
 bin/test-rails
+bin/test-types
 npm run lint
 npm run format
 npm run build

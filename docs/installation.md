@@ -98,3 +98,4 @@ may depend on a shared copy of the engine. The npm package itself has no
 React, Vue, Solid, Svelte or Web Components runtime.
 
 Once installed, [render your first primitive](getting-started.md#render-tabs-from-a-view).
+For releases with Ruby typing support, see [Sorbet and Tapioca](typing.md).
