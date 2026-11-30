@@ -1,0 +1,12 @@
+<%= render UI::SliderComponent.new(id: "volume", default_value: 35, min: 0, max: 100, step: 5) do |slider| %>
+  <label for="volume-thumb-0">Volume</label>
+  <%= slider.render_part(:value) %>
+  <%= slider.render_part(:control) do %>
+    <%= slider.render_part(:track) do %>
+      <%= slider.render_part(:indicator) %>
+      <%= slider.render_part(:thumb) do %>
+        <%= slider.render_part(:thumb_input) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

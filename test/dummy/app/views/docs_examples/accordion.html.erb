@@ -1,0 +1,14 @@
+<%= render UI::AccordionComponent.new(default_value: [:delivery], collapsible: true) do |accordion| %>
+  <%= accordion.render_part(:item, value: :delivery) do %>
+    <%= accordion.render_part(:header) do %>
+      <%= accordion.render_part(:trigger, "When will my order arrive?") %>
+    <% end %>
+    <%= accordion.render_part(:panel, "Orders arrive within five business days.") %>
+  <% end %>
+  <%= accordion.render_part(:item, value: :returns) do %>
+    <%= accordion.render_part(:header) do %>
+      <%= accordion.render_part(:trigger, "Can I return it?") %>
+    <% end %>
+    <%= accordion.render_part(:panel, "You have 30 days to return unused items.") %>
+  <% end %>
+<% end %>

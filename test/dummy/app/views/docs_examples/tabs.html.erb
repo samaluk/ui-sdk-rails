@@ -1,0 +1,8 @@
+<%= render UI::TabsComponent.new(default_value: :general) do |tabs| %>
+  <%= tabs.render_part(:list, aria: { label: "Settings" }) do %>
+    <%= tabs.render_part(:tab, "General", value: :general) %>
+    <%= tabs.render_part(:tab, "Notifications", value: :notifications) %>
+  <% end %>
+  <%= tabs.render_part(:panel, "Manage your language and time zone.", value: :general) %>
+  <%= tabs.render_part(:panel, "Choose which updates you receive.", value: :notifications) %>
+<% end %>

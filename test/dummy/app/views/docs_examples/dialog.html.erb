@@ -1,0 +1,9 @@
+<%= render UI::DialogComponent.new(labelled_by_title: true, described_by_description: true) do |dialog| %>
+  <%= dialog.render_part(:trigger, "Edit sharing") %>
+  <%= dialog.render_part(:backdrop) %>
+  <%= dialog.render_part(:content) do %>
+    <%= dialog.render_part(:title, "Sharing settings") %>
+    <%= dialog.render_part(:description, "Your project is visible to your team.") %>
+    <%= dialog.render_part(:close, "Done") %>
+  <% end %>
+<% end %>

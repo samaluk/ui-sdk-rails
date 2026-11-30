@@ -10,7 +10,8 @@ const upstream = resolve(root, "vendor/ui/packages/core")
 const workspace = resolve(root, "packages/stimulus")
 const coreManifest = JSON.parse(await readFile(resolve(upstream, "package.json"), "utf8"))
 const { exports: coreExports } = coreManifest
-const development = process.argv.includes("--playground")
+const docsExamples = process.argv.includes("--docs-examples")
+const development = docsExamples || process.argv.includes("--playground")
 const pinnedCore = {
   name: "pinned-ui-sdk-core",
   setup(build) {
@@ -41,24 +42,32 @@ const shared = {
   format: "esm",
   target: ["es2022"],
   plugins: [pinnedCore],
-  sourcemap: development,
+  sourcemap: development && !docsExamples,
   legalComments: "eof",
   tsconfigRaw: {},
   logLevel: "info",
 }
 
 if (development) {
-  await writeMenuFixtureData(root)
-  const assetDirectory = resolve(root, "test/dummy/public/assets")
+  if (!docsExamples) await writeMenuFixtureData(root)
+  const assetDirectory = resolve(
+    root,
+    process.env.PLAYGROUND_ASSET_DIR ?? "test/dummy/public/assets",
+  )
+  const docsEntry = "test/dummy/app/javascript/docs-example.ts"
   const { outputFiles } = await build({
     ...shared,
-    entryPoints: [
-      "test/dummy/app/javascript/application.ts",
-      "test/dummy/app/javascript/fixtures.css",
-      "test/dummy/app/javascript/fixture-theme.css",
-    ],
+    entryPoints: docsExamples
+      ? [docsEntry]
+      : [
+          "test/dummy/app/javascript/application.ts",
+          "test/dummy/app/javascript/fixtures.css",
+          "test/dummy/app/javascript/fixture-theme.css",
+          docsEntry,
+        ],
     outdir: assetDirectory,
-    conditions: ["development"],
+    conditions: docsExamples ? [] : ["development"],
+    minify: docsExamples,
     splitting: true,
     chunkNames: "chunks/[name]-[hash]",
     jsx: "automatic",

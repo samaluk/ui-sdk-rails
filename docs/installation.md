@@ -4,18 +4,57 @@ Use Rails 8.0 or 8.1 with Ruby 3.3 or 3.4, ViewComponent 4, and Stimulus
 3.2. For local development install Node 22.12 or later. The gem loads through
 Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
-Install the Ruby gem and the matching npm package as shown in the
-[README](../README.md). The adapter supports esbuild, Vite and other bundlers
-that understand ESM exports and CSS imports.
+## Install from source
+
+Use the same source revision for the gem and the JavaScript adapter. Add the
+gem to your Rails application’s `Gemfile` and run `bundle install`.
+
+```ruby
+gem "ui-sdk-rails",
+  git: "https://github.com/samaluk/ui-sdk-rails.git",
+  ref: "78adb0510b36a7f825abebf2a69513172e593430"
+```
+
+Build the JavaScript archive from that revision. Run these commands from your
+Rails application directory. Keep the archive in the application repository
+so subsequent installs and deploys can use the path in the lockfile.
+
+```sh
+git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
+git -C ../ui-sdk-rails-source checkout --detach 78adb0510b36a7f825abebf2a69513172e593430
+git -C ../ui-sdk-rails-source submodule update --init --checkout
+mkdir -p vendor/packages
+npm --prefix ../ui-sdk-rails-source ci
+npm --prefix ../ui-sdk-rails-source run build
+npm --prefix ../ui-sdk-rails-source pack --workspace @ui-sdk-rails/stimulus \
+  --pack-destination "$PWD/vendor/packages"
+```
 
 ## jsbundling-rails
 
-From the existing controllers entry point, call `registerUI(application)` on
-the Stimulus application's instance. With the Rails esbuild template, CSS
-imports produce an output stylesheet next to the JavaScript. Link that
-stylesheet in the Rails layout if it is not already included. For a separate
-stylesheet pipeline, add the contents of `@ui-sdk-rails/stimulus/adapter.css`
-or import it with the pipeline.
+Install the archive in your application’s JavaScript bundle. If Stimulus is
+already present, keep your existing dependency and application instance.
+
+```sh
+npm install ./vendor/packages/ui-sdk-rails-stimulus-0.1.0.tgz
+```
+
+In `app/javascript/controllers/index.js`, reuse the Stimulus application that
+Rails starts.
+
+```js
+import { registerUI } from "@ui-sdk-rails/stimulus"
+import "@ui-sdk-rails/stimulus/adapter.css"
+import { application } from "./application"
+
+registerUI(application)
+```
+
+The adapter supports esbuild, Vite and other bundlers that understand ESM
+exports and CSS imports. With the Rails esbuild template, CSS imports produce
+an output stylesheet next to the JavaScript. Link that stylesheet in the Rails
+layout if it is not already included. For a separate stylesheet pipeline,
+import `@ui-sdk-rails/stimulus/adapter.css` there.
 
 `adapter.css` preserves HTML's `hidden` behavior when utility classes declare
 `display`. To use the upstream Web examples' base styling, import
@@ -37,18 +76,25 @@ The package is ESM. Its distribution has relative imports to files in
 applications can serve the complete `dist` tree at a path that preserves the
 relative links and pin the entry point and Stimulus.
 
+```sh
+mkdir -p public/ui-sdk
+cp -R ../ui-sdk-rails-source/packages/stimulus/dist/. public/ui-sdk/
+```
+
 ```ruby
 pin "@ui-sdk-rails/stimulus", to: "/ui-sdk/index.js"
 pin "@ui-sdk-rails/stimulus/core", to: "/ui-sdk/core.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 ```
 
-For example, copy `dist` into `public/ui-sdk` and link
-`/ui-sdk/adapter.css` from the Rails layout. Mirroring the whole directory
-keeps the chunk URLs intact. The gem does not supply an Importmap installer
-or CDN pins. Manage the asset copy when updating the npm package.
+In `app/javascript/controllers/index.js`, import `registerUI` from
+`@ui-sdk-rails/stimulus` and call it with your existing Stimulus application.
+Link `/ui-sdk/adapter.css` from the Rails layout. Mirroring the whole directory
+keeps the chunk URLs intact. Repeat the copy when updating the adapter.
 
 Use the adapter's `/core` entry when authoring a custom primitive. That
 entry shares the same built core as the controller. Page and form mechanics
 may depend on a shared copy of the engine. The npm package itself has no
 React, Vue, Solid, Svelte or Web Components runtime.
+
+Once installed, [render your first primitive](getting-started.md#render-tabs-from-a-view).

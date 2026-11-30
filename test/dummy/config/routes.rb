@@ -2,6 +2,7 @@
 
 Rails.application.routes.draw do
   root "fixtures#show"
+  get "docs-examples/:id", to: "docs_examples#show"
   get "lifecycle", to: "playground#lifecycle"
   get "lifecycle/elsewhere", to: "playground#elsewhere", as: :elsewhere
   get "lifecycle/frame/:version", to: "playground#frame", as: :lifecycle_frame

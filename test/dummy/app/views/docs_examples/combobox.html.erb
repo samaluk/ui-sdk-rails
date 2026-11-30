@@ -1,0 +1,15 @@
+<%= render UI::ComboboxComponent.new(auto_highlight: true, name: "settings[city]") do |combo| %>
+  <%= combo.render_part(:label, "City") %>
+  <div class="city-picker">
+    <%= combo.render_part(:input, placeholder: "Search cities") %>
+    <%= combo.render_part(:trigger, "Browse") %>
+  </div>
+  <%= combo.render_part(:content) do %>
+    <%= combo.render_part(:empty, "No matching cities.") %>
+    <%= combo.render_part(:list) do %>
+      <%= combo.render_part(:item, "Buenos Aires", value: "buenos-aires") %>
+      <%= combo.render_part(:item, "Lima", value: "lima") %>
+      <%= combo.render_part(:item, "Santiago", value: "santiago") %>
+    <% end %>
+  <% end %>
+<% end %>
