@@ -34,10 +34,6 @@ project follows upstream's fixture discovery rules for data variants.
 Upstream gates touch emulation and Chrome DevTools Protocol checks where
 engines do not support them.
 
-Each WebKit CI shard uses one worker to reduce browser contention. The pinned
-Token Input fixture settles after 300 ms, which can elapse before a keyboard
-action returns when two WebKit tests share a runner.
-
 Playwright retains action history and takes a screenshot after a test fails.
 DOM snapshots read attributes that the upstream performance tests count, and
 capturing screenshots throughout a test adds work during timing-sensitive
@@ -82,6 +78,11 @@ lookup. It changes the following parts of the staged test sources.
   connection. Rails binds the authored input directly.
 - Runs the Select kitchen sink's 1,000-item case on Firefox. The pinned
   `fixme` describes the React and Vue fixtures on Linux.
+- Holds the async Token Input fixture's loader until each of the two specs
+  observes the pending token. The loader still uses upstream's 300 ms promise.
+  WebKit keyboard actions on CI sometimes take longer than that before
+  returning. Both specs keep their original assertions and exercise the public
+  `waitUntil` integration for success and failure.
 - Starts the first-render tab observer on Rails when HTML parsing ends,
   before the deferred adapter module runs. Server-rendered panels
   therefore count as initial markup. The assertion still requires zero

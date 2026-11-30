@@ -319,7 +319,18 @@ export function mount(root: HTMLElement, name: string) {
         waitUntil(promise: Promise<unknown>): void
       }>(event)
       if (options.pending && trigger === "@") {
-        waitUntil(pendingSelect({ fail: options.fail }))
+        const load = () => pendingSelect({ fail: options.fail })
+        if (params.has("hold-pending")) {
+          const ready = new Promise<void>((resolve) => {
+            root.addEventListener("complete-token-selection", () => resolve(), {
+              once: true,
+              signal,
+            })
+          })
+          waitUntil(ready.then(load))
+        } else {
+          waitUntil(load())
+        }
       }
     })
     listen(token, "valuechange", (event) => {

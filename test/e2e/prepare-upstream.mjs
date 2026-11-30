@@ -163,6 +163,32 @@ replaceExactly(
   'const expected = framework.startsWith("web") || framework.startsWith("rails")',
 )
 
+// A keyboard command can outlast the fixture's 300 ms load in CI. Start
+// the original loader after each spec verifies the in-flight token.
+const tokenInputPath = join(specs, "token-input.spec.ts")
+replaceExactly(
+  tokenInputPath,
+  'await open("token-input", { pending: "" })',
+  'await open("token-input", { pending: "", "hold-pending": "" })',
+)
+replaceExactly(
+  tokenInputPath,
+  'await open("token-input", { pending: "", fail: "" })',
+  'await open("token-input", { pending: "", fail: "", "hold-pending": "" })',
+)
+for (const [observed, settled] of [
+  ['toHaveAttribute("data-pending", "")', 'not.toHaveAttribute("data-pending", "")'],
+  ["toHaveCount(1)", "toHaveCount(0)"],
+]) {
+  const before = `await expect(chips(page)).${observed}`
+  const after = `    await expect(chips(page)).${settled}`
+  replaceExactly(
+    tokenInputPath,
+    `${before}\n${after}`,
+    `${before}\n    await page.locator("#root").dispatchEvent("complete-token-selection")\n${after}`,
+  )
+}
+
 // Server markup reaches the DOM before the deferred Rails controller can run.
 // Observe enhancement from the end of parsing so server-created nodes do not
 // look like an adapter inserting a panel during a client render.
