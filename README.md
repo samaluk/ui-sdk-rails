@@ -5,19 +5,15 @@ Stimulus connects those elements to Vercel UI SDK's TypeScript behaviors.
 The gem handles markup and Rails forms. The JavaScript package handles parts,
 events and browser state. Turbo can update the server-rendered HTML.
 
+**[Read the docs](https://samaluk.github.io/ui-sdk-rails/docs/)** ·
+**[Try live examples](https://samaluk.github.io/ui-sdk-rails/examples/)** ·
+**[Agent documentation](https://samaluk.github.io/ui-sdk-rails/llms.txt)**
+
 ## Install
 
-Add the gem to your Rails application and install the matching JavaScript
-package in your application bundle.
-
-```sh
-bundle add ui-sdk-rails
-npm install @ui-sdk-rails/stimulus @hotwired/stimulus
-```
-
-The commands above use the package registries. To try this checkout before
-publication, install the local gem and npm archive built under
-[Packaging](docs/development.md#packaging).
+Use the [installation guide](docs/installation.md) to install the Ruby gem
+and build the matching JavaScript archive from the same Git revision. It
+includes setup for jsbundling-rails and Importmap.
 
 Add the registration to your Stimulus bootstrap. Use the Stimulus application
 Rails already starts when using stimulus-rails.
@@ -30,8 +26,7 @@ import { application } from "./controllers/application"
 registerUI(application)
 ```
 
-See [installation](docs/installation.md) for bundling, Importmap and stylesheet
-setup, and [parts and options](docs/usage.md) for the plain HTML contract.
+See [parts and options](docs/usage.md) for the plain HTML contract.
 
 ## Render a primitive
 
@@ -51,6 +46,17 @@ The [usage guide](docs/usage.md) covers Rails forms, Turbo and controlled
 state. See the [employee picker](docs/primitives/lists.md) for an application
 primitive built with the same extension APIs.
 
+## Build with an agent
+
+```sh
+npx skills@latest add samaluk/ui-sdk-rails --skill ui-sdk-rails
+```
+
+The skill points agents to focused references for installation, composing
+parts, extending behavior, and testing. Agents can also start at the
+[Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt) and read the
+guide for the component they are using. See [Build with an agent](docs/agents.md).
+
 ## Develop
 
 ```sh
@@ -63,6 +69,10 @@ verification pipeline, or `bin/test-upstream tabs` to check a single component
 against the pinned upstream suite. See the [development guide](docs/development.md)
 for the compatibility matrix and the [conformance guide](test/e2e/UPSTREAM.md)
 for how to read results.
+
+Build the docs and its live examples with `npm run build:site`, then run
+`npm run preview:site`. See [Contributing](CONTRIBUTING.md) for verification
+and the GitHub Pages deployment workflow.
 
 UI SDK for Rails and the bundled Vercel UI SDK source are licensed under
 [Apache 2.0](LICENSE). [Attribution](NOTICE).
