@@ -40,8 +40,9 @@ function classify(test: TestCase): Outcome {
   }
   if (test.outcome() !== "skipped") return "passing"
 
+  // Fixme annotations returned above as upstream expected failures.
   const reasonedSkip = test.annotations.some(
-    ({ type, description }) => (type === "skip" || type === "fixme") && description,
+    ({ type, description }) => type === "skip" && description,
   )
   return reasonedSkip ? "not applicable" : "upstream skip without reason"
 }

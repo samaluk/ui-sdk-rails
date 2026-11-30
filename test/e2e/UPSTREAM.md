@@ -4,7 +4,8 @@
 from the `vendor/ui` gitlink. The launcher verifies the installed gitlink,
 archives the tracked upstream files for each run, and starts the Rails
 server after building the playground assets. It leaves the upstream
-checkout untouched.
+checkout untouched, except that `--reference` installs the upstream
+playground's dependencies into it.
 
 ```sh
 bin/test-upstream --reference
@@ -30,7 +31,12 @@ The three browser projects run the same Rails composition fixtures.
 Chromium additionally exercises server rendering, data definitions, popup
 containers, and sheet presentation. These projects use `framework` and
 `fixtureOptions` to select fixture modes, as upstream does. The data
-project follows upstream's fixture discovery rules for data variants.
+project calls the pinned `specsThatSkip` helper on the staged Rails fixture
+markers. This includes cross-component specs such as CSP and sheet
+presentation. Each case uses upstream's fixture availability checks.
+The ordinary Rails fixtures already serve HTML from the server. The
+additional SSR project runs `*.ssr.spec.ts` and the SSR cases in
+`presentation.spec.ts` to check the markup before Stimulus connects.
 Upstream gates touch emulation and Chrome DevTools Protocol checks where
 engines do not support them.
 
@@ -118,8 +124,9 @@ specification file, the selected Playwright case results, and their annotations.
 `UI_SDK_COMPATIBILITY_REPORT` to use a different path. A nondefault
 `PLAYGROUND_PORT` is appended to the default report filename.
 
-Passing, failing, missing-fixture, upstream-expected-failure, and
-not-applicable results have separate statuses. A filter or interrupted
+Passing, failing, missing-fixture, upstream-expected-failure,
+not-applicable, and upstream-skip-without-reason results have separate
+statuses. A filter or interrupted
 run leaves relevant entries as not run. The adjacent `.json.ndjson` journal records each completed case as it runs
 and includes errors for failed cases. A listing validates discovery only. It
 leaves the last execution report intact.
@@ -130,13 +137,15 @@ fixtures under the upstream playground and fixture contracts before
 assigning an applicability decision.
 
 The report also inventories the separately configured specification files.
-The 87 documentation tests use the upstream site's routes and examples.
-One browser-build test verifies the shipped Web Components custom-element
-bundle. Those configurations are outside the Rails adapter's scope.
+The documentation spec files use the upstream site's routes and examples.
+The browser-build spec file verifies the shipped Web Components
+custom-element bundle. Those configurations are outside the Rails adapter's scope.
 
 To combine shard reports or include focused reruns, pass the JSON reports in
 execution order. Each case keeps its latest completed outcome and names its
-source report. An interruption does not overwrite a completed result.
+source report. An interruption does not overwrite a completed result. The
+merged `result` is `passed` only when every input run passed. `reports`
+lists the source paths and `runs` keeps each run's result and global errors.
 
 ```sh
 node scripts/merge-upstream-reports.mjs \

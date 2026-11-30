@@ -1,10 +1,13 @@
 import { defineConfig, type PlaywrightTestConfig } from "@playwright/test"
 import { join } from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 import exclusions from "./upstream-exclusions"
 
 const testStage = process.env.UI_SDK_STAGED_TESTS
 if (!testStage) throw new Error("Run this config through bin/test-upstream")
+const { specsThatSkip } = await import(
+  pathToFileURL(join(testStage, "tests/fixture-files.ts")).href
+)
 
 const root = fileURLToPath(new URL("../..", import.meta.url))
 const port = Number(process.env.PLAYGROUND_PORT ?? "5300")
@@ -105,17 +108,7 @@ const extraChromiumProjects = [
   {
     name: "rails-data",
     use: { browserName: "chromium" as const, framework: "rails-data", playground: true },
-    testMatch: [
-      "**/autocomplete.*spec.ts",
-      "**/combobox.*spec.ts",
-      "**/command.*spec.ts",
-      "**/list.*spec.ts",
-      "**/listbox.*spec.ts",
-      "**/menu.*spec.ts",
-      "**/select.*spec.ts",
-      "**/tree.*spec.ts",
-    ],
-    testIgnore: [...ignored, ssr, kitchenSinks],
+    testIgnore: [...ignored, agentRules, ...specsThatSkip("rails-data")],
   },
   {
     name: "rails-portal",

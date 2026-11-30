@@ -76,6 +76,8 @@ test("Stream replace, remove, and update dispose old roots and activate new root
   await replacement.security.click()
   await expect(replacement.security).toHaveAttribute("aria-selected", "true")
   await page.reload()
+  // The removal check below only proves disposal once Stimulus has connected.
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
   const detachedTrigger = await tabset(page, "tabs-replaceable").security.elementHandle()
   await page.getByRole("button", { name: "Remove", exact: true }).click()
   await expect(page.locator("#stream-tabs > div")).toHaveCount(0)

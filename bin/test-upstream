@@ -12,8 +12,14 @@ if [[ "$(git -C "$upstream" rev-parse HEAD)" != "$(git rev-parse ":$upstream")" 
   exit 1
 fi
 
-if [[ "${1:-}" == --reference ]]; then
-  shift
+reference=false
+arguments=()
+for argument in "$@"; do
+  if [[ "$argument" == --reference ]]; then reference=true; else arguments+=("$argument"); fi
+done
+set -- ${arguments[@]+"${arguments[@]}"}
+
+if [[ "$reference" == true ]]; then
   if [[ -z "${UI_SDK_REFERENCE_URL:-}" ]]; then
     export UI_SDK_MANAGED_REFERENCE_PORT="${UI_SDK_REFERENCE_PORT:-5302}"
     export UI_SDK_REFERENCE_URL="http://127.0.0.1:$UI_SDK_MANAGED_REFERENCE_PORT"

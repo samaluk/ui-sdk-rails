@@ -41,6 +41,9 @@ for (const entry of readdirSync(fixtureRoot, { withFileTypes: true })) {
 }
 
 const specs = join(destination, "tests/specs")
+// Review new render-callback skips before extending them to Rails.
+const expectedDataAttributeSkips = 39
+let dataAttributeSkips = 0
 const compositionGate = '!["react", "vue", "web"].includes(framework)'
 for (const file of readdirSync(specs)) {
   if (!file.endsWith(".spec.ts")) continue
@@ -68,15 +71,27 @@ for (const file of readdirSync(specs)) {
   // Rails exposes live state as data attributes, as in the web adapter.
   patched = patched.replace(
     /framework\.startsWith\("web"\),\n(\s+)"Web components style (state through attributes|drag state with data attributes)\."/g,
-    'framework.startsWith("web") || framework.startsWith("rails"),\n$1"Web Components and Rails expose live state through data attributes."',
+    (_match, indent) => {
+      dataAttributeSkips++
+      return `framework.startsWith("web") || framework.startsWith("rails"),\n${indent}"Web Components and Rails expose live state through data attributes."`
+    },
   )
   if (file === "menu.render.spec.ts") {
+    const before = 'framework.startsWith("web"),\n      "Web components have no render functions."'
+    if (patched.split(before).length !== 2) {
+      throw new Error(`Review the upstream conformance integration in ${path}.`)
+    }
     patched = patched.replace(
-      'framework.startsWith("web"),\n      "Web components have no render functions."',
+      before,
       'framework.startsWith("web") || framework.startsWith("rails"),\n      "Web Components and Rails have no client-side render functions to count."',
     )
   }
   if (patched !== source) writeFileSync(path, patched)
+}
+if (dataAttributeSkips !== expectedDataAttributeSkips) {
+  throw new Error(
+    `Expected ${expectedDataAttributeSkips} upstream data-attribute skips, found ${dataAttributeSkips}. Review each new skip before extending it to Rails.`,
+  )
 }
 
 // Core popup tests designate React only to avoid running the same checks
