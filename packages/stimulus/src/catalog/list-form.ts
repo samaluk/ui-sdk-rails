@@ -1,4 +1,5 @@
 import type { PrimitiveInstance } from "@ui-sdk/core"
+import { claimInvalidFocus } from "@ui-sdk/core/internal/foundation/forms/form"
 import type { PrimitiveContext } from "../registry"
 
 type SelectionFormApi = {
@@ -58,5 +59,70 @@ export function mountListForm(context: PrimitiveContext, instance: PrimitiveInst
     stop()
     for (const input of owned.values()) input.remove()
     root.append(...server.values())
+  }
+}
+
+// The browser can place its validation bubble over options when the anchor is
+// the clipped form mirror. Keep native constraints and show its error beside
+// the visible listbox instead.
+export function mountListboxValidation(context: PrimitiveContext, instance: PrimitiveInstance) {
+  const root = context.element
+  const input = context.partElements("form-input")[0]
+  if (!(input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement)) return
+
+  let message: HTMLElement | undefined
+  let previousInvalid: string | null = null
+
+  const clear = () => {
+    if (!message) return
+    if (root.getAttribute("aria-invalid") === "true") {
+      if (previousInvalid === null) root.removeAttribute("aria-invalid")
+      else root.setAttribute("aria-invalid", previousInvalid)
+    }
+    if (root.getAttribute("aria-errormessage") === message.id) {
+      root.removeAttribute("aria-errormessage")
+    }
+    message.remove()
+    message = undefined
+  }
+
+  const invalid = (event: Event) => {
+    // An enclosing Field may already be rendering and focusing its own error.
+    if (event.defaultPrevented) return
+    event.preventDefault()
+    if (!message) {
+      previousInvalid = root.getAttribute("aria-invalid")
+      message = root.ownerDocument.createElement("div")
+      message.id = `${context.id}-validation-error`
+      message.setAttribute("role", "alert")
+      message.setAttribute("data-ui-validation-message", "")
+      root.after(message)
+      root.setAttribute("aria-invalid", "true")
+      if (!root.hasAttribute("aria-errormessage")) {
+        root.setAttribute("aria-errormessage", message.id)
+      }
+    }
+    message.textContent = input.validationMessage
+    claimInvalidFocus(input, input.form)
+  }
+
+  const reset = (event: Event) => {
+    if (event.target === input.form) {
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) clear()
+      })
+    }
+  }
+
+  input.addEventListener("invalid", invalid)
+  root.ownerDocument.addEventListener("reset", reset)
+  const stop = instance.subscribe(() => {
+    if (message && input.validity.valid) clear()
+  })
+  return () => {
+    stop()
+    input.removeEventListener("invalid", invalid)
+    root.ownerDocument.removeEventListener("reset", reset)
+    clear()
   }
 }

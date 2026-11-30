@@ -31,6 +31,10 @@ Use `UI::AutocompleteComponent` for text entry with suggestions. The native inpu
 
 `UI::ListboxComponent` exposes the listbox on its root. Add an accessible name to the root, with `html: { aria: { label: "Toppings" } }` or a reference to your rendered label. Render `item` parts with a `value:` and an optional `disabled:`. If you know the first enabled item's value, pass it as `initial_tab_stop:` so the server renders one keyboard stop before connection. The core keeps the tab stop current once connected. Use `multiple: true` and the builder's `multiple: true` together to send an array through Rails strong parameters.
 
+A required Listbox keeps the browser’s native submission constraint. After
+an invalid submit, its validation message appears next to the list at
+`[data-ui-validation-message]` unless an enclosing Field handles the error.
+
 ## Command
 
 `UI::CommandComponent` renders a search input and a list of actions. Give the input an accessible name. Each `item` can specify a `shortcut:`, additional search `keywords:`, or a `page:` that opens a nested page of commands. Put commands for a nested page inside a matching `page` part with that value. Listen for `action` on the root and pass asynchronous work to `event.detail.waitUntil(promise)` if the UI should mark the action pending.

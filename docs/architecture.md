@@ -44,6 +44,9 @@ Core's `@ui-sdk/core/renderer` export documents itself as internal. It is
 the seam upstream's framework adapters use for schema, binding, subscriptions
 and attribute ownership. The adapter confines use of it to browser rendering
 and catalog projections. Review this boundary when updating the gitlink.
+The Listbox catalog also uses the core's internal `claimInvalidFocus` helper.
+It shares validation focus ownership with other controls while the Rails
+projection displays the native validation message beside the listbox.
 
 ## Conformance
 

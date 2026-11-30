@@ -19,7 +19,7 @@ import type {
   PrimitiveContext,
 } from "../registry"
 import { commandListData, listTemplatePart, mountListData, listPartProps } from "./list-data"
-import { mountListForm } from "./list-form"
+import { mountListboxValidation, mountListForm } from "./list-form"
 
 function comboboxProps(context: PartContext, props: Readonly<Attributes>) {
   if (context.slot === "select-all") {
@@ -166,7 +166,7 @@ const popupTarget: NonNullable<PrimitiveConfiguration["portalTarget"]> = (
   container,
 ) => {
   const root = context.element
-  const state = instance.get() as { presentation?: string; mounted?: boolean }
+  const state = instance.get() as { presentation?: string; mounted?: boolean; open?: boolean }
   let sheet = sheetParts.get(root)
   if (state.presentation !== "sheet" || !state.mounted) {
     removeEmpty(sheet?.viewport)
@@ -178,6 +178,12 @@ const popupTarget: NonNullable<PrimitiveConfiguration["portalTarget"]> = (
     sheetParts.set(root, sheet)
   }
   if (part.slot === "input") {
+    // The core keeps the sheet mounted through its exit. The input returns
+    // immediately so it can receive typing and open the list again.
+    if (!state.open) {
+      removeEmpty(sheet.header)
+      return null
+    }
     const content = context.partElements("content")[0]
     if (!content) return null
     if (!sheet.header) {
@@ -265,6 +271,7 @@ export const lists: PrimitiveCatalog = {
     props: listPartProps,
     mount(context, instance) {
       const form = mountListForm(context, instance)
+      const validation = mountListboxValidation(context, instance)
       const data = mountListData(context, instance, { slot: "root" })
       const api = instance.api as ListboxApi
       const picker = context.element.hasAttribute("data-ui-scroll-picker")
@@ -277,6 +284,7 @@ export const lists: PrimitiveCatalog = {
         : undefined
       return () => {
         picker?.()
+        validation?.()
         form()
         data()
       }
