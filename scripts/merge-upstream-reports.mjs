@@ -8,6 +8,7 @@ const projects = new Set()
 const files = new Map()
 const cases = new Map()
 let revision
+const sources = []
 
 for (const path of paths) {
   const report = JSON.parse(readFileSync(path, "utf8"))
@@ -16,6 +17,7 @@ for (const path of paths) {
     throw new Error(`The upstream revision in ${path} differs from the first report.`)
   }
   const run = basename(path)
+  sources.push({ path, result: report.result, errors: report.errors ?? [] })
   for (const project of report.projects) projects.add(project)
   for (const file of report.files) {
     if (!files.has(file.file) || file.status === "not applicable") files.set(file.file, file)
@@ -41,7 +43,9 @@ for (const { file, project, status } of cases.values()) {
 
 const result = {
   revision,
-  reports: paths,
+  // Keep each run's outcome so an interrupted shard or a global error stays visible.
+  result: sources.every(({ result }) => result === "passed") ? "passed" : "failed",
+  reports: sources,
   projects: [...projects],
   summary,
   byProject,

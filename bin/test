@@ -11,7 +11,8 @@ npm run build
 npm run test:unit
 
 mkdir -p .build
-bundle exec gem build ui-sdk-rails.gemspec --output .build/ui-sdk-rails-0.1.0.gem
+version="$(bundle exec ruby -Ilib -e 'require "ui_sdk/version"; print UI::VERSION')"
+bundle exec gem build ui-sdk-rails.gemspec --output ".build/ui-sdk-rails-$version.gem"
 npm pack --workspace @ui-sdk-rails/stimulus --pack-destination .build --silent
 
 npm run build:site
