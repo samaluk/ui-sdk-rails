@@ -34,7 +34,7 @@ includes system dependencies.
 | `bin/test-upstream tabs` | Filter upstream specs by component |
 | `bin/test` | Run automated verification |
 | `npm run lint` and `npm run format` | Check JavaScript and TypeScript |
-| `npm run typecheck` | Emit and check declarations against the pinned core source |
+| `npm run typecheck` | Check the adapter against the pinned core source without writing `dist` |
 | `bundle exec rubocop` | Check Ruby |
 
 Set `BROWSERS=chromium` to work on a targeted application behavior before

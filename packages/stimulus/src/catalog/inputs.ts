@@ -5,7 +5,13 @@ import { label } from "@ui-sdk/core/label"
 import { numberInput } from "@ui-sdk/core/number-input"
 import { otpInput } from "@ui-sdk/core/otp-input"
 import { passwordInput } from "@ui-sdk/core/password-input"
-import { fieldOutsideAttrs, fileKey, partState, schemaOf } from "@ui-sdk/core/renderer"
+import {
+  checkFieldOutside,
+  fieldOutsideAttrs,
+  fileKey,
+  partState,
+  schemaOf,
+} from "@ui-sdk/core/renderer"
 import type { Part } from "@ui-sdk/core"
 import type { Attributes, PartContext, PrimitiveCatalog, PrimitiveContext } from "../registry"
 
@@ -69,6 +75,16 @@ function renderField(el: HTMLElement, part: Part) {
   const { message } = partState(part) as { message: string }
   if (el.textContent !== message) el.textContent = message
   generatedMessages.set(el, message)
+}
+
+// Clear generated messages so Turbo caches the server's text, not a stale one.
+function clearFieldMessages({ partElements }: PrimitiveContext) {
+  return () => {
+    for (const el of partElements("error")) {
+      if (generatedMessages.get(el) === el.textContent) el.textContent = ""
+      generatedMessages.delete(el)
+    }
+  }
 }
 
 const fileFields = {
@@ -140,6 +156,16 @@ function renderFileList(list: HTMLElement, part: Part) {
   renderedFiles.set(list, { value, items })
 }
 
+// Generated rows have no File after a Turbo restore, so keep them out of the cache.
+function removeFileRows({ partElements }: PrimitiveContext) {
+  return () => {
+    for (const list of partElements("list")) {
+      for (const item of renderedFiles.get(list)?.items.values() ?? []) item.remove()
+      renderedFiles.delete(list)
+    }
+  }
+}
+
 export const inputs: PrimitiveCatalog = {
   input: { primitive: input, props: controlAttributes },
   textarea: { primitive: textarea, props: controlAttributes, events: { onSubmit: false } },
@@ -161,6 +187,7 @@ export const inputs: PrimitiveCatalog = {
   "file-input": {
     primitive: fileInput,
     render: renderFileList,
+    mount: removeFileRows,
     props(context) {
       if (context.slot !== "item" && context.slot !== "item-remove") return {}
       const item = context.partElement.closest<HTMLElement>('[data-ui-part="item"]')
@@ -170,12 +197,13 @@ export const inputs: PrimitiveCatalog = {
   label,
   "field-label": {
     primitive: label,
+    mount: ({ element }) => checkFieldOutside(element, "label"),
     render: (el) => {
       const slot = fieldOutsideAttrs("label")["data-slot"]
       if (el.getAttribute("data-slot") !== slot) el.setAttribute("data-slot", slot)
     },
   },
-  field: { primitive: field, render: renderField, presence: "hidden" },
+  field: { primitive: field, render: renderField, mount: clearFieldMessages, presence: "hidden" },
   "field-set": { primitive: fieldSet, rootPart: "set" },
   "field-group": { primitive: fieldGroup, rootPart: "group" },
 }

@@ -8,6 +8,6 @@
     </template>
   <% end %>
   <% if fixture_enabled?(:alone) %>
-    <span data-slot="field-label">Orphan label</span>
+    <%= render(UI::FieldLabelComponent.new) { "Orphan label" } %>
   <% end %>
 <% end %>

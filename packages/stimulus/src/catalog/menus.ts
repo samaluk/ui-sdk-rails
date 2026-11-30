@@ -65,7 +65,7 @@ function showShortcut(element: HTMLElement, shortcut: unknown) {
     addedShortcuts.delete(element)
     return
   }
-  if (!current && element.querySelector('[data-ui-part="shortcut"]')) {
+  if (current?.parentElement !== element && element.querySelector('[data-ui-part="shortcut"]')) {
     return
   }
   const glyph = current ?? element.ownerDocument.createElement("span")
@@ -73,10 +73,18 @@ function showShortcut(element: HTMLElement, shortcut: unknown) {
   if (glyph.textContent !== text) {
     glyph.textContent = text
   }
-  if (!current) {
+  // A morph can remove the generated span, so append it again when detached.
+  if (glyph.parentElement !== element) {
     glyph.dataset.uiPart = "shortcut"
     element.append(glyph)
     addedShortcuts.set(element, glyph)
+  }
+}
+
+function removeShortcuts(items: HTMLElement[]) {
+  for (const item of items) {
+    addedShortcuts.get(item)?.remove()
+    addedShortcuts.delete(item)
   }
 }
 
@@ -159,6 +167,7 @@ export const menus: PrimitiveCatalog = {
       const stopData = mountMenuData(context, instance)
       return () => {
         stopData?.()
+        removeShortcuts(context.partElements("item"))
         removeSheetViewport(context.element)
       }
     },

@@ -49,7 +49,10 @@ connects.
 `defaultValue` and similar options initialize local state. A controlled
 option such as `value` takes its value from the application. Provide a new
 value through `updateOptions` or replace the JSON attribute. `getPrimitive`
-gives access to the core instance and its primitive-specific API.
+gives access to the core instance and its primitive-specific API. For a custom
+readout, import `partState` from `@ui-sdk-rails/stimulus/core` and read
+`partState(instance.part("value"))` on updates from `instance.subscribe`.
+Call the returned unsubscribe function when the readout disconnects.
 
 ```js
 import { updateOptions } from "@ui-sdk-rails/stimulus"

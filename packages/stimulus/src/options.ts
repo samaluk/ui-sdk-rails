@@ -45,7 +45,6 @@ export function eventCallbacks(
   target: HTMLElement,
   schema: Record<string, PropSpec>,
   events: PrimitiveConfiguration["events"],
-  bubbles: boolean,
 ) {
   const callbacks: Attributes = {}
   for (const [key, spec] of Object.entries(schema)) {
@@ -77,7 +76,7 @@ export function eventCallbacks(
       const accepted = target.dispatchEvent(
         new CustomEvent(name, {
           detail,
-          bubbles,
+          bubbles: true,
           composed: true,
           cancelable: typeof cancel === "function" || !!originalEvent || spec === "action",
         }),

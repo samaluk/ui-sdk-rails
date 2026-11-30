@@ -15,9 +15,7 @@ const navigationContent = '[data-slot="navigation-menu-content"]'
 
 export function menubarContext(element: HTMLElement, lookup: Lookup) {
   const menubarOwner = owner("menubar")
-  const parent = element.parentElement?.closest(
-    `${menubarOwner}, ${owner("menu")}, ${owner("submenu")}`,
-  )
+  const parent = element.parentElement?.closest(`${menubarOwner}, ${owner("menu")}`)
   if (parent?.matches(menubarOwner)) {
     return () => lookup(parent)?.api as MenubarApi | undefined
   }

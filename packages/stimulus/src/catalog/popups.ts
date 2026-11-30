@@ -22,7 +22,7 @@ const actionProps: PrimitiveConfiguration["props"] = ({ slot, partElement }, pro
   if (typeof props.action === "function") return {}
   let callbacks = closeActionEvents.get(partElement)
   if (!callbacks) {
-    callbacks = eventCallbacks(partElement, { action: "action" }, undefined, true)
+    callbacks = eventCallbacks(partElement, { action: "action" }, undefined)
     closeActionEvents.set(partElement, callbacks)
   }
   return callbacks
