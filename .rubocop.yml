@@ -1,0 +1,17 @@
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - 'vendor/**/*'
+    - 'test/dummy/public/**/*'
+    - 'node_modules/**/*'
+    - 'packages/**/*'
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Metrics:
+  Enabled: false
+Layout/LineLength:
+  Max: 120
+Naming/FileName:
+  Exclude:
+    - 'lib/ui-sdk-rails.rb'
