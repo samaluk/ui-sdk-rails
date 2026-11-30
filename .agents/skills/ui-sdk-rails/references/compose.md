@@ -13,7 +13,7 @@ Look up the component's part names and initial options in the [Markdown index](h
 <% end %>
 ```
 
-Choose the state owner before binding application listeners. Use `default_value:`, `default_open:`, or the documented default for local interactions. For controlled state, listen to the corresponding `valuechange`, `openchange`, or `checkedchange` event and call `updateOptions(root, { value: acceptedValue })` with the accepted state. Filter by `event.target` if the root includes other primitives.
+Choose the state owner before binding application listeners. Use `default_value:`, `default_open:`, or the documented default for local interactions. For controlled state, listen to the corresponding `valuechange`, `openchange`, or `checkedchange` event and call `updateOptions(root, { value })`, `updateOptions(root, { open })`, or `updateOptions(root, { checked })` with the accepted state. Filter by `event.target` if the root includes other primitives.
 
 Use `UI::FormBuilder` with `form_with` and `form.ui_component(Component, :attribute)` when the component supports a field binding. Use the correct Rails strong parameter shape for multiple values and nested fields. On a Turbo validation failure, render the submitted model and its errors with status `422`.
 

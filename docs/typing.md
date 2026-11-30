@@ -48,6 +48,7 @@ Inherited parts retain the methods and types of their parent component.
 class SettingsTabsComponent < UI::TabsComponent
   extend T::Sig
 
+  primitive :settings_tabs
   part :badge, as: :span, props: %i[value]
 
   sig { void }
@@ -57,6 +58,10 @@ class SettingsTabsComponent < UI::TabsComponent
   end
 end
 ```
+
+The new part needs a matching slot in the browser. Register `settings-tabs`
+with `registerPrimitive` and a definition that includes the inherited tab
+slots and `badge`. See the [custom primitive example](primitives/lists.md#employee-picker).
 
 Sorbet can resolve `with_tab` and `with_badge` as ViewComponent slot writers
 and check common keywords such as `as:`, `html:`, and `props:`. In typed Ruby,

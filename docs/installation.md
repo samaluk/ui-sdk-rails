@@ -1,7 +1,8 @@
 # Installation
 
-Use Rails 8.0 or 8.1 with Ruby 3.3 or 3.4, ViewComponent 4, and Stimulus
-3.2. For local development install Node 22.12 or later. The gem loads through
+The project is tested with Rails 8.0 and 8.1, Ruby 3.3 and 3.4, ViewComponent
+4, and Stimulus 3.2. To build the JavaScript archive, use Node 22.12+ on
+the 22.x line, Node 24.x, or Node 26.x. The gem loads through
 Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
 ## Install from source
@@ -12,7 +13,7 @@ gem to your Rails application’s `Gemfile` and run `bundle install`.
 ```ruby
 gem "ui-sdk-rails",
   git: "https://github.com/samaluk/ui-sdk-rails.git",
-  ref: "78adb0510b36a7f825abebf2a69513172e593430"
+  ref: "83b22037f74f175b995530bbd2165f0020eece6d"
 ```
 
 Build the JavaScript archive from that revision. Run these commands from your
@@ -21,7 +22,7 @@ so subsequent installs and deploys can use the path in the lockfile.
 
 ```sh
 git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
-git -C ../ui-sdk-rails-source checkout --detach 78adb0510b36a7f825abebf2a69513172e593430
+git -C ../ui-sdk-rails-source checkout --detach 83b22037f74f175b995530bbd2165f0020eece6d
 git -C ../ui-sdk-rails-source submodule update --init --checkout
 mkdir -p vendor/packages
 npm --prefix ../ui-sdk-rails-source ci
@@ -84,6 +85,7 @@ cp -R ../ui-sdk-rails-source/packages/stimulus/dist/. public/ui-sdk/
 ```ruby
 pin "@ui-sdk-rails/stimulus", to: "/ui-sdk/index.js"
 pin "@ui-sdk-rails/stimulus/core", to: "/ui-sdk/core.js"
+pin "@ui-sdk-rails/stimulus/adapter", to: "/ui-sdk/adapter.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 ```
 

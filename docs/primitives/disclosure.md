@@ -13,7 +13,7 @@ Use the ViewComponent classes below to render the initial HTML. Each part accept
 
 ## Tabs
 
-Give the list an accessible name and use matching values for a tab and its panel. A default initializes local state, while a controlled `value` gives state ownership to the caller. If you use `with_tab` slots without a default, the first enabled slot drives the server's initial selection. An inline list can pass `first_enabled_value:` as a server rendering hint when no default is provided.
+Give the list an accessible name and use matching values for a tab and its panel. A default initializes local state, while a controlled `value` gives state ownership to the caller. If you use `with_tab` slots without a default, the first enabled slot drives the server's initial selection. When the tabs are rendered inline with `render_part`, pass `first_enabled_value:` to `UI::TabsComponent.new` as a server rendering hint if no default is provided.
 
 ```erb
 <%= render UI::TabsComponent.new(default_value: :general) do |tabs| %>
@@ -63,4 +63,4 @@ Use Navigation Menu for site links. It renders a navigation landmark with a list
 
 Listen for bubbling `valuechange` on Tabs, Accordion and NavigationMenu and `openchange` on Collapsible. Each event exposes the requested value in `event.detail.value` along with the upstream reason and source when provided. Use `event.preventDefault()` on a cancelable change event to decline the request. Disclosure completion events fire when the panel settles. To control a component, call `updateOptions(element, { value: next })` or `updateOptions(element, { open: next })` with the application's authoritative value.
 
-The playground routes named `tabs`, `accordion`, `collapsible`, `toolbar`, `menubar`, and `navigation-menu` provide examples. The kitchen-sink fixtures use variant data from the pinned Apache-2.0 upstream checkout in `vendor/ui/apps/playground/src/fixtures/`.
+Open `/?fixture=tabs` in the playground. The same query parameter accepts `accordion`, `collapsible`, `toolbar`, `menubar`, and `navigation-menu`. The kitchen-sink fixtures use variant data from the pinned Apache-2.0 upstream checkout in `vendor/ui/apps/playground/src/fixtures/`.

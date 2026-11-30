@@ -1,6 +1,6 @@
 # Extend a primitive
 
-Use the [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt) to check for an existing component or public core behavior. Compose it in `@ui-sdk-rails/stimulus/core` so it shares the adapter's upstream instance and services.
+Use the [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt) to check for an existing component or public core behavior. Import `definePrimitive` and existing definitions from `@ui-sdk-rails/stimulus/core` so the new primitive shares the adapter's upstream instance and services.
 
 Register the definition with `registerPrimitive(name, definition, configuration)`. Declare the same primitive name and parts in a `UI::PrimitiveComponent` subclass, or expose them through the plain HTML contract. Keep the behavior in TypeScript and render Rails' initial roles, states and relationships in the component. Use adapter configuration for DOM projections and relationships across cooperating instances.
 
