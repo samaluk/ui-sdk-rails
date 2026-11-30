@@ -301,6 +301,15 @@ module UI
       result
     end
 
+    # Mirrors upstream's idPart: percent-encode whitespace, BOM and "%" so a
+    # value always yields one valid ID token that matches the core's IDs.
+    sig { params(value: T.untyped).returns(String) }
+    def id_part(value)
+      value.to_s.gsub(/[\p{Space}\uFEFF%]/) do |character|
+        character.bytes.map { |byte| format("%%%02X", byte) }.join
+      end
+    end
+
     sig { params(source: Attributes).returns(Options).checked(:never) }
     def normalize_keys(source)
       source.each_with_object({}) { |(key, value), target| target[self.class.part_key(key)] = value }

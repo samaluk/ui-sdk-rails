@@ -86,6 +86,13 @@ class CollectionsTest < Minitest::Test
     assert_nil current["type"]
   end
 
+  def test_pagination_matches_a_current_page_read_from_params
+    pagination = UI::PaginationComponent.new(page: "3")
+    pagination.with_link("3", page: 3)
+
+    assert_equal "page", render(pagination).at_css("[data-ui-part=link]")["aria-current"]
+  end
+
   def test_scroll_area_uses_a_native_scrollable_viewport
     area = UI::ScrollAreaComponent.new
     area.with_viewport("Content", as: :article, html: { role: "region", "aria-label": "Summary" })

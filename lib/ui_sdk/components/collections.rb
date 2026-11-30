@@ -8,10 +8,7 @@ module UI
     private
 
     def collection_id(part, value)
-      escaped = value.to_s.gsub(/[\p{Space}%\uFEFF]/) do |character|
-        character.bytes.map { |byte| format("%%%02X", byte) }.join
-      end
-      "#{id}-#{part}-#{escaped}"
+      "#{id}-#{part}-#{id_part(value)}"
     end
   end
 
@@ -122,9 +119,16 @@ module UI
       when :list then { role: "list" }
       when :item then { role: "listitem" }
       when :ellipsis then { "aria-hidden": "true" }
-      when :link then { "aria-current": props[:page] == option(:page, option(:default_page, 1)) ? "page" : nil }
+      when :link then { "aria-current": current_page?(props[:page]) ? "page" : nil }
       else {}
       end
+    end
+
+    private
+
+    # Upstream declares page as a number. Pages read from params are strings.
+    def current_page?(page)
+      !page.nil? && page.to_i == option(:page, option(:default_page, 1)).to_i
     end
   end
 

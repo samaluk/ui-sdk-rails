@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
+require_relative "../choice_attributes"
+
 module UI
   # Native controls for list primitives whose visible elements do not submit.
   module ListFormFields
-    HIDDEN_CONTROL_STYLE = "position:absolute;width:1px;height:1px;padding:0;overflow:hidden;" \
-                           "clip-path:inset(50%);white-space:nowrap;opacity:0"
-
     private
 
     def list_value_keys
@@ -38,7 +37,7 @@ module UI
         common.merge(
           id: "#{id}-form-input", name: option(:multiple) ? nil : option(:name),
           autocomplete: option(:auto_complete), required: option(:required),
-          tabindex: "-1", aria: { hidden: "true" }, style: HIDDEN_CONTROL_STYLE
+          tabindex: "-1", aria: { hidden: "true" }, style: ChoiceAttributes::HIDDEN_CONTROL_STYLE
         )
       when :value_input
         common.merge(type: "hidden", name: option(:name), value: props[:value])

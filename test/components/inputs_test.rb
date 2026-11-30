@@ -37,6 +37,23 @@ class InputsTest < Minitest::Test
     assert_equal "button", toggle["type"]
   end
 
+  def test_an_explicit_name_supersedes_the_form_field_name
+    html = view.form_with(url: "/accounts", scope: :account, builder: UI::FormBuilder) do |form|
+      form.ui_component(UI::InputComponent, :email, name: "contact")
+    end
+    assert_equal "contact", Nokogiri::HTML.fragment(html).at_css("input[data-ui-part]")["name"]
+  end
+
+  def test_number_input_renders_whole_model_values_without_a_decimal_point
+    html = view.form_with(model: Struct.new(:quantity).new(5), scope: :order, url: "/orders",
+                          builder: UI::FormBuilder) do |form|
+      form.ui_component(UI::NumberInputComponent, :quantity) { |number| number.render_part(:control) }
+    end
+    root = Nokogiri::HTML.fragment(html)
+    assert_equal "5", root.at_css("input[type=text]")["value"]
+    assert_equal "5", root.at_css("input[data-ui-part=hidden-input]")["value"]
+  end
+
   def test_number_input_submits_the_raw_value_but_displays_formatted_text
     number = UI::NumberInputComponent.new(id: "amount", name: "invoice[amount]", default_value: 1200.5,
                                           display_value: "$1,200.50")
@@ -95,8 +112,11 @@ class InputsTest < Minitest::Test
 
   private
 
+  def view
+    @view ||= ActionView::Base.with_empty_template_cache.with_view_paths([])
+  end
+
   def render(component)
-    view = ActionView::Base.empty
     Nokogiri::HTML.fragment(component.render_in(view))
   end
 end

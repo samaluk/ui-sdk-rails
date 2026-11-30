@@ -37,6 +37,33 @@ class ChoiceTest < Minitest::Test
     assert_equal(["cheese"], document.css("input[name='meal[toppings][]'][checked]").map { |input| input["value"] })
   end
 
+  def test_checkbox_group_renders_its_hidden_validation_input_and_upstream_slot_names
+    component = UI::CheckboxGroupComponent.new(name: "meal[toppings][]", default_value: ["cheese"], required: true)
+    document = render(component) { |group| group.check(value: "cheese") { "Cheese" } }
+    group = document.at_css('[data-slot="checkbox-group"]')
+    input = document.at_css('[data-slot="checkbox-group-input"]')
+
+    assert_equal "group", group["role"]
+    assert_equal "checkbox", input["type"]
+    assert_equal "true", input["aria-hidden"]
+    assert input.key?("checked")
+    assert input.key?("required")
+    assert_nil input["role"]
+  end
+
+  def test_checkbox_group_disabled_state_cannot_be_overridden_by_a_child
+    component = UI::CheckboxGroupComponent.new(name: "meal[toppings][]", disabled: true, read_only: true)
+    document = render(component) do |group|
+      group.check(value: "cheese", disabled: false, read_only: false) do
+        "Cheese"
+      end
+    end
+    checkbox = document.at_css("[role=checkbox]")
+
+    assert checkbox.key?("disabled")
+    assert_equal "true", checkbox["aria-readonly"]
+  end
+
   def test_radio_choices_render_one_initial_tab_stop_and_native_required_inputs
     document = render(UI::RadioGroupComponent.new(id: "plan", name: "plan", required: true)) do |group|
       view.safe_join([group.choice(value: "free") { "Free" }, group.choice(value: "pro") { "Pro" }])

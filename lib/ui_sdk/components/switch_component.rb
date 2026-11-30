@@ -11,6 +11,10 @@ module UI
 
     private
 
+    def checkable_role
+      "switch"
+    end
+
     def render_content
       render_checkable(safe_join([content, *ui_parts]))
     end

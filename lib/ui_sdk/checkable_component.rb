@@ -31,6 +31,11 @@ module UI
 
     private
 
+    sig { returns(String) }
+    def checkable_role
+      "checkbox"
+    end
+
     sig { returns(T::Boolean) }
     def checked?
       checked_state == true
@@ -60,10 +65,10 @@ module UI
     end
     def initial_attributes_for(slot, _props)
       case slot.to_s
-      when "root", "control"
+      when "root"
         {
           type: ("button" if @control_as.to_s == "button"),
-          role: self.class <= SwitchComponent ? "switch" : "checkbox",
+          role: checkable_role,
           "aria-checked" => checked_state.to_s,
           "aria-readonly" => ("true" if option(:read_only)),
           "aria-required" => ("true" if option(:required)),
