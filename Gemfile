@@ -11,4 +11,6 @@ gem "turbo-rails", "~> 2.0"
 group :development, :test do
   gem "minitest", "~> 5.25"
   gem "rubocop", "~> 1.75", require: false
+  gem "sorbet", "~> 0.6.0", require: false
+  gem "tapioca", "~> 0.20.0", require: false
 end

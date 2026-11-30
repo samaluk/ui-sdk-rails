@@ -1,3 +1,4 @@
+# typed: true
 # frozen_string_literal: true
 
 require_relative "choice_attributes"
@@ -5,10 +6,22 @@ require_relative "choice_attributes"
 module UI
   # Renders a group choice and its native radio input together.
   module RadioChoices
+    extend T::Sig
+
     include ChoiceAttributes
 
+    sig do
+      params(
+        value: T.untyped, disabled: T.nilable(T::Boolean), html: T::Hash[T.any(String, Symbol), T.untyped],
+        label: T.untyped, label_html: T::Hash[T.any(String, Symbol), T.untyped],
+        input_html: T::Hash[T.any(String, Symbol), T.untyped],
+        indicator_html: T.nilable(T::Hash[T.any(String, Symbol), T.untyped]),
+        indicator_props: T::Hash[T.any(String, Symbol), T.untyped], through: T::Boolean, block: T.untyped
+      ).returns(ActiveSupport::SafeBuffer)
+    end
     def choice(value:, disabled: false, html: {}, label: nil, label_html: {}, input_html: {}, indicator_html: nil,
                indicator_props: {}, through: false, &block)
+      T.bind(self, T.all(PrimitiveComponent, RadioChoices))
       if through
         html = merge_attributes(html, data: { ui_for: id })
         input_html = merge_attributes(input_html, data: { ui_for: id })
@@ -26,13 +39,17 @@ module UI
 
     private
 
+    sig { returns(T.nilable(String)) }
     def initial_value
+      T.bind(self, PrimitiveComponent)
       return option(:value)&.to_s if options.key?(:value)
 
       option(:default_value)&.to_s
     end
 
+    sig { params(props: T::Hash[Symbol, T.untyped]).returns(T::Hash[T.any(Symbol, String), T.untyped]) }
     def initial_radio_attrs(props)
+      T.bind(self, T.all(PrimitiveComponent, RadioChoices))
       value = props[:value]&.to_s
       disabled = props[:disabled] || option(:disabled)
       @first_enabled ||= value unless disabled
@@ -50,7 +67,9 @@ module UI
       }.compact.merge(checked_state_attributes(value == initial_value))
     end
 
+    sig { returns(T::Hash[T.any(Symbol, String), String]) }
     def initial_group_attrs
+      T.bind(self, T.all(PrimitiveComponent, RadioChoices))
       {
         role: "radiogroup",
         "aria-required" => ("true" if option(:required)),
@@ -58,7 +77,9 @@ module UI
       }.compact.merge(group_flags)
     end
 
+    sig { params(props: T::Hash[Symbol, T.untyped]).returns(T::Hash[T.any(Symbol, String), T.untyped]) }
     def radio_input_attrs(props)
+      T.bind(self, T.all(PrimitiveComponent, RadioChoices))
       value = props[:value]&.to_s
       hidden_control_attributes(
         type: "radio",

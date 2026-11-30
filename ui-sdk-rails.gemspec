@@ -14,6 +14,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "actionview", ">= 7.1", "< 9"
+  spec.add_dependency "sorbet-runtime", "~> 0.6"
   spec.add_dependency "view_component", ">= 4.0", "< 5"
   spec.metadata["rubygems_mfa_required"] = "true"
 end

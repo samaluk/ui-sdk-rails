@@ -1,0 +1,3 @@
+--dir=lib/ui_sdk
+--dir=sorbet/rbi
+lib/ui-sdk-rails.rb
