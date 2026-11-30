@@ -100,6 +100,14 @@ for (const fixture of ["autocomplete", "combobox"]) {
   )
 }
 
+// The Rails data fixture re-applies the controlled radio value when its menu
+// reports a value change.
+replaceExactly(
+  join(specs, "menu.cases.spec.ts"),
+  'framework.endsWith("-data"),\n        "Data menus report no radio changes yet."',
+  'framework.endsWith("-data") && framework !== "rails-data",\n        "Other data-menu fixtures do not handle radio value changes."',
+)
+
 // Rails provides the controlled composition fixture through the public open
 // option and its change event. The data fixture renders a different menu.
 replaceExactly(
@@ -112,6 +120,12 @@ replaceExactly(
   join(specs, "select.ssr.spec.ts"),
   `!framework.startsWith("react"),\n    "React's fixture records the server markup."`,
   '!framework.startsWith("react") && !framework.startsWith("rails"),\n    "React and Rails fixtures record the server markup."',
+)
+
+replaceExactly(
+  join(specs, "password-input.enhancements.spec.ts"),
+  'test.skip(framework !== "web", "React and Vue pass autoComplete as a prop.")',
+  'test.skip(framework !== "web" && !framework.startsWith("rails"), "Requires an adapter that binds the authored native input.")',
 )
 
 replaceExactly(

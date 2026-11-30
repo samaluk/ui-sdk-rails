@@ -56,7 +56,9 @@ lookup. It changes the following parts of the staged test sources.
   adapter names explicitly for these fixture modes.
 - Runs the controlled Menu assertions against the Rails composition fixture,
   including its portal variant. The data project keeps upstream's exclusion
-  because it exercises the data-defined menu fixture.
+  for controlled popup tests because it exercises the data-defined menu fixture.
+  The Rails data fixture handles the menu's public radio value change event,
+  so the controlled radio assertion also runs in the data project.
 - Distinguishes fixture control buttons from UI primitive roots in the
   kitchen sink controller selector. Stimulus uses the selector's
   attribute for an additional purpose.
@@ -66,6 +68,8 @@ lookup. It changes the following parts of the staged test sources.
   semantic tags and state attributes still run.
 - Applies the existing hidden and reset expectation to Rails' closed
   dialog parts. Server markup can stay mounted for later Turbo updates.
+- Runs the Password Input check for native autocomplete attributes after
+  connection. Rails binds the authored input directly.
 - Starts the first-render tab observer on Rails when HTML parsing ends,
   before the deferred adapter module runs. Server-rendered panels
   therefore count as initial markup. The assertion still requires zero

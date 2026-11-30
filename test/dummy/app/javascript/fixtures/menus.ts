@@ -136,9 +136,16 @@ export function mount(root: HTMLElement, name: string) {
       listen(find("#align-right"), "click", () => update({ align: "right" }))
       listen(find("#journal"), "click", () => update({ journal: true }))
       listen(find("#shortcuts"), "click", () => updateOptions(menu, { itemShortcuts: false }))
-      listen(group, "valuechange", (event) =>
-        update({ align: detail<{ value: string }>(event).value }),
-      )
+      if (data) {
+        listen(menu, "valuechange", (event) => {
+          const change = detail<{ group?: string; value: string }>(event)
+          if (change.group === "align") update({ align: change.value })
+        })
+      } else {
+        listen(group, "valuechange", (event) =>
+          update({ align: detail<{ value: string }>(event).value }),
+        )
+      }
 
       let selections = 0
       const pin = Array.from(menu.querySelectorAll<HTMLElement>(part("item"))).find(
