@@ -4,7 +4,7 @@ import { menubar, type MenubarApi } from "@ui-sdk/core/menubar"
 import { navigationMenu, type NavigationMenuApi } from "@ui-sdk/core/navigation-menu"
 import { tabs } from "@ui-sdk/core/tabs"
 import { toolbar, type ToolbarApi } from "@ui-sdk/core/toolbar"
-import { updateOptions } from "../adapter"
+import { rebindPrimitive, updateOptions } from "../adapter"
 import type { PrimitiveCatalog, PrimitiveContext } from "../registry"
 
 type Lookup = PrimitiveContext["getPrimitive"]
@@ -50,6 +50,13 @@ export const disclosure = {
   menubar: {
     primitive: menubar,
     defaults: { loop: true },
+    mount({ element, getPrimitive }, instance) {
+      for (const menu of element.querySelectorAll<HTMLElement>(owner("menu"))) {
+        if (getPrimitive(menu) && menubarContext(menu, getPrimitive)?.() === instance.api) {
+          rebindPrimitive(menu)
+        }
+      }
+    },
   },
   "navigation-menu": {
     primitive: navigationMenu,

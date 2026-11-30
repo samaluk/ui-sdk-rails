@@ -55,6 +55,32 @@ function identity(test: TestCase) {
   }
 }
 
+function separatelyConfiguredSpecs() {
+  const files = execFileSync(
+    "git",
+    [
+      "-C",
+      "vendor/ui",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "HEAD",
+      "tests/docs",
+      "tests/browser-build",
+    ],
+    { encoding: "utf8" },
+  ).split("\n")
+  return files
+    .filter((file) => file.endsWith(".spec.ts"))
+    .map((file) => ({
+      file,
+      status: "not applicable",
+      reason: file.startsWith("tests/docs/")
+        ? "Uses the Vercel documentation site's routes, examples or rendered content."
+        : "Verifies the separately shipped Web Components browser bundle and custom elements.",
+    }))
+}
+
 export default class UpstreamReporter implements Reporter {
   private config?: FullConfig
   private suite?: Suite
@@ -142,7 +168,7 @@ export default class UpstreamReporter implements Reporter {
           projects: this.config?.projects.map(({ name }) => name),
           summary,
           byProject,
-          files,
+          files: [...files, ...separatelyConfiguredSpecs()],
           cases,
           errors: this.errors,
         },

@@ -39,6 +39,8 @@ Use `UI::AutocompleteComponent` for text entry with suggestions. The native inpu
 
 Pass `items:` with strings, `{ value:, label: }` entries, named groups, or separators as an alternative to rendering every item in ERB. A direct child `<template data-ui-list-template>` can provide reusable markup for generated parts. Each template element names its part with `data-ui-part`. For example, render a part named `item` with your classes and child parts `item-text` and `item-indicator`. The adapter fills in content and uses the core to keep attributes, selection, and focus in sync. Authored items take precedence, so a Turbo Stream can render your collection or a JavaScript virtualizer can render rows from the same core data.
 
+Combobox and Listbox accept object values with a unique scalar `id` or `value`. Use the object in change events and read its key in the Rails form parameters. Choose the same key for server-rendered parts and any values loaded in the browser.
+
 Use `updateOptions(element, { items })` when a JavaScript search receives new results. Set `filter: false` when your server has already filtered them. Upstream `createAsyncOptions` debounces searches and provides an abort signal to the application's loader.
 
 ```js
@@ -49,6 +51,8 @@ element.addEventListener("valuechange", (event) => {
 ```
 
 The core emits events before applying cancelable changes. To keep a value controlled, set `value` explicitly and send an accepted value back through `updateOptions`. For an uncontrolled value, supply `default_value` on the server.
+
+For an option rendered as a link to a fragment on the current page, set `data: { turbo: false }` on the link if you want the browser to follow it without starting a Turbo visit.
 
 ## Form state
 

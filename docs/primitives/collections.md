@@ -37,11 +37,18 @@ Give the root an accessible name and each item a stable string `value`. Put a br
 
 The browser can instead create rows from `items:` or `paths:` when the root contains no authored items. Render authored parts on the server when labels, descendants, and links need to be available before JavaScript. Subscribe to `valuechange`, `expandedchange`, `checkedchange`, and `action` on the root.
 
+Arrow keys move between visible items and open or close branches. Home and End
+move to the first or last visible item. Enter can activate a leaf's link.
+
 ## Carousel
 
 Place slides in `content` inside `viewport`. Use native Previous, Next, and play controls with accessible names. Give each indicator a 1-based `page` and an accessible name. Name the indicator group, too. A part outside the owner can use `data-ui-for` with the carousel ID. Repeated controls of the same slot may use an explicit unique `id` in their part props.
 
 Layout comes from CSS. Set the viewport width and give slides a basis appropriate to the visible count. Use `--carousel-display` to change the content layout. The server renders slide and tab roles, initial indicator selection, and the content's live-region mode. The browser then measures slides, determines how many pages fit, and manages focus and rotation. `pagechange` reports the requested page and reason. `pagechangecomplete` reports when the slides settle.
+
+The indicator list uses one tab stop. Arrow keys move along the configured
+orientation, and Home and End select the ends. If `disabled:` changes at a
+breakpoint, the slides remain readable and the carousel controls are hidden.
 
 ## Pagination
 
@@ -67,6 +74,9 @@ To render the active range in the browser, set `data-ui-pagination-range` on the
 
 The current page is marked by `aria-current="page"`. Listen to `pagechange` for client-side updates and cancel it with `preventDefault()` to retain the current location.
 
+Turbo Drive's cache stores the initially rendered list. The adapter restores
+the SSR entries before Turbo snapshots the page.
+
 ## Scroll area
 
 Give the viewport a constrained size and use a native scrollable element for its contents. You can name the viewport with `role="region"` and an accessible label when it is a landmark. Each scrollbar takes an `orientation`; the nested thumb inherits it. Keep the browser's native scrollbar by omitting custom tracks. `stick_to_end: true` is useful for live messages and releases the anchor when a reader scrolls back.
@@ -79,9 +89,15 @@ Alternate panels and handles. Give the handles accessible names and give panels 
 
 Server-rendered panels use their default size. Handles receive their measured range and enter the tab order when JavaScript connects. `layoutchange` reports an intermediate layout. `layoutcommit` reports the committed change after the drag or key action. To control layout, update the `layout` option in response to accepted changes.
 
+Arrow keys adjust the handle. Home and End use the panel's bounds, and Enter
+collapses or restores the adjacent panel when the panel allows it.
+
 ## Timeline
 
 Use a list of items with stable `value` and optional `status` (`complete`, `current`, or `upcoming`). The time part renders as a native `<time>` and accepts `datetime`. A current item is marked with `aria-current="step"`. For the ARIA feed pattern, set `feed: true`, use `as: :div` for the root and `as: :article` for items, and provide an accessible name. Dynamic additions and reordering are observed by the core.
+
+Arrow keys navigate along the timeline's orientation. Home and End move
+between the first and last events.
 
 ## Waterfall
 
@@ -89,6 +105,17 @@ Pass an `items` array of objects with `value`, `label`, `start` and `duration` (
 
 Use `range: [start, end]` to zoom, and `updateOptions` for JavaScript functions such as `format` or `getBarLabel`. Listen for `valuechange` and `expandedchange` to observe selection and branch expansion. Provide named rows on the server when the trace needs to be readable with JavaScript disabled. Time scales, cell focus, and generated rows require JavaScript.
 
+Arrow keys navigate rows and cells. Enter and Space select the focused row.
+
 ## Fixture data
 
 The kitchen-sink option data under `test/dummy/fixtures` comes from the pinned upstream playground. Regenerate it with `node test/dummy/fixtures/export-collections.mjs` after updating the Git submodule. The fixtures use these values to configure the same Rails components that applications render. Playwright still reads the original upstream expectations.
+
+For a saved split to appear on the first paint, use `storage: :cookie`
+with a stable `auto_save_id:` and stable HTML IDs for the panels. Call
+`UI::ResizableComponent.saved_layout(cookies, auto_save_id: "editor",
+panel_ids: %w[sidebar main preview])` in Rails and pass the corresponding
+size to each panel's `default_size:`. Core updates the cookie after a
+resize. The next Rails response can render those sizes immediately.
+Without cookie storage, core saves layouts in the browser's local storage
+and restores them at connection.

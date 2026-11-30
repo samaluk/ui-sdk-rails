@@ -29,7 +29,7 @@ module UI
   # Native input with upstream text-change reasons.
   class InputComponent < TextControlComponent
     primitive :input, as: :input, props: %i[disabled read_only required]
-    form_value :default_value, coerce: ->(value) { value.to_s }
+    form_value :default_value, coerce: lambda(&:to_s)
 
     private
 
@@ -41,7 +41,7 @@ module UI
   # Native textarea with optional sizing and submit shortcuts.
   class TextareaComponent < TextControlComponent
     primitive :textarea, as: :textarea, props: %i[disabled read_only required]
-    form_value :default_value, coerce: ->(value) { value.to_s }
+    form_value :default_value, coerce: lambda(&:to_s)
 
     private
 
@@ -149,7 +149,7 @@ module UI
   # One native code input with presentational character slots.
   class OTPInputComponent < PrimitiveComponent
     primitive :otp_input, as: :div
-    form_value :default_value, control: :control, coerce: ->(value) { value.to_s }
+    form_value :default_value, control: :control, coerce: lambda(&:to_s)
     part :control, as: :input
     part :group, as: :div
     part :slot, as: :span, props: [:index]

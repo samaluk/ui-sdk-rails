@@ -69,6 +69,18 @@ class ListsTest < Minitest::Test
     refute second.key?("hidden")
   end
 
+  def test_rich_listbox_values_share_selection_and_submission_keys
+    component = UI::ListboxComponent.new(name: "plan", default_value: { id: "team", seats: 10 },
+                                         html: { aria: { label: "Subscription plan" } })
+    component.with_item("Starter", value: { id: "starter", seats: 1 })
+    component.with_item("Team", value: { id: "team", seats: 10 })
+
+    document = render(component)
+    assert_equal "Team", document.at_css("[role=option][aria-selected=true]")&.text
+    assert_equal "Team", document.at_css("[role=option][tabindex='0']")&.text
+    assert_equal "team", document.at_css("textarea")&.text
+  end
+
   private
 
   def render(component)

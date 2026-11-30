@@ -100,10 +100,16 @@ specification file, the selected Playwright case results, and their annotations.
 
 Passing, failing, missing-fixture, upstream-expected-failure, and
 not-applicable results have separate statuses. A filter or interrupted
-run leaves relevant entries as not run. A listing validates discovery
-only. It leaves the last execution report intact.
+run leaves relevant entries as not run. The adjacent `.json.ndjson` journal records each completed case as it runs
+and includes errors for failed cases. A listing validates discovery only. It
+leaves the last execution report intact.
 
 For an upstream revision update, re-run listing and compare file/project
 coverage. Review any staging guard that changed and check new test
 fixtures under the upstream playground and fixture contracts before
 assigning an applicability decision.
+
+The report also inventories the separately configured specification files.
+The 87 documentation tests use the upstream site's routes and examples.
+One browser-build test verifies the shipped Web Components custom-element
+bundle. Those configurations are outside the Rails adapter's scope.

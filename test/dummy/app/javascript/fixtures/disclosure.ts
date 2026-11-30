@@ -433,4 +433,14 @@ function mountNavigationKitchen(root: HTMLElement, signal: AbortSignal) {
   }
 }
 
+export function afterConnect(root: HTMLElement, name: string) {
+  if (name !== "menubar") return
+  const host = root.querySelector<HTMLElement>('[data-ui-primitive-value="menubar"]')
+  if (!host) return
+
+  const exposeController = () => Object.assign(window, { __menubar: getPrimitive(host)?.api })
+  if (getPrimitive(host)) exposeController()
+  else host.addEventListener("ui:connect", exposeController, { once: true })
+}
+
 export { mountDisclosure as mount }

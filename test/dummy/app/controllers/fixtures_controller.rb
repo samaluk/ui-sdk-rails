@@ -20,7 +20,7 @@ class FixturesController < ApplicationController
   private
 
   def index
-    fixtures = Dir.glob(Rails.root.join("app/views/fixtures/[a-z]*.html.erb")).sort.map do |file|
+    fixtures = Dir.glob(Rails.root.join("app/views/fixtures/[a-z]*.html.erb")).map do |file|
       File.basename(file, ".html.erb")
     end
     @variants, @examples = (fixtures - %w[index elements employee-picker]).partition do |name|

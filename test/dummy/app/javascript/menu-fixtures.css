@@ -1,3 +1,10 @@
+@layer fixtures {
+  /* The shared upstream list examples use the same row size for every pointer. */
+  .fixture .list-popup .item {
+    min-height: 0;
+  }
+}
+
 .sink-fixture {
   display: grid;
   width: min(70rem, 100% - 2rem);

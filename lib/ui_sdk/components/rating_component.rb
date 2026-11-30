@@ -63,7 +63,8 @@ module UI
     def rating_label(score)
       return @value_label if @value_label
 
-      score.to_f.eql?(1.0) ? "1 star" : "#{score.to_s.delete_suffix('.0')} stars"
+      text = score.to_s.delete_suffix(".0")
+      text == "1" ? "1 star" : "#{text} stars"
     end
 
     def initial_value

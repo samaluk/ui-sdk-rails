@@ -83,8 +83,29 @@ function select(scope: ParentNode, selector: string | undefined) {
   }
 }
 
+function restoreNativeControl(element: HTMLElement) {
+  if (element instanceof HTMLInputElement) {
+    element.checked = element.defaultChecked
+    element.indeterminate = false
+    if (element.type === "file") element.value = ""
+    else element.value = element.defaultValue
+  } else if (element instanceof HTMLTextAreaElement) {
+    element.value = element.defaultValue
+  } else if (element instanceof HTMLSelectElement) {
+    for (const option of element.options) option.selected = option.defaultSelected
+    if (!element.multiple && element.selectedIndex < 0 && element.options.length) {
+      element.selectedIndex = 0
+    }
+  }
+}
+
 export function getPrimitive(element: Element | null | undefined) {
   return element ? controllers.get(element)?.instance : undefined
+}
+
+/** Rebind an existing instance after a surrounding primitive becomes available. */
+export function rebindPrimitive(element: Element) {
+  controllers.get(element)?.rebind()
 }
 
 /** Add programmatic options before connecting, or patch them on an existing instance. */
@@ -289,8 +310,10 @@ export class UIController extends Controller<HTMLElement> {
   private beforeCache = () => {
     // A native hash change can trigger a Turbo snapshot without a Turbo render.
     if (hashSnapshots.get(this.element.ownerDocument)?.changed()) return
+    const elements = new Set([...this.bindings.values()].map((part) => part.target))
     this.enabled = false
     this.dispose()
+    for (const element of elements) restoreNativeControl(element)
   }
 
   private afterRender = () => {
@@ -371,6 +394,17 @@ export class UIController extends Controller<HTMLElement> {
     } finally {
       this.refreshing = false
     }
+  }
+
+  rebind() {
+    const bound = [...this.bindings.values()].filter((part) => part.unbind)
+    for (const part of bound) part.updating = true
+    try {
+      for (const part of bound) this.stopBinding(part)
+    } finally {
+      for (const part of bound) part.updating = false
+    }
+    for (const part of bound) this.sync(part)
   }
 
   private readOptions(schema: Record<string, PropSpec>) {
@@ -466,17 +500,19 @@ export class UIController extends Controller<HTMLElement> {
         ]),
       ],
     }
-    this.observer = new MutationObserver((changes) => {
-      const moves = this.moves
-      this.moves = []
-      if (changes.some((change) => this.needsRefresh(change, moves))) this.scheduleRefresh()
-    })
+    this.observer = new MutationObserver((changes) => this.onMutations(changes))
     this.observer.observe(this.element, this.observeOptions)
     this.remoteCleanup = watchRemote(this, this.element.ownerDocument, id)
     this.reconcile()
     this.mountCleanup = definition.mount?.(this.primitiveContext, instance) ?? undefined
     this.element.setAttribute("data-ui-connected", "")
     this.element.dispatchEvent(new CustomEvent("ui:connect", { bubbles: true }))
+  }
+
+  private onMutations(changes: MutationRecord[]) {
+    const moves = this.moves
+    this.moves = []
+    if (changes.some((change) => this.needsRefresh(change, moves))) this.scheduleRefresh()
   }
 
   private needsRefresh(change: MutationRecord, moves: MoveMutation[]) {
@@ -611,8 +647,12 @@ export class UIController extends Controller<HTMLElement> {
   private reconcile() {
     const markers = this.markers()
     const active = new Set(markers)
+    let removed = false
     for (const [marker, part] of this.bindings) {
-      if (!active.has(marker)) this.release(part, true)
+      if (!active.has(marker)) {
+        this.release(part, true)
+        removed = true
+      }
     }
 
     for (const marker of markers) {
@@ -623,6 +663,7 @@ export class UIController extends Controller<HTMLElement> {
       let binding = this.bindings.get(marker)
       if (binding && (binding.slot !== slot || binding.target !== target)) {
         this.release(binding)
+        removed = true
         binding = undefined
       }
       if (!slot || !target) continue
@@ -644,6 +685,21 @@ export class UIController extends Controller<HTMLElement> {
       }
       if (!binding) this.add(marker, target, slot, props, callbacks)
     }
+    if (removed) this.observeParts()
+  }
+
+  private observeParts() {
+    const { observer, observeOptions } = this
+    if (!observer || !observeOptions) return
+    const pending = observer.takeRecords()
+    observer.disconnect()
+    observer.observe(this.element, observeOptions)
+    for (const { marker, target } of this.bindings.values()) {
+      if (target !== marker && !this.element.contains(target))
+        observer.observe(target, observeOptions)
+      if (!this.element.contains(marker)) observer.observe(marker, observeOptions)
+    }
+    if (pending.length) this.onMutations(pending)
   }
 
   private add(
@@ -821,7 +877,9 @@ export class UIController extends Controller<HTMLElement> {
 
   private move(binding: Binding, destination: Node | null) {
     if ((binding.destination ?? null) === destination) return
+    const startingBatch = this.moves.length === 0
     if (binding.anchor) {
+      if (binding.target.parentNode) this.noteMove(binding.target.parentNode, binding.target, false)
       if (binding.anchor.parentNode) {
         this.noteMove(binding.anchor.parentNode, binding.anchor, false)
         this.noteMove(binding.anchor.parentNode, binding.target, true)
@@ -843,17 +901,17 @@ export class UIController extends Controller<HTMLElement> {
       relocated.set(binding.target, this)
       this.observer?.observe(binding.target, this.observeOptions!)
     }
+    if (startingBatch && this.moves.length) {
+      // The observer delivers the structural writes before this checkpoint.
+      const batch = this.moves
+      queueMicrotask(() => {
+        if (this.moves === batch) this.moves = []
+      })
+    }
   }
 
   private noteMove(parent: Node, node: Node, added: boolean) {
     if (!this.observer) return
-    if (!this.moves.length) {
-      // None of these events should survive their observer delivery checkpoint.
-      const moves = this.moves
-      setTimeout(() => {
-        if (this.moves === moves) this.moves = []
-      }, 0)
-    }
     this.moves.push({ parent, node, added })
   }
 
@@ -870,7 +928,7 @@ export class UIController extends Controller<HTMLElement> {
     binding.connected()
     if (removed) binding.anchor?.remove()
     this.move(binding, null)
-    releaseAttrs(binding.target, binding.channel)
+    releaseAttrs(binding.target, binding.channel, binding.target.isConnected ? [] : ["src"])
     for (const [name, initial] of binding.initial) {
       if (binding.serverOwned.has(name) || name === "hidden") {
         if (initial === null) binding.target.removeAttribute(name)

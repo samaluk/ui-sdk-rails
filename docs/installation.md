@@ -23,6 +23,13 @@ or import it with the pipeline.
 rules. Use browser-native utility classes, a Rails stylesheet, or your own
 design system.
 
+For a Content Security Policy, the upstream core uses constructed style
+sheets or a nonce-bearing `<style>` tag. Provide `<meta property="csp-nonce">`
+with the nonce used by the application when configuring that policy.
+Server-rendered popup positioning and native form control markup can include
+style attributes. Style nonces and the policy for style attributes are separate.
+Turbo's progress bar uses Turbo's own CSP configuration.
+
 ## Importmap
 
 The package is ESM. Its distribution has relative imports to files in

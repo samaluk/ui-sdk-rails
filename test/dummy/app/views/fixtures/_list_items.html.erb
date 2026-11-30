@@ -15,19 +15,14 @@
     <% props = entry.slice(:value, :label, :disabled, :keywords, :shortcut, :page, :index) %>
     <% props[:page] ||= entry[:value] if kind == :command && entry[:items] %>
     <% props.merge!(as: :a, href: "##{entry[:value]}") if local_assigns[:links] %>
-    <%= component.render_part :item, class: "item", **props do %>
-      <% if kind == :listbox %><%= component.render_part :item_icon, class: "icon" %><% end %>
-      <% if local_assigns[:highlight] %>
-        <%= component.render_part :item_text, entry[:label] %>
-      <% else %>
-        <%= entry[:label] %>
-      <% end %>
-      <% if [:listbox, :combobox].include?(kind) %>
-        <%= component.render_part :item_indicator, "✓", class: "indicator", item: entry[:value] %>
-      <% end %>
-      <% if entry[:shortcut] %>
-        <%= component.render_part :shortcut, class: "shortcut" %>
-      <% end %>
-    <% end %>
+    <%= component.render_part :item, class: "item", **props do %><%
+      children = []
+      children << component.render_part(:item_icon, class: "icon") if kind == :listbox
+      children << (local_assigns[:highlight] ? component.render_part(:item_text, entry[:label]) : entry[:label])
+      if [:listbox, :combobox].include?(kind)
+        children << component.render_part(:item_indicator, "✓", class: "indicator", item: entry[:value])
+      end
+      children << component.render_part(:shortcut, class: "shortcut") if entry[:shortcut]
+    %><%= safe_join(children) %><% end %>
   <% end %>
 <% end %>

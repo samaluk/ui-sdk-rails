@@ -113,8 +113,23 @@
   }
 }
 
+.navigation-sink {
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 20rem;
+}
 .navigation-sink .disclosure-card {
-  min-height: 6rem;
+  min-height: 9rem;
+  padding: 1rem;
+}
+.navigation-sink .disclosure-stage {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+}
+.navigation-sink .disclosure-stage button {
+  margin: 0;
 }
 .nav-content[data-size="products"] {
   width: 22rem;

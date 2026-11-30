@@ -47,7 +47,7 @@ popup handling and typeahead start at connection.
 `defaultValue` and similar options initialize local state. A controlled
 option such as `value` takes its value from the application. Provide a new
 value through `updateOptions` or replace the JSON attribute. `getPrimitive`
-gives access to the core instance and its typed API.
+gives access to the core instance and its primitive-specific API.
 
 ```js
 import { updateOptions } from "@ui-sdk-rails/stimulus"

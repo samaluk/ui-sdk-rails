@@ -1,6 +1,6 @@
-import { bindScrollPicker, type Primitive, type PrimitiveInstance } from "@ui-sdk/core"
+import { bindScrollPicker, type Part, type Primitive, type PrimitiveInstance } from "@ui-sdk/core"
 import { autocomplete } from "@ui-sdk/core/autocomplete"
-import { combobox, type ComboboxApi } from "@ui-sdk/core/combobox"
+import { combobox, type ComboboxApi, type ComboboxValueState } from "@ui-sdk/core/combobox"
 import { command } from "@ui-sdk/core/command"
 import { listbox, type ListboxApi } from "@ui-sdk/core/listbox"
 import {
@@ -8,6 +8,7 @@ import {
   comboboxCreate,
   comboboxItemIcons,
   comboboxSelectAll,
+  partState,
   selectAllKey,
 } from "@ui-sdk/core/renderer"
 import type {
@@ -17,7 +18,7 @@ import type {
   PrimitiveConfiguration,
   PrimitiveContext,
 } from "../registry"
-import { commandListData, listTemplatePart, mountListData, textPartProps } from "./list-data"
+import { commandListData, listTemplatePart, mountListData, listPartProps } from "./list-data"
 import { mountListForm } from "./list-form"
 
 function comboboxProps(context: PartContext, props: Readonly<Attributes>) {
@@ -28,11 +29,23 @@ function comboboxProps(context: PartContext, props: Readonly<Attributes>) {
   if (context.slot === "create" || context.slot === "chips-overflow") {
     return { text: !context.partElement.textContent?.trim(), ...props }
   }
-  return textPartProps(context, props)
+  return listPartProps(context, props)
 }
 
 function renderListPart(element: HTMLElement, part: { slot: string }) {
   if (part.slot === "empty") element.hidden = !element.hasAttribute("data-empty")
+}
+
+const renderedSummaries = new WeakSet<HTMLElement>()
+
+function renderComboboxPart(element: HTMLElement, part: Part) {
+  renderListPart(element, part)
+  if (part.slot !== "value" || (!renderedSummaries.has(element) && element.childElementCount))
+    return
+  if (!renderedSummaries.has(element) && element.textContent?.trim()) return
+  const { label } = partState(part) as ComboboxValueState
+  renderedSummaries.add(element)
+  if (element.textContent !== label) element.textContent = label
 }
 
 function mountChips(context: PrimitiveContext, instance: PrimitiveInstance) {
@@ -195,7 +208,7 @@ const popup = {
   defaults: { loop: true, dismissible: true },
   portal: ["content", "input"],
   portalTarget: popupTarget,
-  props: textPartProps,
+  props: listPartProps,
   render: renderListPart,
 }
 
@@ -204,6 +217,7 @@ export const comboboxConfiguration: PrimitiveConfiguration & { primitive: Primit
   primitive: combobox,
   features: [comboboxChips, comboboxCreate, comboboxItemIcons, comboboxSelectAll],
   props: comboboxProps,
+  render: renderComboboxPart,
   mount(context: PrimitiveContext, instance: PrimitiveInstance) {
     const cleanup = [
       mountListForm(context, instance),
@@ -212,6 +226,9 @@ export const comboboxConfiguration: PrimitiveConfiguration & { primitive: Primit
     ]
     return () => {
       for (const stop of cleanup) stop()
+      for (const value of context.partElements("value")) {
+        if (renderedSummaries.delete(value)) value.textContent = ""
+      }
       cleanSheet(context.element)
     }
   },
@@ -235,7 +252,7 @@ export const lists: PrimitiveCatalog = {
     defaults: { loop: true },
     props(context, props) {
       const page = context.slot === "item" ? context.parentProps("page") : undefined
-      return textPartProps(context, page ? { inPage: page.value ?? null, ...props } : props)
+      return listPartProps(context, page ? { inPage: page.value ?? null, ...props } : props)
     },
     render: renderListPart,
     mount(context, instance) {
@@ -245,6 +262,7 @@ export const lists: PrimitiveCatalog = {
   listbox: {
     primitive: listbox,
     defaults: { loop: true, keepInView: true },
+    props: listPartProps,
     mount(context, instance) {
       const form = mountListForm(context, instance)
       const data = mountListData(context, instance, { slot: "root" })

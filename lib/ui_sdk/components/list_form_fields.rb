@@ -11,13 +11,14 @@ module UI
     def list_value_keys
       selected = option(:value, option(:default_value))
       entries = selected.is_a?(Array) ? selected : [selected]
-      entries.compact.map do |entry|
-        if entry.is_a?(Hash)
-          (entry[:value] || entry["value"] || entry[:id] || entry["id"]).to_s
-        else
-          entry.to_s
-        end
-      end
+      entries.compact.map { |entry| list_value_key(entry) }
+    end
+
+    def list_value_key(value)
+      return value.to_s unless value.is_a?(Hash)
+
+      key = [:value, "value", :id, "id"].find { |name| !value[name].nil? }
+      key ? value[key].to_s : value.to_s
     end
 
     def render_content

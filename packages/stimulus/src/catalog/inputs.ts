@@ -5,9 +5,9 @@ import { label } from "@ui-sdk/core/label"
 import { numberInput } from "@ui-sdk/core/number-input"
 import { otpInput } from "@ui-sdk/core/otp-input"
 import { passwordInput } from "@ui-sdk/core/password-input"
-import { fieldOutsideAttrs, fileKey, partState } from "@ui-sdk/core/renderer"
+import { fieldOutsideAttrs, fileKey, partState, schemaOf } from "@ui-sdk/core/renderer"
 import type { Part } from "@ui-sdk/core"
-import type { PartContext, PrimitiveCatalog, PrimitiveContext } from "../registry"
+import type { Attributes, PartContext, PrimitiveCatalog, PrimitiveContext } from "../registry"
 
 function controlAttributes({ partElement }: PartContext) {
   if (!(partElement instanceof HTMLInputElement || partElement instanceof HTMLTextAreaElement)) {
@@ -20,15 +20,30 @@ function controlAttributes({ partElement }: PartContext) {
   }
 }
 
-function compositeControl({ partElements }: PrimitiveContext) {
-  const control = partElements("control")[0]
+function compositeControl(
+  { element, partElements }: PrimitiveContext,
+  options: Readonly<Attributes>,
+) {
+  const control =
+    partElements("control")[0] ?? element.querySelector<HTMLElement>('[data-ui-part="control"]')
   return {
-    controlId: control?.id || undefined,
-    autoComplete: control?.getAttribute("autocomplete") ?? undefined,
+    controlId: options.controlId ?? (control?.id || undefined),
+    autoComplete: options.autoComplete ?? control?.getAttribute("autocomplete") ?? undefined,
   }
 }
 
 const otpCharTargets = new WeakMap<HTMLElement, HTMLElement | null>()
+const otpPatterns = new WeakMap<HTMLElement, { source: string; pattern: unknown }>()
+const otpPattern = schemaOf(otpInput).options.pattern
+
+function decodeOTPOptions({ element }: PrimitiveContext, options: Readonly<Attributes>) {
+  if (typeof options.pattern !== "string" || typeof otpPattern !== "function") return {}
+  const parsed = otpPatterns.get(element)
+  if (parsed?.source === options.pattern) return { pattern: parsed.pattern }
+  const pattern: unknown = otpPattern(options.pattern)
+  otpPatterns.set(element, { source: options.pattern, pattern })
+  return { pattern }
+}
 
 function renderOTP(el: HTMLElement, part: Part) {
   if (part.slot !== "slot") return
@@ -135,7 +150,14 @@ export const inputs: PrimitiveCatalog = {
     options: compositeControl,
     portal: ["scrub-area-cursor"],
   },
-  "otp-input": { primitive: otpInput, render: renderOTP },
+  "otp-input": {
+    primitive: otpInput,
+    options: decodeOTPOptions,
+    props: ({ slot }, props) =>
+      slot === "slot" && props.index !== undefined ? { id: `slot-${props.index}` } : {},
+    renderOnly: ["group", "separator"],
+    render: renderOTP,
+  },
   "file-input": {
     primitive: fileInput,
     render: renderFileList,

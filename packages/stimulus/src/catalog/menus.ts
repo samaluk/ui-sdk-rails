@@ -20,7 +20,7 @@ import {
 import { triggerMenu, type TriggerMenuApi } from "@ui-sdk/core/trigger-menu"
 import type { Attributes, PartContext, PrimitiveCatalog, PrimitiveContext } from "../registry"
 import { menubarContext } from "./disclosure"
-import { mountListData, textPartProps } from "./list-data"
+import { mountListData, listPartProps } from "./list-data"
 import { mountListForm } from "./list-form"
 import { mountMenuData } from "./menu-data"
 import { removeSheetViewport, sheetViewport } from "./viewport"
@@ -38,6 +38,10 @@ function menuProps(context: PartContext, props: Readonly<Attributes>) {
       group: props.group ?? parentProps("group")?.id ?? parentProps("radio-group")?.name,
     }
   }
+  if (slot === "radio-item") {
+    // A radio reads the surrounding group's controlled value as well as state.
+    return { ...props, groupValue: parentProps("radio-group")?.value }
+  }
   if (slot === "item-indicator") {
     const radio = parentProps("radio-item")
     const checkbox = parentProps("checkbox-item")
@@ -46,6 +50,7 @@ function menuProps(context: PartContext, props: Readonly<Attributes>) {
       item: props.item ?? (radio ? "radio-item" : "checkbox-item"),
       itemKey: props.itemKey ?? radio?.value ?? checkbox?.value,
       group: props.group ?? radio?.group ?? parentProps("radio-group")?.name,
+      groupValue: radio?.groupValue,
     }
   }
   return { ...props }
@@ -190,7 +195,7 @@ export const menus: PrimitiveCatalog = {
       if (context.slot === "value") {
         return { ...props, text: props.text ?? !context.partElement.childNodes.length }
       }
-      return textPartProps(context, props)
+      return listPartProps(context, props)
     },
   },
   "trigger-menu": {
@@ -213,14 +218,15 @@ export const menus: PrimitiveCatalog = {
           (getPrimitive(tokenInput ?? null)?.api as TokenInputApi | undefined)?.editor,
       }
     },
-    props({ slot, partElement }, props) {
+    props(context, props) {
+      const { slot, partElement } = context
       if (slot === "empty") {
         return { ...props, stash: props.stash ?? true }
       }
       if (slot === "hint" || slot === "status") {
         return { ...props, text: props.text ?? !partElement.childNodes.length }
       }
-      return { ...props }
+      return listPartProps(context, props)
     },
   },
   "token-input": {

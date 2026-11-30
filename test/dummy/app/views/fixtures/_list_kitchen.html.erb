@@ -9,6 +9,7 @@
     <%
       entries = kitchen[:collections].fetch(variant[:collection])
       options = (variant[:options] || {}).dup
+      field_disabled = options.delete(:fieldDisabled)
       options.delete(:filter) if options[:filter] == "function"
       options[:default_value] = variant[:initialValue] if variant.key?(:initialValue)
       options[:empty_items] = variant[:recentItems] if variant[:recentItems]
@@ -45,6 +46,12 @@
             <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
           <% end %>
         <% end %>
+      <% elsif kind == :listbox && variant[:field] %>
+        <%= render UI::FieldComponent.new(disabled: field_disabled) do |field| %>
+          <%= field.render_part :label, "Toppings" %>
+          <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
+          <%= field.render_part :description, "Pick what goes on top." %>
+        <% end %>
       <% elsif variant[:form] %>
         <form class="select-form" aria-label="<%= heading %>">
           <%= render "fixtures/kitchen_list_parts", component: component, kind: kind, variant: variant, entries: entries, data: data %>
@@ -58,6 +65,11 @@
       <% if variant[:controller] && kind == :listbox %>
         <button type="button" data-controller="fixture-list-action" data-list-method="clear">Clear</button>
         <button type="button" data-controller="fixture-list-action" data-list-method="selectAll">Select all</button>
+        <%= tag.button "Choose onion", type: "button", data: {
+          controller: "fixture-list-action", list_method: "setValue", list_args: [%w[onion]]
+        } %>
+        <button type="button" data-controller="fixture-list-action" data-list-method="getValue">Get value</button>
+        <button type="button" data-controller="fixture-list-action" data-list-method="focus">Focus</button>
       <% end %>
       <output aria-label="Last action"></output>
     <% end %>

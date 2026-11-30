@@ -5,7 +5,7 @@
     .fixture [data-slot="carousel-next"] { inline-size: auto; min-inline-size: max-content; padding-inline: 0.5rem; }
   </style>
 <% end %>
-<div class="fixture">
+<div class="fixture carousel-fixture" data-turbo="false">
   <button>Before</button>
   <%= render UI::CarouselComponent.new(html: { class: "carousel", "aria-label": "Photos" }) do |carousel| %>
     <%= carousel.render_part(:viewport, html: { class: "carousel-viewport" }) do %>

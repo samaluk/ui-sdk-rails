@@ -1,18 +1,26 @@
 <% provide :fixture_script, "collections" %>
 <% options = {
   orientation: params[:orientation], disabled: params.key?(:disabled), step: params[:step]&.to_i,
-  large_step: params["large-step"]&.to_i, auto_save_id: params[:autosave],
+  large_step: params["large-step"]&.to_i, auto_save_id: fixture_value(:autosave),
   default_layout: params["default-layout"]&.split(",")&.map(&:to_f),
 }.compact %>
 <% options[:layout] = [25, 50, 25] if params.key?(:controlled) || params.key?(:ignore) %>
+<% if options[:auto_save_id] %>
+  <% options[:storage] = :cookie %>
+  <% saved_layout = UI::ResizableComponent.saved_layout(
+    cookies, auto_save_id: options[:auto_save_id], panel_ids: %w[sidebar main preview]
+  ) %>
+<% end %>
+<% sidebar_size, main_size, preview_size = options[:layout] || saved_layout || [25, nil, 25] %>
+<% main_props = { min_size: 30, default_size: main_size }.compact %>
 <div class="fixture">
   <button>Before</button>
   <%= render UI::ResizableComponent.new(id: "editor", options: options, html: { class: "resizable" }) do |editor| %>
-    <%= editor.render_part(:panel, html: { id: "sidebar", class: "resizable-panel", role: "group", "aria-label": "Sidebar" }, collapsible: true, default_size: 25, min_size: 15, max_size: 40) do %>
+    <%= editor.render_part(:panel, html: { id: "sidebar", class: "resizable-panel", role: "group", "aria-label": "Sidebar" }, collapsible: true, default_size: sidebar_size, min_size: 15, max_size: 40) do %>
       <button>Sidebar action</button>
     <% end %>
     <%= editor.render_part(:handle, html: { class: "resizable-handle", "aria-label": "Resize sidebar" }, disabled: params.key?(:locked)) %>
-    <%= editor.render_part(:panel, html: { id: "main", class: "resizable-panel", role: "group", "aria-label": "Main" }, min_size: 30) do %>
+    <%= editor.render_part(:panel, html: { id: "main", class: "resizable-panel", role: "group", "aria-label": "Main" }, **main_props) do %>
       <%= render UI::ResizableComponent.new(id: "main-area", orientation: :vertical, html: { class: "resizable-nested" }) do |main| %>
         <%= main.render_part(:panel, html: { id: "code", class: "resizable-panel", role: "group", "aria-label": "Code" }, default_size: 70, min_size: 20) %>
         <%= main.render_part(:handle, html: { class: "resizable-handle", "aria-label": "Resize terminal" }) %>
@@ -20,7 +28,7 @@
       <% end %>
     <% end %>
     <%= editor.render_part(:handle, html: { class: "resizable-handle", "aria-label": "Resize preview" }) %>
-    <%= editor.render_part(:panel, html: { id: "preview", class: "resizable-panel", role: "group", "aria-label": "Preview" }, default_size: 25, min_size: "120px") %>
+    <%= editor.render_part(:panel, html: { id: "preview", class: "resizable-panel", role: "group", "aria-label": "Preview" }, default_size: preview_size, min_size: "120px") %>
   <% end %>
   <div class="row">
     <button data-action="collapse">Collapse sidebar</button>

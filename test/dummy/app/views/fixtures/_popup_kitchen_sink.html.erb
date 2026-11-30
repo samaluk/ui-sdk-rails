@@ -16,12 +16,12 @@
       <% props[:anchor] = "#anchor-#{id}" if variant["anchor"] %>
       <% controlled = variant["controlled"] == true || (variant["controlled"].is_a?(Hash) && variant["controlled"]["open"]) %>
       <% options[:open] = false if controlled %>
-      <article dir="<%= "rtl" if variant["place"] == "rtl" %>" data-variant="<%= variant_name %>">
+      <article dir="<%= "rtl" if variant["place"] == "rtl" %>">
         <div>
           <div class="sink-title"><%= variant.fetch("title") %></div>
           <p><%= variant["note"] %></p>
         </div>
-        <div class="fixture sink-example" data-placement="<%= variant["place"] %>" data-animation="<%= variant["animation"] %>">
+        <div class="fixture sink-example" data-variant="<%= variant_name %>" data-placement="<%= variant["place"] %>" data-animation="<%= variant["animation"] %>">
           <%= tag.span("Anchor", id: "anchor-#{id}", class: "sink-anchor") if variant["anchor"] %>
           <% if %w[dialog drawer popover].include?(primitive) %>
             <%= render "fixtures/popup_sink_press", variant:, primitive:, id:, options:, props:, controlled: %>

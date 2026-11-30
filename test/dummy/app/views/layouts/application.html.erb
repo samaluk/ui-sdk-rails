@@ -8,6 +8,10 @@
     <%= yield :head %>
     <link rel="stylesheet" href="/assets/application.css" data-turbo-track="reload">
     <% if @fixture %>
+      <%# These fixtures use the pinned upstream surface dimensions. %>
+      <% unless @fixture.match?(/\A(?:drawer|scroll-area)(?:-|\z)/) %>
+        <link rel="stylesheet" href="/assets/fixture-theme.css" data-turbo-track="dynamic">
+      <% end %>
       <link rel="stylesheet" href="/assets/fixtures.css" data-turbo-track="dynamic">
     <% end %>
     <script type="module" src="/assets/application.js" data-turbo-track="reload"></script>

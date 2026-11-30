@@ -1,9 +1,14 @@
 import { Application } from "@hotwired/stimulus"
-import "@hotwired/turbo"
 import { registerUI } from "@ui-sdk-rails/stimulus"
 import "@ui-sdk-rails/stimulus/adapter.css"
 import { registerEmployeePicker } from "./employee-picker"
 import "./playground.css"
+
+// The shared upstream fixture environment targets the primitive adapter.
+// The playground and Rails lifecycle suite also run Turbo Drive.
+if (!new URLSearchParams(location.search).has("framework")) {
+  await import("@hotwired/turbo")
+}
 
 const application = new Application()
 registerUI(application)

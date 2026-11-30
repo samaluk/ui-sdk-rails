@@ -5,8 +5,8 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 
 | Deliverable | Verification |
 | --- | --- |
-| ViewComponent and Rails forms | 60 Ruby tests and 287 assertions passed in the first integrated run |
-| Generic Stimulus lifecycle | Four JavaScript unit tests passed against the built package |
+| ViewComponent and Rails forms | 61 Ruby tests and 291 assertions passed in the clean checkout |
+| Generic Stimulus lifecycle | Four JavaScript unit tests passed in the clean checkout |
 | Turbo, forms, SSR, accessibility and employee picker | 69 Rails-specific Playwright cases passed across Chromium, Firefox and WebKit |
 | Upstream performance | All 26 applicable Tabs, Slider, Menu and Combobox Chromium count gates passed, with two upstream render-callback skips |
 | Upstream suite | 11,642 cases discovered across 363 shared specs. Full runs and follow-up fixes are in progress |

@@ -1,8 +1,6 @@
 <% provide :fixture_script, "collections" %>
 <% content_for :head do %>
   <style>
-    .carousel-fixture { flex-wrap: wrap; }
-    .carousel-fixture .carousel { flex: none; }
     .fixture :is([data-slot="carousel-next"], [data-slot="carousel-previous"], [data-slot="carousel-indicator"])::after { content: none; }
     .fixture .carousel-step { inline-size: auto; min-inline-size: max-content; padding-inline: 0.5rem; }
     .fixture .carousel-content { gap: 0; }

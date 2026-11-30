@@ -55,7 +55,7 @@ module UI
     end
 
     def initial_selection?(value)
-      list_value_keys.include?(value.to_s)
+      list_value_keys.include?(list_value_key(value))
     end
 
     def initial_attributes_for(slot, props)

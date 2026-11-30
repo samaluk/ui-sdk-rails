@@ -2,19 +2,19 @@
 
 Use ordinary HTML attributes on the native control. Pass UI SDK behavior options to the Ruby initializer or through `options:`. Ruby option keys use snake case. Pass arbitrary HTML attributes through `html:`. Use `with_<part>` to register parts in order, or `render_part` to place them in your own layout.
 
-| ViewComponent | Options | Parts |
-| --- | --- | --- |
-| `UI::InputComponent` | `default_value`, `value`, `name`, `required`, `disabled`, `read_only` | Native input root |
-| `UI::TextareaComponent` | Input options, `auto_resize`, `submit_shortcut` (`"enter"` or `"mod+enter"`) | Native textarea root |
-| `UI::InputGroupComponent` | Wrap an input or textarea with surrounding text, icons, and a clear button | `clear` |
-| `UI::PasswordInputComponent` | `default_visible`, `visible`, `auto_complete`, `name`, `form`, `required`, `disabled`, `read_only` | `control`, `toggle` |
-| `UI::NumberInputComponent` | `default_value`, `value`, `min`, `max`, `step`, `large_step`, `small_step`, `wheel`, `format`, `locale`, `name`, `form`, `required`, `disabled`, `read_only` | `control`, `group`, `increment`, `decrement`, `scrub_area`, `scrub_area_cursor`. The component supplies its submission input. |
-| `UI::OTPInputComponent` | `max_length`, `pattern`, `default_value`, `value`, `name`, `form`, `required`, `disabled`, `read_only` | `control`, `group`, `slot` (with zero-based `index:`), `separator` |
-| `UI::FileInputComponent` | `accept`, `multiple`, `directory`, `capture`, `max_files`, `max_size`, `min_size`, `name`, `form`, `required`, `disabled` | `trigger`, `dropzone`, `list`. The component supplies its native file input. |
-| `UI::FieldComponent` | `name`, `disabled`, `invalid` | `label`, `description`, `error`, `control`. Embed a named control or use the native `control` part. |
-| `UI::FieldSetComponent` | `disabled` | Native fieldset root, `legend`, `description` |
-| `UI::FieldGroupComponent` | HTML attributes such as `class` | Layout group root |
-| `UI::LabelComponent`, `UI::FieldLabelComponent` | HTML attributes such as `for` | Native label root |
+| ViewComponent                                   | Options                                                                                                                                                      | Parts                                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `UI::InputComponent`                            | `default_value`, `value`, `name`, `required`, `disabled`, `read_only`                                                                                        | Native input root                                                                                                             |
+| `UI::TextareaComponent`                         | Input options, `auto_resize`, `submit_shortcut` (`"enter"` or `"mod+enter"`)                                                                                 | Native textarea root                                                                                                          |
+| `UI::InputGroupComponent`                       | Wrap an input or textarea with surrounding text, icons, and a clear button                                                                                   | `clear`                                                                                                                       |
+| `UI::PasswordInputComponent`                    | `default_visible`, `visible`, `auto_complete`, `name`, `form`, `required`, `disabled`, `read_only`                                                           | `control`, `toggle`                                                                                                           |
+| `UI::NumberInputComponent`                      | `default_value`, `value`, `min`, `max`, `step`, `large_step`, `small_step`, `wheel`, `format`, `locale`, `name`, `form`, `required`, `disabled`, `read_only` | `control`, `group`, `increment`, `decrement`, `scrub_area`, `scrub_area_cursor`. The component supplies its submission input. |
+| `UI::OTPInputComponent`                         | `max_length`, `pattern`, `default_value`, `value`, `name`, `form`, `required`, `disabled`, `read_only`                                                       | `control`, `group`, `slot` (with zero-based `index:`), `separator`                                                            |
+| `UI::FileInputComponent`                        | `accept`, `multiple`, `directory`, `capture`, `max_files`, `max_size`, `min_size`, `name`, `form`, `required`, `disabled`                                    | `trigger`, `dropzone`, `list`. The component supplies its native file input.                                                  |
+| `UI::FieldComponent`                            | `name`, `disabled`, `invalid`                                                                                                                                | `label`, `description`, `error`, `control`. Embed a named control or use the native `control` part.                           |
+| `UI::FieldSetComponent`                         | `disabled`                                                                                                                                                   | Native fieldset root, `legend`, `description`                                                                                 |
+| `UI::FieldGroupComponent`                       | HTML attributes such as `class`                                                                                                                              | Layout group root                                                                                                             |
+| `UI::LabelComponent`, `UI::FieldLabelComponent` | HTML attributes such as `for`                                                                                                                                | Native label root                                                                                                             |
 
 ## Fields in Rails forms
 
@@ -55,6 +55,11 @@ Use `display_value:` to provide locale-formatted initial text from Rails. After 
 ## One-time codes
 
 Render one `control` input and give it the accessible label. Split decorative slots into groups and pass zero-based indexes. The core handles caret placement, editing within a code, paste, form reset, and length validation. Plain slot bodies show the matching code character while connected. For custom slot markup, nest an element with `data-ui-otp-char` where the character should appear. Pass an initial character as the slot body to show the initial code before connection. The native input remains the submitted control.
+
+Use the `digits`, `letters` or `alphanumeric` pattern presets, or pass a
+JavaScript regular-expression source string such as `"[A-Fa-f0-9]"` as the
+Ruby `pattern:` option. When configuring an instance from JavaScript you can
+also supply a native `RegExp` through `updateOptions`.
 
 ## File uploads
 

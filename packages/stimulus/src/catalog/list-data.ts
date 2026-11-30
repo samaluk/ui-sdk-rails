@@ -17,7 +17,26 @@ function readDataProps(element: HTMLElement): Attributes {
   return JSON.parse(element.dataset.uiProps || "{}") as Attributes
 }
 
-export function textPartProps(context: PartContext, props: Readonly<Attributes>) {
+export function listPartProps(context: PartContext, props: Readonly<Attributes>) {
+  const keyFor = (value: unknown) => {
+    const api = context.getPrimitive(context.element)?.api as ListApi | undefined
+    return api?.internal.keyOf?.(value) ?? itemKey(value)
+  }
+  if (
+    context.slot === "item" &&
+    props.id === undefined &&
+    props.value != null &&
+    typeof props.value !== "string"
+  ) {
+    return { ...props, id: keyFor(props.value) }
+  }
+  if (
+    (context.slot === "item-indicator" || context.slot === "item-icon") &&
+    props.item != null &&
+    typeof props.item !== "string"
+  ) {
+    return { ...props, item: keyFor(props.item) }
+  }
   if (context.slot === "item-text") {
     return {
       text: context.partElement.textContent || context.parentProps("item")?.label || "",

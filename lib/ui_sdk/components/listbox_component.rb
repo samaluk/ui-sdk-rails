@@ -35,15 +35,18 @@ module UI
                   readonly: option(:read_only) ? "true" : nil,
                   required: option(:required) ? "true" : nil } }
       when :item
-        selected = list_value_keys.include?(props[:value].to_s)
-        @initial_tab_stop ||= props[:value] if list_value_keys.empty? && !props[:disabled] && props[:value]
-        stop = @initial_tab_stop || list_value_keys.first
+        key = list_value_key(props[:value])
+        selected_keys = list_value_keys
+        selected = selected_keys.include?(key)
+        @initial_tab_stop ||= key if selected_keys.empty? && !props[:disabled] && props[:value]
+        stop = @initial_tab_stop || selected_keys.first
         focusable = !option(:virtual_focus) && !option(:disabled) && !props[:disabled] &&
-                    stop.to_s == props[:value].to_s
+                    list_value_key(stop) == key
         { role: "option", tabindex: focusable ? "0" : "-1",
           aria: { selected: selected.to_s, disabled: props[:disabled] ? "true" : nil } }
       when :item_indicator
-        { hidden: !props[:keep_mounted] && !list_value_keys.include?(props[:item].to_s), aria: { hidden: "true" } }
+        selected = list_value_keys.include?(list_value_key(props[:item]))
+        { hidden: !props[:keep_mounted] && !selected, aria: { hidden: "true" } }
       when :separator
         { role: "presentation" }
       else

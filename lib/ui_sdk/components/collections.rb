@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "uri"
+
 module UI
   # Match the IDs used to connect core collection labels to their items.
   module CollectionIds
@@ -157,6 +159,20 @@ module UI
     part :panel, as: :div, props: %i[default_size min_size max_size collapsible collapsed_size]
     part :handle, as: :div, props: %i[disabled]
 
+    def self.saved_layout(cookies, auto_save_id:, panel_ids:)
+      key = "ui-sdk-resizable:#{auto_save_id}"
+      saved = JSON.parse((cookies[URI.encode_www_form_component(key)] || cookies[key]).to_s)
+      return unless saved.is_a?(Hash)
+
+      sizes = saved[panel_ids.join(",")]
+      return unless sizes.is_a?(Array) && sizes.length == panel_ids.length
+      return unless sizes.all? { |size| size.is_a?(Numeric) && size.finite? && size.between?(0, 100) }
+
+      sizes
+    rescue JSON::ParserError
+      nil
+    end
+
     def initial_attributes_for(slot, props)
       orientation = option(:orientation).to_s == "vertical" ? "vertical" : "horizontal"
       case slot
@@ -192,7 +208,7 @@ module UI
     part :connector, as: :span, props: %i[value status], inherit: { value: :item, status: :item }
     part :time, as: :time, props: %i[value status], inherit: { value: :item, status: :item }
     part :title, as: :span, props: %i[value status], inherit: { value: :item, status: :item }
-    part :description, as: :p, props: %i[value status], inherit: { value: :item, status: :item }
+    part :description, as: :span, props: %i[value status], inherit: { value: :item, status: :item }
 
     def initial_attributes_for(slot, props)
       orientation = option(:orientation, "vertical")

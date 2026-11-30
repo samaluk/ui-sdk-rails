@@ -29,7 +29,11 @@
               <% end %>
             <% end %>
             <% if content == "nested" %>
-              <%= render "fixtures/collection_scroll_area", label: "Nested", items: items, wide: false, chat: false, native: false %>
+              <div style="max-height:6rem;overflow:auto">
+                <% items.first(10).each do |item| %>
+                  <%= tag.p item, class: "scroll-area-item" %>
+                <% end %>
+              </div>
             <% end %>
           <% end %>
         <% end %>

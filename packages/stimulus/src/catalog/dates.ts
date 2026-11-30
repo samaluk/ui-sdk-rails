@@ -288,7 +288,22 @@ function segmentsMount(context: PrimitiveContext, instance: PrimitiveInstance) {
 function pickerMount(context: PrimitiveContext, instance: PrimitiveInstance) {
   const calendar = calendarMount(context, instance)
   const field = watchField(context)
+  const preventInvalidImplicitSubmit = (event: KeyboardEvent) => {
+    const input = event.target
+    if (
+      event.key === "Enter" &&
+      input instanceof HTMLInputElement &&
+      input.hasAttribute("data-invalid") &&
+      context.partElements("input").includes(input)
+    ) {
+      // Core has committed the text. Keep the user in the picker instead of
+      // opening native form validation UI over its calendar trigger.
+      event.preventDefault()
+    }
+  }
+  context.element.addEventListener("keydown", preventInvalidImplicitSubmit)
   return () => {
+    context.element.removeEventListener("keydown", preventInvalidImplicitSubmit)
     field()
     calendar()
   }

@@ -5,6 +5,16 @@ require "nokogiri"
 require_relative "../../lib/ui-sdk-rails"
 
 class CollectionsTest < Minitest::Test
+  def test_resizable_reads_saved_sizes_for_the_same_panels
+    cookies = { "ui-sdk-resizable%3Aworkspace" => '{"left,right":[35,65],"only":[100]}' }
+    component = UI::ResizableComponent
+
+    assert_equal [35, 65], component.saved_layout(cookies, auto_save_id: "workspace", panel_ids: %w[left right])
+    assert_nil component.saved_layout(cookies, auto_save_id: "workspace", panel_ids: %w[right left])
+    assert_nil component.saved_layout({ "ui-sdk-resizable%3Aworkspace" => "invalid" },
+                                      auto_save_id: "workspace", panel_ids: %w[left right])
+  end
+
   def test_tree_preserves_branch_structure_and_names_before_connect
     tree = UI::TreeComponent.new(id: "files", mode: :multiple, default_expanded: ["src% tree"])
     fragment = render(tree) do |view|

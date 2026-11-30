@@ -36,11 +36,11 @@
 <% elsif %w[in-popover popover-trigger].include?(variant["compose"]) %>
   <%= render UI::PopoverComponent.new(id: "#{id}-popover", labelled_by_title: true) do |popover| %>
     <% if variant["compose"] == "popover-trigger" %>
-      <%= render UI::TooltipComponent.new(id:, **options) do |tip| %>
-        <%= tip.render_part(:trigger, as: :span, html: {data: {ui_bind: "button"}}) do %>
-          <%= popover.render_part(:trigger, variant["trigger"], html: {data: {ui_for: "#{id}-popover"}}) %>
+      <%= popover.render_part(:trigger, as: :span, html: {data: {ui_bind: "button"}}) do %>
+        <%= render UI::TooltipComponent.new(id:, **options) do |tip| %>
+          <%= tip.render_part(:trigger, variant["trigger"]) %>
+          <%= render "fixtures/popup_sink_tip", tip:, text: variant["text"], options:, props:, variant: %>
         <% end %>
-        <%= render "fixtures/popup_sink_tip", tip:, text: variant["text"], options:, props:, variant: %>
       <% end %>
     <% else %>
       <%= popover.render_part(:trigger, variant.fetch("trigger", "Formatting")) %>

@@ -12,9 +12,11 @@
   <% when :separator %>
     <%= select.render_part(:separator, html: {class: "separator"}) %>
   <% else %>
-    <%= select.render_part(:item, value: item[:value], label: item[:label], disabled: item[:disabled], html: {class: "item"}) do %>
-      <%= select.render_part(:item_text, item[:label], text: item[:label], write: true) %>
-      <%= select.render_part(:item_indicator, "✓", item: item[:value], html: {class: "indicator"}) %>
-    <% end %>
+    <%= select.render_part(:item, value: item[:value], label: item[:label], disabled: item[:disabled], html: {class: "item"}) do %><%
+      children = [
+        select.render_part(:item_text, item[:label], text: item[:label], write: true),
+        select.render_part(:item_indicator, "✓", item: item[:value], html: {class: "indicator"})
+      ]
+    %><%= safe_join(children) %><% end %>
   <% end %>
 <% end %>

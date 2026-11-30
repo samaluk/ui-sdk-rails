@@ -53,6 +53,7 @@ if (development) {
     entryPoints: [
       "test/dummy/app/javascript/application.ts",
       "test/dummy/app/javascript/fixtures.css",
+      "test/dummy/app/javascript/fixture-theme.css",
     ],
     outdir: "test/dummy/public/assets",
     conditions: ["development"],

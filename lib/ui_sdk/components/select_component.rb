@@ -47,7 +47,7 @@ module UI
 
     def initial_attributes_for(slot, props)
       opened = option(:open).nil? ? option(:default_open).present? : option(:open).present?
-      selected = Array(option(:value).nil? ? option(:default_value) : option(:value))
+      selected = list_value_keys
       case slot
       when :label
         { id: "#{id}-label", for: "#{id}-trigger" }
@@ -68,7 +68,8 @@ module UI
           aria: { labelledby: "#{id}-label", multiselectable: option(:multiple) ? true : nil } }
       when :item
         { role: "option", tabindex: -1,
-          aria: { selected: selected.include?(props[:value]), disabled: props[:disabled] ? true : nil } }
+          aria: { selected: selected.include?(list_value_key(props[:value])),
+                  disabled: props[:disabled] ? true : nil } }
       when :item_indicator, :item_icon, :value_icon, :arrow
         { aria: { hidden: true } }
       when :group

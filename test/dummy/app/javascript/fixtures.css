@@ -1,4 +1,3 @@
-@import "@ui-sdk/core/web.css";
 @import "../../../../vendor/ui/tests/fixtures/styles.css";
 @import "./popup-fixtures.css";
 @import "./menu-fixtures.css";
@@ -53,4 +52,17 @@
 
 .resizable-perf .resizable-panel {
   padding: 0;
+}
+
+.carousel-fixture {
+  flex-wrap: wrap;
+}
+
+.carousel-fixture .carousel {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.carousel-fixture .carousel > * {
+  grid-area: auto;
 }

@@ -67,8 +67,11 @@ export function mount(root: HTMLElement, name: string) {
       button.addEventListener(
         "click",
         () => {
-          const api = getPrimitive(owner)?.api as Record<string, () => void> | undefined
-          api?.[button.dataset.listMethod!]?.()
+          const api = getPrimitive(owner)?.api as
+            Record<string, (...args: unknown[]) => unknown> | undefined
+          const args = JSON.parse(button.dataset.listArgs ?? "[]") as unknown[]
+          const result = api?.[button.dataset.listMethod!]?.(...args)
+          if (output && result !== undefined) output.textContent = JSON.stringify(result)
         },
         { signal },
       )

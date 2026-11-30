@@ -1,4 +1,4 @@
-import type { PrimitiveInstance } from "@ui-sdk/core"
+import { createCookieStorage, type PrimitiveInstance } from "@ui-sdk/core"
 import { carousel } from "@ui-sdk/core/carousel"
 import { pagination, type PaginationRangeItem } from "@ui-sdk/core/pagination"
 import { partState } from "@ui-sdk/core/renderer"
@@ -13,6 +13,11 @@ import {
   type WaterfallTimeState,
 } from "@ui-sdk/core/waterfall"
 import type { PrimitiveCatalog, PrimitiveContext } from "../registry"
+
+const resizableCookieStorage = {
+  getItem: (key: string) => createCookieStorage(key).get(),
+  setItem: (key: string, value: string) => createCookieStorage(key).set(value),
+}
 
 function nativePart(document: Document, tag: string, slot: string, props = {}) {
   const node = document.createElement(tag)
@@ -90,7 +95,14 @@ function safeHref(value: string, document: Document) {
 function renderPagination(context: PrimitiveContext, instance: PrimitiveInstance) {
   const { element } = context
   const api = instance.api as { internal: { items(): PaginationRangeItem[] } }
-  const store = new Map<HTMLElement, Map<PaginationRangeItem, Element>>()
+  const store = new Map<
+    HTMLElement,
+    {
+      anchor: HTMLTemplateElement
+      initial: HTMLElement[]
+      entries: Map<PaginationRangeItem, Element>
+    }
+  >()
   let previous: PaginationRangeItem[] | undefined
 
   function update() {
@@ -107,14 +119,15 @@ function renderPagination(context: PrimitiveContext, instance: PrimitiveInstance
       )
       if (!template) continue
 
-      let entries = store.get(list)
-      if (!entries) {
-        entries = new Map()
-        for (const child of list.querySelectorAll<HTMLElement>(":scope > [data-ui-range-page]")) {
-          entries.set(Number(child.dataset.uiRangePage), child)
-        }
-        store.set(list, entries)
+      const anchor = ellipsis ?? template
+      let projection = store.get(list)
+      if (projection?.anchor !== anchor) {
+        const initial = [...list.querySelectorAll<HTMLElement>(":scope > [data-ui-range-page]")]
+        const entries = new Map(initial.map((child) => [Number(child.dataset.uiRangePage), child]))
+        projection = { anchor, initial, entries }
+        store.set(list, projection)
       }
+      const { entries } = projection
       for (const [key, child] of entries) {
         if (!items.includes(key)) {
           entries.delete(key)
@@ -124,7 +137,7 @@ function renderPagination(context: PrimitiveContext, instance: PrimitiveInstance
 
       // Leave nodes already in order where they are, preserving keyboard focus
       // when edge pages and ellipses move around the current page.
-      let previousChild: Element = ellipsis ?? template
+      let previousChild: Element = anchor
       for (const page of items) {
         let entry = entries.get(page)
         if (!entry) {
@@ -154,7 +167,15 @@ function renderPagination(context: PrimitiveContext, instance: PrimitiveInstance
   }
 
   update()
-  return instance.subscribe(update)
+  const unsubscribe = instance.subscribe(update)
+  return () => {
+    unsubscribe()
+    for (const [list, { anchor, initial, entries }] of store) {
+      if (!element.contains(list) || anchor.parentElement !== list) continue
+      for (const entry of entries.values()) entry.remove()
+      anchor.after(...initial)
+    }
+  }
 }
 
 function renderWaterfall(context: PrimitiveContext, instance: PrimitiveInstance) {
@@ -266,7 +287,11 @@ export const collections = {
       return {}
     },
   },
-  resizable,
+  resizable: {
+    primitive: resizable,
+    options: (_context, options) =>
+      options.storage === "cookie" ? { storage: resizableCookieStorage } : {},
+  },
   "scroll-area": {
     primitive: scrollArea,
     props({ slot, parentProps }, props) {
