@@ -78,7 +78,7 @@ markup. Appending and removing parts on an existing root keeps its state as
 long as the upstream behavior can keep the selected item. Morphs with the
 same options keep the live instance, and controlled values or new defaults
 from server markup take effect. For stable Stream targets, render a
-`keepMounted` part or target its surrounding element when the primitive
+`keep_mounted: true` part or target its surrounding element when the primitive
 detaches closed parts.
 
 Before Turbo caches a page, the adapter releases part bindings, closes
@@ -89,15 +89,28 @@ navigation.
 
 ## Rails forms
 
-Pass a builder and attribute where a component supports form binding
-(`form:`, `attribute:`). The corresponding component documentation states
-whether it renders a native visible control, an extra state-backed input
+Bind a component to a model attribute with
+`form.ui_component(Component, :attribute)` on a `UI::FormBuilder`, or pass
+`field: UI::FormField.new(form, :attribute)` to the component. The `form:`
+option is the HTML form owner ID, as on native controls. Each component
+guide describes whether it renders a native visible control, an extra state-backed input
 or a set of inputs for multiple values.
 
 ```erb
 <%= form_with model: @settings, builder: UI::FormBuilder do |form| %>
   <%= form.ui_component(UI::SwitchComponent, :email_notifications) { "Email notifications" } %>
   <%= form.submit %>
+<% end %>
+```
+
+For a multi-select Listbox, Combobox or Select, use `multiple: true` on the
+builder for the array parameter name, and `options: { multiple: true }` for
+the primitive’s selection mode.
+
+```erb
+<%= form.ui_component(UI::ListboxComponent, :tag_ids, multiple: true,
+      options: { multiple: true }, html: { aria: { label: "Tags" } }) do |list| %>
+  <%= list.render_part(:item, "Rails", value: "rails") %>
 <% end %>
 ```
 

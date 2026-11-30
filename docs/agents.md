@@ -14,7 +14,7 @@ For an agent without a skills installer, point it to the [skill source](https://
 
 ```text
 This is a Rails app with ViewComponent, Turbo, and UI SDK Rails.
-Read https://samaluk.github.io/ui-sdk-rails/llms.txt and follow its Tabs guide.
+Read https://samaluk.github.io/ui-sdk-rails/llms.txt and follow its Disclosure and navigation guide for Tabs.
 Build a settings page with General and Security tabs. Use our existing styles.
 Keep General selected on first render, and verify arrow-key navigation.
 ```

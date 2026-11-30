@@ -15,8 +15,9 @@ Use the [installation guide](docs/installation.md) to install the Ruby gem
 and build the matching JavaScript archive from the same Git revision. It
 includes setup for jsbundling-rails and Importmap.
 
-Add the registration to your Stimulus bootstrap. Use the Stimulus application
-Rails already starts when using stimulus-rails.
+Add the registration to `app/javascript/application.js`, or to
+`app/javascript/controllers/index.js` with `import { application } from "./application"`.
+Use the Stimulus application Rails already starts when using stimulus-rails.
 
 ```js
 import { registerUI } from "@ui-sdk-rails/stimulus"

@@ -16,7 +16,9 @@ HTML with `data-controller="ui"`, `data-ui-primitive-value`, and named
 The `/adapter` entry point lets you register a custom catalog with
 `registerAdapter` and `registerPrimitive`. For custom definitions, import
 the behavior API from `/core` to share the same pinned core with the adapter.
-The package includes its ESM chunks and TypeScript declarations.
+`/testing` exposes upstream's test helpers. `web.css` contains the upstream
+Web examples' base styles. The package includes its ESM chunks and
+TypeScript declarations.
 
 See the project documentation for Rails form, Turbo and Importmap setup.
 [UI SDK Rails](https://github.com/samaluk/ui-sdk-rails)

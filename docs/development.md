@@ -7,7 +7,7 @@
 | Ruby | 3.3, 3.4 |
 | Rails | 8.0, 8.1 |
 | ViewComponent | 4.x |
-| Node (build and test) | 22 LTS, 24 LTS |
+| Node (build and test) | 22.12+ and 24 in CI; `package.json` also allows 26 |
 | Stimulus | 3.2.2 |
 | Turbo | 8.x |
 | Browser conformance | Playwright Chromium, Firefox and WebKit |
