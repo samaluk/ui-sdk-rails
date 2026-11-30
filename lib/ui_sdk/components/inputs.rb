@@ -17,7 +17,8 @@ module UI
 
     def text_attributes
       @native_attributes.merge(
-        name: option(:name, @native_attributes[:name]),
+        # An explicit name supersedes the one derived from a form field.
+        name: @native_attributes.fetch(:name) { option(:name) },
         "data-filled": default_text.to_s.empty? ? nil : "",
         "data-required": @native_attributes[:required] ? "" : nil,
         "data-disabled": @native_attributes[:disabled] ? "" : nil,
@@ -119,6 +120,8 @@ module UI
 
     def initial_attributes_for(slot, props)
       value = option(:value, option(:default_value))
+      # Model coercion yields floats, so render 5.0 as 5 in both controls.
+      value = value.to_i if value.is_a?(Float) && value.finite? && value == value.to_i
       control_id = option(:control_id) || field&.id || "#{id}-control"
       case slot
       when :control
@@ -129,7 +132,6 @@ module UI
           autocomplete: "off", spellcheck: "false"
         }
       when :hidden_input
-        value = value.to_i if value.is_a?(Float) && value.finite? && value == value.to_i
         {
           type: "hidden", name: option(:name), form: option(:form),
           value: value.to_s, disabled: option(:disabled)
@@ -222,7 +224,7 @@ module UI
 
   # A native label that can wrap an entire Field and its composite control.
   class FieldLabelComponent < PrimitiveComponent
-    primitive :field_label, as: :label, prefix: "field-label"
+    primitive :field_label, as: :label
   end
 
   # Group that links a control with its label, descriptions, and validation errors.

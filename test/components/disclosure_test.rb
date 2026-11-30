@@ -87,6 +87,16 @@ class DisclosureTest < Minitest::Test
     refute page.at_css("#main-content-products").key?("hidden")
   end
 
+  class LinkedNavigationMenu < UI::NavigationMenuComponent
+    primitive :navigation_menu
+    part :badge, as: :span
+  end
+
+  def test_navigation_menu_subclasses_can_render_application_parts
+    page = render(LinkedNavigationMenu.new) { |navigation| navigation.render_part(:badge, "New") }
+    assert_equal "New", page.at_css("[data-ui-part=badge]").text
+  end
+
   private
 
   def render(component, &)

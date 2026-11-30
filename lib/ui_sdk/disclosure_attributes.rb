@@ -2,7 +2,6 @@
 # frozen_string_literal: true
 
 require "sorbet-runtime"
-require "uri"
 
 module UI
   # Shared server-rendered attributes for the disclosure patterns.
@@ -16,10 +15,7 @@ module UI
       T.bind(self, PrimitiveComponent)
       return "#{id}-#{slot}" if value.nil?
 
-      encoded_value = value.to_s.gsub(/[\p{Space}\uFEFF%]/) do |character|
-        URI.encode_www_form_component(character).sub(/\A\+\z/, "%20")
-      end
-      "#{id}-#{slot}-#{encoded_value}"
+      "#{id}-#{slot}-#{id_part(value)}"
     end
 
     sig { params(open: T::Boolean).returns(T::Hash[String, String]) }

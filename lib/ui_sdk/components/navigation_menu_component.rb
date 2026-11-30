@@ -48,6 +48,8 @@ module UI
         { "aria-hidden" => "true" }
       when :viewport
         { hidden: selected.nil? ? "" : nil }
+      else
+        super
       end
     end
   end
