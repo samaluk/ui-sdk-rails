@@ -70,6 +70,8 @@ lookup. It changes the following parts of the staged test sources.
   dialog parts. Server markup can stay mounted for later Turbo updates.
 - Runs the Password Input check for native autocomplete attributes after
   connection. Rails binds the authored input directly.
+- Runs the Select kitchen sink's 1,000-item case on Firefox. The pinned
+  `fixme` describes the React and Vue fixtures on Linux.
 - Starts the first-render tab observer on Rails when HTML parsing ends,
   before the deferred adapter module runs. Server-rendered panels
   therefore count as initial markup. The assertion still requires zero

@@ -129,6 +129,12 @@ replaceExactly(
 )
 
 replaceExactly(
+  join(specs, "select.kitchen-sink.spec.ts"),
+  'process.platform === "linux" &&\n      framework !== "web",',
+  'process.platform === "linux" &&\n      framework !== "web" &&\n      !framework.startsWith("rails"),',
+)
+
+replaceExactly(
   join(specs, "typed-before-hydration.ssr.spec.ts"),
   'framework !== "vue-ssr" && framework !== "svelte-ssr",\n    "Only for Vue and Svelte server-rendered fixtures."',
   '!["vue-ssr", "svelte-ssr", "rails-ssr"].includes(framework),\n    "Requires a fixture with manual hydration."',
