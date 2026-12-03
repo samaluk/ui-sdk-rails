@@ -56,6 +56,6 @@ Use CSS logical properties such as `padding-inline-start` and test an actual rig
 
 ## Label keyboard shortcuts
 
-Use `mod` for Command on Apple platforms and Control elsewhere. `formatShortcut` produces the label for sighted users. `ariaKeyshortcuts` produces the attribute value. For a page-level shortcut, use `registerShortcut` from `@ui-sdk-rails/stimulus` and return or call its stop function when the owner disconnects. A local `keydown` listener can use `matchesShortcut(event, "mod+alt+m")` and handle the action itself.
+Use `mod` for Command on Apple platforms and Control elsewhere. `formatShortcut` produces the label for sighted users. `ariaKeyshortcuts` produces the attribute value. For a page-level shortcut, use `registerShortcut` from `@ui-sdk-rails/stimulus` and return or call its stop function when the owner disconnects. For alternatives such as `"mod+alt+m p"`, the formatted hint names the first shortcut and the ARIA attribute lists both. A local `keydown` listener can use `matchesShortcut(event, "mod+alt+m p")` to recognize either binding.
 
 Keep a visible control for the same action. Set the platform-specific label at connection, and avoid claiming a key that belongs to browser or text editing behavior. [Shortcuts](../behaviors/shortcuts.md) · [Upstream Platform guide](https://ui-sdk.dev/docs/core/platform)

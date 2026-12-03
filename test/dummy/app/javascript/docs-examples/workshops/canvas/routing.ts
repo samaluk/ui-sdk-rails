@@ -49,6 +49,20 @@ const routing = definePrimitive({
     return {
       connect,
       viewport,
+      fitRoutes() {
+        const ports = elements(context, "port").map(({ el }) => viewport.rectOf(el))
+        if (!ports.length) return
+        const toolbarHeight = context.element("view-tools")?.offsetHeight ?? 0
+        viewport.fit(
+          {
+            left: Math.min(...ports.map((port) => port.left)),
+            top: Math.min(...ports.map((port) => port.top)),
+            right: Math.max(...ports.map((port) => port.right)),
+            bottom: Math.max(...ports.map((port) => port.bottom)),
+          },
+          { padding: { top: 12, right: 12, bottom: toolbarHeight + 18, left: 12 } },
+        )
+      },
       routeTo(destination: string) {
         if (connect.active()) connect.cancel()
         if (connect.start("feed") && connect.target(destination)) connect.commit()
@@ -57,6 +71,7 @@ const routing = definePrimitive({
   },
   slots: (slot) => ({
     surface: slot({
+      bind: (el, { api }) => api.viewport.bindPan(el),
       on: {
         pointerdown: (event, { api, el }) => {
           if (event.target === el) api.viewport.pointerdown(event)
@@ -97,6 +112,8 @@ const routing = definePrimitive({
           : { hidden: "" },
     }),
     "zoom-in": slot({ on: { click: (_event, { api }) => api.viewport.zoomBy(1.25) } }),
+    "view-tools": slot({}),
+    fit: slot({ press: ({ api }) => api.fitRoutes() }),
     reset: slot({
       on: { click: (_event, { api }) => api.viewport.setViewport({ x: 0, y: 0, zoom: 1 }) },
     }),

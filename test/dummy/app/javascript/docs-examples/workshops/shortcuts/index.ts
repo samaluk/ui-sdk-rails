@@ -6,7 +6,7 @@ import {
 } from "@ui-sdk-rails/stimulus"
 import { definePrimitive } from "@ui-sdk-rails/stimulus/core"
 
-const keys = "mod+alt+m"
+const keys = "mod+alt+m p"
 const shortcut = definePrimitive({
   name: "workshop-shortcut",
   state: () => ({ pinned: false }),
@@ -26,6 +26,7 @@ const shortcut = definePrimitive({
         if (hint) hint.textContent = formatShortcut(keys)
         return registerShortcut(keys, () => element.click(), {
           description: "Pin note",
+          allowInInput: false,
           when: () => !element.disabled,
         })
       },

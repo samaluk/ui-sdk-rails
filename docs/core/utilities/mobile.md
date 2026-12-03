@@ -64,4 +64,10 @@ Add `viewport-fit=cover` to the viewport meta tag if your layout extends into th
 
 `createPointerKind()` returns a snapshot from `get()` and a cleanup function from `subscribe(listener)`. The snapshot reports primary `pointer` and `hover`, plus `anyPointer` and `anyHover` for additional inputs. Read the initial snapshot on connect and drop the subscription on disconnect. Keep buttons operable by keyboard and tap regardless of the current pointer.
 
-For a presentation-only difference, CSS media queries can handle the first paint. For input keyboards, use native input hints. For built-in popups, `presentation: :auto` still delegates the presentation choice to the pinned core. [Input hints](../behaviors/input-hints.md) · [Dialogs and popups](../../primitives/popups.md) · [Upstream Mobile guide](https://ui-sdk.dev/docs/core/mobile)
+For a presentation-only difference, CSS media queries can handle the first paint. For input keyboards, use native input hints.
+
+## Match an automatic popup
+
+Import `matchesSheet` from `@ui-sdk-rails/stimulus/core` and call it as an application-owned panel opens. It returns true at widths up to 640 CSS pixels with a coarse primary pointer. It returns false on the server. Built-in popups with `presentation: :auto` make the same decision on each open.
+
+In the report workshop, the custom inspector docks at the bottom when `matchesSheet()` is true. Otherwise `position` anchors it to the report button. Its nested Rails Popover uses `presentation: :auto` to show access details. [Input hints](../behaviors/input-hints.md) · [Dialogs and popups](../../primitives/popups.md) · [Upstream Mobile guide](https://ui-sdk.dev/docs/core/mobile)

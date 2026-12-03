@@ -40,4 +40,10 @@ Use this function as the primitive's `api` and include `moving` in its `live` ke
 
 Make the item or its handle focusable and name it. Alt plus an arrow moves the item one step. Adding Shift takes a larger step. Escape cancels an active pointer drag. Offer visible move controls when modifier keys conflict with assistive technology. They can call `moveBy` or `moveTo`.
 
-Render committed points in the initial Rails markup and persist accepted positions through app state or a Rails form. On a zoomed board, pass a `scale` getter to convert pointer distance into board units. The pinned engine supports step-based pointer and keyboard movement and rectangular bounds. Nearby-object snapping is available in newer upstream revisions. [Upstream createMove guide](https://ui-sdk.dev/docs/core/behaviors/create-move)
+Render committed points in the initial Rails markup and persist accepted positions through app state or a Rails form. On a zoomed board, pass a `scale` getter to convert pointer distance into board units.
+
+## Snap a drag to a guide
+
+The dashboard workshop aligns the card’s right edge to a column. In `snap({ dx, dy }, { keys, event })`, add the horizontal offset to the committed edge. When it comes within six board units of the column, return `{ dx: column - right, dy, guides: [guide] }`. Otherwise return the original offset. Each guide has `x1`, `y1`, `x2`, and `y2` in board coordinates.
+
+Use `onDraftChange(draft, { event })` to highlight the guide while the drag holds it. The callback receives `null` on drop or cancellation. A drop applies the configured step and bounds and calls `set` if the positions changed. Alt + arrow keys still move by the configured step. [Upstream createMove guide](https://ui-sdk.dev/docs/core/behaviors/create-move)

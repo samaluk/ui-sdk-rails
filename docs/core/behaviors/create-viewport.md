@@ -33,4 +33,8 @@ Initialize `viewport` to a point and zoom, such as `{ x: 0, y: 0, zoom: 1 }`, an
 
 Name the frame, make it focusable and provide labeled zoom and reset controls. Plus and Minus zoom, and Zero returns to 100%. Give users explicit pan controls when off-screen content matters. Call `panBy`, `zoomTo` or `reveal` from application controls. Use `toCanvas` to convert pointer coordinates when placing or connecting items. Keep pan and zoom local unless the view is part of a saved preference or intentionally restored with a Turbo visit.
 
-The pinned helper supports `fit` with uniform padding. Per-side fit padding and the `panFrom` option for panning from arbitrary targets are described in newer upstream docs. [Upstream createViewport guide](https://ui-sdk.dev/docs/core/behaviors/create-viewport)
+## Pan from an item and fit the canvas
+
+Return `api.viewport.bindPan(el)` from the frame slot’s `bind` hook to pan from a child with the middle mouse button or Space + primary drag. Keep the blank-frame `pointerdown` handler for ordinary dragging. Space starts a pan when the frame has focus and leaves button activation and text entry available inside the frame. The returned cleanup removes the listeners on disconnect.
+
+Both `fit` and `reveal` take padding in screen pixels. Pass a number for all sides or an object with `top`, `right`, `bottom` and `left`. Omitted sides in an object default to zero. The routing canvas measures its overlaid toolbar and calls `viewport.fit(routes, { padding: { top: 12, right: 12, bottom: toolbarHeight + 18, left: 12 } })` with the bounding rectangle of its ports. To expose one focused port at the current zoom, pass `viewport.rectOf(port)` and the same padding to `viewport.reveal`. [Upstream createViewport guide](https://ui-sdk.dev/docs/core/behaviors/create-viewport)

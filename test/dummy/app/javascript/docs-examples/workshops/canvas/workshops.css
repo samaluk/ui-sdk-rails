@@ -27,6 +27,22 @@
   background: var(--surface, #fff);
 }
 
+.workshop-layout-board {
+  touch-action: none;
+}
+
+.workshop-column {
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  border-left: 1px dashed var(--quiet);
+  pointer-events: none;
+}
+
+.workshop-column[data-aligned] {
+  border-left: 2px solid var(--accent);
+}
+
 .workshop-grip {
   padding: 0.25rem 0.45rem;
   cursor: grab;
@@ -154,10 +170,23 @@
   transform: translate(-50%, -50%);
 }
 
+.workshop-map {
+  position: relative;
+}
+
 .workshop-surface {
-  height: 178px;
+  height: 216px;
   cursor: grab;
   touch-action: none;
+}
+
+.workshop-surface[data-panning] {
+  cursor: grabbing;
+}
+
+.workshop-view-tools {
+  position: absolute;
+  inset: auto 8px 6px;
 }
 
 .workshop-world {

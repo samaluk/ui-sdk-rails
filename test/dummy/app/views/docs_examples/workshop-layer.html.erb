@@ -9,7 +9,7 @@
       <h2 id="file-inspector-title">Report details</h2>
       <p>Quarterly sales report</p>
       <div class="workshop-layer-controls">
-        <%= render UI::PopoverComponent.new(labelled_by_title: true) do |access| %>
+        <%= render UI::PopoverComponent.new(labelled_by_title: true, presentation: :auto) do |access| %>
           <%= access.render_part(:trigger, "View access") %>
           <%= access.render_part(:content, class: "workshop-inspector-access", side: :bottom, side_offset: 8) do %>
             <%= access.render_part(:title, "Access level", as: :h3) %>

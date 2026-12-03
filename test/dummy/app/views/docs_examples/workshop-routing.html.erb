@@ -1,19 +1,24 @@
 <div class="behavior-demo" data-controller="ui" data-ui-primitive-value="workshop-routing">
-  <div class="workshop-board workshop-surface" data-ui-part="surface" role="region" aria-label="Routing canvas" tabindex="0">
-    <div class="workshop-world" data-ui-part="world">
-      <span class="workshop-line" data-ui-part="connection" aria-hidden="true" hidden></span>
-      <span class="workshop-line workshop-guide" data-ui-part="guide" aria-hidden="true" hidden></span>
-      <button type="button" data-ui-part="port" data-ui-props='{"value":"feed"}' style="left:48px;top:88px" aria-describedby="route-keys">Events</button>
-      <span data-ui-part="port" data-ui-props='{"value":"logs"}' style="left:196px;top:43px">Audit log</span>
-      <span data-ui-part="port" data-ui-props='{"value":"alerts"}' style="left:196px;top:132px">Alerts</span>
+  <div class="workshop-map">
+    <div class="workshop-board workshop-surface" data-ui-part="surface" role="region" aria-label="Routing canvas" tabindex="0">
+      <div class="workshop-world" data-ui-part="world">
+        <span class="workshop-line" data-ui-part="connection" aria-hidden="true" hidden></span>
+        <span class="workshop-line workshop-guide" data-ui-part="guide" aria-hidden="true" hidden></span>
+        <button type="button" data-ui-part="port" data-ui-props='{"value":"feed"}' style="left:48px;top:88px" aria-describedby="route-keys">Events</button>
+        <span data-ui-part="port" data-ui-props='{"value":"logs"}' style="left:196px;top:43px">Audit log</span>
+        <span data-ui-part="port" data-ui-props='{"value":"alerts"}' style="left:196px;top:132px">Alerts</span>
+      </div>
+    </div>
+    <div class="workshop-buttons workshop-view-tools" data-ui-part="view-tools">
+      <button type="button" data-ui-part="zoom-in">Zoom in</button>
+      <button type="button" data-ui-part="reset">Reset view</button>
+      <button type="button" data-ui-part="fit">Fit routes</button>
     </div>
   </div>
   <div class="workshop-buttons">
-    <button type="button" data-ui-part="zoom-in">Zoom in</button>
-    <button type="button" data-ui-part="reset">Reset view</button>
     <button type="button" data-ui-part="destination" data-ui-props='{"value":"logs"}'>Route to audit log</button>
     <button type="button" data-ui-part="destination" data-ui-props='{"value":"alerts"}'>Route to alerts</button>
   </div>
   <output data-ui-part="readout">Choose a destination</output>
-  <p id="route-keys">Drag from Events to a destination. With focus on Events, use Enter, an arrow, then Enter again.</p>
+  <p id="route-keys">Middle-drag from any port to pan, or focus the canvas and hold Space while dragging. Drag from Events to a destination. With focus on Events, use Enter, an arrow, then Enter again.</p>
 </div>

@@ -15,7 +15,7 @@ The Rails TypeScript package includes a pinned build of Vercel UI SDK Core. Impo
 | [Image](utilities/image.md) | Use the Rails Image Cropper for the editing UI. | `@ui-sdk/core/image` has `cropImage` for producing a file from crop coordinates. |
 | [Storage](utilities/storage.md) | `createLocalStorage`, `createSessionStorage`, `createCookieStorage`, `createPreference`, `preferencesScript` | These helpers are in the upstream root entry point. |
 | [Platform](utilities/platform.md) | `isRTL`, `createPointerKind`, `pointerKindOf`, `isFocusFromKeyboard`, `supportsTopLayer`, `formatShortcut`, `ariaKeyshortcuts`, `matchesShortcut` | `@ui-sdk-rails/stimulus/testing` provides `setPlatform` for tests. |
-| [Mobile](utilities/mobile.md) | `bindViewport`, `bindAvoidKeyboard`, `inputHints` | The viewport binders track the visual viewport and on-screen keyboard. |
+| [Mobile](utilities/mobile.md) | `bindViewport`, `bindAvoidKeyboard`, `inputHints`, `matchesSheet` | The viewport binders track the visual viewport and on-screen keyboard. |
 
 The separate upstream utility entry points in the table are available in the source revision that Rails pins. The Rails archive exposes the core root exports plus selected APIs. Treat these upstream subpaths as separate dependencies when you need an individual utility. See the [upstream pinned export map](https://github.com/vercel-labs/ui/blob/aba5a0ef85cc9eab6c55b237b4012e36c406a380/packages/core/package.json) for the exact paths.
 

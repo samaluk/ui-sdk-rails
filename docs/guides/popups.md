@@ -25,6 +25,8 @@ Keep a recognizable close button. Modal dialogs contain keyboard focus. Preserve
 
 ## Mount a sheet or position a portal
 
-Use `presentation: "sheet"` for supported components or `presentation: "auto"` to let core decide on each open. If a popup renders into an authored `container:`, keep that container in the same DOM tree as its owner, including when using Shadow DOM. Use stable wrappers for Turbo targets. [Turbo lifecycle](turbo.md) · [Dialogs and popups](../primitives/popups.md)
+Use `presentation: "sheet"` for supported components or `presentation: "auto"` to let core decide on each open. To coordinate a custom panel with that choice, read `matchesSheet()` from `@ui-sdk-rails/stimulus/core` when opening it. The [mobile guide](../core/utilities/mobile.md#match-an-automatic-popup) explains how the report inspector follows its access popover.
+
+If a popup renders into an authored `container:`, keep that container in the same DOM tree as its owner, including when using Shadow DOM. Use stable wrappers for Turbo targets. [Turbo lifecycle](turbo.md) · [Dialogs and popups](../primitives/popups.md)
 
 For a confirmation opened by application code or a shared toast, mount a `UI::OverlayHostComponent` and use the matching service. [Toasts and page services](../primitives/platform.md)

@@ -1,5 +1,5 @@
 import { registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { bindLayer, definePrimitive, position } from "@ui-sdk-rails/stimulus/core"
+import { bindLayer, definePrimitive, matchesSheet, position } from "@ui-sdk-rails/stimulus/core"
 import "./layer.css"
 
 const inspector = definePrimitive({
@@ -28,11 +28,16 @@ const inspector = definePrimitive({
           contains: (target) => !!api.trigger()?.contains(target),
           onDismiss: (reason) => api.close(reason === "escape-key"),
         })
-        const stopPositioning = position(api.trigger, panel, { sideOffset: 8 })
+        const docked = matchesSheet()
+        panel.toggleAttribute("data-docked", docked)
+        const initialStyle = panel.style.cssText
+        const stopPositioning = docked ? undefined : position(api.trigger, panel, { sideOffset: 8 })
         const focus = requestAnimationFrame(() => panel.focus({ preventScroll: true }))
         return () => {
           cancelAnimationFrame(focus)
-          stopPositioning()
+          stopPositioning?.()
+          panel.style.cssText = initialStyle
+          panel.removeAttribute("data-docked")
           unbindLayer()
         }
       },

@@ -12,8 +12,8 @@ export default [
   workshop(
     "layout",
     "Dashboard card layout",
-    "Move and resize a dashboard card with a pointer or keyboard.",
-    255,
+    "Align the Metrics card to a column guide, or drag on empty space to draw its frame.",
+    295,
     ["create-move", "create-resize"],
   ),
   workshop(
@@ -40,8 +40,8 @@ export default [
   workshop(
     "routing",
     "Event routing canvas",
-    "Pan and zoom an event canvas, then connect the source to a destination.",
-    327,
+    "Pan from a port, fit the routes above the zoom controls, or connect the source to a destination.",
+    365,
     ["create-viewport", "create-connect"],
   ),
 ]
