@@ -62,7 +62,16 @@ const primitive = definePrimitive({
     native: slot({}),
   }),
 })
-registerPrimitive("test-disclosure", primitive, { presence: { panel: "detach" } })
+const projectedTriggers = new Set()
+registerPrimitive("test-disclosure", primitive, {
+  presence: { panel: "detach" },
+  bindPart(element, part) {
+    if (part.slot !== "trigger") return
+    assert.equal(projectedTriggers.has(element), false)
+    projectedTriggers.add(element)
+    return () => projectedTriggers.delete(element)
+  },
+})
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 const application = new Application()
@@ -93,6 +102,7 @@ async function remove(...roots) {
   roots.forEach((root) => root.remove())
   await settle()
   assert.equal(bound, 0)
+  assert.equal(projectedTriggers.size, 0)
 }
 
 test("cancels a change, reuses parts, isolates instances and cleans up", async () => {
@@ -141,12 +151,14 @@ test("discovers remote and nested parts, then unregisters removed parts", async 
   document.body.append(trigger)
   await settle()
   assert.equal(bound, 2)
+  assert.ok(projectedTriggers.has(trigger))
   trigger.click()
   assert.equal(getPrimitive(outer).get().open, true)
   assert.equal(getPrimitive(inner).get().open, false)
   trigger.remove()
   await settle()
   assert.equal(bound, 1)
+  assert.ok(!projectedTriggers.has(trigger))
   await remove(outer)
 })
 
@@ -163,12 +175,14 @@ test("restores server HTML before Turbo caches it", async () => {
   assert.equal(trigger.getAttribute("aria-expanded"), "true")
   document.dispatchEvent(new Event("turbo:before-cache"))
   assert.equal(getPrimitive(root), undefined)
+  assert.ok(!projectedTriggers.has(trigger))
   assert.equal(trigger.getAttribute("aria-expanded"), "false")
   assert.equal(root.querySelector("section").hidden, true)
   assert.equal(field.value, "From Rails")
   document.dispatchEvent(new Event("turbo:render"))
   assert.equal(getPrimitive(root).get().open, false)
   assert.equal(bound, 1)
+  assert.ok(projectedTriggers.has(trigger))
   await remove(root)
 })
 

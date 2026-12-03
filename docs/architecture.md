@@ -51,6 +51,12 @@ The Scroll Area catalog calls core's internal `refresh` when viewport content
 changes because WebKit can miss a resize notification. Core still measures the
 viewport and decides whether to follow the end.
 
+The Navigation Menu catalog asks the upstream surface to `place()` its viewport
+when the viewport’s entrance scale finishes. Scrolling during that transition
+can leave WebKit with a cached position measured mid-animation. The listener
+follows the bound viewport through Turbo and portal changes. Core measures
+the anchor and applies its placement and collision rules.
+
 ## Conformance
 
 Upstream loads a named fixture from the playground via the root URL. It waits

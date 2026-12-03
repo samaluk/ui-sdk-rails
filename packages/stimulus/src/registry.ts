@@ -26,6 +26,8 @@ export type PrimitiveConfiguration = {
   props?: (context: PartContext, props: Readonly<Attributes>) => Attributes
   features?: readonly Feature[]
   mount?: (context: PrimitiveContext, instance: PrimitiveInstance) => void | (() => void)
+  /** DOM integration scoped to the same lifetime as a bound core part. */
+  bindPart?: (element: HTMLElement, part: Part) => void | (() => void)
   render?: (element: HTMLElement, part: Part) => void
   /** Slots which compute attributes without DOM binding, events or live effects. */
   renderOnly?: readonly string[]

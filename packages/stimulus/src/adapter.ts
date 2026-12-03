@@ -854,7 +854,18 @@ export class UIController extends Controller<HTMLElement> {
       }
       this.write(binding, output)
       if (!binding.unbind && !this.definition?.renderOnly?.includes(slot)) {
-        binding.unbind = bind(record, target)
+        const unbind = bind(record, target)
+        binding.unbind = unbind
+        const cleanup = this.definition?.bindPart?.(target, record)
+        if (cleanup) {
+          binding.unbind = () => {
+            try {
+              cleanup()
+            } finally {
+              unbind()
+            }
+          }
+        }
       }
       this.definition?.render?.(target, record)
     } else {
