@@ -46,9 +46,12 @@ test("the examples have copyable source and a keyboard-searchable reference", as
   const query = search.getByRole("searchbox")
   await expect(query).toBeFocused()
   await query.fill("Combobox")
-  await expect(search.getByRole("link", { name: /Lists and search/ })).toBeVisible()
+  await expect(search.getByRole("link").first()).toHaveAttribute(
+    "href",
+    /\/docs\/components\/combobox\/$/,
+  )
   await query.press("Enter")
-  await expect(page).toHaveURL(/\/docs\/lists\/$/)
+  await expect(page).toHaveURL(/\/docs\/components\/combobox\/$/)
 })
 
 test("documentation and agent entry points are readable without JavaScript", async ({

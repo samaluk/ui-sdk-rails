@@ -1016,3 +1016,175 @@ kbd {
     margin-left: 0;
   }
 }
+
+.docs-home {
+  margin-bottom: 1rem;
+  font-weight: 650;
+}
+.nav-section + .nav-section {
+  margin-top: 0.65rem;
+}
+.nav-section > summary,
+.nav-group > summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 630;
+}
+.nav-section[open] > summary {
+  margin-bottom: 0.4rem;
+}
+.nav-group {
+  margin: 0.35rem 0 0.4rem 0.4rem;
+}
+.nav-group > summary {
+  font-size: 0.8rem;
+  font-weight: 520;
+}
+.nav-group > ul {
+  border-left: 1px solid var(--line);
+  margin: 0.4rem 0 0.7rem 0.3rem;
+  padding-left: 0.7rem;
+}
+.docs-overview {
+  padding-block: 52px 72px;
+}
+.docs-overview h1 {
+  font-size: clamp(2.7rem, 5vw, 4.15rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.docs-overview .gallery-heading > p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+.learning-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: 1rem;
+}
+.learning-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+  padding: 1.15rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.learning-links a:hover {
+  border-color: var(--accent);
+}
+.learning-links strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--ink);
+}
+.learning-links strong span {
+  color: var(--accent-dark);
+}
+.home-reference {
+  margin-bottom: 3rem;
+}
+.home-reference h2 {
+  letter-spacing: -0.04em;
+}
+.directory ul {
+  padding: 0;
+  list-style: none;
+}
+.directory li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.5rem;
+}
+.directory li a {
+  font-weight: 600;
+}
+.setup-prompt {
+  margin-block: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 1rem;
+  background: var(--white);
+}
+.setup-prompt-options,
+.setup-prompt-actions {
+  display: flex;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.setup-prompt label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.setup-prompt select,
+.setup-prompt textarea,
+.setup-prompt button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.45rem 0.65rem;
+}
+.setup-prompt-output {
+  margin-block: 1rem;
+}
+.setup-prompt textarea {
+  width: 100%;
+  resize: vertical;
+  font-weight: 400;
+}
+.setup-prompt button {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.example-toolbar [data-reset-example] {
+  margin-left: auto;
+}
+.example-title .example-reference {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: normal;
+}
+.example-title .example-reference:hover {
+  text-decoration: underline;
+}
+.example-file > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  padding: 0.6rem 1rem;
+}
+.example-file + .example-file {
+  border-top: 1px solid var(--line);
+}
+.doc-header h1,
+.doc-next a,
+.doc-outline a,
+.docs-sidebar a,
+.mobile-docs a {
+  overflow-wrap: anywhere;
+}
+
+.code-frame figcaption a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.code-frame pre:focus-visible {
+  outline-offset: -3px;
+  outline-color: #ffa4b2;
+}

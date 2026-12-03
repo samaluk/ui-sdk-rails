@@ -62,9 +62,14 @@ function source(relativePath) {
   const extension = extname(relativePath).slice(1)
   return {
     file: basename(relativePath),
+    path: relativePath,
     language: extension === "rb" ? "ruby" : extension,
     code: readFileSync(new URL(`../${relativePath}`, import.meta.url), "utf8").trimEnd(),
   }
+}
+
+export function exampleSources(id, companions = []) {
+  return [`test/dummy/app/views/docs_examples/${id}.html.erb`, ...companions].map(source)
 }
 
 export const examples = Object.entries(groups).flatMap(([group, items]) =>
@@ -75,6 +80,6 @@ export const examples = Object.entries(groups).flatMap(([group, items]) =>
     summary,
     height,
     section: section || undefined,
-    sources: [`test/dummy/app/views/docs_examples/${id}.html.erb`, ...companions].map(source),
+    sources: exampleSources(id, companions),
   })),
 )

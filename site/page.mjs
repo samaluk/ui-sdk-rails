@@ -1,4 +1,5 @@
 import MarkdownIt from "markdown-it"
+import { renderSetupPrompt } from "./setup-prompt.mjs"
 import hljs from "highlight.js/lib/common"
 import erb from "highlight.js/lib/languages/erb"
 
@@ -9,6 +10,8 @@ const labels = {
   bash: "Shell",
   erb: "ERB",
   html: "HTML",
+  css: "CSS",
+  sh: "Shell",
   js: "JavaScript",
   ruby: "Ruby",
   ts: "TypeScript",
@@ -18,11 +21,16 @@ const defaultLink = markdown.renderer.rules.link_open
 
 export const escape = (value) => markdown.utils.escapeHtml(String(value))
 
-function codeBlock(source, language, caption = labels[language] ?? (language || "Code")) {
+function codeBlock(
+  source,
+  language,
+  caption = labels[language] ?? (language || "Code"),
+  sourcePath,
+) {
   const code = hljs.getLanguage(language)
     ? hljs.highlight(source, { language, ignoreIllegals: true }).value
     : escape(source)
-  return `<figure class="code-frame"><figcaption><span>${escape(caption)}</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre><code>${code}</code></pre></figure>`
+  return `<figure class="code-frame"><figcaption><span>${sourcePath ? `<a href="${repository}/blob/main/${escape(sourcePath)}" title="${escape(sourcePath)}">${escape(caption)}</a>` : escape(caption)}</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0" role="region" aria-label="${escape(caption)} code"><code>${code}</code></pre></figure>`
 }
 
 markdown.renderer.rules.fence = (tokens, index) => {
@@ -96,14 +104,25 @@ export function createPages(siteUrl, sections, examples) {
   const firstDoc = sections[0].pages[0].slug
   const pages = sections.flatMap(({ pages: entries }) => entries)
   const byId = new Map(examples.map((example) => [example.id, example]))
-  const componentPages = sections.find(({ title }) => title === "Components").pages
-  const docsSidebar = (current) =>
-    sections
-      .map(
-        ({ title, pages: entries }) => `<nav aria-label="${escape(title)}"><h2>${escape(title)}</h2>
-    <ul>${entries.map(({ slug, title }) => `<li><a href="${doc(slug)}"${current === slug ? ' aria-current="page"' : ""}>${escape(title)}</a></li>`).join("")}</ul></nav>`,
-      )
+  const families = sections.find(({ title }) => title === "Component families").pages
+  const entryBySlug = new Map(pages.map((entry) => [entry.slug, entry]))
+  const navLink = ({ slug, title }, current) =>
+    `<li><a href="${doc(slug)}"${current === slug ? ' aria-current="page"' : ""}>${escape(title)}</a></li>`
+  function docsSidebar(current) {
+    return sections
+      .map(({ title, pages: entries }) => {
+        const groups = Map.groupBy(entries, (entry) => entry.subgroup ?? "")
+        const expanded =
+          title === "Getting started" || entries.some((entry) => entry.slug === current)
+        const children = Array.from(groups, ([group, items]) => {
+          const links = `<ul>${items.map((entry) => navLink(entry, current)).join("")}</ul>`
+          if (!group) return links
+          return `<details class="nav-group"${items.some(({ slug }) => slug === current) ? " open" : ""}><summary>${escape(group)}</summary>${links}</details>`
+        }).join("")
+        return `<details class="nav-section"${expanded ? " open" : ""}><summary>${escape(title)}</summary>${children}</details>`
+      })
       .join("")
+  }
 
   const brand = `<a href="${href()}" class="brand" aria-label="UI SDK Rails home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>UI SDK <strong>Rails</strong></span></a>`
   const external = '<span aria-hidden="true">↗</span>'
@@ -111,7 +130,7 @@ export function createPages(siteUrl, sections, examples) {
   function layout({ title, description, path, active, content, bodyClass = "" }) {
     const canonical = new URL(path, siteUrl).href
     const nav = [
-      ["Docs", doc(firstDoc), "docs"],
+      ["Docs", href("docs/"), "docs"],
       ["Examples", href("examples/"), "examples"],
       ["Agents", doc("agents"), "agents"],
     ]
@@ -127,11 +146,15 @@ export function createPages(siteUrl, sections, examples) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#faf9f6">
-  <link rel="canonical" href="${canonical}">
+  <link rel="canonical" href="${escape(canonical)}">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${escape(canonical)}">
   <link rel="icon" type="image/png" href="${href("site-assets/icon.png")}">
   <link rel="alternate" type="text/plain" href="${href("llms.txt")}" title="Documentation index for agents">
   <link rel="stylesheet" href="${href("site-assets/site.css")}">
   <script type="module" src="${href("site-assets/site.js")}"></script>
+  ${["docs/installation/", "docs/agents/"].includes(path) ? `<script type="module" src="${href("site-assets/setup-prompt.js")}"></script>` : ""}
   <title>${escape(title)}</title>
 </head>
 <body class="${bodyClass}" data-search-index="${href("search.json")}">
@@ -155,15 +178,24 @@ export function createPages(siteUrl, sections, examples) {
     return `<iframe class="preview-frame" src="${href(`examples/${example.id}/`)}" title="${escape(example.title)} live preview" height="${height}"${lazy ? ' loading="lazy"' : ""}></iframe>`
   }
 
-  function exampleCard(example, namespace) {
+  function exampleCard(example, namespace, currentSlug) {
     const id = `${namespace}-${example.id}`
+    const reference = `components/${example.id}`
+    const title =
+      entryBySlug.has(reference) && currentSlug !== reference
+        ? `<a class="example-reference" href="${doc(reference)}">${escape(example.title)}</a>`
+        : escape(example.title)
     const source = example.sources
-      .map(({ code, language, file }) => codeBlock(code, language, file))
+      .map(({ code, language, file, path }, index) => {
+        const figure = codeBlock(code, language, file, path)
+        if (example.sources.length === 1) return figure
+        return `<details class="example-file"${index === 0 ? " open" : ""}><summary>${escape(file)}</summary>${figure}</details>`
+      })
       .join("")
     return `<section class="example" id="example-${example.id}" aria-labelledby="${id}-heading">
-      <div class="example-heading"><div><h3 class="example-title" id="${id}-heading">${escape(example.title)}</h3><p>${escape(example.summary)}</p></div><a href="${href(`examples/${example.id}/`)}" aria-label="Open ${escape(example.title)} example on its own">Open ${external}</a></div>
+      <div class="example-heading"><div><h3 class="example-title" id="${id}-heading">${title}</h3><p>${escape(example.summary)}</p></div><a href="${href(`examples/${example.id}/`)}" aria-label="Open ${escape(example.title)} example on its own">Open ${external}</a></div>
       <div class="example-workbench" data-example>
-        <div class="example-toolbar" aria-label="${escape(example.title)} example view"><button type="button" data-show="preview" aria-controls="${id}-preview" aria-pressed="true">Preview</button><button type="button" data-show="source" aria-controls="${id}-source" aria-pressed="false">View code</button></div>
+        <div class="example-toolbar" aria-label="${escape(example.title)} example view"><button type="button" data-show="preview" aria-controls="${id}-preview" aria-pressed="true">Preview</button><button type="button" data-show="source" aria-controls="${id}-source" aria-pressed="false">View code</button><button type="button" data-reset-example aria-label="Reset ${escape(example.title)} preview">Reset</button></div>
         <div id="${id}-preview" data-panel="preview">${frame(example)}</div>
         <div id="${id}-source" data-panel="source" hidden>${source}</div>
       </div>
@@ -195,6 +227,7 @@ export function createPages(siteUrl, sections, examples) {
         <section class="shell home-section" aria-labelledby="feel-heading"><div class="section-intro"><div><p class="eyebrow">Examples</p><h2 id="feel-heading">Start with a working component.</h2></div><a class="text-link" href="${href("examples/")}">Browse all examples <span aria-hidden="true">→</span></a></div>
           <div class="feature-examples">${["switch", "dialog"].map((id) => exampleCard(byId.get(id), "home")).join("")}</div>
         </section>
+        <section class="shell home-reference" aria-labelledby="reference-heading"><h2 id="reference-heading">Explore the reference</h2>${learningLinks(["components", "guides", "core/behaviors"])}</section>
         <section class="shell agent-callout" aria-labelledby="agents-heading"><div><p class="eyebrow">For coding agents</p><h2 id="agents-heading">Start with the Rails skill.</h2><p>The skill points your agent to the installation guide, the component reference it needs, and the checks for keyboard, forms, and Turbo behavior.</p><a class="text-link" href="${doc("agents")}">Build with an agent <span aria-hidden="true">→</span></a></div>
           ${codeBlock("npx skills@latest add samaluk/ui-sdk-rails --skill ui-sdk-rails", "bash")}</section>
       </main>`,
@@ -202,13 +235,18 @@ export function createPages(siteUrl, sections, examples) {
   }
 
   function gallery() {
-    const groups = componentPages
+    const groups = families
       .map(({ slug, title }) => ({
         slug,
         title,
         examples: examples.filter((example) => example.group === slug),
       }))
       .filter((group) => group.examples.length)
+    groups.push({
+      slug: "workshops",
+      title: "Behavior workshops",
+      examples: examples.filter((example) => example.group === "workshops"),
+    })
     return layout({
       title: "Examples · UI SDK Rails",
       description: "Try working Rails UI SDK examples and copy their ViewComponent source.",
@@ -216,7 +254,7 @@ export function createPages(siteUrl, sections, examples) {
       active: "examples",
       content: `<main id="main" class="shell gallery"><header class="gallery-heading"><p class="eyebrow">ViewComponent examples</p><h1>Examples</h1><p>Try each component with a pointer or keyboard and open its ERB source.</p></header>
         <nav class="example-jumps" aria-label="Example categories"><ul>${groups.map(({ slug, title }) => `<li><a href="#${slug}">${escape(title)}</a></li>`).join("")}</ul></nav>
-        ${groups.map(({ slug, title, examples: entries }) => `<section class="example-group" id="${slug}" aria-labelledby="${slug}-heading"><div class="example-group-heading"><h2 id="${slug}-heading">${escape(title)}</h2><a href="${doc(slug)}">Reference ${external}</a></div><div class="feature-examples">${entries.map((example) => exampleCard(example, "gallery")).join("")}</div></section>`).join("")}</main>`,
+        ${groups.map(({ slug, title, examples: entries }) => `<section class="example-group" id="${slug}" aria-labelledby="${slug}-heading"><div class="example-group-heading"><h2 id="${slug}-heading">${escape(title)}</h2><a href="${doc(slug === "workshops" ? "core/behaviors" : slug)}">Reference ${external}</a></div><div class="feature-examples">${entries.map((example) => exampleCard(example, "gallery")).join("")}</div></section>`).join("")}</main>`,
     })
   }
 
@@ -238,15 +276,16 @@ export function createPages(siteUrl, sections, examples) {
         throw new Error(`No heading ${section} for example ${id} in ${file}`)
       }
     }
+    const prompt = ["installation", "agents"].includes(slug) ? renderSetupPrompt(siteUrl) : ""
     const jumps = componentExamples.length
       ? `<nav class="example-jumps" aria-label="Live examples"><ul>${componentExamples.map(({ id, title }) => `<li><a href="#example-${id}">${escape(title)}</a></li>`).join("")}</ul></nav>`
       : ""
     const article = fragments
       .map(
         ({ id, html }) =>
-          `${html}${componentExamples
+          `${html}${slug === "agents" && id === "set-up-a-rails-project" ? prompt : ""}${componentExamples
             .filter(({ section }) => section === id)
-            .map((example) => exampleCard(example, "docs"))
+            .map((example) => exampleCard(example, "docs", slug))
             .join("")}`,
       )
       .join("")
@@ -255,17 +294,39 @@ export function createPages(siteUrl, sections, examples) {
       title: `${title} · UI SDK Rails`,
       description,
       path: `docs/${slug}/`,
-      active: slug === "agents" ? "agents" : "docs",
+      active: sectionTitle === "Agents" ? "agents" : "docs",
       content: `<div class="docs-layout shell">
-        <aside class="docs-sidebar"><div class="sticky">${docsSidebar(slug)}</div></aside>
-        <details class="mobile-docs"><summary>Documentation menu</summary>${docsSidebar(slug)}</details>
+        <aside class="docs-sidebar"><nav class="sticky" aria-label="Documentation"><a class="docs-home" href="${href("docs/")}">Documentation</a>${docsSidebar(slug)}</nav></aside>
+        <details class="mobile-docs"><summary>Documentation menu</summary><nav aria-label="Documentation"><a class="docs-home" href="${href("docs/")}">Documentation</a>${docsSidebar(slug)}</nav></details>
         <main class="doc-main" id="main"><header class="doc-header"><p class="eyebrow">${escape(sectionTitle)}</p><h1>${escape(title)}</h1><p>${escape(description)}</p>
-          <div class="doc-tools"><a href="${href(`docs/${slug}.md`)}">Markdown</a><a href="${repository}/blob/main/${file}">Edit on GitHub ${external}</a></div></header>
-          ${jumps}${overviewExamples.map((example) => exampleCard(example, "docs")).join("")}<article class="prose">${article}</article>
+          <div class="doc-tools">${prompt ? '<a href="#setup-prompt">Setup prompt</a>' : ""}<a href="${href(`docs/${slug}.md`)}">Markdown</a><a href="${repository}/${entry.editFile ? "blob" : "edit"}/main/${entry.editFile ?? file}">${entry.editFile ? "View source" : "Edit on GitHub"} ${external}</a></div></header>
+          ${jumps}${slug === "installation" ? prompt : ""}${overviewExamples.map((example) => exampleCard(example, "docs", slug)).join("")}<article class="prose${entry.directory ? " directory" : ""}">${article}</article>
           <nav class="doc-next" aria-label="Continue reading">${jump(previous, "Previous")}${jump(next, "Next")}</nav>
         </main>
         ${shownHeadings.length ? `<aside class="doc-outline"><nav class="sticky" aria-label="On this page"><h2>On this page</h2><ul>${overviewExamples.map(({ id, title }) => `<li><a href="#example-${id}">${escape(title)} example</a></li>`).join("")}${shownHeadings.map(({ title, id, level }) => `<li class="outline-${level}"><a href="#${id}">${escape(title)}</a></li>`).join("")}</ul></nav></aside>` : ""}
       </div>`,
+    })
+  }
+
+  function learningLinks(slugs) {
+    return `<ul class="learning-links">${slugs
+      .map((slug) => {
+        const { title, description } = entryBySlug.get(slug)
+        return `<li><a href="${doc(slug)}"><strong>${escape(title)} <span aria-hidden="true">→</span></strong><span>${escape(description)}</span></a></li>`
+      })
+      .join("")}</ul>`
+  }
+
+  function overview() {
+    return layout({
+      title: "Documentation · UI SDK Rails",
+      description:
+        "Learn the Rails adapter, look up a ViewComponent, or compose core behaviors into a custom primitive.",
+      path: "docs/",
+      active: "docs",
+      content: `<main id="main" class="shell docs-overview"><header class="gallery-heading"><h1>Documentation</h1><p>Build accessible Rails interfaces with ViewComponent, Stimulus, and the UI SDK behavior core.</p></header>
+      ${learningLinks([firstDoc, "installation", "components", "guides", "core", "core/behaviors", "agents", "compatibility"])}
+      </main>`,
     })
   }
 
@@ -278,5 +339,5 @@ export function createPages(siteUrl, sections, examples) {
     })
   }
 
-  return { home, gallery, documentation, notFound }
+  return { home, overview, gallery, documentation, notFound }
 }
