@@ -8,9 +8,9 @@ to `aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
 | ViewComponent and Rails forms | 65 Ruby tests and 300 assertions passed on all four Ruby 3.3/3.4 and Rails 8.0/8.1 combinations |
 | Ruby typing | Sorbet and 3 Tapioca tests passed on Ruby 3.3 / Rails 8.0 and Ruby 3.4 / Rails 8.1. A separate Rails app verified gem and DSL RBIs, including inferred form builder blocks |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
-| Turbo, forms, SSR, accessibility and employee picker | All 75 Rails-specific cases passed in one run across Chromium, Firefox and WebKit. The 21 form and SSR cases also passed after the Field Group playground update |
+| Turbo, forms, SSR, accessibility and employee picker | All 84 Rails browser cases passed at the current pin, 28 each on Chromium, Firefox and WebKit |
 | Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
-| Previous upstream suite baseline | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
+| Upstream suite | The reference-enabled listing contains 11,690 cases across 363 shared specs. Of the 29 cases added since the previous pin, 28 passed and one applies only to Solid SSR |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
 | Documentation previews | 63 component and service examples plus 21 behavior and authoring workshops. All 78 site tests passed on Chromium. All 22 workshop interaction tests passed on each of Chromium, Firefox, and WebKit |
@@ -38,6 +38,18 @@ archives. See [documentation maintenance](development.md#maintain-the-documentat
 for the inventory check.
 
 ## Upstream conformance results
+
+At the current pin, reference-enabled discovery increased from 11,661 to 11,690
+project/test combinations and retained every case from the previous pin. The
+seven new carousel, backdrop and async Select cases passed on Chromium, Firefox
+and WebKit. Three Select cases also passed in the Chromium data project, and
+those three plus the backdrop case passed in the portal project. Upstream
+restricts the remaining new case to the Solid SSR fixture that supplies the
+wrapper it tests. All 81 Chromium agent comparisons passed against the pinned
+React playground. The full matrix runs in four shards per browser.
+[View the upgrade CI checks](https://github.com/samaluk/ui-sdk-rails/pull/6/checks).
+
+### Previous full-matrix baseline
 
 The full-matrix baseline below comes from the [CI run on `83b2203`](https://github.com/samaluk/ui-sdk-rails/actions/runs/46500922639).
 With upstream fixture discovery enabled for the data project, a subsequent
