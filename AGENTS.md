@@ -34,8 +34,11 @@ guides. The docs site uses the same Markdown and public ViewComponent APIs.
 
 `npm run build:site` exports the docs and live Rails examples to `.build/site`.
 Run `npm run test:site` against that export and `npm run preview:site` to browse
-it locally. Add documentation routes in `site/content.mjs` and examples in the
-dummy app. GitHub Pages deploys the static export from `main`.
+it locally. Add documentation routes in `site/content.mjs`, learning pages in
+`site/learning-paths.mjs`, and examples in the dummy app. GitHub Pages deploys the static export from `main`.
 
 Keep the [implementation tracker](docs/implementation.md) current with measured
 results. Keep commits local unless explicitly authorized to publish them.
+
+See the [documentation maintenance guide](docs/development.md#maintain-the-documentation)
+for the behavior index and upstream inventory audit.

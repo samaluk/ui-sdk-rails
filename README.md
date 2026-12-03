@@ -42,10 +42,14 @@ See [parts and options](docs/usage.md) for the plain HTML contract.
 <% end %>
 ```
 
-The [primitive reference](docs/primitives) covers the standard components.
-The [usage guide](docs/usage.md) covers Rails forms, Turbo and controlled
-state. See the [employee picker](docs/primitives/lists.md) for an application
-primitive built with the same extension APIs.
+Use the [component reference](https://samaluk.github.io/ui-sdk-rails/docs/components/)
+for individual ViewComponents and live previews. The Rails guides cover
+[forms](docs/guides/forms.md), [Turbo](docs/guides/turbo.md), and
+[state and events](docs/guides/state-and-events.md).
+
+Start with [Build a component](docs/core/build-a-component.md) for custom
+primitives, then explore the [behavior reference](docs/core/behaviors/README.md)
+and [interactive workshops](https://samaluk.github.io/ui-sdk-rails/examples/#workshops).
 
 ## Build with an agent
 
@@ -58,6 +62,11 @@ parts, extending behavior, and testing. Agents can also start at the
 [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt) and read the
 guide for the component they are using. See [Build with an agent](docs/agents.md).
 
+Both packages ship the [local documentation index](docs/llms.txt). Open it in
+`bundle show ui-sdk-rails` or `node_modules/@ui-sdk-rails/stimulus` to read the
+version that matches your installation. In the gem, the skill is under
+`.agents/skills/ui-sdk-rails/`. In the npm package, it is under `skills/ui-sdk-rails/`.
+
 ## Develop
 
 ```sh
@@ -68,11 +77,11 @@ bin/playground
 Open the playground at <http://127.0.0.1:5300>. Run `bin/test` for the local
 verification pipeline, or `bin/test-upstream tabs` to check a single component
 against the pinned upstream suite. See the [development guide](docs/development.md)
-for the compatibility matrix and the [conformance guide](test/e2e/UPSTREAM.md)
+for the compatibility matrix and the [conformance guide](https://samaluk.github.io/ui-sdk-rails/docs/conformance/)
 for how to read results.
 
 Build the docs and its live examples with `npm run build:site`, then run
-`npm run preview:site`. See [Contributing](CONTRIBUTING.md) for verification
+`npm run preview:site`. See [Contributing](https://github.com/samaluk/ui-sdk-rails/blob/main/CONTRIBUTING.md) for verification
 and the GitHub Pages deployment workflow.
 
 UI SDK for Rails and the bundled Vercel UI SDK source are licensed under
