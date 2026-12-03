@@ -1,7 +1,7 @@
 # Implementation tracker
 
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
-to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
+to `aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
 
 | Deliverable | Verification |
 | --- | --- |
@@ -10,7 +10,7 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
 | Turbo, forms, SSR, accessibility and employee picker | All 75 Rails-specific cases passed in one run across Chromium, Firefox and WebKit. The 21 form and SSR cases also passed after the Field Group playground update |
 | Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
-| Upstream suite | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
+| Previous upstream suite baseline | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
 | Documentation previews | 63 component and service examples plus 21 behavior and authoring workshops. All 78 site tests passed on Chromium. All 22 workshop interaction tests passed on each of Chromium, Firefox, and WebKit |
