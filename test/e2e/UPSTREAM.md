@@ -28,6 +28,8 @@ change its port or set `UI_SDK_REFERENCE_URL` to an already running
 instance of the pinned upstream playground.
 
 The three browser projects run the same Rails composition fixtures.
+The Chromium projects use Playwright's full headless Chromium channel so
+modified-link tests exercise native tab creation. `bin/setup` installs it.
 Chromium additionally exercises server rendering, data definitions, popup
 containers, and sheet presentation. These projects use `framework` and
 `fixtureOptions` to select fixture modes, as upstream does. The data
@@ -100,6 +102,11 @@ lookup. It changes the following parts of the staged test sources.
   missing template fails immediately with the fixture name. The opener
   waits for DOMContentLoaded and then the original readiness markers,
   so server-rendered image requests do not block tests of loading states.
+- Uses upstream's `slowTransitions(page)` helper in the navigation-menu
+  direction test after the first panel finishes entering. A four-step pointer
+  move on WebKit can outlast the outgoing panel's 200 ms exit. The helper sets
+  the fixture's CSS transition duration to ten seconds so the original assertions
+  can observe both motion attributes and count the outgoing panel.
 - Redirects the React page in the optional cross-adapter agent comparison
   to an independently running, pinned upstream playground. Set
   `UI_SDK_REFERENCE_URL` to that playground's URL. The actual agent
