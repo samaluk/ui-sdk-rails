@@ -27,7 +27,7 @@ export const guidePages = [
   ["turbo"],
   ["lists-and-menus", "combobox"],
   ["async-options"],
-  ["popups", "popover"],
+  ["popups", "popover", "workshop-layer"],
   ["controllers", "overlay-host"],
   ["custom-parts", "employee-picker"],
   ["dark-mode", "workshop-theme"],
@@ -62,8 +62,8 @@ export const utilityPages = [
   ["image", "image-cropper"],
   ["storage", "preferences"],
   ["platform", "workshop-shortcuts"],
-  ["mobile", "otp-input"],
-].map(([slug, example]) => guide(`core/utilities/${slug}`, [example], "Utilities"))
+  ["mobile", "otp-input", "workshop-layer"],
+].map(([slug, ...examples]) => guide(`core/utilities/${slug}`, examples, "Utilities"))
 
 // Mirrors the topic order of the upstream behavior reference. The guides describe
 // the public entry points of the revision pinned in vendor/ui.

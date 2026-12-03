@@ -57,6 +57,6 @@ function observeSlider(root: HTMLElement, read: (value: unknown) => void) {
 }
 ```
 
-For a change log across components, import `observe` and `elementOf` from `@ui-sdk-rails/stimulus`. Scope the observer to a view, start it before the components connect, and save its cleanup function. The [observation and history guide](../agents/observation-and-history.md) shows the Rails integration. [Pinned observation source](https://github.com/vercel-labs/ui/blob/35162ea9b4ccac1fe7d21cbce4f072ad44143339/packages/core/src/page/observe/observe.ts)
+For a change log across components, import `observe` and `elementOf` from `@ui-sdk-rails/stimulus`. Scope the observer to a view, start it before the components connect, and save its cleanup function. The [observation and history guide](../agents/observation-and-history.md) shows the Rails integration. [Pinned observation source](https://github.com/vercel-labs/ui/blob/aba5a0ef85cc9eab6c55b237b4012e36c406a380/packages/core/src/page/observe/observe.ts)
 
 [Development commands](../development.md) · [Upstream conformance](https://samaluk.github.io/ui-sdk-rails/docs/conformance/)

@@ -72,4 +72,6 @@ For this single-trigger dialog, core returns focus to the trigger when you dismi
 
 ## Packaged API
 
+`matchesSheet()` from `@ui-sdk-rails/stimulus/core` reports the choice a built-in automatic popup would make now. Read it at open time if a custom layer needs to follow that choice. [Mobile presentation](../utilities/mobile.md#match-an-automatic-popup)
+
 The Rails `/core` entry point exports `createPopup`, `popupState`, the popup part builders, and `PopupPreset`. Upstream examples also import ready-made presets from UI SDK component subpaths. In Rails, use the built-in Popover, Dialog, Tooltip, and Hover Card widgets to get those complete presets. The custom preset above supplies the dialog interaction pattern, and your styles determine its placement. [Upstream createPopup guide](https://ui-sdk.dev/docs/core/behaviors/create-popup)

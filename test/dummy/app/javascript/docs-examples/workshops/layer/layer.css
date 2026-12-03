@@ -4,8 +4,9 @@
   gap: 0.5rem;
 }
 
-.workshop-inspector,
-.workshop-inspector-access {
+.workshop-inspector[role="dialog"],
+.workshop-inspector-access[role="dialog"] {
+  translate: none;
   width: min(16rem, calc(100vw - 2rem));
   border: 1px solid light-dark(#a8a29e, #57534e);
   border-radius: 0.65rem;
@@ -20,4 +21,18 @@
 .workshop-inspector-access h3,
 .workshop-inspector-access p {
   margin: 0 0 0.45rem;
+}
+
+.workshop-inspector[data-docked] {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  border-radius: 0.65rem 0.65rem 0 0;
+}
+
+.workshop-inspector-access[data-presentation="sheet"] {
+  width: 100%;
+  inset: auto;
+  border-radius: 0.65rem 0.65rem 0 0;
 }

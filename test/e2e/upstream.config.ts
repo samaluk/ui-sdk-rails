@@ -98,22 +98,24 @@ type Options = {
   playground: boolean
 }
 
+// Use the full headless browser for native tab and window behavior.
+const chromium = { browserName: "chromium", channel: "chromium" } as const
 const extraChromiumProjects = [
   {
     name: "rails-ssr",
-    use: { browserName: "chromium" as const, framework: "rails-ssr" },
+    use: { ...chromium, framework: "rails-ssr" },
     testMatch: [ssr, "**/presentation.spec.ts"],
     testIgnore: ignored,
   },
   {
     name: "rails-data",
-    use: { browserName: "chromium" as const, framework: "rails-data", playground: true },
+    use: { ...chromium, framework: "rails-data", playground: true },
     testIgnore: [...ignored, agentRules, ...specsThatSkip("rails-data")],
   },
   {
     name: "rails-portal",
     use: {
-      browserName: "chromium" as const,
+      ...chromium,
       framework: "rails",
       fixtureOptions: { container: "portal-root" },
     },
@@ -123,7 +125,7 @@ const extraChromiumProjects = [
   {
     name: "rails-sheet",
     use: {
-      browserName: "chromium" as const,
+      ...chromium,
       framework: "rails",
       fixtureOptions: { presentation: "sheet" },
     },
@@ -152,7 +154,7 @@ export default defineConfig<Options>({
       .filter((browser) => selected.includes(browser))
       .map((browserName) => ({
         name: `rails-${browserName}`,
-        use: { browserName, framework: "rails" },
+        use: { ...(browserName === "chromium" ? chromium : { browserName }), framework: "rails" },
         testIgnore: [...ignored, ssr, ...(browserName === "chromium" ? [] : [leaks, agentRules])],
       })),
     ...(selected.includes("chromium") ? extraChromiumProjects : []),

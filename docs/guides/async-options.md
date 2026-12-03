@@ -31,7 +31,7 @@ Leave selection and keyboard navigation with the Combobox. Render a labeled inpu
 
 ## Connect the loader in Stimulus
 
-`createAsyncOptions` is available from the separate upstream `@ui-sdk/core/async-options` entry point. Install `@ui-sdk/core@0.1.0-beta.20` for this example, which uses the API available at the adapter’s pinned revision. The loader is standalone and communicates with the bundled primitive through the adapter’s public DOM events and `updateOptions`.
+`createAsyncOptions` is available from the separate upstream `@ui-sdk/core/async-options` entry point. Install `@ui-sdk/core@0.1.0-beta.23` for this example, which uses the API available at the adapter’s pinned revision. The loader is standalone and communicates with the bundled primitive through the adapter’s public DOM events and `updateOptions`.
 
 ```ts
 import { Controller } from "@hotwired/stimulus"

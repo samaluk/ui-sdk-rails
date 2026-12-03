@@ -1,9 +1,10 @@
 <div class="behavior-demo" data-controller="ui" data-ui-primitive-value="workshop-layout">
-  <div class="workshop-board" data-ui-part="board">
+  <div class="workshop-board workshop-layout-board" data-ui-part="board">
+    <span class="workshop-column" data-ui-part="column" aria-hidden="true"></span>
     <div class="workshop-card" data-ui-part="card" style="left:16px;top:16px;width:140px;height:76px">
       <button type="button" class="workshop-grip" data-ui-part="handle" aria-describedby="layout-keys">Move metrics</button>
       <button type="button" class="workshop-edge" data-ui-part="edge" aria-label="Resize metrics" aria-describedby="layout-keys">↘</button>
     </div>
   </div>
-  <p id="layout-keys">Drag a handle. With focus, use Alt + arrows to move the card or arrows to resize it.</p>
+  <p id="layout-keys">Drag a handle to snap the right edge to the column guide, or drag on empty space to redraw the card. With focus, use Alt + arrows to move or arrows to resize.</p>
 </div>

@@ -248,6 +248,17 @@ replaceExactly(
     ),
 )
 
+// The four-step pointer gesture can outlast the 200ms exit that this test
+// observes. Upstream uses slowTransitions for the same menu's entrance test.
+const menuMotion = join(specs, "navigation-menu.enhancements.spec.ts")
+replaceExactly(
+  menuMotion,
+  'import { expect, lastAction, test } from "../fixtures"',
+  'import { expect, lastAction, slowTransitions, test } from "../fixtures"',
+)
+const switchItem = '      await pointAt(page, trigger(page, "Resources"))'
+replaceExactly(menuMotion, switchItem, "      await slowTransitions(page)\n" + switchItem)
+
 // A missing Rails fixture is a failed test. Report its exact URL and HTTP
 // status immediately, before waiting for the normal upstream readiness checks.
 replaceExactly(

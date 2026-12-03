@@ -5,7 +5,7 @@ export default [
     id: "workshop-layer",
     title: "Inspect a file in nested layers",
     summary:
-      "Inspect a report, open its access popover, then press Escape twice to close each layer.",
+      "Inspect a report and its access settings. On a small touch screen, the inspector docks and access opens as a sheet.",
     height: 300,
     behaviors: ["bind-layer", "position"],
     companions: [`${source}/index.ts`, `${source}/layer.css`],

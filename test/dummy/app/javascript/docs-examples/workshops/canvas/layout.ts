@@ -11,6 +11,10 @@ import {
 } from "@ui-sdk-rails/stimulus/core"
 
 const key = "metrics"
+const column = 208
+const minWidth = 124
+const minHeight = 60
+const nearColumn = (x: number) => Math.abs(x - column) <= 6
 
 const layout = definePrimitive({
   name: "workshop-layout",
@@ -31,10 +35,23 @@ const layout = definePrimitive({
         bottom: board?.clientHeight ?? 155,
       }
     }
+    const guide = () => ({ x1: column, x2: column, y1: 0, y2: bounds().bottom })
+    const markAlignment = (draft: MoveDraft | ResizeDraft | null) => {
+      context.element("column")?.toggleAttribute("data-aligned", !!draft?.guides?.length)
+    }
     const move = createMove(context, {
       key: "positions",
       draft: "moving",
       step: () => 4,
+      snap(offset) {
+        const { x, width } = store.get().box
+        const right = x + width
+        if (nearColumn(right + offset.dx) && width <= column && column <= bounds().right) {
+          return { ...offset, dx: column - right, guides: [guide()] }
+        }
+        return offset
+      },
+      onDraftChange: markAlignment,
       bounds: () => {
         const { width, height } = store.get().box
         const { right, bottom } = bounds()
@@ -57,9 +74,33 @@ const layout = definePrimitive({
       boxes: (state) => ({ [key]: state.box }),
       bounds,
       step: () => 4,
-      min: () => ({ width: 124, height: 60 }),
+      min: () => ({ width: minWidth, height: minHeight }),
+      snap(box, { handle, event }) {
+        const width = column - box.x
+        if (
+          handle.includes("e") &&
+          !event.shiftKey &&
+          nearColumn(box.x + box.width) &&
+          width >= minWidth &&
+          column <= bounds().right
+        ) {
+          return { ...box, width, guides: [guide()] }
+        }
+        return box
+      },
+      onDraftChange: markAlignment,
       set(boxes) {
-        const box = boxes[key]
+        const frame = boxes[key]
+        const { right, bottom } = bounds()
+        // A frame drawn from a corner still needs room for both keyboard handles.
+        const width = Math.max(frame.width, minWidth)
+        const height = frame.width === frame.height ? width : Math.max(frame.height, minHeight)
+        const box = {
+          width,
+          height,
+          x: Math.max(0, Math.min(frame.x, right - width)),
+          y: Math.max(0, Math.min(frame.y, bottom - height)),
+        }
         store.set({ box, positions: { [key]: { x: box.x, y: box.y } } })
         return true
       },
@@ -68,7 +109,27 @@ const layout = definePrimitive({
     return { move, resize }
   },
   slots: (slot) => ({
-    board: slot({}),
+    board: slot({
+      on: {
+        pointerdown(event, { el, api }) {
+          if (!el || event.target !== el) return
+          const board = el.getBoundingClientRect()
+          api.resize.surfacePointerdown(
+            event,
+            key,
+            {
+              x: event.clientX - board.left - el.clientLeft,
+              y: event.clientY - board.top - el.clientTop,
+            },
+            el,
+          )
+        },
+      },
+    }),
+    column: slot({
+      attrs: () => ({ style: `left:${column}px` }),
+      bind: (el) => () => el.removeAttribute("data-aligned"),
+    }),
     card: slot({
       attrs: (state, { api }) => ({
         style: [
