@@ -104,3 +104,13 @@ employee picker. Page services have their own integration APIs.
 | Carousel, Pagination, Resizable, Scroll Area, Timeline, Tree, Waterfall | [Collections](primitives/collections.md) |
 | Calendar, Date Input, Date Picker, Time Input | [Dates and times](primitives/dates.md) |
 | Toast, Overlays, Preferences, shortcuts and page services | [Platform integrations](primitives/platform.md) |
+
+### OTP field accessibility
+
+The native OTP input receives the owner's field attributes in Rails markup and
+after Stimulus connects. The Rails suite passed 73 tests with 346 assertions.
+All 102 Rails browser cases passed across Chromium, Firefox, and WebKit on
+the OTP branch. They cover Turbo cache restoration, morphing changed field
+errors, replacing a Rails-rendered input, and binding a nested input. The pinned OTP suite
+passed 96 cases and skipped four browser-specific clipboard cases.
+[Upstream change](https://github.com/vercel-labs/ui/commit/b751b37e)

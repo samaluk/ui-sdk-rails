@@ -40,7 +40,7 @@ In ViewComponent, pass options as snake_case Ruby keywords and supply `id:` for 
 
 ## Bind a custom part
 
-Use a Ruby part declaration to render the element and match the slot in the core definition. Use the definition's `bind` hook for work tied to an individual element. Use the adapter registration's `mount(context, instance)` when a DOM projection needs to observe multiple parts together. A mounting hook can return a disposer.
+Use a Ruby part declaration to render the element and match the slot in the core definition. Use the definition's `bind` hook for work tied to an individual element. When adapting an existing definition, the registration's `bindPart(element, part)` runs after core binds the part. Return a cleanup function to release resources when that part hides, moves or disconnects. Use the adapter registration's `mount(context, instance)` when a DOM projection needs to observe multiple parts together. A mounting hook can return a disposer.
 
 The existing Employee Picker mounts Combobox under its own name, retains the standard projection through `comboboxConfiguration`, and adds a live selection summary as a feature. It provides working ERB, TypeScript and Ruby source. [Employee Picker](../primitives/lists.md#employee-picker)
 

@@ -2,6 +2,7 @@ import { accordion } from "@ui-sdk/core/accordion"
 import { collapsible } from "@ui-sdk/core/collapsible"
 import { menubar, type MenubarApi } from "@ui-sdk/core/menubar"
 import { navigationMenu, type NavigationMenuApi } from "@ui-sdk/core/navigation-menu"
+import { on } from "@ui-sdk/core/renderer"
 import { tabs } from "@ui-sdk/core/tabs"
 import { toolbar, type ToolbarApi } from "@ui-sdk/core/toolbar"
 import { rebindPrimitive, updateOptions } from "../adapter"
@@ -58,6 +59,17 @@ export const disclosure = {
   },
   "navigation-menu": {
     primitive: navigationMenu,
+    bindPart(element, part) {
+      if (part.slot !== "viewport") return
+      const api = part.api as NavigationMenuApi
+      // Scrolling during the entrance scale can leave a composited viewport
+      // measured mid-transition. Let core place it once at its final size.
+      return on(element, "transitionend", (event) => {
+        if (event.target === element && event.propertyName === "scale" && api.getValue() !== null) {
+          api.internal.surface().place()
+        }
+      })
+    },
     presence: { content: "detach" },
     portal: ["content", "viewport"],
     options({ element, getPrimitive }) {

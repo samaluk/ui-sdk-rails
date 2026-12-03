@@ -183,6 +183,20 @@ export const inputs: PrimitiveCatalog = {
       slot === "slot" && props.index !== undefined ? { id: `slot-${props.index}` } : {},
     renderOnly: ["group", "separator"],
     render: renderOTP,
+    forwardAttributes: {
+      slot: "control",
+      names: [
+        "aria-label",
+        "aria-labelledby",
+        "aria-describedby",
+        "aria-invalid",
+        "aria-busy",
+        "aria-required",
+        "aria-errormessage",
+        "aria-details",
+        "autofocus",
+      ],
+    },
   },
   "file-input": {
     primitive: fileInput,
