@@ -8,12 +8,15 @@ bin/test-types
 npm run lint
 npm run format
 npm run build
+npm run typecheck:examples
 npm run test:unit
 
 mkdir -p .build
 version="$(bundle exec ruby -Ilib -e 'require "ui_sdk/version"; print UI::VERSION')"
 bundle exec gem build ui-sdk-rails.gemspec --output ".build/ui-sdk-rails-$version.gem"
 npm pack --workspace @ui-sdk-rails/stimulus --pack-destination .build --silent
+ruby scripts/check_package_docs.rb ".build/ui-sdk-rails-$version.gem"
+ruby scripts/check_package_docs.rb ".build/ui-sdk-rails-stimulus-$version.tgz"
 
 npm run build:site
 npm run test:site

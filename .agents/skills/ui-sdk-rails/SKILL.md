@@ -14,7 +14,7 @@ ViewComponent renders HTML and initial state. The shared Stimulus controller con
 - [Extend a primitive](references/extend.md) when existing parts and options cannot express the interaction.
 - [Verify behavior](references/verify.md) when checking keyboard, forms, or lifecycle requirements.
 
-Read the single relevant component guide using the [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt). If you have the adapter's source checkout, prefer `docs/` from the matching revision. Read API declarations or a small test to resolve gaps in the guide.
+For a packaged copy of these guides, open `docs/llms.txt` under `bundle show ui-sdk-rails` or `node_modules/@ui-sdk-rails/stimulus` when present. For live examples, start with the [Rails adapter context](https://samaluk.github.io/ui-sdk-rails/docs/llms.txt) and open the component's Markdown page. Use the [documentation index](https://samaluk.github.io/ui-sdk-rails/llms.txt) to find other sections. If you have an adapter checkout, use the source and guides from the application's pinned revision.
 
 ## Keep Rails and browser state explicit
 

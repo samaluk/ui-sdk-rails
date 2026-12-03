@@ -79,7 +79,12 @@ if (development) {
   await Promise.all(chunks.map(({ path, contents }) => writeFileAtomically(path, contents)))
   await Promise.all(entries.map(({ path, contents }) => writeFileAtomically(path, contents)))
 } else {
-  await rm(resolve(workspace, "dist"), { recursive: true, force: true })
+  // Recreate the package documentation alongside dist so removed guides cannot survive a rebuild.
+  await Promise.all(
+    ["dist", "docs", "skills"].map((directory) =>
+      rm(resolve(workspace, directory), { recursive: true, force: true }),
+    ),
+  )
   await build({
     ...shared,
     entryPoints: ["index", "adapter", "core", "testing"].map((entry) =>
@@ -96,5 +101,7 @@ if (development) {
     cp(resolve(workspace, "src/adapter.css"), resolve(workspace, "dist/adapter.css")),
     cp(resolve(root, "LICENSE"), resolve(workspace, "LICENSE")),
     cp(resolve(root, "NOTICE"), resolve(workspace, "NOTICE")),
+    cp(resolve(root, "docs"), resolve(workspace, "docs"), { recursive: true }),
+    cp(resolve(root, ".agents/skills"), resolve(workspace, "skills"), { recursive: true }),
   ])
 }

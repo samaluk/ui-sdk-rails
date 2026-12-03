@@ -17,3 +17,5 @@
 /packages/stimulus/tsconfig.core-paths.json
 /packages/stimulus/LICENSE
 /packages/stimulus/NOTICE
+/packages/stimulus/docs/
+/packages/stimulus/skills/

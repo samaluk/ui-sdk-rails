@@ -5,3 +5,5 @@ test/e2e/.upstream/
 test/e2e/results/
 .build/
 packages/stimulus/tsconfig.core-paths.json
+/packages/stimulus/docs/
+/packages/stimulus/skills/
