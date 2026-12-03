@@ -152,6 +152,9 @@ export default defineConfig<Options>({
       .filter((browser) => selected.includes(browser))
       .map((browserName) => ({
         name: `rails-${browserName}`,
+        // Each WebKit shard gets its own runner. Two WebKit workers can take
+        // longer to deliver a pointer gesture than the exit transition it tests.
+        workers: process.env.CI && browserName === "webkit" ? 1 : undefined,
         use: { browserName, framework: "rails" },
         testIgnore: [...ignored, ssr, ...(browserName === "chromium" ? [] : [leaks, agentRules])],
       })),
