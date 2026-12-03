@@ -29,6 +29,8 @@ export type PrimitiveConfiguration = {
   /** DOM integration scoped to the same lifetime as a bound core part. */
   bindPart?: (element: HTMLElement, part: Part) => void | (() => void)
   render?: (element: HTMLElement, part: Part) => void
+  /** Move these owner attributes onto the target of a single part. */
+  forwardAttributes?: { slot: string; names: readonly string[] }
   /** Slots which compute attributes without DOM binding, events or live effects. */
   renderOnly?: readonly string[]
   presence?: "hidden" | "detach" | Record<string, "hidden" | "detach">
