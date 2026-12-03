@@ -150,6 +150,8 @@ module UI
 
   # One native code input with presentational character slots.
   class OTPInputComponent < PrimitiveComponent
+    FIELD_ARIA = %i[label labelledby describedby invalid busy required errormessage details].freeze
+
     primitive :otp_input, as: :div
     form_value :default_value, control: :control, coerce: lambda(&:to_s)
     part :control, as: :input
@@ -157,7 +159,36 @@ module UI
     part :slot, as: :span, props: [:index]
     part :separator, as: :span
 
+    def initialize(html: {}, **)
+      owner_html = merge_attributes(html)
+      @control_html = owner_html.extract!("autofocus")
+      @control_html[:aria] = owner_html[:aria].extract!(*FIELD_ARIA) if owner_html[:aria]
+      super(html: owner_html, **)
+    end
+
     private
+
+    def form_attributes(slot, owner, generated)
+      attributes = super
+      return merge_attributes(@control_html, attributes) if slot == :control
+      return attributes unless owner
+
+      # Keep the field defaults when a Turbo Stream replaces just the control.
+      defaults = (@control_html[:aria] || {}).each_with_object({}) do |(key, value), fields|
+        next if value.nil?
+
+        if value.is_a?(Array) || value.is_a?(Hash)
+          tokens = ActionView::Helpers::TagHelper.build_tag_values(value)
+          next if tokens.empty?
+
+          value = tokens.join(" ")
+        end
+        fields["aria-#{key}"] = value.to_s
+      end
+      defaults["aria-invalid"] = "true" if field&.invalid?
+      defaults["autofocus"] = "" if @control_html["autofocus"]
+      defaults.empty? ? attributes : merge_attributes(attributes, data: { ui_field_attributes: defaults })
+    end
 
     def initial_attributes_for(slot, props)
       code = (option(:value) || option(:default_value)).to_s
