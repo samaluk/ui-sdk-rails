@@ -62,6 +62,8 @@ test.describe("touch presentation", () => {
     await page.setViewportSize({ width: 390, height: 700 })
     await opener.click()
     await expect(panel).toHaveAttribute("data-docked", "")
+    await expect(panel).not.toHaveAttribute("data-side")
+    await expect(panel).not.toHaveAttribute("data-align")
     const box = (await panel.boundingBox())!
     expect(box.y + box.height).toBeCloseTo(700, 0)
     await access.click()

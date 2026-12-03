@@ -6,7 +6,7 @@ import {
 } from "@ui-sdk-rails/stimulus"
 import { definePrimitive } from "@ui-sdk-rails/stimulus/core"
 
-const keys = "mod+alt+m p"
+const keys = "mod+alt+m mod+alt+p"
 const shortcut = definePrimitive({
   name: "workshop-shortcut",
   state: () => ({ pinned: false }),

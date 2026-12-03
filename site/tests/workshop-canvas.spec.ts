@@ -88,6 +88,24 @@ test("drawing from blank space replaces the frame and retains its keyboard handl
   const corner = (await card.boundingBox())!
   expect(corner.x + corner.width).toBeCloseTo(right, 0)
   expect(corner.y + corner.height).toBeCloseTo(bottom, 0)
+
+  // Drawing toward the other corner with Shift keeps a square with usable handles.
+  await page.keyboard.down("Shift")
+  await page.mouse.move(origin.x + 16, origin.y + 16)
+  await page.mouse.down()
+  await page.mouse.move(origin.x + 4, origin.y + 4, { steps: 4 })
+  await page.mouse.up()
+  await page.keyboard.up("Shift")
+  const square = (await card.boundingBox())!
+  await expect(card).toHaveCSS("width", "124px")
+  await expect(card).toHaveCSS("height", "124px")
+  expect(square.x).toBeGreaterThanOrEqual(origin.x)
+  expect(square.y).toBeGreaterThanOrEqual(origin.y)
+  for (const name of ["Move metrics", "Resize metrics"]) {
+    const handle = (await page.getByRole("button", { name }).boundingBox())!
+    expect(handle.x + handle.width).toBeLessThanOrEqual(square.x + square.width)
+    expect(handle.y + handle.height).toBeLessThanOrEqual(square.y + square.height)
+  }
 })
 
 test("schedule supports move, resize, remove and reset", async ({ page }) => {

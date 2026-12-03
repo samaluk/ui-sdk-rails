@@ -16,7 +16,7 @@ export default class extends Controller<HTMLButtonElement> {
   private unregister?: () => void
 
   connect() {
-    const keys = "mod+k /"
+    const keys = "mod+k mod+/"
     const hint = this.element.querySelector<HTMLElement>("[data-shortcut-hint]")
     if (hint) hint.textContent = formatShortcut(keys)
     this.element.setAttribute("aria-keyshortcuts", ariaKeyshortcuts(keys))
@@ -35,7 +35,7 @@ export default class extends Controller<HTMLButtonElement> {
 
 The registry resolves `mod` to Command on Apple platforms and Control elsewhere. Separate alternative shortcuts with a space. Either combination runs the same handler. A function can return the current key string when bindings change. `formatShortcut(keys)` shows the first alternative and `ariaKeyshortcuts(keys)` lists them all.
 
-The default `allowInInput: "modifier"` checks the alternative that was pressed. In a text field, `mod+k` can open search and `/` types a slash. The example sets `false` so both keys stay with the field. Use `true` when the action should also handle unmodified keys during text entry. Set `repeat: true` only for an action that should run as the user holds the keys.
+The default `allowInInput: "modifier"` checks the alternative that was pressed. The example sets `false` so both shortcuts stay with the field while editing. Give page-wide shortcuts a modifier. If a single character triggers an action, limit it to the focused control or let users turn it off or remap it. Set `repeat: true` only for an action that should run as the user holds the keys.
 
 ## Place a shortcut in the right layer
 

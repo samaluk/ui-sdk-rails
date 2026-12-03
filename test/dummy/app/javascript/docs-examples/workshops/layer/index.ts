@@ -36,6 +36,10 @@ const inspector = definePrimitive({
         return () => {
           cancelAnimationFrame(focus)
           stopPositioning?.()
+          if (stopPositioning) {
+            panel.removeAttribute("data-side")
+            panel.removeAttribute("data-align")
+          }
           panel.style.cssText = initialStyle
           panel.removeAttribute("data-docked")
           unbindLayer()

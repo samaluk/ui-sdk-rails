@@ -13,6 +13,7 @@ import {
 const key = "metrics"
 const column = 208
 const minWidth = 124
+const minHeight = 60
 const nearColumn = (x: number) => Math.abs(x - column) <= 6
 
 const layout = definePrimitive({
@@ -73,7 +74,7 @@ const layout = definePrimitive({
       boxes: (state) => ({ [key]: state.box }),
       bounds,
       step: () => 4,
-      min: () => ({ width: minWidth, height: 60 }),
+      min: () => ({ width: minWidth, height: minHeight }),
       snap(box, { handle, event }) {
         const width = column - box.x
         if (
@@ -92,10 +93,13 @@ const layout = definePrimitive({
         const frame = boxes[key]
         const { right, bottom } = bounds()
         // A frame drawn from a corner still needs room for both keyboard handles.
+        const width = Math.max(frame.width, minWidth)
+        const height = frame.width === frame.height ? width : Math.max(frame.height, minHeight)
         const box = {
-          ...frame,
-          x: Math.max(0, Math.min(frame.x, right - frame.width)),
-          y: Math.max(0, Math.min(frame.y, bottom - frame.height)),
+          width,
+          height,
+          x: Math.max(0, Math.min(frame.x, right - width)),
+          y: Math.max(0, Math.min(frame.y, bottom - height)),
         }
         store.set({ box, positions: { [key]: { x: box.x, y: box.y } } })
         return true
