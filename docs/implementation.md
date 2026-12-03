@@ -10,10 +10,10 @@ to `aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
 | Turbo, forms, SSR, accessibility and employee picker | All 87 Rails browser cases passed at the current pin, 29 each on Chromium, Firefox and WebKit, including reopening the same popover as a sheet and switching back |
 | Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
-| Upstream suite | The reference-enabled listing contains 11,690 cases across 363 shared specs. Of the 29 cases added since the previous pin, 28 passed and one applies only to Solid SSR |
+| Upstream suite | The 12 CI shards recorded 10,986 passes and 704 inapplicable cases across 363 shared specs. Of the 29 cases added since the previous pin, 28 passed and one applies only to Solid SSR |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
-| Documentation previews | 63 component and service examples plus 21 behavior and authoring workshops. All 78 site tests passed on Chromium. All 22 workshop interaction tests passed on each of Chromium, Firefox, and WebKit |
+| Documentation previews | 63 component and service examples plus 21 behavior and authoring workshops. All 83 site tests passed on Chromium. All 27 workshop tests passed on each of Chromium, Firefox and WebKit |
 
 Use the [conformance guide](https://samaluk.github.io/ui-sdk-rails/docs/conformance/) to find the per-case
 reports. The JSON report accounts for every specification. The adjacent
@@ -46,8 +46,9 @@ and WebKit. Three Select cases also passed in the Chromium data project, and
 those three plus the backdrop case passed in the portal project. Upstream
 restricts the remaining new case to the Solid SSR fixture that supplies the
 wrapper it tests. All 81 Chromium agent comparisons passed against the pinned
-React playground. The full matrix runs in four shards per browser.
-[View the upgrade CI checks](https://github.com/samaluk/ui-sdk-rails/pull/6/checks).
+React playground. The full matrix runs in four shards per browser. On Rails
+commit `1795813`, Chromium passed 5,352 cases, Firefox passed 2,807 and WebKit
+passed 2,827. [Full conformance run](https://github.com/samaluk/ui-sdk-rails/actions/runs/47022479266)
 
 ### Previous full-matrix baseline
 
