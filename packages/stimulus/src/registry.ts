@@ -27,6 +27,8 @@ export type PrimitiveConfiguration = {
   features?: readonly Feature[]
   mount?: (context: PrimitiveContext, instance: PrimitiveInstance) => void | (() => void)
   render?: (element: HTMLElement, part: Part) => void
+  /** Move these owner attributes onto the target of a single part. */
+  forwardAttributes?: { slot: string; names: readonly string[] }
   /** Slots which compute attributes without DOM binding, events or live effects. */
   renderOnly?: readonly string[]
   presence?: "hidden" | "detach" | Record<string, "hidden" | "detach">

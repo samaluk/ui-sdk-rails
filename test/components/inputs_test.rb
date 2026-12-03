@@ -2,9 +2,16 @@
 
 require "minitest/autorun"
 require "nokogiri"
+require "active_model"
 require_relative "../../lib/ui-sdk-rails"
 
 class InputsTest < Minitest::Test
+  class Verification
+    include ActiveModel::Model
+
+    attr_accessor :code
+  end
+
   def test_text_fields_have_native_names_values_and_validation_attributes
     input = render(UI::InputComponent.new(name: "account[email]", default_value: "ada@example.com", required: true,
                                           html: { type: "email" })).at_css("input")
@@ -81,6 +88,47 @@ class InputsTest < Minitest::Test
     assert_equal "6", input["minlength"]
     assert_equal "numeric", input["inputmode"]
     assert_equal(%w[true true], root.css("[data-ui-part=slot]").map { |slot| slot["aria-hidden"] })
+  end
+
+  def test_otp_moves_only_field_attributes_to_the_native_control
+    html = {
+      class: "code", data: { tracking: "verify" }, autofocus: true, "aria-label" => "Verification code",
+      aria: { labelledby: "title", describedby: %w[hint length], invalid: false, busy: true, required: true,
+              errormessage: "error", details: "details", live: "polite" }
+    }
+    otp = UI::OTPInputComponent.new(id: "code", html: html)
+    otp.with_control(aria_busy: false)
+    root = render(otp).at_css("#code")
+    input = root.at_css("input")
+
+    expected = { label: "Verification code", labelledby: "title", describedby: "hint length", invalid: "false",
+                 busy: "false", required: "true", errormessage: "error", details: "details" }
+    expected.each do |key, value|
+      assert_equal value, input["aria-#{key}"], key.to_s
+      refute root.key?("aria-#{key}"), key.to_s
+    end
+    assert input.key?("autofocus")
+    refute root.key?("autofocus")
+    refute input.key?("required")
+    assert_equal "code", root["class"]
+    assert_equal "verify", root["data-tracking"]
+    assert_equal "polite", root["aria-live"]
+    refute input.key?("aria-live")
+  end
+
+  def test_model_backed_otp_keeps_its_name_value_and_error_when_the_owner_supplies_references
+    verification = Verification.new(code: "0123")
+    verification.errors.add(:code, "has expired")
+    field_html = { aria_invalid: false, aria_errormessage: "expired" }
+    html = view.form_with(model: verification, scope: :verification, url: "/verify", builder: UI::FormBuilder) do |form|
+      form.ui_component(UI::OTPInputComponent, :code, html: field_html) { |otp| otp.render_part(:control) }
+    end
+    input = Nokogiri::HTML.fragment(html).at_css("input[data-ui-part=control]")
+    assert_equal "verification_code-control", input["id"]
+    assert_equal "verification[code]", input["name"]
+    assert_equal "0123", input["value"]
+    assert_equal "true", input["aria-invalid"]
+    assert_equal "expired", input["aria-errormessage"]
   end
 
   def test_file_input_exposes_a_real_multipart_control

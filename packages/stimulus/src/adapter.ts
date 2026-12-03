@@ -16,6 +16,7 @@ import {
   subscribe,
 } from "@ui-sdk/core/renderer"
 import { eventCallbacks, kebab, readAttribute, readJSON, sameOptions } from "./options"
+import { forwardAttributes } from "./forward-attributes"
 import { definitionFor, type Attributes, type PartContext, type PrimitiveContext } from "./registry"
 
 export { registerPrimitive, registerPrimitives } from "./registry"
@@ -242,6 +243,7 @@ export class UIController extends Controller<HTMLElement> {
   private remoteCleanup?: () => void
   private hashSnapshotCleanup?: () => void
   private mountCleanup?: () => void
+  private forwarded?: ReturnType<typeof forwardAttributes>
   private bindings = new Map<HTMLElement, Binding>()
   private schema: Record<string, Record<string, PropSpec>> = {}
   private authoredNames = new Set<string>()
@@ -524,6 +526,9 @@ export class UIController extends Controller<HTMLElement> {
     this.observer = new MutationObserver((changes) => this.onMutations(changes))
     this.observer.observe(this.element, this.observeOptions)
     this.remoteCleanup = watchRemote(this, this.element.ownerDocument, id)
+    if (definition.forwardAttributes) {
+      this.forwarded = forwardAttributes(this.element, definition.forwardAttributes.names)
+    }
     this.reconcile()
     this.mountCleanup = definition.mount?.(this.primitiveContext, instance) ?? undefined
     this.element.setAttribute("data-ui-connected", "")
@@ -706,6 +711,9 @@ export class UIController extends Controller<HTMLElement> {
       if (!binding) this.add(marker, target, slot, props, callbacks)
     }
     if (removed) this.observeParts()
+    const forwarding = this.definition?.forwardAttributes
+    if (forwarding)
+      this.forwarded?.setTarget(this.primitiveContext!.partElements(forwarding.slot)[0])
   }
 
   private observeParts() {
@@ -974,6 +982,8 @@ export class UIController extends Controller<HTMLElement> {
     this.remoteCleanup = undefined
     this.mountCleanup?.()
     this.mountCleanup = undefined
+    this.forwarded?.disconnect()
+    this.forwarded = undefined
     for (const part of this.bindings.values()) this.release(part)
     this.instance?.destroy()
     this.instance = undefined

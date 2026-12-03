@@ -3,7 +3,8 @@
 <%= render layout: "fixtures/frame" do %>
   <form aria-label="Verify">
     <%= render UI::OTPInputComponent.new(id: "code", max_length: 6, name: "code", default_value: code,
-          required: fixture_enabled?(:required), disabled: fixture_enabled?(:disabled), html: { class: "otp" }) do |otp| %>
+          required: fixture_enabled?(:required), disabled: fixture_enabled?(:disabled),
+          html: { class: "otp", aria: { label: "Verification code" } }) do |otp| %>
       <% 2.times do |group| %>
         <%= otp.render_part :separator, "-", html: { class: "otp-separator" } if group.positive? %>
         <%= otp.render_part :group, html: { class: "otp-group" } do %>
@@ -13,7 +14,7 @@
           <% end %>
         <% end %>
       <% end %>
-      <%= otp.render_part :control, html: { aria: { label: "Verification code" } } %>
+      <%= otp.render_part :control %>
     <% end %>
     <button type="submit">Verify</button>
     <button type="reset">Reset</button>

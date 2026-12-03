@@ -70,3 +70,112 @@ test("a generated field error is cleared before Turbo caches the page", async ({
   expect(cached[0]).not.toContain(message)
   await expect(error).toBeEmpty()
 })
+
+test("OTP forwards field attributes to the named input and restores authored markup for Turbo", async ({
+  page,
+}) => {
+  await page.goto("/lifecycle")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<p id="code-hint">Enter four digits.</p><p id="code-error">Code expired.</p>
+       <p id="code-details">Check the latest email.</p>
+       <div id="otp" data-controller="ui" data-ui-primitive-value="otp-input"
+            aria-label="Owner label" aria-describedby="code-hint" aria-invalid="true"
+            aria-errormessage="code-error" aria-details="code-details" aria-busy="true"
+            aria-required="true" aria-live="polite" autofocus>
+         <input data-ui-part="control" aria-label="Verification code" aria-busy="false">
+       </div>`,
+    )
+  })
+  const owner = page.locator("#otp")
+  const input = owner.getByRole("textbox")
+  await expect(input).toHaveAccessibleName("Verification code")
+  await expect(input).toHaveAccessibleDescription("Enter four digits.")
+  await expect(input).toHaveAccessibleErrorMessage("Code expired.")
+  await expect(input).toHaveAttribute("aria-details", "code-details")
+  await expect(input).toHaveAttribute("aria-busy", "false")
+  await expect(input).toHaveAttribute("aria-required", "true")
+  await expect(input).toHaveAttribute("autofocus")
+  await expect(owner).toHaveAttribute("aria-live", "polite")
+  expect(
+    await owner.evaluate((el) => el.getAttributeNames().filter((name) => name.startsWith("aria-"))),
+  ).toEqual(["aria-live"])
+  await owner.evaluate((el) => {
+    el.setAttribute("aria-label", "Recovery code")
+    el.setAttribute("aria-invalid", "false")
+  })
+  await expect(input).toHaveAccessibleName("Recovery code")
+  await expect(input).toHaveAttribute("aria-invalid", "false")
+  await input.evaluate((el) => el.setAttribute("aria-required", "false"))
+
+  const [cachedOwner, cachedInput] = await leaveAndCapture(page, "#otp, #otp input")
+  expect(cachedOwner).toContain('aria-label="Owner label"')
+  expect(cachedOwner).toContain('aria-invalid="true"')
+  expect(cachedInput).toContain('aria-label="Verification code"')
+  expect(cachedInput).toContain('aria-required="false"')
+  expect(cachedInput).not.toContain("aria-invalid")
+  await expect(input).toHaveAccessibleName("Verification code")
+  await expect(input).toHaveAccessibleErrorMessage("Code expired.")
+  await expect(input).toHaveAttribute("aria-required", "false")
+  await owner.evaluate((el) => el.setAttribute("aria-labelledby", "code-hint"))
+  await expect(input).toHaveAccessibleName("Enter four digits.")
+  await expect(owner).not.toHaveAttribute("aria-labelledby")
+})
+
+test("a Turbo Stream can insert or replace the native OTP control", async ({ page }) => {
+  await page.goto("/lifecycle")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<div id="otp" data-controller="ui" data-ui-primitive-value="otp-input"
+            aria-label="Email code" aria-details="email-details"><div id="code-part"></div></div>`,
+    )
+  })
+  const owner = page.locator("#otp")
+  await expect(owner).toHaveAttribute("data-ui-connected")
+  async function replaceControl(input: string) {
+    await page.evaluate((input) => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `<turbo-stream action="update" target="code-part"><template>
+           <label data-ui-part="control" data-ui-bind="input">${input}</label>
+         </template></turbo-stream>`,
+      )
+    }, input)
+  }
+  await replaceControl("<input>")
+  await expect(owner.getByRole("textbox")).toHaveAccessibleName("Email code")
+  await owner.evaluate((el) => el.setAttribute("aria-details", "new-details"))
+  await expect(owner.getByRole("textbox")).toHaveAttribute("aria-details", "new-details")
+  const first = await owner.getByRole("textbox").evaluateHandle((el) => el)
+  await replaceControl('<input aria-label="SMS code">')
+  const replacement = owner.getByRole("textbox", { name: "SMS code" })
+  await expect(replacement).toHaveAttribute("aria-details", "new-details")
+  expect(await first.evaluate((el) => el.getAttribute("aria-details"))).toBeNull()
+  await owner.evaluate((el) => el.setAttribute("aria-required", "false"))
+  await expect(replacement).toHaveAttribute("aria-required", "false")
+})
+
+test("an OTP input that owns its controller keeps its accessible name across Turbo visits", async ({
+  page,
+}) => {
+  await page.goto("/lifecycle")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<input id="code" data-controller="ui" data-ui-primitive-value="otp-input" data-ui-part="control" aria-label="Code">',
+    )
+  })
+  const input = page.getByRole("textbox", { name: "Code", exact: true })
+  await expect(input).toHaveAttribute("data-ui-connected")
+  await input.evaluate((el) => el.setAttribute("aria-label", "Recovery code"))
+  const [cached] = await leaveAndCapture(page, "#code")
+  expect(cached).toContain('aria-label="Recovery code"')
+  await expect(page.getByRole("textbox", { name: "Recovery code" })).toHaveAttribute(
+    "data-ui-connected",
+  )
+})

@@ -54,7 +54,11 @@ Use `display_value:` to provide locale-formatted initial text from Rails. After 
 
 ## One-time codes
 
-Render one `control` input and give it the accessible label. Split decorative slots into groups and pass zero-based indexes. The core handles caret placement, editing within a code, paste, form reset, and length validation. Plain slot bodies show the matching code character while connected. For custom slot markup, nest an element with `data-ui-otp-char` where the character should appear. Pass an initial character as the slot body to show the initial code before connection. The native input remains the submitted control.
+Render one `control` input. A visible label can target its ID. You can also pass field attributes to `UI::OTPInputComponent.new`, for example `html: { aria: { label: "Verification code", describedby: "code-hint" } }`. Rails renders `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `aria-required`, `aria-errormessage`, `aria-details`, and `autofocus` on the native input. A model validation error sets `aria-invalid` on the input. An attribute supplied explicitly on the control takes precedence over both the model and the owner. Use `required: true` for native form validation.
+
+For plain HTML, Stimulus moves the same attributes from the OTP owner to its control when it connects. Put them directly on the input when they must be available before JavaScript loads. After connection, setting one of these attributes on the owner updates the input.
+
+Split decorative slots into groups and pass zero-based indexes. The core handles caret placement, editing within a code, paste, form reset, and length validation. Plain slot bodies show the matching code character while connected. For custom slot markup, nest an element with `data-ui-otp-char` where the character should appear. Pass an initial character as the slot body to show the initial code before connection. The native input remains the submitted control.
 
 Use the `digits`, `letters` or `alphanumeric` pattern presets, or pass a
 JavaScript regular-expression source string such as `"[A-Fa-f0-9]"` as the

@@ -150,6 +150,8 @@ module UI
 
   # One native code input with presentational character slots.
   class OTPInputComponent < PrimitiveComponent
+    FIELD_ARIA = %i[label labelledby describedby invalid busy required errormessage details].freeze
+
     primitive :otp_input, as: :div
     form_value :default_value, control: :control, coerce: lambda(&:to_s)
     part :control, as: :input
@@ -157,7 +159,19 @@ module UI
     part :slot, as: :span, props: [:index]
     part :separator, as: :span
 
+    def initialize(html: {}, **)
+      owner_html = merge_attributes(html)
+      @control_html = owner_html.extract!("autofocus")
+      @control_html[:aria] = owner_html[:aria].extract!(*FIELD_ARIA) if owner_html[:aria]
+      super(html: owner_html, **)
+    end
+
     private
+
+    def form_attributes(slot, ...)
+      attributes = super
+      slot == :control ? merge_attributes(@control_html, attributes) : attributes
+    end
 
     def initial_attributes_for(slot, props)
       code = (option(:value) || option(:default_value)).to_s
