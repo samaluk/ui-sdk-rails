@@ -1,0 +1,10 @@
+<div class="workshop-list">
+  <p id="spatial-help">Use the arrow keys to focus the closest button in that direction. Press M to move it to the end or Delete to remove it.</p>
+  <div id="spatial-actions" class="workshop-spatial" role="toolbar" aria-label="Quick actions" aria-describedby="spatial-help"
+       data-controller="ui" data-ui-primitive-value="spatial-toolbar">
+    <% %w[Draft Schedule Review Publish].each_with_index do |label, index| %>
+      <%= tag.button label, type: "button", tabindex: index.zero? ? 0 : -1,
+                     data: { ui_part: "action", ui_props: {value: label.downcase}.to_json } %>
+    <% end %>
+  </div>
+</div>

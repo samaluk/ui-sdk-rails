@@ -1,0 +1,22 @@
+<section class="workshop-tree-feed workshop-feed" data-controller="workshop-message-feed">
+  <div role="log" aria-label="Deployment messages" tabindex="0" data-workshop-message-feed-target="log">
+    <ol data-workshop-message-feed-target="messages">
+      <% [
+        "Build queued",
+        "Source checked out",
+        "Dependencies installed",
+        "Application compiled",
+        "Package verified",
+        "Release staged"
+      ].each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ol>
+  </div>
+  <div class="workshop-feed-actions">
+    <button type="button" data-action="workshop-message-feed#append">Add deploy message</button>
+    <button type="button" hidden data-workshop-message-feed-target="jump"
+      data-action="workshop-message-feed#jumpToLatest blur->workshop-message-feed#refresh">Jump to latest</button>
+  </div>
+  <p data-workshop-message-feed-target="status">Following latest messages.</p>
+</section>

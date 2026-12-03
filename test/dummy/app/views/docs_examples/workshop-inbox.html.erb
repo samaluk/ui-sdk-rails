@@ -1,0 +1,14 @@
+<div class="behavior-demo" data-controller="ui" data-ui-primitive-value="workshop-inbox">
+  <div class="workshop-row" data-ui-part="row" role="group" aria-label="Proof ready" aria-describedby="inbox-keys" tabindex="0">
+    <div class="workshop-actions" data-ui-part="actions" inert>
+      <button type="button" data-ui-part="archive-toggle">Archive</button>
+    </div>
+    <div class="workshop-message" data-ui-part="content"><strong>Proof ready</strong><span>Design team</span></div>
+  </div>
+  <div class="workshop-buttons">
+    <button type="button" data-ui-part="reveal">Message actions</button>
+    <button type="button" data-ui-part="snooze">Snooze +5 min</button>
+    <output data-ui-part="readout" aria-label="Snooze duration">0 min</output>
+  </div>
+  <p id="inbox-keys">Swipe left or press Left on the message to find Archive. Hold the snooze button to repeat.</p>
+</div>

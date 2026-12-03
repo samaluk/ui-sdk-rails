@@ -4,7 +4,8 @@ import { dirname, join, posix, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { writeAgentDocs } from "./agent-data.mjs"
 import { pages, sections } from "./content.mjs"
-import { examples } from "./examples.mjs"
+import { examples as componentExamples } from "./examples.mjs"
+import { workshops } from "./workshop-examples.mjs"
 import { createPages, escape, renderMarkdown } from "./page.mjs"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
@@ -12,11 +13,25 @@ const siteUrl = new URL(process.env.SITE_URL ?? "https://samaluk.github.io/ui-sd
 if (!siteUrl.pathname.endsWith("/")) siteUrl.pathname += "/"
 const base = siteUrl.pathname
 const output = resolve(root, process.env.SITE_OUT_DIR ?? ".build/site")
+const examples = [...componentExamples, ...workshops]
+const examplesById = new Map(examples.map((entry) => [entry.id, entry]))
 const routes = new Map(pages.map(({ file, slug }) => [file, slug]))
+if (
+  new Set(pages.map(({ slug }) => slug)).size !== pages.length ||
+  routes.size !== pages.length ||
+  examplesById.size !== examples.length
+) {
+  throw new Error("Documentation routes, source paths and example IDs must be unique")
+}
 const repository = "https://github.com/samaluk/ui-sdk-rails"
 const site = createPages(siteUrl, sections, examples)
 
 function linkFor(file, target, raw = false) {
+  const hosted = "https://samaluk.github.io/ui-sdk-rails/"
+  if (target.startsWith(hosted)) {
+    const path = target.slice(hosted.length)
+    return raw ? new URL(path, siteUrl).href : `${base}${path}`
+  }
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return target
   if (target.startsWith("#")) {
     return raw ? new URL(`docs/${routes.get(file)}/${target}`, siteUrl).href : target
@@ -107,22 +122,38 @@ const index = []
 for (const { title: section, pages: entries } of sections) {
   for (const entry of entries) {
     const { slug, title, description, file } = entry
-    const source = await readFile(resolve(root, file), "utf8")
-    const document = renderMarkdown(source, (link) => linkFor(file, link))
+    const source = entry.source ?? (await readFile(resolve(root, file), "utf8"))
+    const body = source.replace(/^(# [^\n]+\n\n)([^\n]+)\n/, (match, heading, intro) =>
+      intro.replaceAll("`", "") === description ? heading : match,
+    )
+    const document = renderMarkdown(body, (link) => linkFor(file, link))
     await save(`docs/${slug}/index.html`, site.documentation(entry, section, document))
+    const samples = (entry.examples ?? []).map((id) => {
+      const example = examplesById.get(id)
+      if (!example) throw new Error(`Unknown example ${id} in ${file}`)
+      const url = new URL(`examples/${id}/`, siteUrl).href
+      return [
+        `## Example source · ${example.title}`,
+        `[Open the live example](${url})`,
+        ...example.sources.map(
+          ({ path, code, language }) => `### ${path}\n\n\`\`\`${language}\n${code}\n\`\`\``,
+        ),
+      ].join("\n\n")
+    })
     agentPages.push({
       title,
       description,
       section,
+      subgroup: entry.subgroup,
       markdownPath: `docs/${slug}.md`,
-      markdown: agentMarkdown(source, file),
+      markdown: [agentMarkdown(source, file), ...samples].join("\n\n"),
     })
     const headings = document.headings.map(({ title }) => title).join(" ")
     index.push({
       title,
       description,
       href: `${base}docs/${slug}/`,
-      search: `${title} ${description} ${headings}`.toLowerCase(),
+      search: `${title} ${slug} ${description} ${headings} ${entry.subgroup ?? ""}`.toLowerCase(),
     })
   }
 }
@@ -133,8 +164,7 @@ const previews = examples.map(({ id, title, summary }) => ({
   href: `${base}examples/#example-${id}`,
   search: `${title} ${summary} live example`.toLowerCase(),
 }))
-const intro = `${base}docs/${pages[0].slug}/`
-const destinations = ["", "examples/", ...pages.map(({ slug }) => `docs/${slug}/`)]
+const destinations = ["", "docs/", "examples/", ...pages.map(({ slug }) => `docs/${slug}/`)]
 
 await Promise.all([
   exportExamples(),
@@ -142,10 +172,7 @@ await Promise.all([
   save("index.html", site.home()),
   save("examples/index.html", site.gallery()),
   save("404.html", site.notFound()),
-  save(
-    "docs/index.html",
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${intro}"><title>Documentation · UI SDK Rails</title><p><a href="${intro}">UI SDK Rails documentation</a></p></html>`,
-  ),
+  save("docs/index.html", site.overview()),
   save("search.json", JSON.stringify([...index, ...previews])),
   save(".nojekyll", ""),
   copy(resolve(root, "LICENSE"), "licenses/LICENSE.txt"),
@@ -155,7 +182,7 @@ await Promise.all([
     "sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${destinations.map((path) => `<url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join("")}</urlset>\n`,
   ),
-  ...["site.css", "site.js", "icon.png"].map((file) =>
+  ...["site.css", "site.js", "setup-prompt.js", "icon.png"].map((file) =>
     copy(resolve(root, "site", file), `site-assets/${file}`),
   ),
   copy(

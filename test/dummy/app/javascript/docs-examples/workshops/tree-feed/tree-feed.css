@@ -1,0 +1,72 @@
+.workshop-tree-feed {
+  width: min(100%, 24rem);
+  min-inline-size: 0;
+}
+
+.workshop-tree-feed p {
+  margin-block: 0.6rem 0;
+  color: var(--quiet);
+}
+
+.workshop-tree-checks {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.workshop-tree-checks legend {
+  padding-inline: 0.25rem;
+  font-weight: 650;
+}
+
+.workshop-tree-checks ul {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style-type: "";
+}
+
+.workshop-tree-checks ul ul {
+  margin-inline-start: 0.7rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.workshop-tree-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.18rem;
+}
+
+.workshop-tree-checks input {
+  accent-color: var(--accent);
+}
+
+.workshop-feed [role="log"] {
+  block-size: 8rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.workshop-feed ol {
+  margin: 0;
+  padding-inline-start: 2.1rem;
+}
+
+.workshop-feed li {
+  padding: 0.4rem 0.6rem 0.4rem 0.15rem;
+}
+
+.workshop-feed li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.workshop-feed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-start: 0.55rem;
+}

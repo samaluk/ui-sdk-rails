@@ -13,11 +13,29 @@ to `35162ea9b4ccac1fe7d21cbce4f072ad44143339`.
 | Upstream suite | 10,886 passed and 756 were inapplicable across 363 shared specs. All 11,642 discovered case identities appear in the merged report |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
 | Continuous integration | Ruby lint and packaging passed across the Rails/Ruby matrix. JavaScript checks and builds passed on Node 22 and 24. The workflow runs the browser suites across all three engines |
-| Documentation previews | 63 live examples cover all 60 component keys, the Employee Picker, Overlay Host, and Preferences. The site suite checks each static preview and responsive reference tables |
+| Documentation previews | 63 component and service examples plus 21 behavior and authoring workshops. All 78 site tests passed on Chromium. All 22 workshop interaction tests passed on each of Chromium, Firefox, and WebKit |
 
-Use the [conformance guide](../test/e2e/UPSTREAM.md) to find the per-case
+Use the [conformance guide](https://samaluk.github.io/ui-sdk-rails/docs/conformance/) to find the per-case
 reports. The JSON report accounts for every specification. The adjacent
 NDJSON file records completed cases while the run is in progress.
+
+## Documentation coverage
+
+The documentation refresh uses Vercel UI SDK commit
+`aba5a0ef85cc9eab6c55b237b4012e36c406a380` as its editorial reference. The Rails
+[behavior reference](core/behaviors/README.md) matches the 41 behavior slugs
+at that revision and describes the API available at the runtime gitlink.
+The static export contains 161 reference and guide pages and 84 live Rails examples.
+Every behavior page links to a running example and includes its source. The site
+suite checks example interactions, keyboard access, axe results at phone width,
+and links and fragments throughout the export. A second export passed the link
+crawl and setup-prompt checks under a different URL prefix.
+
+For this documentation refresh, the Rails suite passed 71 rendering and form
+tests (313 assertions) and 84 browser cases across Chromium, Firefox, and
+WebKit. The packaged Markdown and skill passed file and link checks in both
+archives. See [documentation maintenance](development.md#maintain-the-documentation)
+for the inventory check.
 
 ## Upstream conformance results
 

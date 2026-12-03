@@ -26,7 +26,8 @@ jobs:
       - run: bundle exec rubocop
       - run: bin/test-rails
       - run: bin/test-types
-      - run: bundle exec gem build ui-sdk-rails.gemspec
+      - run: bundle exec gem build ui-sdk-rails.gemspec --output ui-sdk-rails.gem
+      - run: ruby scripts/check_package_docs.rb ui-sdk-rails.gem
 
   javascript:
     runs-on: ubuntu-latest
@@ -46,9 +47,11 @@ jobs:
       - run: npm run lint
       - run: npm run format
       - run: npm run build
+      - run: npm run typecheck:examples
       - run: npm run test:unit
       - run: npm run build:playground
       - run: npm pack --workspace @ui-sdk-rails/stimulus
+      - run: ruby scripts/check_package_docs.rb ui-sdk-rails-stimulus-*.tgz
       - uses: actions/upload-artifact@v6
         with:
           name: stimulus-node-${{ matrix.node }}

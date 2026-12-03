@@ -20,7 +20,10 @@ a small example.
 
 ## Documentation
 
-Edit the Markdown in `docs/` and update navigation in `site/content.mjs`.
+Edit the Markdown in `docs/` and update general navigation in `site/content.mjs`
+or learning pages in `site/learning-paths.mjs`. Follow the
+[documentation maintenance guide](docs/development.md#maintain-the-documentation)
+when updating the behavior reference or workshop examples.
 Register component previews in the matching `site/example-groups/` manifest.
 Use a ViewComponent template in `test/dummy/app/views/docs_examples/`. The
 site displays that same template in the example's code panel. List companion

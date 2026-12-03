@@ -1,0 +1,37 @@
+# UI SDK Rails package guide
+
+Use the guides in the installed package to match your application's UI SDK revision. Most tasks need one guide and one component family.
+
+## Build a Rails interface
+
+- [Installation](installation.md) and [first component](getting-started.md)
+- [Parts and composition](guides/parts-and-composition.md)
+- [State and events](guides/state-and-events.md)
+- [Forms](guides/forms.md), [server rendering](guides/server-rendering.md), and [Turbo](guides/turbo.md)
+- [Styling and animation](guides/styling-and-animation.md) and [color schemes](guides/dark-mode.md)
+- [Server-filtered choices](guides/async-options.md)
+- [Sorbet and Tapioca](typing.md)
+- [Build with a coding agent](agents.md)
+
+## Look up a component
+
+- [Button, Checkbox, Switch, Radio Group, Toggle Group, Rating](primitives/choice.md)
+- [Accordion, Tabs, Toolbar, Menubar, Navigation Menu](primitives/disclosure.md)
+- [Dialog, Drawer, Popover, Tooltip](primitives/popups.md)
+- [Listbox, Combobox, Autocomplete, Command, Employee Picker](primitives/lists.md)
+- [Menu, Select, Trigger Menu, Token Input](primitives/menus.md)
+- [Fields, inputs, uploads, numbers, validation](primitives/inputs.md)
+- [Avatar, Color Picker, Image Cropper, Meter, Progress, Slider](primitives/visuals.md)
+- [Calendar, Date Input, Date Picker, Time Input](primitives/dates.md)
+- [Tree, Carousel, Pagination, Resizable, Scroll Area, Timeline, Waterfall](primitives/collections.md)
+- [Toast, Overlay Host, Preferences](primitives/platform.md)
+
+## Extend the adapter
+
+- [Build a component](core/build-a-component.md)
+- [Behavior reference by topic](core/behaviors/README.md)
+- [Core API reference](core/reference.md) and [core utilities](core/utilities.md)
+- [Testing and observation](core/testing-and-observation.md)
+- [Connect an application assistant](guides/agent-interactions.md)
+
+The [online reference](https://samaluk.github.io/ui-sdk-rails/docs/components/) includes per-component API tables, live Rails examples and their source files.

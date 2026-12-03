@@ -59,7 +59,7 @@ serves the same contract and exposes `loadTesting()` from the same core bundle
 as the widgets. This allows the upstream pattern checker and interactions to
 observe the real DOM and engine. The external Playwright configuration adds
 Rails projects. The fixture gate changes and exclusions are recorded next to
-the harness in [test/e2e](../test/e2e).
+the harness in [test/e2e](https://github.com/samaluk/ui-sdk-rails/tree/main/test/e2e).
 
 ## Source and distribution
 

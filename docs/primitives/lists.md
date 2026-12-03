@@ -66,6 +66,6 @@ Autocomplete uses its visible native input. Combobox and Listbox render a visual
 
 The playground example registers an application primitive under its own name, with the upstream Combobox definition and existing list features. It adds a `selection-summary` slot that subscribes to the core's selection state and announces the employee count. The same generic Stimulus adapter binds every part. The Rails view renders names and a preselected chip, users can search by an employee's team or name, and a normal Rails form receives selected IDs as nested parameters. The custom Ruby component adds one declarative part to Combobox's rendering interface.
 
-- Ruby component [employee_picker_component.rb](../../test/dummy/app/components/employee_picker_component.rb)
-- JavaScript registration [employee-picker.ts](../../test/dummy/app/javascript/employee-picker.ts)
-- Rails example [employee-picker.html.erb](../../test/dummy/app/views/fixtures/employee-picker.html.erb)
+- Ruby component [employee_picker_component.rb](https://github.com/samaluk/ui-sdk-rails/blob/4088c87025c39e04fa5773a012e1ffd18cb3f051/test/dummy/app/components/employee_picker_component.rb)
+- JavaScript registration [employee-picker.ts](https://github.com/samaluk/ui-sdk-rails/blob/4088c87025c39e04fa5773a012e1ffd18cb3f051/test/dummy/app/javascript/employee-picker.ts)
+- Rails example [employee-picker.html.erb](https://github.com/samaluk/ui-sdk-rails/blob/4088c87025c39e04fa5773a012e1ffd18cb3f051/test/dummy/app/views/fixtures/employee-picker.html.erb)

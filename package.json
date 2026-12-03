@@ -13,6 +13,7 @@
     "build:playground": "node scripts/build.mjs --playground",
     "build:site": "node site/build.mjs",
     "preview:site": "node site/preview.mjs",
+    "typecheck:examples": "tsc -p site/tsconfig.examples.json",
     "typecheck": "node scripts/core-types.mjs && tsc -p packages/stimulus --noEmit",
     "test:unit": "node --test packages/stimulus/tests/*.test.mjs",
     "lint": "eslint eslint.config.mjs packages/stimulus/src packages/stimulus/tests scripts site test/dummy/app/javascript test/e2e",

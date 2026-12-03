@@ -13,7 +13,7 @@ gem to your Rails application’s `Gemfile` and run `bundle install`.
 ```ruby
 gem "ui-sdk-rails",
   git: "https://github.com/samaluk/ui-sdk-rails.git",
-  ref: "83b22037f74f175b995530bbd2165f0020eece6d"
+  ref: "4088c87025c39e04fa5773a012e1ffd18cb3f051"
 ```
 
 Build the JavaScript archive from that revision. Run these commands from your
@@ -22,7 +22,7 @@ so subsequent installs and deploys can use the path in the lockfile.
 
 ```sh
 git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
-git -C ../ui-sdk-rails-source checkout --detach 83b22037f74f175b995530bbd2165f0020eece6d
+git -C ../ui-sdk-rails-source checkout --detach 4088c87025c39e04fa5773a012e1ffd18cb3f051
 git -C ../ui-sdk-rails-source submodule update --init --checkout
 mkdir -p vendor/packages
 npm --prefix ../ui-sdk-rails-source ci

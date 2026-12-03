@@ -1,0 +1,9 @@
+<p id="file-selection-help">Press a file to select it, Shift-press to extend the selection, or drag across the background to select several.</p>
+<div class="workshop-files" role="group" aria-label="Release documents" aria-describedby="file-selection-help"
+     data-controller="ui" data-ui-primitive-value="workshop-selection" data-ui-part="surface">
+  <% {plan: "Release plan", notes: "Change notes", checks: "QA checklist", risks: "Risk review"}.each do |key, name| %>
+    <%= tag.button name, type: "button", aria: {pressed: false}, data: {ui_part: "item", ui_props: {value: key}.to_json} %>
+  <% end %>
+  <div class="workshop-lasso" data-ui-part="rectangle" aria-hidden="true" style="display: none"></div>
+  <output class="workshop-file-count" data-ui-part="count">0 selected</output>
+</div>

@@ -1,0 +1,16 @@
+<% titles = {planning: "Planning", brief: "Brief", schedule: "Schedule", delivery: "Delivery", signoff: "Sign-off"} %>
+<% rows = {planning: 0, brief: 1, schedule: 1, delivery: 0, signoff: 1}.map { |key, depth| {key:, depth:} } %>
+<p id="outline-help">Press Space to pick up a heading and its children. Use Up and Down to move it, and Left and Right to change its level. Press Space to drop or Escape to cancel.</p>
+<%= tag.div data: {controller: "ui", ui_primitive_value: "workshop-tree-reorder", ui_part: "root",
+                  ui_options_value: {initialRows: rows}.to_json} do %>
+  <ol class="workshop-reorder workshop-outline" role="list" data-outline aria-label="Project outline" aria-describedby="outline-help">
+    <% rows.each do |row| %>
+      <li data-workshop-key="<%= row[:key] %>" style="--depth: <%= row[:depth] %>">
+        <%= tag.button type: "button", data: {ui_part: "item", ui_props: {value: row[:key]}.to_json} do %>
+          <%= titles.fetch(row[:key]) %>
+          <span data-level>Level <%= row[:depth] + 1 %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+<% end %>

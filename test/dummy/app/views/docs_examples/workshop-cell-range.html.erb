@@ -1,0 +1,14 @@
+<p id="budget-help">Use the arrow keys to move, Shift with an arrow to extend a range, or drag across cells.</p>
+<table class="workshop-budget" role="grid" aria-label="Workshop budget" aria-describedby="budget-help" aria-multiselectable="true"
+       data-controller="ui" data-ui-primitive-value="workshop-cell-range" data-ui-part="root">
+  <tbody>
+    <% [["Paint", "£16", "£20"], ["Paper", "£8", "£10"], ["Tape", "£3", "£5"]].each_with_index do |cells, row| %>
+      <tr role="row">
+        <% cells.each_with_index do |value, col| %>
+          <%= tag.td value, role: "gridcell", tabindex: (row.zero? && col.zero? ? 0 : -1),
+              aria: {selected: false}, data: {ui_part: "cell", ui_props: {id: "#{row}:#{col}", row:, col:}.to_json} %>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

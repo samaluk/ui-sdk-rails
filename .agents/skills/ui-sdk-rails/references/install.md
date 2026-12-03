@@ -2,7 +2,7 @@
 
 Use an existing installation if the Rails app already has the gem and Stimulus adapter. Check its `Gemfile.lock` and JavaScript lockfile before changing versions.
 
-For a source installation, follow the installation guide: use its pinned Git `ref:` for the gem, and build the npm archive from that same revision into the app's `vendor/packages` directory. The Ruby package does not require a submodule checkout. Keeping the archive in the app repository lets CI and deploys resolve the path in the lockfile.
+Follow the pinned Git `ref:` in the [installation guide](https://samaluk.github.io/ui-sdk-rails/docs/installation.md) for both the Bundler gem and the adapter build. For a bundled app, put the npm archive under `vendor/packages` so CI and deployments can resolve its path from the lockfile.
 
 ```ruby
 gem "ui-sdk-rails", git: "https://github.com/samaluk/ui-sdk-rails.git", ref: "COMMIT_SHA"
@@ -23,4 +23,4 @@ import { application } from "./controllers/application"
 registerUI(application)
 ```
 
-For Importmap, serve the matching built `dist/` directory with its `chunks/` tree and link its CSS in the layout. The [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt) links the full installation guide.
+For Importmap, serve the matching built `dist/` directory with its `chunks/` tree and link its CSS in the layout. Use the [setup prompt](https://samaluk.github.io/ui-sdk-rails/docs/agents/) for a brief tailored to the project and its JavaScript setup.

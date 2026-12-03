@@ -10,6 +10,14 @@ document.addEventListener("click", async (event) => {
     }
   }
 
+  const reset = event.target.closest("[data-reset-example]")
+  if (reset) {
+    const workbench = reset.closest("[data-example]")
+    const frame = workbench.querySelector("iframe")
+    frame.replaceWith(frame.cloneNode(false))
+    workbench.querySelector('[data-show="preview"]').click()
+  }
+
   const copy = event.target.closest("[data-copy]")
   if (copy) {
     const code = copy.closest("figure").querySelector("code")
@@ -38,7 +46,17 @@ let index
 function renderResults() {
   if (!index) return
   const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  const queryText = terms.join(" ")
   const matches = index.filter((entry) => terms.every((term) => entry.search.includes(term)))
+  if (queryText) {
+    const rank = ({ title }) => {
+      const normalized = title.toLowerCase()
+      if (normalized === queryText) return 0
+      if (normalized.startsWith(queryText)) return 1
+      return normalized.includes(queryText) ? 2 : 3
+    }
+    matches.sort((a, b) => rank(a) - rank(b))
+  }
   status.textContent = matches.length ? `${matches.length} matching pages` : "No matching pages"
   const rows = matches.slice(0, 18).map(({ title, description, href }) => {
     const row = document.createElement("li")

@@ -1,6 +1,6 @@
 # Compose a Rails interface
 
-Look up the component's part names and initial options in the [Markdown index](https://samaluk.github.io/ui-sdk-rails/llms.txt). Render related parts under the same component and use matching values, such as a tab and its panel. For plain HTML, follow the usage guide's `data-ui-part` and initial ARIA contract.
+Look up the component's part names and initial options in the component's Markdown reference. Use the [Rails adapter context](https://samaluk.github.io/ui-sdk-rails/docs/llms.txt) to find the page. Render related parts under the same component and use matching values, such as a tab and its panel. For plain HTML, follow the usage guide's `data-ui-part` and initial ARIA contract.
 
 ```erb
 <%= render UI::TabsComponent.new(id: "settings", default_value: :general) do |tabs| %>

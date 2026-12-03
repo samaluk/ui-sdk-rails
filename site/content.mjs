@@ -1,4 +1,14 @@
-export const sections = [
+import { posix } from "node:path"
+import { componentPages } from "./component-reference.mjs"
+import {
+  agentPages,
+  behaviorPages,
+  corePages,
+  guidePages,
+  utilityPages,
+} from "./learning-paths.mjs"
+
+const [gettingStarted, families, project] = [
   {
     title: "Getting started",
     pages: [
@@ -29,16 +39,10 @@ export const sections = [
         file: "docs/typing.md",
         description: "Type-check ViewComponent slots and form builder blocks in a Rails app.",
       },
-      {
-        slug: "agents",
-        title: "Build with an agent",
-        file: "docs/agents.md",
-        description: "Give a coding agent the installation guide and the reference for its task.",
-      },
     ],
   },
   {
-    title: "Components",
+    title: "Component families",
     pages: [
       {
         slug: "choice",
@@ -135,6 +139,85 @@ export const sections = [
       },
     ],
   },
+]
+
+function directory(slug, title, description, entries, editFile) {
+  const file = `docs/${slug}/README.md`
+  const groups = Map.groupBy(entries, (entry) => entry.subgroup ?? "")
+  const blocks = [`# ${title}`, description]
+  for (const [group, pages] of groups) {
+    if (group) blocks.push(`## ${group}`)
+    blocks.push(
+      pages
+        .map((page) => {
+          const relative = posix.relative(posix.dirname(file), page.file)
+          return `- [${page.title}](${relative}) — ${page.description}`
+        })
+        .join("\n"),
+    )
+  }
+  return { slug, file, editFile, title, description, source: blocks.join("\n\n"), directory: true }
+}
+
+const groupedComponents = families.pages.flatMap((family) =>
+  componentPages
+    .filter((entry) => entry.group === family.slug)
+    .sort((a, b) => a.title.localeCompare(b.title, "en"))
+    .map((entry) => ({ ...entry, subgroup: family.title })),
+)
+const behaviorIndex = directory(
+  "core/behaviors",
+  "Behavior reference",
+  "Choose a behavior for the interaction you want to build. Each guide describes the API available at the Rails adapter’s pinned SDK revision.",
+  behaviorPages,
+  "site/learning-paths.mjs",
+)
+export const sections = [
+  gettingStarted,
+  {
+    title: "Rails guides",
+    pages: [
+      directory(
+        "guides",
+        "Rails guides",
+        "Follow a task from its server-rendered markup to its browser behavior and Rails application state.",
+        guidePages,
+        "site/learning-paths.mjs",
+      ),
+      ...guidePages,
+    ],
+  },
+  {
+    title: "Components",
+    pages: [
+      directory(
+        "components",
+        "Component reference",
+        "Find a ViewComponent by name. Try its live example and inspect its ERB, named parts and form contract.",
+        groupedComponents,
+        "site/component-reference.mjs",
+      ),
+      ...groupedComponents,
+    ],
+  },
+  families,
+  {
+    title: "Core",
+    pages: [
+      directory(
+        "core",
+        "Build with the core",
+        "Author a primitive, bind it to server-rendered HTML, and test it through the Rails adapter.",
+        [...corePages, behaviorIndex, ...utilityPages],
+        "site/learning-paths.mjs",
+      ),
+      ...corePages,
+      ...utilityPages,
+    ],
+  },
+  { title: "Behaviors", pages: [behaviorIndex, ...behaviorPages] },
+  { title: "Agents", pages: agentPages },
+  project,
 ]
 
 export const pages = sections.flatMap(({ pages }) => pages)

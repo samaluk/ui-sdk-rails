@@ -1,0 +1,15 @@
+<% queue = {
+  copy: "Check release copy", notes: "Update release notes", tests: "Run browser tests", help: "Check help links",
+  review: "Review accessibility", preview: "Publish a preview"
+} %>
+<p id="queue-help">Drag a task, or press Space to pick it up, Up or Down to move it, and Space to drop it. Escape cancels.</p>
+<%= tag.div data: {controller: "ui", ui_primitive_value: "workshop-reorder", ui_part: "root",
+                  ui_options_value: {initialOrder: queue.keys}.to_json} do %>
+  <ol class="workshop-reorder workshop-scroll" role="list" data-queue aria-label="Release checklist" aria-describedby="queue-help">
+    <% queue.each do |key, title| %>
+      <li data-workshop-key="<%= key %>">
+        <%= tag.button title, type: "button", data: {ui_part: "item", ui_props: {value: key}.to_json} %>
+      </li>
+    <% end %>
+  </ol>
+<% end %>

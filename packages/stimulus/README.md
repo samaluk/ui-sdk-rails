@@ -20,5 +20,8 @@ the behavior API from `/core` to share the same pinned core with the adapter.
 Web examples' base styles. The package includes its ESM chunks and
 TypeScript declarations.
 
-See the project documentation for Rails form, Turbo and Importmap setup.
+Open the [local documentation index](docs/llms.txt) and
+[coding agent skill](skills/ui-sdk-rails/SKILL.md) under
+`node_modules/@ui-sdk-rails/stimulus` for the installed revision. Try the
+[interactive Rails previews](https://samaluk.github.io/ui-sdk-rails/examples/) online.
 [UI SDK Rails](https://github.com/samaluk/ui-sdk-rails)

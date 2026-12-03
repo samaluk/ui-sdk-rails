@@ -1,0 +1,31 @@
+<fieldset class="workshop-tree-feed workshop-tree-checks" data-controller="workshop-tree-checks">
+  <legend>Reports to export</legend>
+  <ul role="list">
+    <li>
+      <label>
+        <input type="checkbox" value="reports" data-branch data-workshop-tree-checks-target="choice"
+          data-action="change->workshop-tree-checks#choose">
+        Monthly reports
+      </label>
+      <ul role="list">
+        <% { march: "March revenue", april: "April revenue" }.each do |id, title| %>
+          <li>
+            <label>
+              <input type="checkbox" name="report_ids[]" value="<%= id %>" data-parent="reports"
+                data-workshop-tree-checks-target="choice" data-action="change->workshop-tree-checks#choose">
+              <%= title %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+    <li>
+      <label>
+        <input type="checkbox" name="report_ids[]" value="summary" data-workshop-tree-checks-target="choice"
+          data-action="change->workshop-tree-checks#choose">
+        Annual summary
+      </label>
+    </li>
+  </ul>
+  <p role="status" data-workshop-tree-checks-target="status">No reports selected.</p>
+</fieldset>

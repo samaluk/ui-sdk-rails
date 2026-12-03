@@ -1,0 +1,12 @@
+<p>Drag the bookmark into the chapter list and hold it near an edge to scroll. You can also press a chapter button to place the bookmark there.</p>
+<div data-controller="ui" data-ui-primitive-value="workshop-pointer-drag" data-ui-part="root">
+  <output class="workshop-bookmark" data-ui-part="marker" data-chapter="1">Bookmark at chapter 1</output>
+  <ol class="workshop-reorder workshop-scroll" role="list" aria-label="Chapters">
+    <% 8.times do |index| %>
+      <li data-drop-chapter="<%= index + 1 %>">
+        <%= tag.button "Chapter #{index + 1}", type: "button", aria: {pressed: index.zero?},
+            data: {ui_part: "chapter", ui_props: {value: index + 1}.to_json} %>
+      </li>
+    <% end %>
+  </ol>
+</div>
