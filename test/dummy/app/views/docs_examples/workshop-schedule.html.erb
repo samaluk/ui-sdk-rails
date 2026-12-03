@@ -1,0 +1,12 @@
+<div class="behavior-demo" data-controller="ui" data-ui-primitive-value="workshop-schedule">
+  <div class="workshop-hours" aria-hidden="true"><span>9 am</span><span>1 pm</span><span>5 pm</span></div>
+  <div class="workshop-track" data-ui-part="track">
+    <button type="button" class="workshop-span" data-ui-part="review" data-span-id="review"
+      aria-label="Design review, 10 to 12" aria-describedby="schedule-keys"
+      style="position:absolute;inset-inline-start:12.5%;width:25%">
+      <span>Review</span><span class="workshop-span-edge" data-span-edge="end" aria-hidden="true"></span>
+    </button>
+  </div>
+  <button type="button" data-ui-part="reset">Reset schedule</button>
+  <p id="schedule-keys">Left and Right move the review by 30 minutes. Add Shift to resize it or press Delete to remove it.</p>
+</div>

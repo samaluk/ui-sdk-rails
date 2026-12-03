@@ -1,0 +1,14 @@
+<div class="workshop-agent" data-controller="workshop-agent">
+  <label for="workshop-draft">Draft project name</label>
+  <%= render UI::InputComponent.new(
+    id: "workshop-draft",
+    value: "Apollo",
+    html: { maxlength: 80, data: { action: "valuechange->workshop-agent#acceptDraft" } }
+  ) %>
+  <div class="workshop-agent-actions">
+    <button type="button" data-action="workshop-agent#read">Read draft</button>
+    <button type="button" data-action="workshop-agent#suggest">Apply suggestion</button>
+    <button type="button" data-action="workshop-agent#clear">Try to clear</button>
+  </div>
+  <output data-workshop-agent-target="result" role="status">Waiting for an action.</output>
+</div>

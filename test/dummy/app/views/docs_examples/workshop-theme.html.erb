@@ -1,0 +1,16 @@
+<%= render UI::PreferencesComponent.new(
+  name: "docs-theme",
+  as: :section,
+  html: { class: "theme-workshop", aria: { label: "Theme preview" },
+          data: { controller: "theme-workshop", color_scheme: "system" } }
+) do %>
+  <label>
+    Appearance
+    <select data-theme-workshop-target="choice" data-action="change->theme-workshop#choose">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+  <p>Theme in use: <output data-theme-workshop-target="resolved">System</output></p>
+<% end %>

@@ -1,0 +1,15 @@
+<div class="workshop-list" data-controller="workshop-editable-grid">
+  <p id="workshop-grid-help">Arrow keys move between cells. Enter or F2 edits a label. Enter saves the edit and Escape cancels it.</p>
+  <div class="workshop-grid" id="workshop-grid" role="grid" aria-label="Scheduled jobs" aria-describedby="workshop-grid-help"
+       aria-rowcount="500" aria-colcount="2">
+    <div class="workshop-grid-rows" role="rowgroup">
+      <% 5.times do |index| %>
+        <div class="workshop-grid-row" role="row" aria-rowindex="<%= index + 1 %>">
+          <div role="gridcell" tabindex="<%= index.zero? ? 0 : -1 %>">Job <%= index + 1 %></div>
+          <div role="gridcell" tabindex="-1">Queued</div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <p class="workshop-grid-status" role="status"></p>
+</div>

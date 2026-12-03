@@ -1,0 +1,9 @@
+<div class="workshop-list">
+  <p id="wheel-help">Scroll the list to choose an hour. Use the arrow keys or Page Up and Page Down from the list.</p>
+  <%= render UI::ListboxComponent.new(orientation: "vertical", default_value: "3", keep_in_view: false,
+        html: { class: "workshop-picker", aria: { label: "Reminder hour", describedby: "wheel-help" }, data: { ui_scroll_picker: "" } }) do |picker| %>
+    <% (1..12).each do |hour| %>
+      <%= picker.render_part :item, format("%02d:00", hour), value: hour.to_s, disabled: hour == 6 %>
+    <% end %>
+  <% end %>
+</div>

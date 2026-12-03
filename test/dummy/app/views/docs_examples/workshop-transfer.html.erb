@@ -1,0 +1,19 @@
+<% titles = {search: "Search filters", invoices: "Invoice export", alerts: "Email alerts", profile: "Profile form"} %>
+<% lists = {planned: [:search, :invoices], review: [:alerts, :profile]} %>
+<p id="board-help">Drag cards between columns. With a card focused, press Space to pick it up, arrow keys to move it, and Space to drop it. Escape cancels.</p>
+<%= tag.div class: "workshop-board", role: "group", data: {controller: "ui", ui_primitive_value: "workshop-transfer", ui_part: "root",
+                  ui_options_value: {initialLists: lists}.to_json}, aria: {label: "Planning board", describedby: "board-help"} do %>
+  <% lists.each do |key, items| %>
+    <section>
+      <h2 id="board-<%= key %>"><%= key == :planned ? "Planned" : "In review" %></h2>
+      <%= tag.ol class: "workshop-reorder workshop-scroll", role: "list", aria: {labelledby: "board-#{key}"},
+                data: {workshop_key: key, ui_part: "list", ui_props: {value: key}.to_json} do %>
+        <% items.each do |item| %>
+          <li data-workshop-key="<%= item %>">
+            <%= tag.button titles.fetch(item), type: "button", data: {ui_part: "item", ui_props: {value: item}.to_json} %>
+          </li>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

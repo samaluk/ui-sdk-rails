@@ -1,0 +1,14 @@
+<div class="behavior-demo" data-controller="ui" data-ui-primitive-value="workshop-style">
+  <div class="workshop-buttons" aria-label="Color themes" role="group">
+    <button type="button" data-ui-part="sample" data-ui-props='{"value":"lagoon"}' aria-pressed="true">Lagoon</button>
+    <button type="button" data-ui-part="sample" data-ui-props='{"value":"clay"}' aria-pressed="false">Clay</button>
+    <button type="button" data-ui-part="sample" data-ui-props='{"value":"grove"}' aria-pressed="false">Grove</button>
+  </div>
+  <div class="workshop-tile" data-ui-part="tile" data-theme="lagoon">
+    <div class="workshop-thumb" role="slider" tabindex="0" data-area-thumb data-ui-part="thumb"
+      aria-label="Highlight position" aria-roledescription="2D slider" aria-describedby="style-keys"
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-valuetext="Horizontal 45%, Vertical 45%"
+      style="position:absolute;inset-inline-start:45%;top:55%"></div>
+  </div>
+  <p id="style-keys">Focus or hover over a theme to preview it. Press Enter to keep it. Drag the point or use arrows to adjust it.</p>
+</div>

@@ -1,0 +1,15 @@
+.workshop-agent {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 28rem);
+}
+
+.workshop-agent label {
+  font-weight: 600;
+}
+
+.workshop-agent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
