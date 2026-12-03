@@ -8,7 +8,7 @@ to `aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
 | ViewComponent and Rails forms | 65 Ruby tests and 300 assertions passed on all four Ruby 3.3/3.4 and Rails 8.0/8.1 combinations |
 | Ruby typing | Sorbet and 3 Tapioca tests passed on Ruby 3.3 / Rails 8.0 and Ruby 3.4 / Rails 8.1. A separate Rails app verified gem and DSL RBIs, including inferred form builder blocks |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
-| Turbo, forms, SSR, accessibility and employee picker | All 84 Rails browser cases passed at the current pin, 28 each on Chromium, Firefox and WebKit |
+| Turbo, forms, SSR, accessibility and employee picker | All 87 Rails browser cases passed at the current pin, 29 each on Chromium, Firefox and WebKit, including reopening the same popover as a sheet and switching back |
 | Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
 | Upstream suite | The reference-enabled listing contains 11,690 cases across 363 shared specs. Of the 29 cases added since the previous pin, 28 passed and one applies only to Solid SSR |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |

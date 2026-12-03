@@ -63,3 +63,35 @@ test("an open dialog has a name and description with JavaScript disabled", async
     await context.close()
   }
 })
+
+test.describe("automatic popover presentation on touch screens", () => {
+  test.use({ hasTouch: true, viewport: { width: 900, height: 800 } })
+
+  test("reopening moves the top layer between the content and sheet viewport", async ({ page }) => {
+    await page.goto("/?fixture=popover&presentation=auto")
+    await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+    const trigger = page.getByRole("button", { name: "Profile", exact: true })
+    const content = page.locator('[data-slot="popover-content"]')
+    const viewport = page.locator('[data-slot="popover-viewport"]')
+
+    await trigger.click()
+    await expect(content).toBeVisible()
+    await expect(content).toHaveJSProperty("popover", "manual")
+    await content.getByRole("button", { name: "Close" }).click()
+    await expect(content).toBeHidden()
+
+    await page.setViewportSize({ width: 390, height: 700 })
+    await trigger.click()
+    await expect(viewport.locator(":scope:popover-open")).toBeVisible()
+    await expect(content).toHaveAttribute("data-presentation", "sheet")
+    await expect(content).not.toHaveAttribute("popover", "manual")
+    await expect(content).toBeVisible()
+    await content.getByRole("button", { name: "Close" }).click()
+    await expect(content).toBeHidden()
+
+    await page.setViewportSize({ width: 900, height: 800 })
+    await trigger.click()
+    await expect(content.locator(":scope:popover-open")).toBeVisible()
+    await expect(content).not.toHaveAttribute("data-presentation", "sheet")
+  })
+})

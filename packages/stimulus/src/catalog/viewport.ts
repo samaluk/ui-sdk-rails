@@ -30,14 +30,14 @@ export function prepareSheetPosition(element: HTMLElement | undefined, sheet: bo
         element.style.getPropertyPriority(name),
       ]),
     )
-  } else if (sheet && element.dataset.presentation !== "sheet") {
-    // Floating placement leaves its last geometry on the element for exit.
-    // A sheet reuses the element but measures from the authored styles and
-    // puts only its viewport in the top layer.
-    element.removeAttribute("popover")
+  } else if (sheet) {
+    // A hidden part can already say "sheet" before its next open. Only the
+    // viewport owns the top layer now, even if the content last opened floating.
+    if (element.hasAttribute("popover")) element.removeAttribute("popover")
     for (const [name, value, priority] of authoredStyles.get(element) ?? []) {
       element.style.setProperty(name, value, priority)
     }
+    authoredStyles.delete(element)
   }
 }
 
