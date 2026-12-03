@@ -1,29 +1,45 @@
-/** Move the owner's field attributes to the part that receives focus. */
-export function forwardAttributes(owner: HTMLElement, names: readonly string[]) {
-  const initial = new Map(names.map((name) => [name, owner.getAttribute(name)]))
-  const fields = new Map<string, string>()
-  const writes = new Map<string, { before: string | null; value: string }>()
-  let target: HTMLElement | undefined
+import { readJSON } from "./options"
 
-  function move(keepAuthored: boolean) {
+/** Preserve authored attributes while exposing the field only on the focusable part. */
+export function forwardAttributes(owner: HTMLElement, names: readonly string[]) {
+  const read = (el: HTMLElement) => new Map(names.map((name) => [name, el.getAttribute(name)]))
+  const source = (el: HTMLElement) => ({ el, initial: read(el), moved: new Map<string, string>() })
+  const root = source(owner)
+  let wrapper: ReturnType<typeof source> | undefined
+  let target: HTMLElement | undefined
+  let projected = false
+  const writes = new Map<string, { before: string | null; value: string }>()
+  const sources = () => (wrapper ? [root, wrapper] : [root])
+
+  function write(name: string, value: string) {
     if (!target) return
-    for (const name of names) {
-      const value = owner.getAttribute(name)
-      if (value === null) continue
-      fields.set(name, value)
-      const current = target.getAttribute(name)
-      if (!keepAuthored || current === null) {
-        const previous = writes.get(name)
-        const before = previous?.value === current ? previous.before : current
-        writes.set(name, { before, value })
-        target.setAttribute(name, value)
+    const current = target.getAttribute(name)
+    const previous = writes.get(name)
+    writes.set(name, { before: previous?.value === current ? previous.before : current, value })
+    target.setAttribute(name, value)
+  }
+
+  function collect(keepControl: boolean) {
+    if (!target) return
+    const values = keepControl ? readJSON(owner, "data-ui-field-attributes") : {}
+    for (const { el, moved } of sources()) {
+      for (const name of names) {
+        const value = el.getAttribute(name)
+        if (value === null) continue
+        values[name] = value
+        moved.set(name, value)
+        el.removeAttribute(name)
       }
-      owner.removeAttribute(name)
+    }
+    for (const name of names) {
+      const value = values[name]
+      if (typeof value === "string" && (!keepControl || !target.hasAttribute(name)))
+        write(name, value)
     }
   }
 
-  const observer = new MutationObserver(() => move(false))
-  function releaseTarget() {
+  const observer = new MutationObserver(() => collect(false))
+  function release() {
     observer.disconnect()
     if (!target) return
     for (const [name, { before, value }] of writes) {
@@ -32,35 +48,47 @@ export function forwardAttributes(owner: HTMLElement, names: readonly string[]) 
       else target.setAttribute(name, before)
     }
     writes.clear()
+    for (const { el, moved } of sources()) {
+      for (const [name, value] of moved) {
+        if (!el.hasAttribute(name)) el.setAttribute(name, value)
+      }
+      moved.clear()
+    }
     target = undefined
   }
 
   return {
-    setTarget(next?: HTMLElement) {
-      // A control can itself be the Stimulus owner.
+    setTarget(marker?: HTMLElement, next?: HTMLElement) {
       if (next === owner) next = undefined
-      if (next === target) return
-      if (target) {
-        releaseTarget()
-        // Keep owner values available to an incoming control, including after a Stream update.
-        for (const [name, value] of fields) {
-          if (!owner.hasAttribute(name)) owner.setAttribute(name, value)
-        }
-      }
-      if (next) {
-        fields.clear()
-        target = next
-        move(true)
-        observer.observe(owner, { attributeFilter: [...names] })
+      const boundWrapper = marker !== next && marker !== owner ? marker : undefined
+      if (next === target && boundWrapper === wrapper?.el) return
+      release()
+      if (boundWrapper !== wrapper?.el) wrapper = boundWrapper ? source(boundWrapper) : undefined
+      target = next
+      if (!target) return
+      projected = true
+      collect(true)
+      for (const { el } of sources()) observer.observe(el, { attributeFilter: [...names] })
+    },
+    beforeMorph(el: Element) {
+      if (!target || (el !== owner && el !== wrapper?.el && el !== target)) return false
+      // Turbo diffs the authored DOM. Resume after the synchronous morph, even if canceled.
+      release()
+      return true
+    },
+    afterMorph(el: Element) {
+      for (const item of sources()) {
+        if (el === item.el) item.initial = read(item.el)
       }
     },
     disconnect() {
-      if (!target && !fields.size) return
-      releaseTarget()
-      // Turbo snapshots the original attributes on the owner and the control.
-      for (const [name, value] of initial) {
-        if (value === null) owner.removeAttribute(name)
-        else owner.setAttribute(name, value)
+      if (!projected) return
+      release()
+      for (const { el, initial } of sources()) {
+        for (const [name, value] of initial) {
+          if (value === null) el.removeAttribute(name)
+          else el.setAttribute(name, value)
+        }
       }
     },
   }

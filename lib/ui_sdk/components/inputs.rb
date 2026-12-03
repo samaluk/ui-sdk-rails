@@ -168,9 +168,26 @@ module UI
 
     private
 
-    def form_attributes(slot, ...)
+    def form_attributes(slot, owner, generated)
       attributes = super
-      slot == :control ? merge_attributes(@control_html, attributes) : attributes
+      return merge_attributes(@control_html, attributes) if slot == :control
+      return attributes unless owner
+
+      # Keep the field defaults when a Turbo Stream replaces just the control.
+      defaults = (@control_html[:aria] || {}).each_with_object({}) do |(key, value), fields|
+        next if value.nil?
+
+        if value.is_a?(Array) || value.is_a?(Hash)
+          tokens = ActionView::Helpers::TagHelper.build_tag_values(value)
+          next if tokens.empty?
+
+          value = tokens.join(" ")
+        end
+        fields["aria-#{key}"] = value.to_s
+      end
+      defaults["aria-invalid"] = "true" if field&.invalid?
+      defaults["autofocus"] = "" if @control_html["autofocus"]
+      defaults.empty? ? attributes : merge_attributes(attributes, data: { ui_field_attributes: defaults })
     end
 
     def initial_attributes_for(slot, props)

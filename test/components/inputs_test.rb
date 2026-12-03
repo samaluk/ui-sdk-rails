@@ -107,6 +107,11 @@ class InputsTest < Minitest::Test
       assert_equal value, input["aria-#{key}"], key.to_s
       refute root.key?("aria-#{key}"), key.to_s
     end
+    defaults = JSON.parse(root["data-ui-field-attributes"])
+    assert_equal "true", defaults["aria-busy"]
+    assert_equal "hint length", defaults["aria-describedby"]
+    assert_equal "", defaults["autofocus"]
+    refute defaults.key?("aria-live")
     assert input.key?("autofocus")
     refute root.key?("autofocus")
     refute input.key?("required")
@@ -124,6 +129,7 @@ class InputsTest < Minitest::Test
       form.ui_component(UI::OTPInputComponent, :code, html: field_html) { |otp| otp.render_part(:control) }
     end
     input = Nokogiri::HTML.fragment(html).at_css("input[data-ui-part=control]")
+    assert_equal "true", JSON.parse(input.parent["data-ui-field-attributes"])["aria-invalid"]
     assert_equal "verification_code-control", input["id"]
     assert_equal "verification[code]", input["name"]
     assert_equal "0123", input["value"]

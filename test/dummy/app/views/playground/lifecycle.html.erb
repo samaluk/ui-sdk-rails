@@ -34,4 +34,13 @@
       <%= button_to "Remove advanced tab", lifecycle_part_path("remove") %>
     </div>
   </section>
+  <section>
+    <h2>Binding a nested form control</h2>
+    <label for="inner-code">Access code</label>
+    <%= render UI::OTPInputComponent.new(id: "wrapped-otp", html: { aria: { label: "Access code" } }) do |otp| %>
+      <%= otp.render_part :control, as: :div, data: { ui_bind: "input" }, aria_invalid: true do %>
+        <input id="inner-code" autocomplete="one-time-code">
+      <% end %>
+    <% end %>
+  </section>
 </div>

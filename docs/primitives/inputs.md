@@ -56,7 +56,9 @@ Use `display_value:` to provide locale-formatted initial text from Rails. After 
 
 Render one `control` input. A visible label can target its ID. You can also pass field attributes to `UI::OTPInputComponent.new`, for example `html: { aria: { label: "Verification code", describedby: "code-hint" } }`. Rails renders `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `aria-required`, `aria-errormessage`, `aria-details`, and `autofocus` on the native input. A model validation error sets `aria-invalid` on the input. An attribute supplied explicitly on the control takes precedence over both the model and the owner. Use `required: true` for native form validation.
 
-For plain HTML, Stimulus moves the same attributes from the OTP owner to its control when it connects. Put them directly on the input when they must be available before JavaScript loads. After connection, setting one of these attributes on the owner updates the input.
+For plain HTML, Stimulus moves the same attributes from the OTP owner to its control when it connects. Put them directly on the input when they must be available before JavaScript loads. After connection, setting one of these attributes on the owner updates the input. When Turbo replaces just the input, its own attributes take precedence and it inherits any missing field attributes from the owner. Morphing the owner establishes new server defaults, including cleared validation errors.
+
+If the control part wraps a nested input with `data-ui-bind="input"`, Stimulus forwards attributes from the wrapper to that input. Give the nested input a native label in the server markup so it is named before Stimulus connects.
 
 Split decorative slots into groups and pass zero-based indexes. The core handles caret placement, editing within a code, paste, form reset, and length validation. Plain slot bodies show the matching code character while connected. For custom slot markup, nest an element with `data-ui-otp-char` where the character should appear. Pass an initial character as the slot body to show the initial code before connection. The native input remains the submitted control.
 

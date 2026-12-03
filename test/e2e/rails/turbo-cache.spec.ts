@@ -179,3 +179,83 @@ test("an OTP input that owns its controller keeps its accessible name across Tur
     "data-ui-connected",
   )
 })
+
+async function applyStream(page: Page, stream: string) {
+  await page.evaluate((html) => document.body.insertAdjacentHTML("beforeend", html), stream)
+  await expect(page.locator("turbo-stream")).toHaveCount(0)
+}
+
+test("morphing an OTP uses incoming control labels and clears removed server errors", async ({
+  page,
+}) => {
+  await page.goto("/lifecycle")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  const markup = (label: string, invalid: boolean) =>
+    `<div id="morph-otp" data-controller="ui" data-ui-primitive-value="otp-input"
+          aria-label="${label}" ${invalid ? 'aria-invalid="true"' : ""}>
+       <input id="morph-code" data-ui-part="control" aria-label="Native label">
+     </div>`
+  const initial = markup("Previous owner", true)
+  await page.evaluate((html) => document.body.insertAdjacentHTML("beforeend", html), initial)
+  const owner = page.locator("#morph-otp")
+  const input = owner.getByRole("textbox")
+  await expect(owner).toHaveAttribute("data-ui-connected")
+  await expect(input).toHaveAccessibleName("Native label")
+  await expect(input).toHaveAttribute("aria-invalid", "true")
+  const original = await input.elementHandle()
+  for (const incoming of [initial, markup("Current owner", false)]) {
+    await applyStream(
+      page,
+      `<turbo-stream action="replace" method="morph" target="morph-otp">
+      <template>${incoming}</template></turbo-stream>`,
+    )
+    await expect(input).toHaveAccessibleName("Native label")
+    await expect(owner).not.toHaveAttribute("aria-label")
+    expect(await original!.evaluate((node) => node === document.querySelector("#morph-code"))).toBe(
+      true,
+    )
+  }
+  await expect(input).not.toHaveAttribute("aria-invalid")
+  await applyStream(
+    page,
+    `<turbo-stream action="replace" target="morph-code">
+    <template><input data-ui-part="control"></template></turbo-stream>`,
+  )
+  await expect(input).toHaveAccessibleName("Current owner")
+  await expect(input).not.toHaveAttribute("aria-invalid")
+  const [cached] = await leaveAndCapture(page, "#morph-otp")
+  expect(cached).toContain('aria-label="Current owner"')
+  expect(cached).not.toContain("aria-invalid")
+  await expect(input).toHaveAccessibleName("Current owner")
+})
+
+test("a replaced Rails-rendered OTP control inherits its field label", async ({ page }) => {
+  await page.goto("/?fixture=otp-input")
+  const owner = page.locator("#code")
+  await expect(owner).toHaveAttribute("data-ui-connected")
+  await expect(owner.getByRole("textbox")).toHaveAccessibleName("Verification code")
+  await applyStream(
+    page,
+    `<turbo-stream action="replace" target="code-control">
+    <template><input data-ui-part="control" id="replacement-code"></template></turbo-stream>`,
+  )
+  await expect(page.locator("#replacement-code")).toHaveAccessibleName("Verification code")
+})
+
+test("a Rails OTP wrapper binds field attributes to the nested input", async ({ page }) => {
+  await page.goto("/lifecycle")
+  const owner = page.locator("#wrapped-otp")
+  const input = owner.getByRole("textbox")
+  await expect(owner).toHaveAttribute("data-ui-connected")
+  await expect(input).toHaveAccessibleName("Access code")
+  await expect(input).toHaveAttribute("aria-label", "Access code")
+  await expect(input).toHaveAttribute("aria-invalid", "true")
+  await expect(owner.locator("[data-ui-bind]")).not.toHaveAttribute("aria-invalid")
+  await applyStream(
+    page,
+    `<turbo-stream action="replace" target="inner-code">
+    <template><input aria-label="Recovery code"></template></turbo-stream>`,
+  )
+  await expect(input).toHaveAccessibleName("Recovery code")
+  await expect(input).toHaveAttribute("aria-invalid", "true")
+})

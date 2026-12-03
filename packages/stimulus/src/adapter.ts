@@ -343,7 +343,9 @@ export class UIController extends Controller<HTMLElement> {
   }
 
   private beforeMorph = (event: Event) => {
-    if (!(event.target instanceof Element) || !event.target.contains(this.element)) return
+    if (!(event.target instanceof Element)) return
+    if (this.forwarded?.beforeMorph(event.target)) this.scheduleRefresh()
+    if (!event.target.contains(this.element)) return
     for (const part of this.bindings.values()) {
       if (part.anchor && event.target.contains(part.anchor)) {
         this.stopBinding(part)
@@ -353,7 +355,9 @@ export class UIController extends Controller<HTMLElement> {
   }
 
   private afterMorph = (event: Event) => {
-    if (this.morphPending || !(event.target instanceof Element)) return
+    if (!(event.target instanceof Element)) return
+    this.forwarded?.afterMorph(event.target)
+    if (this.morphPending) return
     if (!event.target.contains(this.element) && !this.element.contains(event.target)) return
     // Reapply live state after Turbo has written server attributes onto the same nodes.
     this.morphPending = true
@@ -712,8 +716,10 @@ export class UIController extends Controller<HTMLElement> {
     }
     if (removed) this.observeParts()
     const forwarding = this.definition?.forwardAttributes
-    if (forwarding)
-      this.forwarded?.setTarget(this.primitiveContext!.partElements(forwarding.slot)[0])
+    if (forwarding) {
+      const control = [...this.bindings.values()].find((part) => part.slot === forwarding.slot)
+      this.forwarded?.setTarget(control?.marker, control?.target)
+    }
   }
 
   private observeParts() {
