@@ -50,6 +50,10 @@ React playground. The full matrix runs in four shards per browser. On Rails
 commit `1795813`, Chromium passed 5,352 cases, Firefox passed 2,807 and WebKit
 passed 2,827. [Full conformance run](https://github.com/samaluk/ui-sdk-rails/actions/runs/47022479266)
 
+The navigation menu’s viewport now remeasures through core after its entrance
+scale settles. The unchanged upstream scroll-into-view test failed twice in
+30 WebKit runs before this fix and passed 60 consecutive WebKit runs afterward.
+
 ### Previous full-matrix baseline
 
 The full-matrix baseline below comes from the [CI run on `83b2203`](https://github.com/samaluk/ui-sdk-rails/actions/runs/46500922639).
