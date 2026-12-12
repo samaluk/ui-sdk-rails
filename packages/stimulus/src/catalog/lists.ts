@@ -15,6 +15,7 @@ import {
   comboboxSelectAll,
   comboboxStatus,
   comboboxTrigger,
+  comboboxValue,
   partState,
   selectAllKey,
 } from "@ui-sdk/core/renderer"
@@ -240,6 +241,7 @@ export const comboboxConfiguration: PrimitiveConfiguration & { primitive: Primit
     comboboxSelectAll,
     comboboxStatus,
     comboboxTrigger,
+    comboboxValue,
   ],
   props: comboboxProps,
   render: renderComboboxPart,

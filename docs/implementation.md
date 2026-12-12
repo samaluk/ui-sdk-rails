@@ -13,6 +13,11 @@ Firefox and WebKit. Both the mixed Toggle and Select scroll-arrow regressions
 passed on all three engines. Reference-enabled discovery lists 12,297
 project/test combinations across 370 shared specs. [Sync conformance checks](https://github.com/samaluk/ui-sdk-rails/pull/10/checks)
 
+After registering Combobox's value slot, the unchanged summary assertion
+passed 45 repetitions across the three engines. Tree expansion made 73
+attribute reads for both 10 and 500 folders in each engine, below its limit
+of 80. All 36 repeated Tree mount and expansion cases passed.
+
 ## Beta.23 baseline
 
 The results below were measured with `@ui-sdk/core@0.1.0-beta.23` at
