@@ -124,8 +124,8 @@ function updateGrid(
 
     let previousCell: HTMLElement | null = null
     for (const day of week) {
-      const key = day.hidden ? `hidden ${day.date}` : day.date
-      const cell = cells.get(key) ?? createCell(table.ownerDocument, day, offset)
+      const key = calendarCellKey(day)
+      const cell = cells.get(key) ?? createCell(table.ownerDocument, day, offset, key)
       cells.delete(key)
       place(row, cell, previousCell)
       previousCell = cell
@@ -141,13 +141,17 @@ function updateGrid(
   for (const row of rows.values()) row.remove()
 }
 
-function createCell(document: Document, day: CalendarGridCell, offset: number) {
+function calendarCellKey({ date, hidden, outside }: CalendarGridCell) {
+  if (hidden) return `hidden ${date}`
+  return outside ? `outside ${date}` : date
+}
+
+function createCell(document: Document, day: CalendarGridCell, offset: number, key: string) {
   const cell = document.createElement("td")
+  cell.dataset.uiCalendarDate = key
   if (day.hidden) {
     cell.setAttribute("role", "gridcell")
-    cell.dataset.uiCalendarDate = `hidden ${day.date}`
   } else {
-    cell.dataset.uiCalendarDate = day.date
     markPart(cell, "day", { value: day.date, offset })
   }
   return cell

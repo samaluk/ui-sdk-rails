@@ -1,7 +1,7 @@
 import { Controller, type Application } from "@hotwired/stimulus"
 import type { Part, PrimitiveInstance, PropSpec } from "@ui-sdk/core"
 import {
-  applyAttrs,
+  applyRenderAttrs,
   attrs,
   bind,
   conditional,
@@ -10,6 +10,7 @@ import {
   portalTarget,
   present,
   releaseAttrs,
+  renderedAt,
   renderVersion,
   schemaOf,
   selectedKeys,
@@ -46,6 +47,7 @@ type Binding = {
   callbacks: Attributes
   initial: Map<string, string | null>
   serverOwned: Set<string>
+  serverSlot?: string
   last: Attrs
   forceWrite: boolean
   shown?: boolean
@@ -744,6 +746,8 @@ export class UIController extends Controller<HTMLElement> {
     callbacks: Attributes,
   ) {
     const record = this.instance!.part(slot, props)
+    const serverOwned = new Set((target.dataset.uiSsrAttributes ?? "").split(/\s+/))
+    const serverSlot = serverOwned.has("data-slot") ? target.dataset.slot : undefined
     const binding: Binding = {
       marker,
       target,
@@ -751,8 +755,9 @@ export class UIController extends Controller<HTMLElement> {
       props,
       callbacks,
       record,
-      initial: new Map(),
-      serverOwned: new Set((target.dataset.uiSsrAttributes ?? "").split(/\s+/)),
+      initial: new Map(serverSlot ? [["data-slot", serverSlot]] : []),
+      serverOwned,
+      serverSlot,
       last: {},
       forceWrite: false,
       channel: `stimulus:${generatedId(this.element)}:${generatedId(marker)}`,
@@ -815,6 +820,11 @@ export class UIController extends Controller<HTMLElement> {
   private write(binding: Binding, values: Attrs) {
     const { target, last, initial, channel, serverOwned, forceWrite } = binding
     binding.forceWrite = false
+    if (!forceWrite && binding.serverSlot && binding.serverSlot === values["data-slot"]) {
+      delete values["data-slot"]
+    } else {
+      binding.serverSlot = undefined
+    }
     if (!forceWrite && sameOptions(last, values)) return
     let baseline = this.serverAttributes.get(target)
     if (!baseline) this.serverAttributes.set(target, (baseline = new Map()))
@@ -837,7 +847,7 @@ export class UIController extends Controller<HTMLElement> {
         target.removeAttribute(name)
       }
     }
-    applyAttrs(target, values, channel)
+    applyRenderAttrs(target, values, channel)
     for (const name of names) {
       if (!this.authoredNames.has(name)) continue
       if (written.has(name) && last[name] === values[name]) continue
@@ -949,6 +959,7 @@ export class UIController extends Controller<HTMLElement> {
       binding.anchor = anchor
       binding.destination = destination
       relocated.set(binding.target, { owner: this, anchor })
+      renderedAt(binding.target, () => binding.anchor)
       this.observer?.observe(binding.target, this.observeOptions!)
     }
     if (startingBatch && this.moves.length) {

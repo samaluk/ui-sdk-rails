@@ -95,7 +95,7 @@ module UI
     primitive :dialog, as: :div, slot: nil
     part :trigger, as: :button, props: PopupMarkup::TRIGGER_PROPS
     part :backdrop, as: :div
-    part :viewport, as: :div
+    part :viewport, as: :div, props: %i[container keep_mounted inline]
     part :content, as: :div, props: PopupMarkup::CONTENT_PROPS
     part :title, as: :h2
     part :description, as: :p
@@ -110,6 +110,10 @@ module UI
 
     def presentation
       option(:presentation).to_s == "sheet" ? "sheet" : "dialog"
+    end
+
+    def viewport_attributes
+      open_attributes.merge(hidden: !initially_open?, "data-presentation" => presentation)
     end
   end
 

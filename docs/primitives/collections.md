@@ -50,6 +50,11 @@ The indicator list uses one tab stop. Arrow keys move along the configured
 orientation, and Home and End select the ends. If `disabled:` changes at a
 breakpoint, the slides remain readable and the carousel controls are hidden.
 
+Use `--carousel-page-height` to size the viewport to the tallest slide in the
+current page. Import `createCarouselController` from
+`@ui-sdk-rails/stimulus/core` for external controls that read `canPrevious`
+and `canNext` in its state and update through `subscribe(listener)`.
+
 ## Pagination
 
 Render navigation anchors with `as: :a` and a server-calculated `href` when pagination should work without JavaScript. Supply the equivalent client link builder through `updateOptions(root, { getHref })` for interactive links, or set `data-ui-href-template` to an HTTP(S) path or relative URL containing `{page}`.
@@ -84,6 +89,9 @@ Give the viewport a constrained size and use a native scrollable element for its
 The viewport scrolls before JavaScript initializes. Custom tracks and sizing are provided by the core after connection. See the fixture stylesheet for an example using the upstream `--scroll-area-*` variables.
 
 ## Resizable
+
+Double-clicking a handle with no adjacent collapsible panel restores the
+handle's starting position and reports `handle-reset` as the change reason.
 
 Alternate panels and handles. Give the handles accessible names and give panels explicit stable HTML IDs if you save layouts or address them from a controller. Panel size props are `default_size`, `min_size`, `max_size`, `collapsed_size`, and `collapsible`. Numeric sizes are percentages and strings such as `"150px"` specify pixel constraints.
 

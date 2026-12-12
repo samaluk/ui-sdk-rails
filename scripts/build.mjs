@@ -87,8 +87,8 @@ if (development) {
   )
   await build({
     ...shared,
-    entryPoints: ["index", "adapter", "core", "testing"].map((entry) =>
-      resolve(workspace, "src", entry + ".ts"),
+    entryPoints: ["index.ts", "adapter.ts", "core.ts", "testing.ts", "adapter.css"].map((entry) =>
+      resolve(workspace, "src", entry),
     ),
     external: ["@hotwired/stimulus"],
     minify: true,
@@ -98,7 +98,6 @@ if (development) {
   })
   await Promise.all([
     cp(resolve(upstream, coreExports["./web.css"]), resolve(workspace, "dist/web.css")),
-    cp(resolve(workspace, "src/adapter.css"), resolve(workspace, "dist/adapter.css")),
     cp(resolve(root, "LICENSE"), resolve(workspace, "LICENSE")),
     cp(resolve(root, "NOTICE"), resolve(workspace, "NOTICE")),
     cp(resolve(root, "docs"), resolve(workspace, "docs"), { recursive: true }),

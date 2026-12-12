@@ -1,0 +1,15 @@
+<% provide :fixture_script, "platform" %>
+<%= render layout: "fixtures/frame" do %>
+  <%= button_tag "Save", type: "button", data: {progress_action: "show"} %>
+  <%= button_tag "Keep", type: "button", data: {progress_action: "keep"} %>
+  <%= button_tag "Update", type: "button", data: {progress_action: "update"} %>
+  <%= button_tag "Bar", type: "button", data: {progress_action: "bar"} %>
+  <%= render UI::ToastRegionComponent.new(html: {class: "toast-region"}) do |region| %>
+    <template>
+      <%= region.render_part(:toast, class: "toast") do %>
+        <%= region.render_part(:title, class: "toast-title") %>
+        <%= region.render_part(:progress, class: "toast-progress") %>
+      <% end %>
+    </template>
+  <% end %>
+<% end %>

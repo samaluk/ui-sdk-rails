@@ -1,4 +1,5 @@
 import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import type { InputGroupState } from "@ui-sdk/core/input"
 
 type Change<Value> = {
   value: Value
@@ -479,6 +480,38 @@ export function mount(root: HTMLElement, name: string) {
     return () => lifetime.abort()
   }
   switch (name) {
+    case "input-group-state": {
+      const group = root.querySelector<HTMLElement>('[data-ui-primitive-value="input-group"]')!
+      const input = root.querySelector<HTMLInputElement>("input")!
+      const output = root.querySelector<HTMLOutputElement>("output")!
+      if (root.querySelector("[data-stop-input]")) {
+        input.addEventListener("input", (event) => event.stopPropagation(), { signal })
+      }
+      input.addEventListener(
+        "valuechange",
+        (event) => {
+          const { value } = eventDetail<string>(event)
+          output.textContent = value
+          updateOptions(input, { value })
+        },
+        { signal },
+      )
+      group.addEventListener(
+        "ui:connect",
+        (event) => {
+          if (event.target !== group) return
+          const instance = getPrimitive(group)
+          if (!instance) return
+          const stop = instance.subscribe(() => {
+            const { filled } = instance.get() as InputGroupState
+            input.className = filled ? "filled" : "empty"
+          })
+          signal.addEventListener("abort", stop, { once: true })
+        },
+        { signal },
+      )
+      break
+    }
     case "number-input":
       mountNumber(root, params, false, signal)
       break

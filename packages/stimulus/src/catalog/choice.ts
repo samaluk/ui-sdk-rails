@@ -46,7 +46,11 @@ export const choice = {
       return label === undefined ? {} : { getValueLabel: () => label }
     },
   },
-  "segmented-control": { primitive: segmentedControl, defaults: { loop: true } },
+  "segmented-control": {
+    primitive: segmentedControl,
+    defaults: { loop: true },
+    options: (context) => ({ toolbar: toolbarContext(context.element, context.getPrimitive) }),
+  },
   separator,
   switch: { primitive: switchPrimitive, rootPart: false },
   toggle: {

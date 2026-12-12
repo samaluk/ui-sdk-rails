@@ -12,6 +12,18 @@
     <%= render "fixtures/agent_reach_controls", name: "Details" %>
   </details>
   <section inert><%= render "fixtures/agent_reach_controls", name: "Inert" %></section>
+  <%= render UI::MeterComponent.new(value: 42, html: {aria: {label: "Contents meter"}, style: "display: contents"}) do %>
+    <span>42</span>
+  <% end %>
+  <%= render UI::MeterComponent.new(value: 42, html: {aria: {label: "Contents meter, hidden"}, style: "display: contents"}) do %>
+    <span hidden>42</span>
+  <% end %>
+  <%= render UI::SliderComponent.new(default_value: 20,
+    html: {aria: {label: "Contents slider, inert"}, style: "display: contents", data: {agent_record: "Contents slider, inert set"}}) do |slider| %>
+    <div inert>
+      <%= render "fixtures/slider_controls", slider:, labels: [nil] %>
+    </div>
+  <% end %>
   <%= render UI::DialogComponent.new do |dialog| %>
     <%= dialog.render_part(:trigger, "Open dialog") %>
     <%= dialog.render_part(:content, class: "dialog") do %>

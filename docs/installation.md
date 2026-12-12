@@ -57,8 +57,9 @@ an output stylesheet next to the JavaScript. Link that stylesheet in the Rails
 layout if it is not already included. For a separate stylesheet pipeline,
 import `@ui-sdk-rails/stimulus/adapter.css` there.
 
-`adapter.css` preserves HTML's `hidden` behavior when utility classes declare
-`display`. To use the upstream Web examples' base styling, import
+`adapter.css` includes the pinned core's `ui-sdk` cascade layer. Import it
+before declaring application layers. It preserves HTML's `hidden` behavior
+and hides native form proxies before Stimulus connects. For the upstream Web examples' base styling, import
 `@ui-sdk-rails/stimulus/web.css` separately. The gem does not install style
 rules. Use browser-native utility classes, a Rails stylesheet, or your own
 design system.

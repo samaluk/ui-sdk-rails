@@ -1,0 +1,21 @@
+<% provide :fixture_script, "disclosure" %>
+<% count = fixture_value(:n, "10").to_i.clamp(1, 1000) %>
+<%= render layout: "fixtures/frame" do %>
+  <button type="button" data-mount-tabs>Mount</button>
+  <div data-tabs-lists></div>
+  <template data-tabs-template>
+    <% (1..count).each do |index| %>
+      <%= render UI::TabsComponent.new(default_value: "one", html: {class: "tabs"}) do |tabs| %>
+        <%= tabs.render_part(:list, class: "tablist", aria: {label: "List #{index}"}) do %>
+          <% %w[One Two Three].each do |label| %>
+            <%= tabs.render_part(:tab, label, value: label.downcase, class: "tab") %>
+          <% end %>
+          <%= tabs.render_part(:indicator, class: "indicator") %>
+        <% end %>
+        <% %w[One Two Three].each do |label| %>
+          <%= tabs.render_part(:panel, "#{label} content.", value: label.downcase, class: "panel") %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </template>
+<% end %>

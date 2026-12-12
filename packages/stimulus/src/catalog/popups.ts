@@ -4,7 +4,7 @@ import { drawer } from "@ui-sdk/core/drawer"
 import { hoverCard } from "@ui-sdk/core/hover-card"
 import { popover } from "@ui-sdk/core/popover"
 import { tooltip } from "@ui-sdk/core/tooltip"
-import { portalTarget, present } from "@ui-sdk/core/renderer"
+import { portalTarget, tooltipArrow, tooltipShortcut } from "@ui-sdk/core/renderer"
 import type { PrimitiveCatalog, PrimitiveConfiguration } from "../registry"
 import { eventCallbacks } from "../options"
 import { prepareSheetPosition } from "./viewport"
@@ -13,6 +13,46 @@ const dialogOptions: PrimitiveConfiguration["options"] = (_context, options) => 
   closeOnOutsidePress: options.modal !== false,
   ...options,
 })
+
+const bindDrawerMotion: PrimitiveConfiguration["bindPart"] = (element, part) => {
+  if (
+    part.slot !== "content" ||
+    typeof element.animate !== "function" ||
+    typeof element.getAnimations !== "function"
+  )
+    return
+
+  const originalAnimate = element.animate
+  const originalGetAnimations = element.getAnimations
+  const started = new WeakSet<Animation>()
+  const animate: HTMLElement["animate"] = (...args) => {
+    const animation = originalAnimate.apply(element, args)
+    started.add(animation)
+    queueMicrotask(() => started.delete(animation))
+    return animation
+  }
+  const getAnimations: HTMLElement["getAnimations"] = (...args) => {
+    const animations = originalGetAnimations.apply(element, args)
+    if (!element.hasAttribute("data-ending-style")) return animations
+    const timeline = element.ownerDocument.timeline
+    const now = timeline?.currentTime
+    if (typeof now !== "number") return animations
+    for (const animation of animations) {
+      if (!started.has(animation) || animation.timeline !== timeline) continue
+      const { startTime, playState } = animation
+      if (playState === "running" && typeof startTime === "number" && startTime < now) {
+        animation.startTime = now
+      }
+    }
+    return animations
+  }
+  element.animate = animate
+  element.getAnimations = getAnimations
+  return () => {
+    if (element.animate === animate) element.animate = originalAnimate
+    if (element.getAnimations === getAnimations) element.getAnimations = originalGetAnimations
+  }
+}
 
 const closeActionEvents = new WeakMap<HTMLElement, ReturnType<typeof eventCallbacks>>()
 const actionProps: PrimitiveConfiguration["props"] = ({ slot, partElement }, props) => {
@@ -45,14 +85,29 @@ const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
   container,
 ) => {
   if (part.slot === "viewport") {
+    if (part.props.inline) return null
     return portalTarget(container) as Element | null
   }
+  if (part.slot !== "content") return portalTarget(container) as Element | null
   if (part.props.inline) return null
   const element = context.partElements(part.slot)[0]
-  const sheet = present(instance.part("viewport", {}))
-  if (part.slot === "content") prepareSheetPosition(element, sheet)
-  if (!sheet) return portalTarget(container) as Element | null
   let viewport = context.partElements("viewport").at(0)
+  if (
+    instance.name === "dialog" &&
+    viewport &&
+    viewport !== generatedViewports.get(context.element) &&
+    viewport.contains(element ?? null)
+  ) {
+    return null
+  }
+  const state = instance.get()
+  const sheet =
+    typeof state === "object" &&
+    state !== null &&
+    "presentation" in state &&
+    state.presentation === "sheet"
+  prepareSheetPosition(element, sheet)
+  if (!sheet) return portalTarget(container) as Element | null
   if (!viewport) {
     viewport = Array.from(
       context.element.querySelectorAll<HTMLElement>('[data-ui-part="viewport"]'),
@@ -84,7 +139,10 @@ export const popups = {
     rootPart: false,
     defaults: { modal: true, dismissible: true },
     options: dialogOptions,
-    props: actionProps,
+    props: (context, props) =>
+      context.slot === "viewport"
+        ? { placed: context.partElement !== generatedViewports.get(context.element) }
+        : actionProps(context, props),
     portal: ["backdrop", "viewport", "content"],
     portalTarget: sheetPortal,
     mount: cleanupViewport,
@@ -95,6 +153,7 @@ export const popups = {
     defaults: { modal: true, dismissible: true, expandOnScroll: true },
     options: dialogOptions,
     props: actionProps,
+    bindPart: bindDrawerMotion,
     portal: ["backdrop", "viewport"],
   },
   "hover-card": {
@@ -112,6 +171,7 @@ export const popups = {
   },
   tooltip: {
     primitive: tooltip,
+    features: [tooltipArrow, tooltipShortcut],
     rootPart: false,
     defaults: { closeOnPress: true },
     portal: ["content"],

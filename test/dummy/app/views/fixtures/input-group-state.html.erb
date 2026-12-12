@@ -1,0 +1,10 @@
+<% provide :fixture_script, "inputs" %>
+<div class="fixture" <%= "data-stop-input" if fixture_enabled?(:stop) %>>
+  <button type="button">Before</button>
+  <%= render UI::InputGroupComponent.new do %>
+    <label for="group-name">Name</label>
+    <%= render UI::InputComponent.new(id: "group-name", value: "", html: {class: "empty"}) %>
+  <% end %>
+  <output></output>
+  <button type="button">After</button>
+</div>

@@ -5,9 +5,17 @@ import { command } from "@ui-sdk/core/command"
 import { listbox, type ListboxApi } from "@ui-sdk/core/listbox"
 import {
   comboboxChips,
+  comboboxArrow,
+  comboboxClear,
   comboboxCreate,
+  comboboxEmpty,
+  comboboxItemIndicator,
   comboboxItemIcons,
+  comboboxItemText,
   comboboxSelectAll,
+  comboboxStatus,
+  comboboxTrigger,
+  comboboxValue,
   partState,
   selectAllKey,
 } from "@ui-sdk/core/renderer"
@@ -221,7 +229,20 @@ const popup = {
 export const comboboxConfiguration: PrimitiveConfiguration & { primitive: Primitive } = {
   ...popup,
   primitive: combobox,
-  features: [comboboxChips, comboboxCreate, comboboxItemIcons, comboboxSelectAll],
+  features: [
+    comboboxArrow,
+    comboboxChips,
+    comboboxClear,
+    comboboxCreate,
+    comboboxEmpty,
+    comboboxItemIndicator,
+    comboboxItemIcons,
+    comboboxItemText,
+    comboboxSelectAll,
+    comboboxStatus,
+    comboboxTrigger,
+    comboboxValue,
+  ],
   props: comboboxProps,
   render: renderComboboxPart,
   mount(context: PrimitiveContext, instance: PrimitiveInstance) {

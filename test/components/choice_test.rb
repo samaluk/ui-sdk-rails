@@ -81,6 +81,14 @@ class ChoiceTest < Minitest::Test
     assert_equal(%w[plan plan], document.css("[data-ui-for]").map { |part| part["data-ui-for"] })
   end
 
+  def test_toggle_can_render_an_initial_mixed_value
+    toggle = render(UI::ToggleComponent.new(default_pressed: "mixed")) { "Bold" }.at_css("button")
+
+    assert_equal "mixed", toggle["aria-pressed"]
+    assert toggle.key?("data-mixed")
+    refute toggle.key?("data-pressed")
+  end
+
   def test_toggle_group_can_defer_its_tab_stop_to_an_enclosing_toolbar
     group = UI::ToggleGroupComponent.new(default_value: ["left"], initial_tab_stop: false)
     document = render(group) { |control| control.choice(value: "left") { "Left" } }

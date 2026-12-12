@@ -1,4 +1,5 @@
 import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { createAlertDialogController } from "@ui-sdk-rails/stimulus/core"
 import { createConfirm, createDialogController } from "@ui-sdk/core/dialog"
 import { shortcuts } from "@ui-sdk/core/shortcuts"
 import { createDrawerController } from "@ui-sdk/core/drawer"
@@ -177,12 +178,33 @@ function mountPopups(root: HTMLElement, name: string) {
         }
       })
     }
+  } else if (name === "dialog-viewport") {
+    const openChanges: string[] = []
+    Object.assign(window, { __openChanges: openChanges })
+    for (const id of ["dialog", "nested"]) {
+      change(byId(id), "openchange", ({ value, reason }) => {
+        openChanges.push(`${id}:${value}:${reason}`)
+      })
+    }
   } else if (name === "dialog-patterns") {
     const rename = byId("rename")
     const details = byId("details")
+    const discard = byId("discard")
+    const discardController = createAlertDialogController()
+    if (discard) updateOptions(discard, { controller: discardController })
     const field = rename?.querySelector("input")
     const openChanges: string[] = []
     Object.assign(window, { __openChanges: openChanges })
+    for (const id of ["draft", "discard"]) {
+      change(byId(id), "openchange", ({ value, reason }) => {
+        openChanges.push(`${id}:${value}:${reason}`)
+      })
+    }
+    listen(find("[data-ask-discard]"), "select", (event) => {
+      const { waitUntil } = (event as CustomEvent<{ waitUntil(promise: Promise<void>): void }>)
+        .detail
+      waitUntil(discardController.open().then(() => {}))
+    })
     change(byId("file"), "action", ({ value }) => {
       if (value === "rename") open(rename)
     })
@@ -270,6 +292,24 @@ function mountPopups(root: HTMLElement, name: string) {
     const nested = byId("nested")
     const controller = createDrawerController()
     if (drawer) updateOptions(drawer, { controller })
+    const stateButton = find("#open-drawer-from-state")
+    const autoFocus = drawer?.querySelector<HTMLInputElement>("[data-drawer-autofocus]")
+    const nestedOpener = find("#open-nested-drawer")
+    if (nested && nestedOpener) {
+      const nestedController = createDrawerController()
+      updateOptions(nested, { controller: nestedController })
+      listen(nestedOpener, "click", () => nestedController.open())
+    }
+    if (drawer && stateButton) {
+      listen(stateButton, "click", () => {
+        stateButton.focus()
+        updateOptions(drawer, { open: true })
+        autoFocus?.focus({ preventScroll: true })
+      })
+      change(drawer, "openchange", ({ value }) => {
+        queueMicrotask(() => updateOptions(drawer, { open: value }))
+      })
+    }
     const log: string[] = []
     Object.assign(window, { drawer: controller, __drawerLog: log })
     change(drawer, "openchange", ({ value, reason }) => log.push(`drawer:${value}:${reason}`))
@@ -288,6 +328,12 @@ function mountPopups(root: HTMLElement, name: string) {
     action("#page", "page")
   } else if (name === "popover") {
     const popover = byId("fixture-popover")
+    const nested = byId("nested-popover")
+    const autofocus = popover?.querySelector<HTMLInputElement>("[data-popover-autofocus]")
+    click("#open-nested-popover", () => open(nested))
+    change(popover, "openchange", ({ value }) => {
+      if (value) queueMicrotask(() => autofocus?.focus({ preventScroll: true }))
+    })
     const log: string[] = []
     Object.assign(window, { __popoverLog: log })
     change(popover, "dismissattempt", ({ reason }) => log.push(`attempt:${reason}`))

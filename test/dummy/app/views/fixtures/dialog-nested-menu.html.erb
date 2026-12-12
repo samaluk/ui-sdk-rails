@@ -1,0 +1,23 @@
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::DialogComponent.new(labelled_by_title: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Edit profile") %>
+    <%= dialog.render_part(:backdrop, class: "dialog-backdrop") %>
+    <%= dialog.render_part(:content, class: "dialog") do %>
+      <%= dialog.render_part(:title, "Profile settings", class: "title") %>
+      <%= render UI::MenuComponent.new do |menu| %>
+        <%= menu.render_part(:trigger, "Options") %>
+        <%= menu.render_part(:content, class: "popup") do %>
+          <%= menu.render_part(:item, "Rename", value: "rename", class: "item") %>
+          <%= menu.render_part(:item, "Duplicate", value: "duplicate", class: "item") %>
+        <% end %>
+      <% end %>
+      <%= render UI::PopoverComponent.new(modal: true, labelled_by_title: true) do |popover| %>
+        <%= popover.render_part(:trigger, "Details") %>
+        <%= popover.render_part(:content, class: "popover") do %>
+          <%= popover.render_part(:title, "Profile details") %>
+          <button type="button">Copy</button>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

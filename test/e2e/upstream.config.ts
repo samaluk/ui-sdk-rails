@@ -104,7 +104,12 @@ const extraChromiumProjects = [
   {
     name: "rails-ssr",
     use: { ...chromium, framework: "rails-ssr" },
-    testMatch: [ssr, "**/presentation.spec.ts"],
+    testMatch: [
+      ssr,
+      "**/presentation.spec.ts",
+      "**/dialog.viewport.spec.ts",
+      "**/styled-content.spec.ts",
+    ],
     testIgnore: ignored,
   },
   {

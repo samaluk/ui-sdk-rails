@@ -7,6 +7,7 @@
 <% snap_point = ->(value) { Float(value, exception: false) || value if value.present? } %>
 <% backdrop = fixture_value(:backdrop) != "none" %>
 <% opts = {default_open: fixture_enabled?(:open), side: fixture_value(:side), modal:, snap_points: fixture_value(:snap)&.split(",")&.map(&snap_point), default_snap_point: snap_point.call(fixture_value(:"default-snap")), modal_above: snap_point.call(fixture_value(:"modal-above")), driver: fixture_value(:driver), dismissible: (false if fixture_value(:dismissible) == "false"), expand_on_scroll: (false if fixture_value(:"expand-on-scroll") == "false"), theme_color: fixture_enabled?(:"theme-color"), container: portal}.compact %>
+<% opts[:open] = opts.delete(:default_open) if fixture_enabled?(:controlled) %>
 <% drawer = UI::DrawerComponent.new(id: "drawer", labelled_by_title: true, described_by_description: true, **opts) %>
 <div class="fixture">
   <button type="button">Before</button>
@@ -18,7 +19,9 @@
         <%= view.render_part(:handle, html: {class: "handle", aria: {label: "Resize"}}) %>
         <%= view.render_part(:title, "Move goal", html: {class: "title"}) %>
         <%= view.render_part(:description, "Set your daily activity goal.", html: {class: "description"}) %>
-        <% if fixture_enabled?(:field) %><label class="field">Goal <input></label><% end %>
+        <% if fixture_enabled?(:field) || fixture_enabled?(:autofocus) %>
+          <label class="field">Goal <%= tag.input(data: {drawer_autofocus: (true if fixture_enabled?(:autofocus))}) %></label>
+        <% end %>
         <% if fixture_enabled?(:scroll) %>
           <ul class="scroll" aria-label="Activity" tabindex="0">
             <% 1.upto(40) do |day| %><li>Day <%= day %></li><% end %>
@@ -30,8 +33,10 @@
           <%= view.render_part(:close, "Cancel") %>
         </div>
         <% if fixture_enabled?(:nested) %>
+          <% untriggered = fixture_enabled?("nested-untriggered") %>
+          <% if untriggered %><button type="button" id="open-nested-drawer">More options</button><% end %>
           <%= render UI::DrawerComponent.new(id: "nested", labelled_by_title: true) do |nested| %>
-            <%= nested.render_part(:trigger, "More options") %>
+            <%= nested.render_part(:trigger, "More options") unless untriggered %>
             <%= nested.render_part(:backdrop, html: {class: "drawer-backdrop"}) if backdrop %>
             <%= nested.render_part(:viewport) do %>
               <%= nested.render_part(:content, html: {class: "drawer"}) do %>
@@ -47,6 +52,7 @@
   <button type="button">After</button>
   <output role="status" aria-label="Last action"></output>
   <button id="controller" type="button">Open with controller</button>
+  <% if fixture_enabled?(:controlled) %><button id="open-drawer-from-state" type="button">Open from state</button><% end %>
   <button id="page" type="button">Page action</button>
   <% if fixture_enabled?(:shortcut) %>
     <%= drawer.render_part(:trigger, shortcut: "mod+g", html: {data: {ui_for: "drawer"}}) do %>

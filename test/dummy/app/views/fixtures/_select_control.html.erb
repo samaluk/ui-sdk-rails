@@ -1,9 +1,10 @@
 <% data = options.delete(:data) %>
 <% field = options.delete(:field) %>
 <% search = options.delete(:search) %>
+<% scroll_arrows = fixture_enabled?("scroll-arrows") %>
 <% select_all = options.delete(:select_all) %>
 <% grouped = entries.any? { |item| item[:type] == :group } %>
-<% inline_list = search || select_all %>
+<% inline_list = search || select_all || scroll_arrows %>
 <% authored_entries = data && !params.key?(:data) ? [] : entries %>
 <% values = Array(options[:default_value]) %>
 <% labels = entries.flat_map { |item| item.fetch(:items, [item]) }.filter_map { |item| item[:label] if values.include?(item[:value]) } %>
@@ -21,15 +22,19 @@
     <%= select.render_part(:value, labels.presence&.join(", ") || "Pick a fruit", props: {text: true, max_labels: max}.compact, html: {class: "value"}) %><span aria-hidden="true">▾</span>
   <% end %>
   <%= select.render_part(:clear, "Clear") %>
-  <%= select.render_part(:content, align_item_with_trigger: params.key?(:align), html: {class: "popup list-popup"}) do %>
+  <%= select.render_part(:content, align_item_with_trigger: params.key?(:align),
+                         initial_focus: fixture_value(:initialFocus), final_focus: fixture_value(:finalFocus),
+                         html: {class: "popup list-popup"}) do %>
     <% if inline_list %>
       <% if search %>
         <%= select.render_part(:input, html: {class: "input", aria: {label: "Search fruits"}}) %>
         <%= select.render_part(:empty, "No fruits found", stash: true, html: {class: "empty"}) %>
       <% end %>
-      <%= select.render_part(:list) do %>
+      <%= select.render_part(:scroll_up_arrow, "▲") if scroll_arrows %>
+      <%= select.render_part(:list, style: ("max-height: 6rem; overflow: auto" if scroll_arrows)) do %>
         <%= render "fixtures/select_items", select:, entries: authored_entries, select_all:, grouped: %>
       <% end %>
+      <%= select.render_part(:scroll_down_arrow, "▼") if scroll_arrows %>
     <% else %>
       <%= render "fixtures/select_items", select:, entries: authored_entries, select_all:, grouped: %>
     <% end %>

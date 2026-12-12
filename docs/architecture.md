@@ -57,6 +57,12 @@ can leave WebKit with a cached position measured mid-animation. The listener
 follows the bound viewport through Turbo and portal changes. Core measures
 the anchor and applies its placement and collision rules.
 
+The Drawer catalog aligns the start time of a newly created exit animation
+with the document timeline when WebKit rounds its start behind the current
+frame. This keeps core's exit detector from treating it as an earlier
+animation. The binding limits the adjustment to animations created on the
+Drawer content in the same task. Core still runs the spring and owns cleanup.
+
 ## Conformance
 
 Upstream loads a named fixture from the playground via the root URL. It waits

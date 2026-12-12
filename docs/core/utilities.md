@@ -17,7 +17,7 @@ The Rails TypeScript package includes a pinned build of Vercel UI SDK Core. Impo
 | [Platform](utilities/platform.md) | `isRTL`, `createPointerKind`, `pointerKindOf`, `isFocusFromKeyboard`, `supportsTopLayer`, `formatShortcut`, `ariaKeyshortcuts`, `matchesShortcut` | `@ui-sdk-rails/stimulus/testing` provides `setPlatform` for tests. |
 | [Mobile](utilities/mobile.md) | `bindViewport`, `bindAvoidKeyboard`, `inputHints`, `matchesSheet` | The viewport binders track the visual viewport and on-screen keyboard. |
 
-The separate upstream utility entry points in the table are available in the source revision that Rails pins. The Rails archive exposes the core root exports plus selected APIs. Treat these upstream subpaths as separate dependencies when you need an individual utility. See the [upstream pinned export map](https://github.com/vercel-labs/ui/blob/aba5a0ef85cc9eab6c55b237b4012e36c406a380/packages/core/package.json) for the exact paths.
+The separate upstream utility entry points in the table are available in the source revision that Rails pins. The Rails archive exposes the core root exports plus selected APIs. Treat these upstream subpaths as separate dependencies when you need an individual utility. See the [upstream pinned export map](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/package.json) for the exact paths.
 
 ## Locale and input composition
 

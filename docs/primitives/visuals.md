@@ -58,6 +58,9 @@ The `input` part submits the current state and handles form reset through the en
 
 The engine supports `orientation:`, `disabled:`, `read_only:`, `large_step:`, `min_steps_between_thumbs:`, `format:` and `locale:`. Keyboard arrows move one step. Shift with an arrow and Page Up or Page Down move by the large step. Home and End go to the bounds allowed by neighboring thumbs. Handle `valuechange` to observe or cancel a change and `valuecommit` when a drag or key sequence completes. Applications using `value:` should update it in response to accepted changes.
 
+Set `thumb_alignment: :edge` to keep thumbs inside the track at the bounds.
+The default centers each thumb on its value, including at the track's ends.
+
 ## Color picker
 
 Use a named `UI::ColorPickerComponent` group with a color `input`, an `area` holding an `area_thumb`, and any number of channel `slider` parts holding `slider_thumb` parts. Give the text input a label. A channel can be `hue`, `saturation`, `brightness`, `lightness`, `red`, `green`, `blue`, `chroma` or `alpha`, depending on the selected space. Set `space:` to `hsv`, `hsl`, `srgb` or `oklch`. An `area_canvas` paints channels without a gradient. Set `format:` and `gamut:` to control the submitted CSS color.

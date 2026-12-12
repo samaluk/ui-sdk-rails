@@ -32,10 +32,16 @@ Set `action.href` to turn an empty data-backed action button into a link. A temp
       <%= region.render_part(:description) %>
       <%= region.render_part(:action) %>
       <%= region.render_part(:close, "Dismiss") %>
+      <%= region.render_part(:progress, class: "notice-progress") %>
     <% end %>
   </template>
 <% end %>
 ```
+
+Animate the optional `progress` part over `var(--toast-duration)` and pause
+its animation when it has `data-paused`. Core synchronizes the animation with
+the timer and hides the bar for persistent toasts. A pending confirmation can
+be withdrawn by passing `{ signal }` as the second argument to `confirm`.
 
 Call `createToaster()` and `configureToastRegion(regionElement, { toaster })` before Stimulus connects for an independent queue. Use `configureToastRegion(regionElement, { renderToast })` to decorate a projected toast with additional data. This callback receives `(toast, element)` when the toast is created or updated. Installing a callback also runs it for visible toasts.
 

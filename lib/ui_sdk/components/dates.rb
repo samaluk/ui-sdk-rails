@@ -48,6 +48,7 @@ module UI
       first_day = month - ((month.wday - week_start) % 7)
       last_day = (month >> 1) - 1
       length = option(:fixed_weeks) ? 42 : ((last_day - first_day).to_i + 7) / 7 * 7
+      label_length = { "narrow" => 1, "two-letter" => 2, "short" => 3 }.fetch(option(:weekday_format, :short).to_s, nil)
 
       render_part(:grid, props: { offset: offset, id: offset.to_s }, html: {
                     class: "calendar-grid",
@@ -57,7 +58,8 @@ module UI
           render_part(:weekdays, props: { id: offset.to_s }) do
             safe_join(7.times.map do |index|
               name = Date::DAYNAMES[(week_start + index) % 7]
-              render_part(:weekday, name[0, 3], props: { index: index, id: "#{offset}-#{index}" })
+              name = name[0, label_length] if label_length
+              render_part(:weekday, name, props: { index: index, id: "#{offset}-#{index}" })
             end)
           end
         end
@@ -83,7 +85,7 @@ module UI
       end
 
       render_part(:day, day.day.to_s, props: { value: value, offset: offset },
-                                      html: { data: { ui_calendar_date: value } })
+                                      html: { data: { ui_calendar_date: outside ? "outside #{value}" : value } })
     end
 
     def today

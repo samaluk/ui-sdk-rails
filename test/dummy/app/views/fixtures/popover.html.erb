@@ -21,19 +21,24 @@
         <%= view.render_part(:arrow, html: {class: "arrow"}) %>
         <%= view.render_part(:title, "Edit profile", html: {class: "title"}) if titled %>
         <%= view.render_part(:description, "Your name appears on your posts.", html: {class: "description"}) %>
-        <label class="field">Display name <input value="Ada"></label>
+        <label class="field">Display name <%= tag.input(value: "Ada", data: {popover_autofocus: (true if fixture_enabled?(:autofocus))}) %></label>
         <div class="actions">
           <button id="save" type="button">Save <% if shortcuts %><%= view.render_part(:shortcut, shortcut: "mod+s") %><% end %></button>
           <%= view.render_part(:close, "Close") %>
           <% if fixture_enabled?(:removable) %><button id="remove" type="button">Remove trigger</button><% end %>
         </div>
         <% if fixture_enabled?(:nested) %>
-          <%= render UI::PopoverComponent.new(labelled_by_title: true) do |nested| %>
-            <%= nested.render_part(:trigger, "More") %>
-            <%= nested.render_part(:content, html: {class: "popup"}) do %>
-              <%= nested.render_part(:title, "More options", html: {class: "title"}) %>
-              <button id="archive" type="button">Archive</button>
+          <% untriggered = fixture_enabled?("nested-untriggered") %>
+          <% if untriggered %><button type="button" id="open-nested-popover">More</button><% end %>
+          <%= render UI::PopoverComponent.new(id: "nested-popover", labelled_by_title: true, container: ("body" if fixture_enabled?("nested-container"))) do |nested| %>
+            <%= nested.render_part(:trigger, "More") unless untriggered %>
+            <% panel = capture do %>
+              <%= nested.render_part(:content, html: {class: "popup"}) do %>
+                <%= nested.render_part(:title, "More options", html: {class: "title"}) %>
+                <button id="archive" type="button">Archive</button>
+              <% end %>
             <% end %>
+            <%= fixture_enabled?("nested-panel") ? tag.div(panel) : panel %>
           <% end %>
         <% end %>
         <% if fixture_enabled?(:menu) %>

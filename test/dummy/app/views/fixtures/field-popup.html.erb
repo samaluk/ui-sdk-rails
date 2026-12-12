@@ -1,0 +1,22 @@
+<% in_popup = fixture_enabled?("in-popup") %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::FieldComponent.new do |field| %>
+    <%= field.render_part(:label, "Project") %>
+    <%= render UI::ComboboxComponent.new(presentation: fixture_value(:presentation)) do |combo| %>
+      <% if in_popup %>
+        <%= combo.render_part(:trigger, "Studio library") %>
+      <% else %>
+        <%= combo.render_part(:input, class: "input") %>
+        <%= combo.render_part(:trigger, "▾", aria: { label: "Show projects" }) %>
+      <% end %>
+      <%= combo.render_part(:content, class: "popup list-popup") do %>
+        <%= combo.render_part(:input, aria: { label: "Search projects" }) if in_popup %>
+        <%= combo.render_part(:list) do %>
+          <%= combo.render_part(:item, "Studio library", value: "studio", class: "item") %>
+          <%= combo.render_part(:item, "Archive", value: "archive", class: "item") %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= field.render_part(:description, "Where the file goes") %>
+  <% end %>
+<% end %>

@@ -64,6 +64,18 @@
       <%= popover.render_part(:content, "All caught up", html: {class: "popup"}) %>
     <% end %>
   <% end %>
+  <% if fixture_enabled?(:nested) %>
+    <%= render UI::TooltipComponent.new(**options) do |outer| %>
+      <%= outer.render_part(:trigger, as: :span, class: "row", tabindex: 0) do %>
+        Invoice
+        <%= render UI::TooltipComponent.new(**options) do |inner| %>
+          <%= inner.render_part(:trigger, "Archive") %>
+          <%= inner.render_part(:content, "Archive this invoice", class: "tooltip") %>
+        <% end %>
+      <% end %>
+      <%= outer.render_part(:content, "Paid on March 3", class: "tooltip") %>
+    <% end %>
+  <% end %>
   <button type="button">After</button>
   <output role="status" aria-label="Last action"></output>
   <button id="controller" type="button">Open with controller</button>

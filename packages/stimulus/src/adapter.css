@@ -1,3 +1,5 @@
+@import "@ui-sdk/core/layer.css";
+
 @layer ui-sdk {
   :where([data-ui-part][hidden]:not([hidden="until-found"])) {
     display: none !important;
@@ -6,5 +8,18 @@
   /* A single inline box lets the native editor place the caret after a chip. */
   :where([data-slot="token-input-host"]) {
     display: inline-block;
+  }
+
+  :where([data-slot="token-input-token-label"]) {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

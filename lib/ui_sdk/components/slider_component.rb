@@ -74,8 +74,12 @@ module UI
 
     def initial_thumb_style(orientation, index)
       percent = percentage(values.fetch(index, minimum))
+      edge = option(:thumb_alignment).to_s == "edge"
       if orientation.to_s == "vertical"
-        "position:absolute;bottom:#{percent}%;left:50%;translate:-50% 50%"
+        "position:absolute;bottom:#{percent}%;left:50%;translate:-50% #{edge ? percent : 50}%"
+      elsif edge
+        "position:absolute;inset-inline-start:#{percent}%;top:50%;" \
+          "translate:calc(#{percent}% * var(--slider-thumb-sign, -1)) -50%"
       else
         "position:absolute;inset-inline:calc(#{percent}% - 50%) calc(50% - #{percent}%);" \
           "margin-inline:auto;justify-self:center;top:50%;translate:0 -50%"

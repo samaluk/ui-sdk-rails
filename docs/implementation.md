@@ -1,14 +1,39 @@
 # Implementation tracker
 
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
-to `aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
+to `@ui-sdk/core@0.1.0-beta.25` at `7213cd402c7b42982bacd6d87ee654f97788a92f`.
+
+## Beta.25 verification
+
+The focused Chromium composition and server-rendered suite for the dialog
+viewport, styled Select content, tab-list layout budget and Toolbar passed
+62 cases and recorded four framework skips. A second run covering calendar
+focus, nested popovers and nested tooltips passed 15 cases across Chromium,
+Firefox and WebKit. Both the mixed Toggle and Select scroll-arrow regressions
+passed on all three engines. Reference-enabled discovery lists 12,297
+project/test combinations across 370 shared specs. [Sync conformance checks](https://github.com/samaluk/ui-sdk-rails/pull/10/checks)
+
+After registering Combobox's value slot, the unchanged summary assertion
+passed 45 repetitions across the three engines. Tree expansion made 73
+attribute reads for both 10 and 500 folders in each engine, below its limit
+of 80. All 36 repeated Tree mount and expansion cases passed.
+
+The WebKit Drawer exit assertion failed in 14 of 25 local runs before the
+clock adjustment. It passed 25 consecutive runs after the adjustment.
+Replayed Drawer exit and focus cases also passed 30 runs across Chromium
+and Firefox.
+
+## Beta.23 baseline
+
+The results below were measured with `@ui-sdk/core@0.1.0-beta.23` at
+`aba5a0ef85cc9eab6c55b237b4012e36c406a380`.
 
 | Deliverable | Verification |
 | --- | --- |
 | ViewComponent and Rails forms | 65 Ruby tests and 300 assertions passed on all four Ruby 3.3/3.4 and Rails 8.0/8.1 combinations |
 | Ruby typing | Sorbet and 3 Tapioca tests passed on Ruby 3.3 / Rails 8.0 and Ruby 3.4 / Rails 8.1. A separate Rails app verified gem and DSL RBIs, including inferred form builder blocks |
 | Generic Stimulus lifecycle | Five JavaScript unit tests passed, including DOM cleanup and Turbo snapshot coverage |
-| Turbo, forms, SSR, accessibility and employee picker | All 87 Rails browser cases passed at the current pin, 29 each on Chromium, Firefox and WebKit, including reopening the same popover as a sheet and switching back |
+| Turbo, forms, SSR, accessibility and employee picker | All 87 Rails browser cases passed at the beta.23 pin, 29 each on Chromium, Firefox and WebKit, including reopening the same popover as a sheet and switching back |
 | Upstream performance | All 54 interaction count gates that failed on GitHub passed on Chromium, Firefox and WebKit with Playwright DOM snapshots disabled |
 | Upstream suite | The 12 CI shards recorded 10,986 passes and 704 inapplicable cases across 363 shared specs. Of the 29 cases added since the previous pin, 28 passed and one applies only to Solid SSR |
 | Packages | Both archives built and passed isolated installation and import checks, including a NodeNext type check. A clean checkout passed setup, builds and unit tests |
@@ -39,7 +64,7 @@ for the inventory check.
 
 ## Upstream conformance results
 
-At the current pin, reference-enabled discovery increased from 11,661 to 11,690
+At the beta.23 pin, reference-enabled discovery increased from 11,661 to 11,690
 project/test combinations and retained every case from the previous pin. The
 seven new carousel, backdrop and async Select cases passed on Chromium, Firefox
 and WebKit. Three Select cases also passed in the Chromium data project, and

@@ -6,7 +6,7 @@
 } %>
 <div class="fixture">
   <button type="button">Before</button>
-  <%= render UI::ToggleComponent.new(id: "bookmark", default_pressed: fixture_enabled?(:pressed), html: { class: "toggle" }) do %>
+  <%= render UI::ToggleComponent.new(id: "bookmark", default_pressed: (fixture_enabled?(:mixed) ? "mixed" : fixture_enabled?(:pressed)), html: { class: "toggle" }) do %>
     Bookmark
   <% end %>
   <%= render UI::ToggleGroupComponent.new(
