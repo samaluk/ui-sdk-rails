@@ -14,6 +14,46 @@ const dialogOptions: PrimitiveConfiguration["options"] = (_context, options) => 
   ...options,
 })
 
+const bindDrawerMotion: PrimitiveConfiguration["bindPart"] = (element, part) => {
+  if (
+    part.slot !== "content" ||
+    typeof element.animate !== "function" ||
+    typeof element.getAnimations !== "function"
+  )
+    return
+
+  const originalAnimate = element.animate
+  const originalGetAnimations = element.getAnimations
+  const started = new WeakSet<Animation>()
+  const animate: HTMLElement["animate"] = (...args) => {
+    const animation = originalAnimate.apply(element, args)
+    started.add(animation)
+    queueMicrotask(() => started.delete(animation))
+    return animation
+  }
+  const getAnimations: HTMLElement["getAnimations"] = (...args) => {
+    const animations = originalGetAnimations.apply(element, args)
+    if (!element.hasAttribute("data-ending-style")) return animations
+    const timeline = element.ownerDocument.timeline
+    const now = timeline?.currentTime
+    if (typeof now !== "number") return animations
+    for (const animation of animations) {
+      if (!started.has(animation) || animation.timeline !== timeline) continue
+      const { startTime, playState } = animation
+      if (playState === "running" && typeof startTime === "number" && startTime < now) {
+        animation.startTime = now
+      }
+    }
+    return animations
+  }
+  element.animate = animate
+  element.getAnimations = getAnimations
+  return () => {
+    if (element.animate === animate) element.animate = originalAnimate
+    if (element.getAnimations === getAnimations) element.getAnimations = originalGetAnimations
+  }
+}
+
 const closeActionEvents = new WeakMap<HTMLElement, ReturnType<typeof eventCallbacks>>()
 const actionProps: PrimitiveConfiguration["props"] = ({ slot, partElement }, props) => {
   if (slot !== "close") return {}
@@ -113,6 +153,7 @@ export const popups = {
     defaults: { modal: true, dismissible: true, expandOnScroll: true },
     options: dialogOptions,
     props: actionProps,
+    bindPart: bindDrawerMotion,
     portal: ["backdrop", "viewport"],
   },
   "hover-card": {

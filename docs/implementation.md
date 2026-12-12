@@ -18,6 +18,11 @@ passed 45 repetitions across the three engines. Tree expansion made 73
 attribute reads for both 10 and 500 folders in each engine, below its limit
 of 80. All 36 repeated Tree mount and expansion cases passed.
 
+The WebKit Drawer exit assertion failed in 14 of 25 local runs before the
+clock adjustment. It passed 25 consecutive runs after the adjustment.
+Replayed Drawer exit and focus cases also passed 30 runs across Chromium
+and Firefox.
+
 ## Beta.23 baseline
 
 The results below were measured with `@ui-sdk/core@0.1.0-beta.23` at
