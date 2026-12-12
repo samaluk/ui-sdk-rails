@@ -46,6 +46,13 @@ A dialog or drawer accepts `modal: true`, `false`, or `"trap-focus"`. Alert dial
 
 Dialog and popover support `presentation: "sheet"` and `"auto"`. Place content inside an authored `viewport` for a server-rendered sheet. With automatic presentation, the adapter creates a viewport when core selects the sheet. The drawer always renders its content inside a viewport. Include a `handle` with an accessible name if users should be able to move between snap points. `snap_points:` accepts fractions, CSS lengths and the core’s `"content"` point. `side:` determines the edge. Support for scroll-snap and pointer drivers is supplied by core.
 
+Wrap dialog content in `render_part(:viewport)` to scroll a tall dialog without
+scrolling the page. Give the viewport full-screen dimensions and
+`overflow-y: auto`. Core puts the viewport in the top layer and treats a press
+outside its content as an outside press. Set `keep_mounted: true` on the
+viewport to keep its content in the DOM while closed. Set `container:` on the
+dialog or viewport when the whole viewport should move to a portal.
+
 Popover, hover card and tooltip accept `side:`, `align:`, `side_offset:`, `align_offset:`, `collision_padding:`, `anchor:` and `arrow_padding:` on content. Tooltip and hover card accept delay and close-delay options. A tooltip trigger can be composed with another primitive by putting `data-ui-bind` on a wrapper and pointing it at the shared native control. Set `container: "#overlay-layer"` to mount popup content into an authored element outside its normal position.
 
 ## Initial HTML

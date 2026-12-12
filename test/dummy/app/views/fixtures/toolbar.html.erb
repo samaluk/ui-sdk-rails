@@ -46,6 +46,20 @@
     <% else %>
       <%= spellcheck %>
     <% end %>
+    <% if fixture_enabled?(:segmented) %>
+      <% tools = capture do %>
+        <%= render UI::SegmentedControlComponent.new(default_value: "marker", html: {aria: {label: "Drawing tool"}}) do |group| %>
+          <% %w[Pen Marker Eraser].each do |label| %>
+            <%= group.choice(value: label.downcase, html: {tabindex: -1}) { label } %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <% if locked %>
+        <%= toolbar.render_part(:group, tools, disabled: true, class: "locked", aria: {label: "Locked drawing tools"}) %>
+      <% else %>
+        <%= tools %>
+      <% end %>
+    <% end %>
     <% help = capture do %>
       <%= toolbar.render_part(:link, "Help", href: "#help") %>
     <% end %>

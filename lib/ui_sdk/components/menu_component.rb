@@ -12,6 +12,7 @@ module UI
                      container anchor final_focus keep_mounted
                    ]
     part :viewport, as: :div
+    part :arrow, as: :span
     part :item, as: :div, props: %i[id value label disabled destructive shortcut close_on_select]
     part :group, as: :div, props: %i[id]
     part :group_label, as: :div, props: %i[group]
@@ -53,7 +54,7 @@ module UI
         { role: "group" }
       when :separator
         { role: "separator", aria: { orientation: "horizontal" } }
-      when :item_indicator, :item_icon, :shortcut
+      when :item_indicator, :item_icon, :shortcut, :arrow
         { aria: { hidden: true } }
       else
         super

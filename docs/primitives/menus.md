@@ -25,6 +25,7 @@ and give each item a stable value.
 ```
 
 Listen for `action` and read `event.detail.value` to handle menu items.
+`event.detail.source` identifies how core received the action.
 Cancel an item's `select` event to keep it from activating. Use
 `checkedchange` for checkbox items and `valuechange` for radio groups.
 A radio group's `name` is its stable key. A `group_label` takes its group's
@@ -36,6 +37,8 @@ Its trigger is a menu item of the parent and its content opens beside it.
 Use `context_trigger` to open from a right click, long press or Shift+F10.
 Supply `container: "#overlays"` to render popup content in a particular DOM
 element. The server renders the trigger and the initial popup visibility.
+Render an `arrow` inside `content` to point to its trigger. Style it using
+`data-side`, `data-align` and `data-arrow-clamped`. Core hides it in sheet presentation.
 
 ## Select
 
@@ -44,6 +47,9 @@ Use `UI::SelectComponent` to choose one or several form values. Provide a
 `list` within the content and put the options under the list. In plain HTML,
 use `tabindex="-1"` on this inner list so focus can return there when the
 focused option is removed. The ViewComponent supplies this attribute.
+Set `initial_focus:` and `final_focus:` on `content` to choose where focus
+goes on open and close. Add `scroll_up_arrow` and `scroll_down_arrow`
+beside the scrollable options inside the content to support hover scrolling.
 
 ```erb
 <%= form_with model: @order do |form| %>
@@ -107,6 +113,10 @@ Set `triggers` with `updateOptions` for functions that fetch results. The core
 aborts superseded queries and reports the current result. Handle `itemselect`
 to receive the trigger, value and command arguments. The textarea accepts and
 submits plain text before JavaScript starts.
+Each trigger definition accepts `maxVisible` to cap matching rows. The
+`highlight` event provides the highlighted value and its index for virtualized
+lists. Pass `index:` on an item so assistive technology can report its position
+in the full set.
 
 ## Token input
 

@@ -1,7 +1,7 @@
 import { Controller, type Application } from "@hotwired/stimulus"
 import type { Part, PrimitiveInstance, PropSpec } from "@ui-sdk/core"
 import {
-  applyAttrs,
+  applyRenderAttrs,
   attrs,
   bind,
   conditional,
@@ -10,6 +10,7 @@ import {
   portalTarget,
   present,
   releaseAttrs,
+  renderedAt,
   renderVersion,
   schemaOf,
   selectedKeys,
@@ -837,7 +838,7 @@ export class UIController extends Controller<HTMLElement> {
         target.removeAttribute(name)
       }
     }
-    applyAttrs(target, values, channel)
+    applyRenderAttrs(target, values, channel)
     for (const name of names) {
       if (!this.authoredNames.has(name)) continue
       if (written.has(name) && last[name] === values[name]) continue
@@ -949,6 +950,7 @@ export class UIController extends Controller<HTMLElement> {
       binding.anchor = anchor
       binding.destination = destination
       relocated.set(binding.target, { owner: this, anchor })
+      renderedAt(binding.target, () => binding.anchor)
       this.observer?.observe(binding.target, this.observeOptions!)
     }
     if (startingBatch && this.moves.length) {

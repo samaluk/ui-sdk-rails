@@ -107,6 +107,8 @@ ownership by the group. The group emits cancelable `valuechange`.
 `data-pressed`. Pass `default_pressed:` for its initial value or `pressed:`
 to manage it from JavaScript. `with_icon` adds a decorative icon part. The
 component emits `pressedchange`.
+`"mixed"` is a third pressed value for a standalone toggle. It renders
+`aria-pressed="mixed"` and `data-mixed`. The next press requests `true`.
 
 `UI::ToggleGroupComponent` uses `choice` to configure each toggle. Set
 `multiple: true` for several simultaneous choices, `deselectable: false` to
@@ -124,6 +126,7 @@ native form.
 `UI::RatingComponent` renders a `radiogroup` of scores. It accepts `max:`
 (default 5), `step:` (default 1 and supports fractional scores such as 0.5),
 `default_value:`, `deselectable:`, `name:`, `required:`, and `disabled:`.
+Set `preview_on_hover: false` to keep the selected score visible on hover.
 `read_only: true` renders the score as an accessible image. Use `value_label:`
 for a read-only average's localized accessible name. Use `star_html:` to
 style the decorative glyph or supply block content for the glyph. CSS can use

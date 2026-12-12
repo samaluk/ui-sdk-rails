@@ -15,7 +15,7 @@ The date components use ISO dates and times in their configuration, events, and 
 
 Enable `mode: :multiple` for independent dates or `mode: :range` for a pair. Set `min` and `max` to ISO dates for bounds, `unavailable: { weekday: [0, 6] }` for weekends, or `unavailable: ["2026-10-31"]` for specific dates. A range can also have `min_days` and `max_days`.
 
-`default_month` sets the first displayed month. `page_by: :page` advances by all displayed months. `fixed_weeks`, `week_starts_on`, `show_outside_days`, `locale`, `disabled`, and `read_only` configure the calendar. Set `today` for reproducible screenshots and tests.
+`default_month` sets the first displayed month. `page_by: :page` advances by all displayed months. `fixed_weeks`, `week_starts_on`, `show_outside_days`, `locale`, `disabled`, and `read_only` configure the calendar. Use `weekday_format: "two-letter"` in Calendar or Date Picker for headers like Su and Mo. Core uses the short names in locales where two letters would repeat. Set `today` for reproducible screenshots and tests.
 
 The component renders a native table for each month with live headings, column headers, week rows, and date cells. To compose your own markup, use `with_heading`, `with_previous`, `with_next`, `with_month_select`, `with_year_select`, `with_grid`, `with_weekdays`, `with_weekday`, `with_week`, and `with_day` or call `render_part` inside a block. Supply `offset:` to distinguish months and `value:` to give a day its ISO date. Applications that author individual cells own their markup updates when the visible month changes.
 

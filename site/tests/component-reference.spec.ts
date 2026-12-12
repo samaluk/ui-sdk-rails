@@ -50,6 +50,7 @@ test("component event reference follows the adapter's renamed and suppressed cal
       "| Event | Dispatches from |",
       "| --- | --- |",
       "| `dismissattempt` | Owner |",
+      "| `highlight` | Owner |",
       "| `itemselect` | Owner |",
       "| `openchange` | Owner |",
       "| `openchangecomplete` | Owner |",

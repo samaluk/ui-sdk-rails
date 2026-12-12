@@ -10,6 +10,14 @@ type Change = CustomEvent<{
 }>
 
 function mountDisclosure(root: HTMLElement, name: string) {
+  if (name === "tab-lists-perf") {
+    const template = root.querySelector<HTMLTemplateElement>("[data-tabs-template]")!
+    const mount = root.querySelector<HTMLButtonElement>("[data-mount-tabs]")!
+    const lists = root.querySelector<HTMLElement>("[data-tabs-lists]")!
+    const show = () => lists.replaceChildren(template.content.cloneNode(true))
+    mount.addEventListener("click", show)
+    return () => mount.removeEventListener("click", show)
+  }
   if (name.endsWith("-kitchen-sink")) return mountKitchenSink(root, name)
 
   const primitive = name.split("-")[0] === "navigation" ? "navigation-menu" : name.split("-")[0]

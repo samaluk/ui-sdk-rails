@@ -23,12 +23,14 @@ module UI
                 else
                   @initial_pressed
                 end
+      mixed = pressed.to_s == "mixed"
       custom_button = !%w[button a].include?(@root_tag.to_s)
       {
         role: ("button" if custom_button),
         type: (@root_tag.to_s == "button" ? "button" : nil),
-        "aria-pressed" => (!!pressed).to_s,
-        "data-pressed" => ("" if pressed),
+        "aria-pressed" => (mixed ? "mixed" : (!!pressed).to_s),
+        "data-pressed" => ("" if pressed && !mixed),
+        "data-mixed" => ("" if mixed),
         "aria-disabled" => ("true" if option(:disabled)),
         "data-disabled" => ("" if option(:disabled)),
         disabled: (true if option(:disabled) && !option(:focusable_when_disabled) && @root_tag.to_s == "button"),

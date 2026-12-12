@@ -17,7 +17,7 @@ module UI
     part :content, as: :div,
                    props: %i[
                      side align side_offset align_offset collision_padding arrow_padding
-                     container anchor align_item_with_trigger keep_mounted
+                     container anchor align_item_with_trigger initial_focus final_focus keep_mounted
                    ]
     part :viewport, as: :div
     part :list, as: :div
@@ -33,6 +33,8 @@ module UI
     part :status, as: :div
     part :select_all, as: :div, props: %i[id group]
     part :arrow, as: :span
+    part :scroll_up_arrow, as: :div
+    part :scroll_down_arrow, as: :div
     part :form_input, as: :textarea
     part :value_input, as: :input, props: %i[value]
 
@@ -73,6 +75,8 @@ module UI
                   disabled: props[:disabled] ? true : nil } }
       when :item_indicator, :item_icon, :value_icon, :arrow
         { aria: { hidden: true } }
+      when :scroll_up_arrow, :scroll_down_arrow
+        { aria: { hidden: true }, hidden: true }
       when :group
         { role: "group" }
       when :clear

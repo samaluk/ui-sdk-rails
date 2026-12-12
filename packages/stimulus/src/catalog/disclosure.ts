@@ -2,7 +2,7 @@ import { accordion } from "@ui-sdk/core/accordion"
 import { collapsible } from "@ui-sdk/core/collapsible"
 import { menubar, type MenubarApi } from "@ui-sdk/core/menubar"
 import { navigationMenu, type NavigationMenuApi } from "@ui-sdk/core/navigation-menu"
-import { on } from "@ui-sdk/core/renderer"
+import { on, tabsIndicator, tabsItemIcons } from "@ui-sdk/core/renderer"
 import { tabs } from "@ui-sdk/core/tabs"
 import { toolbar, type ToolbarApi } from "@ui-sdk/core/toolbar"
 import { rebindPrimitive, updateOptions } from "../adapter"
@@ -102,6 +102,7 @@ export const disclosure = {
   },
   tabs: {
     primitive: tabs,
+    features: [tabsIndicator, tabsItemIcons],
     defaults: { loop: true },
     presence: { panel: "detach" },
   },
@@ -124,8 +125,10 @@ export const disclosure = {
       // Toggle owners read the toolbar scope through their options, so an
       // updated group must pass those options to the same instances again.
       element
-        .querySelectorAll(`${owner("toggle-group")}, ${owner("toggle")}`)
-        .forEach((toggle) => updateOptions(toggle, {}))
+        .querySelectorAll(
+          `${owner("toggle-group")}, ${owner("toggle")}, ${owner("segmented-control")}`,
+        )
+        .forEach((control) => updateOptions(control, {}))
     },
   },
 } satisfies PrimitiveCatalog

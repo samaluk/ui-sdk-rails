@@ -1,0 +1,12 @@
+<% items = [{value: "apple", label: "Apple"}, {value: "banana", label: "Banana"}, {value: "cherry", label: "Cherry"}] %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::SelectComponent.new(default_open: true, items:) do |select| %>
+    <%= select.render_part(:label, "Fruit") %>
+    <%= select.render_part(:trigger, "Pick a fruit") %>
+    <div>
+      <%= select.render_part(:content, class: "popup styled") do %>
+        <%= render "fixtures/select_items", select:, entries: items, select_all: false, grouped: false %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

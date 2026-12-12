@@ -71,3 +71,17 @@ test("pagination restores its server-rendered range before Turbo caches the page
   await page.goBack()
   await expect(navigation.locator('[aria-current="page"]')).toHaveText("1")
 })
+
+test("a mixed toggle keeps its server state and becomes pressed on Space", async ({ page }) => {
+  await page.goto("/?fixture=toggle&framework=rails-ssr&mixed&hydrate=manual")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+  const toggle = page.getByRole("button", { name: "Bookmark" })
+  await expect(toggle).toHaveAttribute("aria-pressed", "mixed")
+  await expect(toggle).toHaveAttribute("data-mixed", "")
+  await page.evaluate(() => (window as Window & { hydrate?: () => Promise<void> }).hydrate?.())
+  await expect(toggle).toHaveAttribute("aria-pressed", "mixed")
+  await toggle.press("Space")
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  await expect(toggle).toHaveAttribute("data-pressed", "")
+  await expect(toggle).not.toHaveAttribute("data-mixed")
+})

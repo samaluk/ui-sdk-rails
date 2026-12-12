@@ -243,12 +243,13 @@ module UI
     def render_element(definition, tag_name, props, html, body, owner: false, effective_props: props)
       slot_name = definition.slot.to_s.dasherize
       authored = merge_attributes(definition.html || {}, html)
-      generated = definition.slot ? initial_attributes_for(definition.slot, effective_props) : {}
+      generated = definition.slot ? merge_attributes(initial_attributes_for(definition.slot, effective_props)) : {}
       if definition.slot
         data_slot = definition.slot == :root ? @prefix : "#{@prefix}-#{slot_name}"
         generated = merge_attributes({ data: { slot: data_slot } }, generated)
       end
       authored = merge_attributes(form_attributes(definition.slot, owner, generated), authored)
+      generated[:aria]&.delete(:labelledby) if authored.dig(:aria, :label).to_s.strip.present?
       native = tag_name.to_s == "button" ? { "type" => "button" } : {}
       attributes = merge_attributes(native, generated, authored)
       data = (attributes[:data] ||= {})

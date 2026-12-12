@@ -18,6 +18,7 @@ import {
 } from "../../../../../vendor/ui/tests/fixtures/toast"
 import { variants } from "../../../../../vendor/ui/apps/playground/src/fixtures/toast-kitchen-sink/variants"
 import { exposeLayers } from "../../../../../vendor/ui/tests/fixtures/perf"
+import { toastProgressFixture } from "../../../../../vendor/ui/tests/fixtures/toast-progress"
 import "./platform.css"
 
 function mountToast(root: HTMLElement, signal: AbortSignal) {
@@ -128,6 +129,43 @@ function mountKitchenSink(root: HTMLElement, signal: AbortSignal) {
   signal.addEventListener("abort", () => toaster.dismiss(), { once: true })
 }
 
+function mountToastProgress(root: HTMLElement, signal: AbortSignal) {
+  const f = toastProgressFixture
+  const region = root.querySelector<HTMLElement>('[data-ui-primitive-value="toast-region"]')!
+  const toaster = createToaster({ duration: f.duration })
+  const bars = new WeakMap<HTMLElement, HTMLElement>()
+  let showBar = true
+  const renderToast = (_toast: unknown, row: HTMLElement) => {
+    const bar = bars.get(row) ?? row.querySelector<HTMLElement>('[data-ui-part="progress"]')
+    if (!bar) return
+    bars.set(row, bar)
+    if (showBar) {
+      if (!bar.isConnected) row.append(bar)
+    } else {
+      bar.remove()
+    }
+  }
+  configureToastRegion(region, { toaster, renderToast })
+  const actions: Record<string, () => void> = {
+    show: () => toaster(f.title, { id: f.id }),
+    keep: () => toaster(f.kept, { duration: Infinity }),
+    update: () => toaster.update(f.id, { title: f.updated, duration: f.duration }),
+    bar: () => {
+      showBar = !showBar
+      configureToastRegion(region, { renderToast })
+    },
+  }
+  root.addEventListener(
+    "click",
+    (event) => {
+      const button = (event.target as Element).closest<HTMLElement>("[data-progress-action]")
+      if (button?.dataset.progressAction) actions[button.dataset.progressAction]?.()
+    },
+    { signal },
+  )
+  signal.addEventListener("abort", () => toaster.dismiss(), { once: true })
+}
+
 function mountAgentReach(root: HTMLElement, signal: AbortSignal) {
   const output = root.querySelector<HTMLOutputElement>('output[aria-label="Last action"]')!
   const record = (event: Event) => {
@@ -224,6 +262,7 @@ function mountPreferences(root: HTMLElement, signal: AbortSignal) {
 export function mount(root: HTMLElement, name: string): () => void {
   const abort = new AbortController()
   if (name === "toast") mountToast(root, abort.signal)
+  if (name === "toast-progress") mountToastProgress(root, abort.signal)
   if (name === "toast-kitchen-sink") mountKitchenSink(root, abort.signal)
   if (name === "agent-reach") mountAgentReach(root, abort.signal)
   if (name === "cached-page") mountCachedPage(root, abort.signal)

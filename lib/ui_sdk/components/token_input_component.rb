@@ -33,8 +33,6 @@ module UI
 
     def render_server_editor(segments)
       anchor = "\u200b"
-      label_style = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;" \
-                    "overflow:hidden;clip-path:inset(50%);white-space:nowrap"
       token_index = 0
       parts = segments.flat_map do |segment|
         if segment.is_a?(String)
@@ -49,8 +47,7 @@ module UI
                                   data: { slot: "token-input-host", token_index:, token_type: token[:type] }) do
             helpers.safe_join([
                                 helpers.tag.span(token[:label]),
-                                helpers.tag.span(" #{description}", data: { slot: "token-input-token-label" },
-                                                                    style: label_style)
+                                helpers.tag.span(" #{description}", data: { slot: "token-input-token-label" })
                               ])
           end
           token_index += 1
@@ -83,8 +80,7 @@ module UI
         { aria: { hidden: true } }
       when :form_input
         { id: "#{id}-form-input", name: option(:name), form: option(:form), aria: { hidden: true },
-          required: option(:required), disabled: option(:disabled), tabindex: -1,
-          style: "position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden" }
+          required: option(:required), disabled: option(:disabled), tabindex: -1 }
       else
         super
       end

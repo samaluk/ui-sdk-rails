@@ -9,10 +9,13 @@ module UI
     part :description
     part :action, as: :button, props: [:dismiss]
     part :close, as: :button
+    part :progress
 
     private
 
     def initial_attributes_for(slot, _props)
+      return { "aria-hidden" => "true", hidden: true } if slot == :progress
+
       return {} unless slot == :region
 
       {

@@ -12,7 +12,7 @@ module UI
                      container anchor keep_mounted
                    ]
     part :list, as: :div
-    part :item, as: :div, props: %i[value label keywords disabled group]
+    part :item, as: :div, props: %i[value label keywords disabled group index]
     part :item_icon, as: :span
     part :group, as: :div, props: %i[id]
     part :group_label, as: :div, props: %i[group]

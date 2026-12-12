@@ -28,6 +28,25 @@ class PopupsTest < Minitest::Test
     assert_equal "Change how notifications arrive.", markup.at_css("p#settings-description").text
   end
 
+  def test_open_dialog_viewport_retains_authored_label_and_portal_props
+    dialog = UI::DialogComponent.new(id: "terms", default_open: true, labelled_by_title: true)
+    markup = render(dialog) do |popup|
+      popup.render_part(:viewport, container: "#overlays") do
+        popup.render_part(:content, aria: { label: "Terms of service" }) do
+          popup.render_part(:title, "Terms")
+        end
+      end
+    end
+
+    viewport = markup.at_css('[data-slot="dialog-viewport"]')
+    assert_equal "dialog", viewport["data-presentation"]
+    assert_equal({ "container" => "#overlays" }, JSON.parse(viewport["data-ui-props"]))
+    refute viewport.key?("hidden")
+    content = viewport.at_css('[role="dialog"]')
+    assert_equal "Terms of service", content["aria-label"]
+    refute content.key?("aria-labelledby")
+  end
+
   def test_controlled_closed_overrides_default_open
     drawer = UI::DrawerComponent.new(open: false, default_open: true)
     markup = render(drawer) do |popup|

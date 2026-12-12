@@ -1,0 +1,37 @@
+<% provide :fixture_script, "popups" %>
+<% keep_mounted = fixture_enabled?("keep-mounted") %>
+<% container_id = fixture_value(:container) %>
+<% portal = "##{container_id}" if container_id&.match?(/\A[a-zA-Z][\w-]*\z/) %>
+<% options = {
+  default_open: fixture_enabled?(:open),
+  presentation: fixture_value(:presentation),
+  close_on_outside_press: (false if fixture_value(:outside) == "false"),
+  container: portal
+}.compact %>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::DialogComponent.new(id: "dialog", labelled_by_title: true, **options) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Read terms") %>
+    <%= dialog.render_part(:backdrop, class: "dialog-backdrop") %>
+    <%= dialog.render_part(:viewport, keep_mounted:, class: "dialog-viewport") do %>
+      <% content = capture do %>
+        <%= dialog.render_part(:content, keep_mounted:, class: "dialog-page") do %>
+          <%= dialog.render_part(:title, "Terms of service", class: "title") %>
+          <p class="long">Terms</p>
+          <%= render UI::DialogComponent.new(id: "nested", labelled_by_title: true) do |nested| %>
+            <%= nested.render_part(:trigger, "Details") %>
+            <%= nested.render_part(:content, class: "dialog") do %>
+              <%= nested.render_part(:title, "Details", class: "title") %>
+              <%= nested.render_part(:close, "Done") %>
+            <% end %>
+          <% end %>
+          <%= dialog.render_part(:close, "Close") %>
+        <% end %>
+      <% end %>
+      <% if fixture_enabled?(:wrapped) %>
+        <div class="dialog-center"><%= content %></div>
+      <% else %>
+        <%= content %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

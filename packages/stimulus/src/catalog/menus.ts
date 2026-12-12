@@ -1,12 +1,20 @@
 import { formatShortcut, type PrimitiveInstance } from "@ui-sdk/core"
 import { menu } from "@ui-sdk/core/menu"
 import {
+  menuArrow,
   menuCheckable,
   menuContextTrigger,
   menuItemIcons,
   selectAllKey,
+  selectArrow,
+  selectClear,
+  selectEmpty,
+  selectItemIndicator,
   selectItemIcons,
+  selectItemText,
+  selectSearch,
   selectSelectAll,
+  selectStatus,
 } from "@ui-sdk/core/renderer"
 import { select } from "@ui-sdk/core/select"
 import {
@@ -151,7 +159,7 @@ export const menus: PrimitiveCatalog = {
     primitive: menu,
     rootPart: false,
     defaults: { loop: true, itemShortcuts: true, dismissible: true },
-    features: [menuCheckable, menuContextTrigger, menuItemIcons],
+    features: [menuCheckable, menuContextTrigger, menuItemIcons, menuArrow],
     portal: ["content"],
     portalTarget: sheetViewport,
     options({ element, getPrimitive, closestOwner }, options) {
@@ -180,7 +188,17 @@ export const menus: PrimitiveCatalog = {
   select: {
     primitive: select,
     defaults: { loop: true, dismissible: true },
-    features: [selectItemIcons, selectSelectAll],
+    features: [
+      selectArrow,
+      selectClear,
+      selectEmpty,
+      selectItemIndicator,
+      selectItemIcons,
+      selectItemText,
+      selectSearch,
+      selectSelectAll,
+      selectStatus,
+    ],
     portal: ["content"],
     portalTarget: sheetViewport,
     mount(context, instance) {

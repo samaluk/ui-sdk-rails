@@ -1,6 +1,7 @@
 import type { Application } from "@hotwired/stimulus"
 
 const coreModules = {
+  layers: () => import("@ui-sdk/core/internal/foundation/platform/layers"),
   modal: () => import("@ui-sdk/core/internal/foundation/popups/modal"),
   popup: () => import("@ui-sdk/core/internal/foundation/popups/popup"),
   position: () => import("@ui-sdk/core/internal/foundation/platform/position"),

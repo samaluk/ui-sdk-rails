@@ -4,7 +4,7 @@ import { drawer } from "@ui-sdk/core/drawer"
 import { hoverCard } from "@ui-sdk/core/hover-card"
 import { popover } from "@ui-sdk/core/popover"
 import { tooltip } from "@ui-sdk/core/tooltip"
-import { portalTarget, present } from "@ui-sdk/core/renderer"
+import { portalTarget, tooltipArrow, tooltipShortcut } from "@ui-sdk/core/renderer"
 import type { PrimitiveCatalog, PrimitiveConfiguration } from "../registry"
 import { eventCallbacks } from "../options"
 import { prepareSheetPosition } from "./viewport"
@@ -45,14 +45,29 @@ const sheetPortal: PrimitiveConfiguration["portalTarget"] = (
   container,
 ) => {
   if (part.slot === "viewport") {
+    if (part.props.inline) return null
     return portalTarget(container) as Element | null
   }
+  if (part.slot !== "content") return portalTarget(container) as Element | null
   if (part.props.inline) return null
   const element = context.partElements(part.slot)[0]
-  const sheet = present(instance.part("viewport", {}))
-  if (part.slot === "content") prepareSheetPosition(element, sheet)
-  if (!sheet) return portalTarget(container) as Element | null
   let viewport = context.partElements("viewport").at(0)
+  if (
+    instance.name === "dialog" &&
+    viewport &&
+    viewport !== generatedViewports.get(context.element) &&
+    viewport.contains(element ?? null)
+  ) {
+    return null
+  }
+  const state = instance.get()
+  const sheet =
+    typeof state === "object" &&
+    state !== null &&
+    "presentation" in state &&
+    state.presentation === "sheet"
+  prepareSheetPosition(element, sheet)
+  if (!sheet) return portalTarget(container) as Element | null
   if (!viewport) {
     viewport = Array.from(
       context.element.querySelectorAll<HTMLElement>('[data-ui-part="viewport"]'),
@@ -84,7 +99,10 @@ export const popups = {
     rootPart: false,
     defaults: { modal: true, dismissible: true },
     options: dialogOptions,
-    props: actionProps,
+    props: (context, props) =>
+      context.slot === "viewport"
+        ? { placed: context.partElement !== generatedViewports.get(context.element) }
+        : actionProps(context, props),
     portal: ["backdrop", "viewport", "content"],
     portalTarget: sheetPortal,
     mount: cleanupViewport,
@@ -112,6 +130,7 @@ export const popups = {
   },
   tooltip: {
     primitive: tooltip,
+    features: [tooltipArrow, tooltipShortcut],
     rootPart: false,
     defaults: { closeOnPress: true },
     portal: ["content"],
