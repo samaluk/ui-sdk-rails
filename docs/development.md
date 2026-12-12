@@ -51,21 +51,55 @@ method defined outside this repository. These shims serve the library's own
 check. Consumer types come from the gem and the Tapioca compiler. See
 [Sorbet and Tapioca](typing.md) for the application workflow.
 
-## Packaging
+## Package and release
+
+Run the release build and clean consumer check with Ruby 3.4.13, Node 24.24.0
+and `jq`. The build uses the gitlink for core and embeds the Rails commit in
+both archives.
 
 ```sh
-bundle exec gem build ui-sdk-rails.gemspec
-npm run build
-npm pack --workspace @ui-sdk-rails/stimulus
-ruby scripts/check_package_docs.rb ui-sdk-rails-0.1.0.gem
-ruby scripts/check_package_docs.rb ui-sdk-rails-stimulus-0.1.0.tgz
+npm ci
+bin/package-release .build/release
+bin/check-release .build/release
 ```
 
-These commands produce `ui-sdk-rails-0.1.0.gem` and
-`ui-sdk-rails-stimulus-0.1.0.tgz`. Install them with `gem install
-./ui-sdk-rails-0.1.0.gem` and `npm install /path/to/ui-sdk-rails-stimulus-0.1.0.tgz`.
-To develop against a checkout, use `gem "ui-sdk-rails", path: "/path/to/ui-sdk-rails"`
-in your application's Gemfile. Compare both versions before packaging a release.
+For each release-worthy change, update the gem and npm manifests and lockfiles
+together. Set `UI::UPSTREAM_VERSION` to the exact core version at the gitlink.
+Add `docs/releases/<npm-version>.md` with both adapter versions, the core
+version and commit, and upgrade notes. Keep versions fixed for docs-only
+changes and retries.
+
+- A core beta such as `0.1.0-beta.25` maps to npm `0.1.0-beta.25` and gem
+  `0.1.0.beta.25`. Adapter fixes on that core beta append `.1`, `.2` and so
+  on to both. GitHub uses the npm version for its prerelease tag, and npm
+  uses the `beta` dist-tag.
+- For stable core, keep its major and minor. Start a new line at the core
+  patch. Within that line, choose whichever is higher between the current
+  core patch and the last published adapter patch plus one. Publish on npm's
+  `latest` dist-tag.
+
+After the default-branch CI run passes, dispatch the
+[Release packages workflow](https://github.com/samaluk/ui-sdk-rails/actions/workflows/release.yml)
+on the default branch with the verified commit SHA. Leave `publish` off to
+build and check the downloadable archives. Turn it on for a release. The
+workflow compares an existing registry artifact byte for byte before
+skipping its upload. After a partial release, re-run failed jobs in the
+same workflow run to keep its source and archives. GitHub tags and records
+the release after both public archives pass verification and installation.
+
+Configure both trusted publishers for GitHub owner `samaluk`, repository
+`ui-sdk-rails`, and workflow `release.yml`. Leave the environment blank.
+
+- For the initial gem, create a [pending RubyGems trusted publisher](https://rubygems.org/profile/oidc/pending_trusted_publishers)
+  for `ui-sdk-rails`. Set the repository's Actions variable
+  `RUBYGEMS_OWNER_ID` to the publisher account's numeric RubyGems user ID.
+- An npm maintainer with publish rights for `@ui-sdk-rails` must bootstrap
+  the first package version using the verified workflow artifact and its
+  `SHA256SUMS`. For the first beta, use
+  `npm publish ./ui-sdk-rails-stimulus-0.1.0-beta.25.tgz --access public --tag beta`
+  with interactive npm authentication and 2FA. In the package's
+  [trusted publishing settings](https://docs.npmjs.com/trusted-publishers/),
+  authorize GitHub Actions and enable direct publishing for later versions.
 
 ## Update Vercel UI SDK
 
@@ -100,7 +134,8 @@ interactions on Firefox and WebKit.
 The documentation compared its upstream behavior inventory against Vercel UI SDK
 commit `aba5a0ef85cc9eab6c55b237b4012e36c406a380`. The `vendor/ui` gitlink pins
 the behavior engine and conformance tests. The [installation guide](installation.md)
-pins a Rails adapter revision shared by the Ruby gem and JavaScript package.
+shows the paired registry versions and pins a shared revision for source
+installations.
 
 Audit the behavior slugs against a separate upstream checkout. Change the revision
 in this command to review a later upstream documentation update.

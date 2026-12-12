@@ -3,6 +3,15 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.25` at `7213cd402c7b42982bacd6d87ee654f97788a92f`.
 
+## Package releases
+
+The first registry build pairs gem `0.1.0.beta.25` with npm
+`0.1.0-beta.25` on the `beta` dist-tag. Both archives carry the Rails source
+commit, the Apache 2.0 license and the pinned upstream notice. The packaging
+check verified the links in 102 documentation files in each archive. Four
+release-version tests with 21 assertions cover beta mapping, stable patches,
+and partial release retries. [Maintainer workflow](development.md#package-and-release)
+
 ## Beta.25 verification
 
 The focused Chromium composition and server-rendered suite for the dialog

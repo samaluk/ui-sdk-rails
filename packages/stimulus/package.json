@@ -1,8 +1,13 @@
 {
   "name": "@ui-sdk-rails/stimulus",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.25",
   "description": "A Stimulus adapter for Vercel UI SDK and server-rendered HTML",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samaluk/ui-sdk-rails.git",
+    "directory": "packages/stimulus"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

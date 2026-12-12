@@ -26,6 +26,7 @@ jobs:
       - run: bundle exec rubocop
       - run: bin/test-rails
       - run: bin/test-types
+      - run: bundle exec ruby test/release_version_test.rb
       - run: bundle exec gem build ui-sdk-rails.gemspec --output ui-sdk-rails.gem
       - run: ruby scripts/check_package_docs.rb ui-sdk-rails.gem
 
@@ -56,6 +57,24 @@ jobs:
         with:
           name: stimulus-node-${{ matrix.node }}
           path: "*.tgz"
+
+  release-packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        with:
+          ruby-version: "3.4.13"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - run: npm ci
+      - run: bin/package-release .build/release
+      - run: bin/check-release .build/release
 
   rails-browser:
     runs-on: ubuntu-latest
