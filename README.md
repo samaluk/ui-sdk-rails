@@ -11,9 +11,9 @@ events and browser state. Turbo can update the server-rendered HTML.
 
 ## Install
 
-Use the [installation guide](docs/installation.md) to install the Ruby gem
-and build the matching JavaScript archive from the same Git revision. It
-includes setup for jsbundling-rails and Importmap.
+Use the [installation guide](docs/installation.md) to install matching Ruby
+and JavaScript versions through the registries or from source. It includes
+setup for jsbundling-rails and Importmap.
 
 Add the registration to `app/javascript/application.js`, or to
 `app/javascript/controllers/index.js` with `import { application } from "./application"`.

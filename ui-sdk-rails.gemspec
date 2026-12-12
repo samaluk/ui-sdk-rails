@@ -20,4 +20,5 @@ Gem::Specification.new do |spec|
   spec.add_dependency "sorbet-runtime", "~> 0.6"
   spec.add_dependency "view_component", ">= 4.0", "< 5"
   spec.metadata["rubygems_mfa_required"] = "true"
+  spec.metadata["source_code_uri"] = ENV.fetch("UI_SDK_RELEASE_SOURCE", spec.homepage)
 end

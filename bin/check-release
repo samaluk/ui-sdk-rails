@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+archives="$(cd "${1:?Usage: bin/check-release <directory> [--public]}" && pwd)"
+version="$(cat "$archives/version")"
+gem_version="$(cat "$archives/gem-version")"
+core_version="$(cat "$archives/core-version")"
+commit="$(git rev-parse HEAD)"
+upstream="$(git rev-parse HEAD:vendor/ui)"
+(cd "$archives" && sha256sum -c SHA256SUMS)
+
+gem_package="$archives/ui-sdk-rails-$gem_version.gem"
+npm_package="$archives/ui-sdk-rails-stimulus-$version.tgz"
+gem_flags=()
+case "${2:-}" in
+  '') ;;
+  --public)
+    gem_package=ui-sdk-rails
+    gem_flags=(--version "$gem_version" --remote)
+    npm_package="@ui-sdk-rails/stimulus@$version"
+    ;;
+  *) exit 2 ;;
+esac
+
+consumer="$(mktemp -d)"
+trap 'rm -rf -- "$consumer"' EXIT
+cp LICENSE NOTICE "$consumer"
+cd "$consumer"
+export GEM_HOME="$consumer/gems" GEM_PATH="$consumer/gems"
+gem install "$gem_package" "${gem_flags[@]}" --no-document --clear-sources --source https://rubygems.org
+npm install "$npm_package" --cache "$consumer/npm-cache" --registry https://registry.npmjs.org \
+  --ignore-scripts --no-audit --no-fund
+
+ruby - "$gem_version" "$core_version" "$commit" <<'RUBY'
+require "action_view"
+require "ui-sdk-rails"
+
+version, core, commit = ARGV
+spec = Gem.loaded_specs.fetch("ui-sdk-rails")
+abort "Unexpected gem version" unless UI::VERSION == version
+abort "Unexpected upstream gem version" unless UI::UPSTREAM_VERSION == core
+source = "https://github.com/samaluk/ui-sdk-rails/tree/#{commit}"
+abort "Unexpected gem source" unless spec.metadata.fetch("source_code_uri") == source
+%w[LICENSE NOTICE].each do |file|
+  abort "Incorrect gem #{file}" unless File.binread(File.join(spec.full_gem_path, file)) == File.binread(file)
+end
+html = UI::TabsComponent.new(id: "settings").render_in(ActionView::Base.empty)
+abort "Tabs did not render its Stimulus controller" unless html.include?('data-controller="ui"')
+RUBY
+
+node --input-type=module - "$version" "$core_version" "$commit" "$upstream" <<'JS'
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { Controller } from "@hotwired/stimulus"
+import { registerUI } from "@ui-sdk-rails/stimulus"
+import "@ui-sdk-rails/stimulus/adapter"
+import "@ui-sdk-rails/stimulus/core"
+import "@ui-sdk-rails/stimulus/testing"
+
+const [, , version, core, commit, upstream] = process.argv
+const root = new URL("../", import.meta.resolve("@ui-sdk-rails/stimulus"))
+const json = (file) => JSON.parse(readFileSync(new URL(file, root), "utf8"))
+const manifest = json("package.json")
+const release = json("dist/release.json")
+assert.equal(manifest.version, version)
+assert.equal(release.commit, commit)
+assert.equal(release.core.version, core)
+assert.equal(release.core.commit, upstream)
+assert.equal(manifest.license, "Apache-2.0")
+for (const file of ["LICENSE", "NOTICE"]) {
+  assert.deepEqual(readFileSync(new URL(file, root)), readFileSync(file))
+}
+for (const file of Object.values(manifest.exports)) {
+  for (const path of typeof file === "string" ? [file] : Object.values(file)) {
+    assert.ok(readFileSync(new URL(path, root)).length, path)
+  }
+}
+const controllers = new Set()
+registerUI({
+  register(name, controller) {
+    assert.ok(controller.prototype instanceof Controller, name)
+    controllers.add(name)
+  },
+})
+assert.ok(controllers.has("ui"))
+JS

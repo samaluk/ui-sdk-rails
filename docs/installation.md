@@ -5,6 +5,31 @@ The project is tested with Rails 8.0 and 8.1, Ruby 3.3 and 3.4, ViewComponent
 the 22.x line, Node 24.x, or Node 26.x. The gem loads through
 Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
+## Install from the registries
+
+Choose a release listed on both [RubyGems](https://rubygems.org/gems/ui-sdk-rails)
+and [npm](https://www.npmjs.com/package/@ui-sdk-rails/stimulus). Use the
+[source installation](#install-from-source) until the same version is available
+from both registries. The examples below use the planned first beta, written
+`0.1.0.beta.25` on RubyGems and `0.1.0-beta.25` on npm.
+
+Add the gem to your Rails application's `Gemfile`, then run `bundle install`.
+
+```ruby
+gem "ui-sdk-rails", "0.1.0.beta.25"
+```
+
+Install the same adapter version from your application's directory.
+
+```sh
+npm install --save-exact @ui-sdk-rails/stimulus@0.1.0-beta.25
+```
+
+The npm `@beta` dist-tag tracks the latest adapter beta. Check its version
+with `npm view @ui-sdk-rails/stimulus@beta version` before selecting the
+matching gem. Stable releases use the same version string in both registries.
+Continue with [jsbundling-rails](#jsbundling-rails) or [Importmap](#importmap).
+
 ## Install from source
 
 Use the same source revision for the gem and the JavaScript adapter. Add the
@@ -13,7 +38,7 @@ gem to your Rails application’s `Gemfile` and run `bundle install`.
 ```ruby
 gem "ui-sdk-rails",
   git: "https://github.com/samaluk/ui-sdk-rails.git",
-  ref: "b18908712d7273e0ef8c9573a56f0f19b064482d"
+  ref: "0439958094292c2f612207652042e654701aebac"
 ```
 
 Build the JavaScript archive from that revision. Run these commands from your
@@ -22,7 +47,7 @@ so subsequent installs and deploys can use the path in the lockfile.
 
 ```sh
 git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
-git -C ../ui-sdk-rails-source checkout --detach b18908712d7273e0ef8c9573a56f0f19b064482d
+git -C ../ui-sdk-rails-source checkout --detach 0439958094292c2f612207652042e654701aebac
 git -C ../ui-sdk-rails-source submodule update --init --checkout
 mkdir -p vendor/packages
 npm --prefix ../ui-sdk-rails-source ci
@@ -31,15 +56,15 @@ npm --prefix ../ui-sdk-rails-source pack --workspace @ui-sdk-rails/stimulus \
   --pack-destination "$PWD/vendor/packages"
 ```
 
-## jsbundling-rails
-
-Install the archive in your application’s JavaScript bundle. If Stimulus is
-already present, keep your existing dependency and application instance.
+Install the archive in your application’s JavaScript bundle.
 
 ```sh
 npm install ./vendor/packages/ui-sdk-rails-stimulus-0.1.0.tgz
 ```
 
+## jsbundling-rails
+
+If Stimulus is already present, keep your existing dependency and application instance.
 In `app/javascript/controllers/index.js`, reuse the Stimulus application that
 Rails starts.
 
@@ -76,11 +101,12 @@ Turbo's progress bar uses Turbo's own CSP configuration.
 The package is ESM. Its distribution has relative imports to files in
 `dist/chunks/` and a bare import of `@hotwired/stimulus`. Importmap
 applications can serve the complete `dist` tree at a path that preserves the
-relative links and pin the entry point and Stimulus.
+relative links and pin the entry point and Stimulus. Copy it from your npm
+installation or from `packages/stimulus/dist` in the source checkout.
 
 ```sh
 mkdir -p public/ui-sdk
-cp -R ../ui-sdk-rails-source/packages/stimulus/dist/. public/ui-sdk/
+cp -R node_modules/@ui-sdk-rails/stimulus/dist/. public/ui-sdk/
 ```
 
 ```ruby
@@ -99,6 +125,21 @@ Use the adapter's `/core` entry when authoring a custom primitive. That
 entry shares the same built core as the controller. Page and form mechanics
 may depend on a shared copy of the engine. The npm package itself has no
 React, Vue, Solid, Svelte or Web Components runtime.
+
+## Upgrade both packages together
+
+Pick a matching version from both registries and read its
+[release notes](https://github.com/samaluk/ui-sdk-rails/releases) for the
+upstream mapping and migration steps. Update the `Gemfile` version and run
+`bundle update ui-sdk-rails`. Install the same npm version with
+`npm install --save-exact @ui-sdk-rails/stimulus@NPM_VERSION` and commit both
+lockfiles. For Importmap, replace the previously copied distribution with
+the new `dist` tree before deploying.
+
+To upgrade from Git and a local npm archive, replace the Git dependency
+with the registry `Gemfile` entry and replace the local npm dependency with
+the matching registry version. For a source-to-source upgrade, rebuild the
+archive and update both dependencies to the same source revision.
 
 Once installed, [render your first primitive](getting-started.md#render-tabs-from-a-view).
 For releases with Ruby typing support, see [Sorbet and Tapioca](typing.md).

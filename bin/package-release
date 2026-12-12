@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+output="${1:?Usage: bin/package-release <directory>}"
+version="$(jq -r .version packages/stimulus/package.json)"
+gem_version="$(ruby -Ilib -rui_sdk/version -e 'print UI::VERSION')"
+core_version="$(jq -r .version vendor/ui/packages/core/package.json)"
+dist_tag="$(ruby -Ilib -rui_sdk/version -r ./scripts/release_version -e '
+  abort "UI::UPSTREAM_VERSION differs from the gitlink" unless UI::UPSTREAM_VERSION == ARGV[0]
+  ReleaseVersion.validate(*ARGV)
+  print ReleaseVersion.dist_tag(ARGV[1])
+' "$core_version" "$version" "$gem_version")"
+test "$(jq -r '.packages["packages/stimulus"].version' package-lock.json)" = "$version"
+test -s "docs/releases/$version.md"
+
+commit="$(git rev-parse HEAD)"
+upstream="$(git rev-parse HEAD:vendor/ui)"
+test "$(git -C vendor/ui rev-parse HEAD)" = "$upstream"
+git -C vendor/ui diff --quiet HEAD
+grep -Fxq "Vercel UI SDK source revision: $upstream" NOTICE
+grep -Fq "@ui-sdk/core@$core_version" "docs/releases/$version.md"
+grep -Fq "https://github.com/vercel-labs/ui/commit/$upstream" "docs/releases/$version.md"
+cmp LICENSE vendor/ui/LICENSE
+
+mkdir -p "$output"
+SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+export SOURCE_DATE_EPOCH
+export UI_SDK_RELEASE_SOURCE="https://github.com/samaluk/ui-sdk-rails/tree/$commit"
+npm run build
+jq -n --arg commit "$commit" --arg coreCommit "$upstream" --arg coreVersion "$core_version" \
+  '{commit: $commit, core: {version: $coreVersion, commit: $coreCommit}}' > packages/stimulus/dist/release.json
+
+gem_file="ui-sdk-rails-$gem_version.gem"
+npm_file="ui-sdk-rails-stimulus-$version.tgz"
+gem build ui-sdk-rails.gemspec --output "$output/$gem_file"
+npm pack --workspace @ui-sdk-rails/stimulus --pack-destination "$output" --silent
+ruby scripts/check_package_docs.rb "$output/$gem_file"
+ruby scripts/check_package_docs.rb "$output/$npm_file"
+printf '%s\n' "$version" > "$output/version"
+printf '%s\n' "$gem_version" > "$output/gem-version"
+printf '%s\n' "$core_version" > "$output/core-version"
+printf '%s\n' "$dist_tag" > "$output/dist-tag"
+cp "docs/releases/$version.md" "$output/notes.md"
+(cd "$output" && sha256sum "$gem_file" "$npm_file" > SHA256SUMS)

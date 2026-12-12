@@ -1,0 +1,187 @@
+name: Release packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the tested default-branch commit
+        required: true
+        type: string
+      publish:
+        description: Publish to RubyGems and npm after verifying the archives
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: public-package-release
+  cancel-in-progress: false
+
+env:
+  RUBY_VERSION: '3.4.13'
+  NODE_VERSION: '24.24.0'
+  ARCHIVES: .build/release
+
+jobs:
+  prepare:
+    if: github.repository == 'samaluk/ui-sdk-rails' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.sha == inputs.commit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      gem-version: ${{ steps.package.outputs.gem-version }}
+      dist-tag: ${{ steps.package.outputs.dist-tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: true
+      - name: Verify default-branch source and CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          default_ref="$(git ls-remote --symref origin HEAD | awk '$1 == "ref:" { print $2 }')"
+          test "$default_ref" = "$GITHUB_REF"
+          git fetch --no-tags origin "$GITHUB_REF"
+          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+              'any(.[]; .merged_at != null and .base.ref == $branch and .merge_commit_sha == $sha)'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$GITHUB_SHA" |
+            jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
+              'any(.workflow_runs[]; .head_sha == $sha and .head_branch == $branch and .conclusion == "success")'
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: npm ci
+      - id: package
+        run: |
+          bin/package-release "$ARCHIVES"
+          version="$(cat "$ARCHIVES/version")"
+          tag="refs/tags/v$version"
+          tagged_commit="$(git ls-remote origin "$tag" "$tag^{}" | tail -1 | cut -f1)"
+          test -z "$tagged_commit" || test "$tagged_commit" = "$GITHUB_SHA"
+          bin/check-release "$ARCHIVES"
+          ruby scripts/check_release_registries.rb probe "$ARCHIVES"
+          {
+            echo "version=$version"
+            echo "gem-version=$(cat "$ARCHIVES/gem-version")"
+            echo "dist-tag=$(cat "$ARCHIVES/dist-tag")"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: release-${{ steps.package.outputs.version }}-${{ github.sha }}
+          path: ${{ env.ARCHIVES }}/*
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      GEM_VERSION: ${{ needs.prepare.outputs.gem-version }}
+      DIST_TAG: ${{ needs.prepare.outputs.dist-tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: release-${{ env.VERSION }}-${{ github.sha }}
+          path: ${{ env.ARCHIVES }}
+      - id: registry
+        run: |
+          (cd "$ARCHIVES" && sha256sum -c SHA256SUMS)
+          ruby scripts/check_release_registries.rb probe "$ARCHIVES"
+      - if: steps.registry.outputs.gem_missing == 'true'
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
+      - if: steps.registry.outputs.gem_missing == 'true'
+        run: gem push --host https://rubygems.org "$ARCHIVES/ui-sdk-rails-$GEM_VERSION.gem"
+      - if: steps.registry.outputs.npm_missing == 'true'
+        run: |
+          npm publish "$ARCHIVES/ui-sdk-rails-stimulus-$VERSION.tgz" --tag "$DIST_TAG" \
+            --access public --registry https://registry.npmjs.org
+
+  verify:
+    needs: [prepare, publish]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: release-${{ needs.prepare.outputs.version }}-${{ github.sha }}
+          path: ${{ env.ARCHIVES }}
+      - run: |
+          ruby scripts/check_release_registries.rb verify "$ARCHIVES"
+          bin/check-release "$ARCHIVES" --public
+
+  tag:
+    needs: [prepare, verify]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.prepare.outputs.version }}
+      DIST_TAG: ${{ needs.prepare.outputs.dist-tag }}
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: release-${{ needs.prepare.outputs.version }}-${{ github.sha }}
+          path: ${{ env.ARCHIVES }}
+      - name: Tag and record the verified release
+        run: |
+          ref="refs/tags/$TAG"
+          tagged_commit="$(git ls-remote "https://github.com/$GH_REPO.git" "$ref" "$ref^{}" | tail -1 | cut -f1)"
+          if [[ -z "$tagged_commit" ]]; then
+            gh api "repos/$GH_REPO/git/refs" -f ref="$ref" -f sha="$GITHUB_SHA"
+          else
+            test "$tagged_commit" = "$GITHUB_SHA"
+          fi
+          flags=()
+          if [[ "$DIST_TAG" == beta ]]; then
+            flags=(--prerelease)
+          fi
+          if ! gh release view "$TAG" --json isDraft,isPrerelease > release.json; then
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$ARCHIVES/notes.md" "${flags[@]}"
+            gh release view "$TAG" --json isDraft,isPrerelease > release.json
+          fi
+          jq -e --arg tag "$DIST_TAG" '.isDraft == false and .isPrerelease == ($tag == "beta")' release.json
