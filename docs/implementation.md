@@ -7,8 +7,11 @@ to `@ui-sdk/core@0.1.0-beta.25` at `7213cd402c7b42982bacd6d87ee654f97788a92f`.
 
 The focused Chromium composition and server-rendered suite for the dialog
 viewport, styled Select content, tab-list layout budget and Toolbar passed
-62 cases. Upstream framework guards skipped four cases. Full-matrix
-verification is in progress.
+62 cases and recorded four framework skips. A second run covering calendar
+focus, nested popovers and nested tooltips passed 15 cases across Chromium,
+Firefox and WebKit. Both the mixed Toggle and Select scroll-arrow regressions
+passed on all three engines. Reference-enabled discovery lists 12,297
+project/test combinations across 370 shared specs. [Sync conformance checks](https://github.com/samaluk/ui-sdk-rails/pull/10/checks)
 
 ## Beta.23 baseline
 
