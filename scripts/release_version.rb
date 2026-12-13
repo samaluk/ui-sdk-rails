@@ -64,6 +64,7 @@ module ReleaseVersion
   end
 
   def self.validate_publish(upstream, version, gem_versions, npm_versions)
+    npm_versions -= ["0.0.0-stage"]
     partial = (gem_versions - npm_versions) | (npm_versions - gem_versions)
     raise ArgumentError, "Finish the partial release of #{(partial - [version]).join(', ')} first" unless
       (partial - [version]).empty?

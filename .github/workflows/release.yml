@@ -11,6 +11,10 @@ on:
         description: Publish to RubyGems and npm after verifying the archives
         default: false
         type: boolean
+      resume_run:
+        description: Original release workflow run ID for a partially published version
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -27,10 +31,14 @@ env:
   RUBY_VERSION: '3.4.13'
   NODE_VERSION: '24.24.0'
   ARCHIVES: .build/release
+  RELEASE_SHA: ${{ inputs.commit }}
+  RELEASE_SOURCE: ${{ github.sha == inputs.commit && '.' || '.build/release-source' }}
+  RESUME_RUN: ${{ inputs.resume_run }}
+  REGISTRY_PROBE: ${{ inputs.resume_run != '' && 'resume' || 'probe' }}
 
 jobs:
   prepare:
-    if: github.repository == 'samaluk/ui-sdk-rails' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.sha == inputs.commit
+    if: github.repository == 'samaluk/ui-sdk-rails' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.sha == inputs.commit || inputs.resume_run != '')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -50,17 +58,40 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
           default_ref="$(git ls-remote --symref origin HEAD | awk '$1 == "ref:" { print $2 }')"
           test "$default_ref" = "$GITHUB_REF"
           git fetch --no-tags origin "$GITHUB_REF"
-          git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
-            jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
-              'any(.[]; .merged_at != null and .base.ref == $branch and .merge_commit_sha == $sha)'
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$GITHUB_SHA" |
-            jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" \
-              'any(.workflow_runs[]; .head_sha == $sha and .head_branch == $branch and .conclusion == "success")'
+          verify_commit() {
+            git merge-base --is-ancestor "$1" FETCH_HEAD
+            gh api "repos/$GITHUB_REPOSITORY/commits/$1/pulls" |
+              jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$1" \
+                'any(.[]; .merged_at != null and .base.ref == $branch and .merge_commit_sha == $sha)'
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$1" |
+              jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$1" \
+                'any(.workflow_runs[]; .head_sha == $sha and .head_branch == $branch and .conclusion == "success")'
+          }
+          verify_commit "$GITHUB_SHA"
+          if [[ "$RELEASE_SHA" != "$GITHUB_SHA" ]]; then
+            verify_commit "$RELEASE_SHA"
+          fi
+          if [[ -n "$RESUME_RUN" ]]; then
+            [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN" |
+              jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$RELEASE_SHA" --arg repo "$GITHUB_REPOSITORY" \
+                '.status == "completed" and .event == "workflow_dispatch" and
+                 .path == ".github/workflows/release.yml" and .head_branch == $branch and
+                 .head_sha == $sha and .head_repository.full_name == $repo'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN/jobs?filter=all&per_page=100" |
+              jq -e 'any(.jobs[]; .name == "prepare" and .conclusion == "success")'
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        if: github.sha != inputs.commit
+        with:
+          ref: ${{ inputs.commit }}
+          path: ${{ env.RELEASE_SOURCE }}
+          persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
@@ -69,15 +100,27 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
       - run: npm ci
+        if: inputs.resume_run == ''
+      - name: Restore the verified archives
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(jq -er .version "$RELEASE_SOURCE/packages/stimulus/package.json")"
+          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name "release-$version-$RELEASE_SHA" --dir "$ARCHIVES"
       - id: package
         run: |
-          bin/package-release "$ARCHIVES"
+          if [[ -z "$RESUME_RUN" ]]; then
+            bin/package-release "$ARCHIVES"
+          fi
           version="$(cat "$ARCHIVES/version")"
           tag="refs/tags/v$version"
           tagged_commit="$(git ls-remote origin "$tag" "$tag^{}" | tail -1 | cut -f1)"
-          test -z "$tagged_commit" || test "$tagged_commit" = "$GITHUB_SHA"
-          bin/check-release "$ARCHIVES"
-          ruby scripts/check_release_registries.rb probe "$ARCHIVES"
+          test -z "$tagged_commit" || test "$tagged_commit" = "$RELEASE_SHA"
+          test "$(git -C "$RELEASE_SOURCE" rev-parse HEAD)" = "$RELEASE_SHA"
+          "$RELEASE_SOURCE/bin/check-release" "$GITHUB_WORKSPACE/$ARCHIVES"
+          ruby scripts/check_release_registries.rb "$REGISTRY_PROBE" "$ARCHIVES"
           {
             echo "version=$version"
             echo "gem-version=$(cat "$ARCHIVES/gem-version")"
@@ -85,7 +128,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: release-${{ steps.package.outputs.version }}-${{ github.sha }}
+          name: release-${{ steps.package.outputs.version }}-${{ inputs.commit }}
           path: ${{ env.ARCHIVES }}/*
           if-no-files-found: error
 
@@ -113,12 +156,12 @@ jobs:
           package-manager-cache: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          name: release-${{ env.VERSION }}-${{ github.sha }}
+          name: release-${{ env.VERSION }}-${{ inputs.commit }}
           path: ${{ env.ARCHIVES }}
       - id: registry
         run: |
           (cd "$ARCHIVES" && sha256sum -c SHA256SUMS)
-          ruby scripts/check_release_registries.rb probe "$ARCHIVES"
+          ruby scripts/check_release_registries.rb "$REGISTRY_PROBE" "$ARCHIVES"
       - if: steps.registry.outputs.gem_missing == 'true'
         uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f
         with:
@@ -137,6 +180,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        if: github.sha != inputs.commit
+        with:
+          ref: ${{ inputs.commit }}
+          path: ${{ env.RELEASE_SOURCE }}
+          persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
@@ -146,11 +195,12 @@ jobs:
           package-manager-cache: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          name: release-${{ needs.prepare.outputs.version }}-${{ github.sha }}
+          name: release-${{ needs.prepare.outputs.version }}-${{ inputs.commit }}
           path: ${{ env.ARCHIVES }}
       - run: |
           ruby scripts/check_release_registries.rb verify "$ARCHIVES"
-          bin/check-release "$ARCHIVES" --public
+          test "$(git -C "$RELEASE_SOURCE" rev-parse HEAD)" = "$RELEASE_SHA"
+          "$RELEASE_SOURCE/bin/check-release" "$GITHUB_WORKSPACE/$ARCHIVES" --public
 
   tag:
     needs: [prepare, verify]
@@ -165,16 +215,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          name: release-${{ needs.prepare.outputs.version }}-${{ github.sha }}
+          name: release-${{ needs.prepare.outputs.version }}-${{ inputs.commit }}
           path: ${{ env.ARCHIVES }}
       - name: Tag and record the verified release
         run: |
           ref="refs/tags/$TAG"
           tagged_commit="$(git ls-remote "https://github.com/$GH_REPO.git" "$ref" "$ref^{}" | tail -1 | cut -f1)"
           if [[ -z "$tagged_commit" ]]; then
-            gh api "repos/$GH_REPO/git/refs" -f ref="$ref" -f sha="$GITHUB_SHA"
+            gh api "repos/$GH_REPO/git/refs" -f ref="$ref" -f sha="$RELEASE_SHA"
           else
-            test "$tagged_commit" = "$GITHUB_SHA"
+            test "$tagged_commit" = "$RELEASE_SHA"
           fi
           flags=()
           if [[ "$DIST_TAG" == beta ]]; then

@@ -45,4 +45,13 @@ class ReleaseVersionTest < Minitest::Test
       ReleaseVersion.validate_publish("0.1.0-beta.25", "0.1.0-beta.25", %w[0.1.0-beta.26], %w[0.1.0-beta.26])
     end
   end
+
+  def test_npm_staging_placeholder_is_not_a_release
+    ReleaseVersion.validate_publish("0.1.0-beta.25", "0.1.0-beta.25", [], %w[0.0.0-stage])
+    ReleaseVersion.validate_publish("0.1.0-beta.25", "0.1.0-beta.25", [], %w[0.0.0-stage 0.1.0-beta.25])
+
+    assert_raises(ArgumentError) do
+      ReleaseVersion.validate_publish("0.1.0-beta.25", "0.1.0-beta.25", [], %w[0.0.0-stage 0.1.0-beta.24])
+    end
+  end
 end

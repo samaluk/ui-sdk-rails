@@ -44,8 +44,8 @@ def package_published?(package, verify)
 end
 
 mode, path = ARGV
-unless %w[probe verify].include?(mode) && path
-  abort "Usage: ruby scripts/check_release_registries.rb <probe|verify> <directory>"
+unless %w[probe resume verify].include?(mode) && path
+  abort "Usage: ruby scripts/check_release_registries.rb <probe|resume|verify> <directory>"
 end
 root = Pathname(path)
 version = root.join("version").read.strip
@@ -78,8 +78,15 @@ npm_package = {
 
 gem_published = package_published?(gem_package, mode == "verify") { |metadata| metadata.fetch("sha") }
 npm_published = package_published?(npm_package, mode == "verify") { |metadata| metadata.dig("dist", "integrity") }
+abort "No public release artifact matches the archived source" if mode == "resume" && !gem_published && !npm_published
+
 npm_index = JSON.parse(load_registry(npm_package_url) || "{}")
-if mode == "probe"
+if mode == "verify"
+  dist_tag = ReleaseVersion.dist_tag(version)
+  tagged = npm_index.dig("dist-tags", dist_tag)
+  abort "npm dist-tag #{dist_tag} does not include #{version}" unless
+    tagged && (tagged == version || ReleaseVersion.newer?(tagged, version))
+else
   unless gem_published && npm_published
     gem_index = JSON.parse(load_registry("#{ruby_registry}/api/v1/versions/ui-sdk-rails.json") || "[]")
     gem_versions = gem_index.map { |entry| ReleaseVersion.npm_version(entry.fetch("number")) }.uniq
@@ -90,9 +97,4 @@ if mode == "probe"
     output.puts "gem_missing=#{!gem_published}", "npm_missing=#{!npm_published}"
   end
   puts "RubyGems missing: #{!gem_published}. npm missing: #{!npm_published}."
-else
-  dist_tag = ReleaseVersion.dist_tag(version)
-  tagged = npm_index.dig("dist-tags", dist_tag)
-  abort "npm dist-tag #{dist_tag} does not include #{version}" unless
-    tagged && (tagged == version || ReleaseVersion.newer?(tagged, version))
 end
