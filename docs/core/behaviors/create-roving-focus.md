@@ -9,8 +9,8 @@ Use this behavior for a custom row of issue actions. Render a named toolbar and 
 This primitive lets the engine own the tab stop. Register it with the application's Stimulus adapter and render the `root` and `action` parts with matching names.
 
 ```ts
-import { createRovingFocus, definePrimitive } from "@ui-sdk-rails/stimulus/core"
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { createRovingFocus, definePrimitive } from "@samaluk/ui-sdk-rails-stimulus/core"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 
 const issueActions = definePrimitive({
   name: "issue-actions",

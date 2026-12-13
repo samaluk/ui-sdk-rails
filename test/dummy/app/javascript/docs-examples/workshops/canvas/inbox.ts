@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   bindHold,
   createSwipeActions,
@@ -6,7 +6,7 @@ import {
   partState,
   type SwipeOpen,
   type SwipeDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const message = "proof"
 const inbox = definePrimitive({

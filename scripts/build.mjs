@@ -23,7 +23,7 @@ const pinnedCore = {
           coreExports["./internal/*"]?.replace("*", entry.slice(11)))
       return target ? { path: resolve(upstream, target) } : undefined
     })
-    build.onResolve({ filter: /^@ui-sdk-rails\/stimulus(?:\/|$)/ }, ({ path }) => {
+    build.onResolve({ filter: /^@samaluk\/ui-sdk-rails-stimulus(?:\/|$)/ }, ({ path }) => {
       if (path.endsWith("/adapter.css")) {
         return { path: resolve(workspace, "src/adapter.css") }
       }

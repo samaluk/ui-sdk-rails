@@ -9,7 +9,7 @@ Use this after a keyboard command that reorders a list of project tasks in the b
 Call the helper just after an in-place update. Use a function that reads the current DOM each time so it can return a newly rendered element.
 
 ```ts
-import { keepFocus } from "@ui-sdk-rails/stimulus/core"
+import { keepFocus } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function moveTaskToEnd(list: HTMLElement, row: HTMLElement) {
   const move = row.querySelector<HTMLButtonElement>("[data-move-task]")

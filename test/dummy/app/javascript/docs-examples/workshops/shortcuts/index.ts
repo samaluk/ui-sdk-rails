@@ -3,8 +3,8 @@ import {
   formatShortcut,
   registerPrimitive,
   registerShortcut,
-} from "@ui-sdk-rails/stimulus"
-import { definePrimitive } from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus"
+import { definePrimitive } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const keys = "mod+alt+m mod+alt+p"
 const shortcut = definePrimitive({

@@ -13,7 +13,7 @@ import {
   type PrimitiveContext,
   type ResizeBox,
   type ResizeDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { boxes: Record<string, ResizeBox>; draft: ResizeDraft | null }
 

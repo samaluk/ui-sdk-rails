@@ -51,8 +51,8 @@ jobs:
       - run: npm run typecheck:examples
       - run: npm run test:unit
       - run: npm run build:playground
-      - run: npm pack --workspace @ui-sdk-rails/stimulus
-      - run: ruby scripts/check_package_docs.rb ui-sdk-rails-stimulus-*.tgz
+      - run: npm pack --workspace @samaluk/ui-sdk-rails-stimulus
+      - run: ruby scripts/check_package_docs.rb samaluk-ui-sdk-rails-stimulus-*.tgz
       - uses: actions/upload-artifact@v6
         with:
           name: stimulus-node-${{ matrix.node }}

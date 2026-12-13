@@ -1,6 +1,6 @@
 import { Controller, type Application } from "@hotwired/stimulus"
-import { registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createColorScheme, createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createColorScheme, createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 import "./theme.css"
 
 const scheme = createColorScheme({

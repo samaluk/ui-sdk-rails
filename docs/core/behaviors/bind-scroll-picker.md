@@ -9,8 +9,8 @@ Use the experimental helper for a bounded choice such as the hour on a meeting f
 Render a controlled, single-select Listbox with `keep_in_view: false`. In this example, each option's Rails value is a string, and the same value is available as `data-hour` on the option element. Start with real, enabled options in the initial markup.
 
 ```ts
-import { updateOptions } from "@ui-sdk-rails/stimulus"
-import { bindScrollPicker } from "@ui-sdk-rails/stimulus/core"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
+import { bindScrollPicker } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function connectHourWheel(root: HTMLElement, list: HTMLElement) {
   const select = (value: string) => updateOptions(root, { value })

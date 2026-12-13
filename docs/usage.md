@@ -50,12 +50,12 @@ connects.
 option such as `value` takes its value from the application. Provide a new
 value through `updateOptions` or replace the JSON attribute. `getPrimitive`
 gives access to the core instance and its primitive-specific API. For a custom
-readout, import `partState` from `@ui-sdk-rails/stimulus/core` and read
+readout, import `partState` from `@samaluk/ui-sdk-rails-stimulus/core` and read
 `partState(instance.part("value"))` on updates from `instance.subscribe`.
 Call the returned unsubscribe function when the readout disconnects.
 
 ```js
-import { updateOptions } from "@ui-sdk-rails/stimulus"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 const tabs = document.getElementById("settings")
 tabs.addEventListener("valuechange", (event) => {
@@ -132,7 +132,7 @@ the component with the submitted model and errors in the HTTP 422 response.
 ## Custom primitives
 
 Define the behavior with `definePrimitive` from
-`@ui-sdk-rails/stimulus/core` and register it with `registerPrimitive(name,
+`@samaluk/ui-sdk-rails-stimulus/core` and register it with `registerPrimitive(name,
 definition, configuration)`. Declare the same name and parts in a Ruby
 subclass of `UI::PrimitiveComponent`, or use the plain HTML contract.
 The optional configuration relates parts and renders projections like an

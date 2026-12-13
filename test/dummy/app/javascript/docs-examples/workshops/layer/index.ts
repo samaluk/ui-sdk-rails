@@ -1,5 +1,10 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { bindLayer, definePrimitive, matchesSheet, position } from "@ui-sdk-rails/stimulus/core"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import {
+  bindLayer,
+  definePrimitive,
+  matchesSheet,
+  position,
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 import "./layer.css"
 
 const inspector = definePrimitive({

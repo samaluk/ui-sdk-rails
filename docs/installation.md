@@ -8,7 +8,7 @@ Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 ## Install from the registries
 
 Choose a release listed on both [RubyGems](https://rubygems.org/gems/ui-sdk-rails)
-and [npm](https://www.npmjs.com/package/@ui-sdk-rails/stimulus). Use the
+and [npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus). Use the
 [source installation](#install-from-source) until the same version is available
 from both registries. The examples below use the planned first beta, written
 `0.1.0.beta.25` on RubyGems and `0.1.0-beta.25` on npm.
@@ -22,23 +22,31 @@ gem "ui-sdk-rails", "0.1.0.beta.25"
 Install the same adapter version from your application's directory.
 
 ```sh
-npm install --save-exact @ui-sdk-rails/stimulus@0.1.0-beta.25
+npm install --save-exact @samaluk/ui-sdk-rails-stimulus@0.1.0-beta.25
 ```
 
 The npm `@beta` dist-tag tracks the latest adapter beta. Check its version
-with `npm view @ui-sdk-rails/stimulus@beta version` before selecting the
+with `npm view @samaluk/ui-sdk-rails-stimulus@beta version` before selecting the
 matching gem. Stable releases use the same version string in both registries.
 Continue with [jsbundling-rails](#jsbundling-rails) or [Importmap](#importmap).
 
 ## Install from source
 
-Use the same source revision for the gem and the JavaScript adapter. Add the
-gem to your Rails application’s `Gemfile` and run `bundle install`.
+Clone the repository from your Rails application directory and record the
+checked-out commit.
+
+```sh
+git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
+git -C ../ui-sdk-rails-source rev-parse HEAD
+```
+
+Add the gem to your Rails application's `Gemfile` with that commit as
+`SOURCE_COMMIT`, then run `bundle install`.
 
 ```ruby
 gem "ui-sdk-rails",
   git: "https://github.com/samaluk/ui-sdk-rails.git",
-  ref: "0439958094292c2f612207652042e654701aebac"
+  ref: "SOURCE_COMMIT"
 ```
 
 Build the JavaScript archive from that revision. Run these commands from your
@@ -46,20 +54,19 @@ Rails application directory. Keep the archive in the application repository
 so subsequent installs and deploys can use the path in the lockfile.
 
 ```sh
-git clone https://github.com/samaluk/ui-sdk-rails.git ../ui-sdk-rails-source
-git -C ../ui-sdk-rails-source checkout --detach 0439958094292c2f612207652042e654701aebac
+git -C ../ui-sdk-rails-source checkout --detach SOURCE_COMMIT
 git -C ../ui-sdk-rails-source submodule update --init --checkout
 mkdir -p vendor/packages
 npm --prefix ../ui-sdk-rails-source ci
 npm --prefix ../ui-sdk-rails-source run build
-npm --prefix ../ui-sdk-rails-source pack --workspace @ui-sdk-rails/stimulus \
+npm --prefix ../ui-sdk-rails-source pack --workspace @samaluk/ui-sdk-rails-stimulus \
   --pack-destination "$PWD/vendor/packages"
 ```
 
-Install the archive in your application’s JavaScript bundle.
+Install the archive printed by `npm pack`. For beta.25, use the following path.
 
 ```sh
-npm install ./vendor/packages/ui-sdk-rails-stimulus-0.1.0.tgz
+npm install ./vendor/packages/samaluk-ui-sdk-rails-stimulus-0.1.0-beta.25.tgz
 ```
 
 ## jsbundling-rails
@@ -69,8 +76,8 @@ In `app/javascript/controllers/index.js`, reuse the Stimulus application that
 Rails starts.
 
 ```js
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter.css"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter.css"
 import { application } from "./application"
 
 registerUI(application)
@@ -80,12 +87,12 @@ The adapter supports esbuild, Vite and other bundlers that understand ESM
 exports and CSS imports. With the Rails esbuild template, CSS imports produce
 an output stylesheet next to the JavaScript. Link that stylesheet in the Rails
 layout if it is not already included. For a separate stylesheet pipeline,
-import `@ui-sdk-rails/stimulus/adapter.css` there.
+import `@samaluk/ui-sdk-rails-stimulus/adapter.css` there.
 
 `adapter.css` includes the pinned core's `ui-sdk` cascade layer. Import it
 before declaring application layers. It preserves HTML's `hidden` behavior
 and hides native form proxies before Stimulus connects. For the upstream Web examples' base styling, import
-`@ui-sdk-rails/stimulus/web.css` separately. The gem does not install style
+`@samaluk/ui-sdk-rails-stimulus/web.css` separately. The gem does not install style
 rules. Use browser-native utility classes, a Rails stylesheet, or your own
 design system.
 
@@ -106,18 +113,18 @@ installation or from `packages/stimulus/dist` in the source checkout.
 
 ```sh
 mkdir -p public/ui-sdk
-cp -R node_modules/@ui-sdk-rails/stimulus/dist/. public/ui-sdk/
+cp -R node_modules/@samaluk/ui-sdk-rails-stimulus/dist/. public/ui-sdk/
 ```
 
 ```ruby
-pin "@ui-sdk-rails/stimulus", to: "/ui-sdk/index.js"
-pin "@ui-sdk-rails/stimulus/core", to: "/ui-sdk/core.js"
-pin "@ui-sdk-rails/stimulus/adapter", to: "/ui-sdk/adapter.js"
+pin "@samaluk/ui-sdk-rails-stimulus", to: "/ui-sdk/index.js"
+pin "@samaluk/ui-sdk-rails-stimulus/core", to: "/ui-sdk/core.js"
+pin "@samaluk/ui-sdk-rails-stimulus/adapter", to: "/ui-sdk/adapter.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 ```
 
 In `app/javascript/controllers/index.js`, import `registerUI` from
-`@ui-sdk-rails/stimulus` and call it with your existing Stimulus application.
+`@samaluk/ui-sdk-rails-stimulus` and call it with your existing Stimulus application.
 Link `/ui-sdk/adapter.css` from the Rails layout. Mirroring the whole directory
 keeps the chunk URLs intact. Repeat the copy when updating the adapter.
 
@@ -132,14 +139,16 @@ Pick a matching version from both registries and read its
 [release notes](https://github.com/samaluk/ui-sdk-rails/releases) for the
 upstream mapping and migration steps. Update the `Gemfile` version and run
 `bundle update ui-sdk-rails`. Install the same npm version with
-`npm install --save-exact @ui-sdk-rails/stimulus@NPM_VERSION` and commit both
+`npm install --save-exact @samaluk/ui-sdk-rails-stimulus@NPM_VERSION` and commit both
 lockfiles. For Importmap, replace the previously copied distribution with
 the new `dist` tree before deploying.
 
 To upgrade from Git and a local npm archive, replace the Git dependency
 with the registry `Gemfile` entry and replace the local npm dependency with
-the matching registry version. For a source-to-source upgrade, rebuild the
-archive and update both dependencies to the same source revision.
+the matching registry version. Update import specifiers and Importmap pins
+from earlier source builds to use `@samaluk/ui-sdk-rails-stimulus` and its
+subpaths. For a source-to-source upgrade, rebuild the archive and update both
+dependencies to the same source revision.
 
 Once installed, [render your first primitive](getting-started.md#render-tabs-from-a-view).
 For releases with Ruby typing support, see [Sorbet and Tapioca](typing.md).

@@ -12,7 +12,7 @@ import {
   type PrimitiveContext,
   type SwipeDraft,
   type SwipeOpen,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { open: SwipeOpen | null; swiping: SwipeDraft | null }
 

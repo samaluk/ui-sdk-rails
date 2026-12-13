@@ -9,7 +9,7 @@ Use these helpers for a custom status card or notification. For overlays or coll
 An application can call `enter` when a new card binds, `leave` when it is dismissed, and `dispose` if a Turbo replacement removes its owner first.
 
 ```ts
-import { animateIn, animateOut } from "@ui-sdk-rails/stimulus/core"
+import { animateIn, animateOut } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function cardMotion(card: HTMLElement, removeCard: () => void) {
   let stop: (() => void) | undefined

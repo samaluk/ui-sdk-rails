@@ -1,6 +1,6 @@
 ---
 name: ui-sdk-rails
-description: Build or test accessible Rails interfaces with UI SDK Rails. Use when a Rails app uses ui-sdk-rails or @ui-sdk-rails/stimulus, or when asked to install them, compose ViewComponent parts, integrate forms or Turbo, or register a custom primitive.
+description: Build or test accessible Rails interfaces with UI SDK Rails. Use when a Rails app uses ui-sdk-rails or @samaluk/ui-sdk-rails-stimulus, or when asked to install them, compose ViewComponent parts, integrate forms or Turbo, or register a custom primitive.
 ---
 
 # Build with UI SDK Rails
@@ -14,7 +14,7 @@ ViewComponent renders HTML and initial state. The shared Stimulus controller con
 - [Extend a primitive](references/extend.md) when existing parts and options cannot express the interaction.
 - [Verify behavior](references/verify.md) when checking keyboard, forms, or lifecycle requirements.
 
-For a packaged copy of these guides, open `docs/llms.txt` under `bundle show ui-sdk-rails` or `node_modules/@ui-sdk-rails/stimulus` when present. For live examples, start with the [Rails adapter context](https://samaluk.github.io/ui-sdk-rails/docs/llms.txt) and open the component's Markdown page. Use the [documentation index](https://samaluk.github.io/ui-sdk-rails/llms.txt) to find other sections. If you have an adapter checkout, use the source and guides from the application's pinned revision.
+For a packaged copy of these guides, open `docs/llms.txt` under `bundle show ui-sdk-rails` or `node_modules/@samaluk/ui-sdk-rails-stimulus` when present. For live examples, start with the [Rails adapter context](https://samaluk.github.io/ui-sdk-rails/docs/llms.txt) and open the component's Markdown page. Use the [documentation index](https://samaluk.github.io/ui-sdk-rails/llms.txt) to find other sections. If you have an adapter checkout, use the source and guides from the application's pinned revision.
 
 ## Keep Rails and browser state explicit
 

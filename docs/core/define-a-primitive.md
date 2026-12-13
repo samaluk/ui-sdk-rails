@@ -2,7 +2,7 @@
 
 Declare the options, state, actions and named parts that a Stimulus adapter can bind.
 
-Use `definePrimitive` from `@ui-sdk-rails/stimulus/core` to describe behavior. The definition produces a factory. Each mounted Rails root gets its own instance and store. Use [the Mute button walkthrough](build-a-component.md) for a complete definition.
+Use `definePrimitive` from `@samaluk/ui-sdk-rails-stimulus/core` to describe behavior. The definition produces a factory. Each mounted Rails root gets its own instance and store. Use [the Mute button walkthrough](build-a-component.md) for a complete definition.
 
 ## Options and state
 

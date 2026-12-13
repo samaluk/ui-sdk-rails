@@ -7,7 +7,7 @@ Use this behavior to edit a page outline or a sidebar folder hierarchy. The comm
 ## Bind an editable outline
 
 ```ts
-import { createChange, createTreeReorder, type PrimitiveContext, type TreeReorderDraft, type TreeReorderRow } from "@ui-sdk-rails/stimulus/core"
+import { createChange, createTreeReorder, type PrimitiveContext, type TreeReorderDraft, type TreeReorderRow } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { rows: TreeReorderRow[]; moving: TreeReorderDraft | null }
 type Options = { rows?: TreeReorderRow[] }

@@ -7,7 +7,7 @@ A work board can store all its columns as one `TransferLists` value. Each column
 ## Register the board lists and cards
 
 ```ts
-import { createChange, createTransfer, type PrimitiveContext, type TransferDraft, type TransferLists } from "@ui-sdk-rails/stimulus/core"
+import { createChange, createTransfer, type PrimitiveContext, type TransferDraft, type TransferLists } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { lists: TransferLists; moving: TransferDraft | null }
 type Options = { lists?: TransferLists }

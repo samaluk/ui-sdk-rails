@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import { menu } from "@ui-sdk/core/menu"
 import { countSubscriptions } from "../../../../../vendor/ui/tests/fixtures/perf"
 

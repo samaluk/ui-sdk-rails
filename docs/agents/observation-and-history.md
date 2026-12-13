@@ -7,7 +7,7 @@ Follow accepted changes and offer undo for local edits within one Rails interfac
 Import `observe` from the adapter and start observing before the relevant components connect. The callback receives the component ref, changed key, previous and new values, reason, and source. Look for `source === "agent"` to distinguish assistant-driven changes. Default observation reports a committed interaction such as a slider drag once. Set `live: true` to receive the intermediate changes instead.
 
 ```ts
-import { observe } from "@ui-sdk-rails/stimulus"
+import { observe } from "@samaluk/ui-sdk-rails-stimulus"
 
 const stop = observe(updateEditorActivity, {
   within: () => document.getElementById("draft-editor"),
@@ -23,7 +23,7 @@ Here `updateEditorActivity` is your application callback. A `within` function ca
 `createHistory` is experimental. Pass the original object returned by `createAgent` and scope its history to the draft editor. History records `value`, `checked`, and `pressed` by default. `entries()` and `position()` can drive a history UI. `seek(position)` moves to a position in the recorded changes, and `undoSource("agent")` selectively reverts assistant changes. Both return the changes they could not restore. Keep the history agent policy capable of restoring the relevant keys and check the returned failures before displaying a successful undo.
 
 ```ts
-import { createHistory } from "@ui-sdk-rails/stimulus"
+import { createHistory } from "@samaluk/ui-sdk-rails-stimulus"
 
 const history = createHistory(assistant, { within: editor })
 const failed = await history.undoSource("agent")

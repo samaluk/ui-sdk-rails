@@ -10,7 +10,7 @@ Set `data-controller="project-shortcut"` on the button and place a child with `d
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { ariaKeyshortcuts, formatShortcut, registerShortcut } from "@ui-sdk-rails/stimulus"
+import { ariaKeyshortcuts, formatShortcut, registerShortcut } from "@samaluk/ui-sdk-rails-stimulus"
 
 export default class extends Controller<HTMLButtonElement> {
   private unregister?: () => void

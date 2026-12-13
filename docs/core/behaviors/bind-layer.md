@@ -11,7 +11,7 @@ In the report inspector preview, open **Inspect report**, then **View access**. 
 Call `bindLayer` from the floating part's `bind` and return the cleanup. This excerpt assumes a custom primitive with boolean `open` state, an `inspector` part, and an `api.trigger()` getter that resolves the current trigger part.
 
 ```ts
-import { bindLayer } from "@ui-sdk-rails/stimulus/core"
+import { bindLayer } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 // Inside definePrimitive's slots.
 slots: (slot) => ({

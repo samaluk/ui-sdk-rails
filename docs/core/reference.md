@@ -8,10 +8,10 @@ The Rails adapter bundles the Core revision listed in the [architecture notes](.
 
 | Import from                          | Use it for                                                                                                                                                               |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@ui-sdk-rails/stimulus`             | Register Stimulus, register primitive definitions, look up mounted instances, and update options. It also exports the supported popup controllers and platform services. |
-| `@ui-sdk-rails/stimulus/core`        | Define a primitive, compose behaviors, and use helpers exported by the bundled Core.                                                                                     |
-| `@ui-sdk-rails/stimulus/testing`     | Test Core state or browser interactions with the pinned testing helpers.                                                                                                 |
-| `@ui-sdk-rails/stimulus/adapter.css` | Load the adapter’s structural styles for the supported primitives.                                                                                                       |
+| `@samaluk/ui-sdk-rails-stimulus`             | Register Stimulus, register primitive definitions, look up mounted instances, and update options. It also exports the supported popup controllers and platform services. |
+| `@samaluk/ui-sdk-rails-stimulus/core`        | Define a primitive, compose behaviors, and use helpers exported by the bundled Core.                                                                                     |
+| `@samaluk/ui-sdk-rails-stimulus/testing`     | Test Core state or browser interactions with the pinned testing helpers.                                                                                                 |
+| `@samaluk/ui-sdk-rails-stimulus/adapter.css` | Load the adapter’s structural styles for the supported primitives.                                                                                                       |
 
 The [utility export map](utilities.md) lists separately published upstream entry points such as text matching and date arithmetic. Share the bundled core for stateful behaviors, instance APIs, and services that participate in the primitive lifecycle.
 
@@ -44,7 +44,7 @@ See the [behavior index](behaviors/README.md) for the complete catalog.
 Some browser helpers work independently of a primitive. Call `announce` after the action succeeds, such as when a button copies a sharing link. Keep the visible description and any focus behavior with the application action.
 
 ```ts
-import { announce } from "@ui-sdk-rails/stimulus/core"
+import { announce } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export async function copySharingLink(url: string) {
   await navigator.clipboard.writeText(url)

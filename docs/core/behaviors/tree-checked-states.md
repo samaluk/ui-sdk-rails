@@ -14,7 +14,7 @@ Use the helpers when checking a folder should include its contents, such as choo
 ```ts
 import {
   createTreeCollection, toggleTreeChecked, treeCheckedStates,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const tree = createTreeCollection([
   { key: "reports", parent: null },

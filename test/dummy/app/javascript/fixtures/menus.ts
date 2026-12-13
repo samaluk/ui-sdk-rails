@@ -1,4 +1,4 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 import type { MenuApi } from "@ui-sdk/core/menu"
 import type { SelectApi } from "@ui-sdk/core/select"
 import { toText, type TokenInputValue } from "@ui-sdk/core/token-input"

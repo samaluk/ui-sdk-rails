@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createFocusRecovery,
   createRovingFocus,
@@ -6,7 +6,7 @@ import {
   elements,
   keepFocus,
   spatialMove,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function registerSpatialToolbar() {
   const toolbar = definePrimitive({

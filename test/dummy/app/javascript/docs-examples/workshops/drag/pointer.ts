@@ -1,11 +1,11 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   bindDrag,
   bindDragPreview,
   createAutoScroll,
   definePrimitive,
   type DragPreview,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const pointer = definePrimitive({
   name: "workshop-pointer-drag",

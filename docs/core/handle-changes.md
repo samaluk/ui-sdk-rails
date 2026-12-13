@@ -9,7 +9,7 @@ The Mute walkthrough toggles local state directly with `store.set`. Use `createC
 Replace the Mute walkthrough's TypeScript definition with this version. The Ruby component should render `option(:muted, option(:default_muted, false))` as its initial ARIA state, so the first response honors either mode.
 
 ```ts
-import { createChange, definePrimitive, type ChangeDetails } from "@ui-sdk-rails/stimulus/core"
+import { createChange, definePrimitive, type ChangeDetails } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type MuteOptions = {
   muted?: boolean
@@ -56,7 +56,7 @@ When only `default_muted:` is present, the instance owns the value. When Rails r
 This function binds application policy to a controlled button. Call it from a Stimulus controller scoped to your application view and call the returned cleanup when that scope disconnects.
 
 ```ts
-import { updateOptions } from "@ui-sdk-rails/stimulus"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 function bindMutePolicy(button: HTMLButtonElement, allowMute: () => boolean) {
   const lifecycle = new AbortController()

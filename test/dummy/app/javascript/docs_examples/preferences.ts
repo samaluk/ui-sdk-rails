@@ -1,5 +1,5 @@
-import { createPreference, registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { createPreference, registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const select = document.querySelector<HTMLSelectElement>("#docs-density")
 if (select) {

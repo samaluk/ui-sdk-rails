@@ -5,7 +5,7 @@ import {
   registerShortcut,
   type ToastContent,
   updateOptions,
-} from "@ui-sdk-rails/stimulus"
+} from "@samaluk/ui-sdk-rails-stimulus"
 import type { FileInputApi } from "@ui-sdk/core/file-input"
 
 export function mount(root: HTMLElement) {

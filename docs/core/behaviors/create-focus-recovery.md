@@ -9,7 +9,7 @@ Use recovery on a notification list whose dismiss actions remove rows through Tu
 Give rows stable keys and preserve the Rails-rendered list heading when streaming updates. Render that heading with `tabindex="-1"` so a keyboard user can receive programmatic focus there without adding another Tab stop.
 
 ```ts
-import { createFocusRecovery } from "@ui-sdk-rails/stimulus/core"
+import { createFocusRecovery } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function observeNotifications(heading: HTMLElement, rows: () => readonly HTMLElement[]) {
   return createFocusRecovery<{ position: number }>({

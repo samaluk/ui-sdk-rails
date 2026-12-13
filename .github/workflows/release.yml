@@ -127,7 +127,7 @@ jobs:
         run: gem push --host https://rubygems.org "$ARCHIVES/ui-sdk-rails-$GEM_VERSION.gem"
       - if: steps.registry.outputs.npm_missing == 'true'
         run: |
-          npm publish "$ARCHIVES/ui-sdk-rails-stimulus-$VERSION.tgz" --tag "$DIST_TAG" \
+          npm publish "$ARCHIVES/samaluk-ui-sdk-rails-stimulus-$VERSION.tgz" --tag "$DIST_TAG" \
             --access public --registry https://registry.npmjs.org
 
   verify:

@@ -1,11 +1,11 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createSpans,
   definePrimitive,
   elements,
   type Span,
   type SpansDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const review = { id: "review", track: "today", start: 10, end: 12 }
 const catalog = definePrimitive({

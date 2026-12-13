@@ -11,8 +11,8 @@ deployments can resolve its path from the lockfile.
 Register the controller once with the application's existing Stimulus instance. Add the adapter stylesheet to the app's CSS pipeline.
 
 ```js
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter.css"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter.css"
 import { application } from "./controllers/application"
 
 registerUI(application)

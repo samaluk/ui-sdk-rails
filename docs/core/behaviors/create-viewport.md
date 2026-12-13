@@ -11,7 +11,7 @@ import {
   createViewport,
   type PrimitiveContext,
   type Viewport,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { viewport: Viewport }
 

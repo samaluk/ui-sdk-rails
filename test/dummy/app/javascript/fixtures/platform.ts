@@ -8,9 +8,9 @@ import {
   registerPreferences,
   type ToastContent,
   updateOptions,
-} from "@ui-sdk-rails/stimulus"
+} from "@samaluk/ui-sdk-rails-stimulus"
 import type { ToastOptions } from "@ui-sdk/core/toast"
-import { createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 import {
   toastFixture,
   toastDuration,

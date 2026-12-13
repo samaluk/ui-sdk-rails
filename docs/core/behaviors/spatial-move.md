@@ -9,7 +9,7 @@ A dashboard can arrange project actions in cards that wrap at different widths. 
 Use this as the `api` method of a primitive whose state has a `focused: string | null` field and whose focusable parts use the `card` slot. Wire each slot with the same `tabIndex`, `keydown`, and `bind` calls as a standard roving group. [createRovingFocus](create-roving-focus.md#bind-the-actions)
 
 ```ts
-import { createRovingFocus, spatialMove, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createRovingFocus, spatialMove, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 function api(context: PrimitiveContext<{}, { focused: string | null }, "card">) {
   return {

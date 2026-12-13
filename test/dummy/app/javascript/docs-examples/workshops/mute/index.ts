@@ -1,5 +1,5 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { definePrimitive } from "@ui-sdk-rails/stimulus/core"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import { definePrimitive } from "@samaluk/ui-sdk-rails-stimulus/core"
 import "./mute.css"
 
 const muteButton = definePrimitive({

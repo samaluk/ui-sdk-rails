@@ -6,7 +6,7 @@ import {
   treeCheckedStates,
   type StickToBottom,
   type TreeCollection,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 import "./tree-feed.css"
 
 class TreeChecksController extends Controller<HTMLFieldSetElement> {

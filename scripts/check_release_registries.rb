@@ -55,9 +55,9 @@ ReleaseVersion.validate(core_version, version, gem_version)
 
 ruby_registry = "https://rubygems.org"
 npm_registry = "https://registry.npmjs.org"
-npm_package_url = "#{npm_registry}/@ui-sdk-rails%2Fstimulus"
+npm_package_url = "#{npm_registry}/@samaluk%2Fui-sdk-rails-stimulus"
 gem_bytes = root.join("ui-sdk-rails-#{gem_version}.gem").binread
-npm_bytes = root.join("ui-sdk-rails-stimulus-#{version}.tgz").binread
+npm_bytes = root.join("samaluk-ui-sdk-rails-stimulus-#{version}.tgz").binread
 
 gem_package = {
   name: "ui-sdk-rails",
@@ -68,10 +68,10 @@ gem_package = {
   digest: Digest::SHA256.hexdigest(gem_bytes)
 }
 npm_package = {
-  name: "@ui-sdk-rails/stimulus",
+  name: "@samaluk/ui-sdk-rails-stimulus",
   version: version,
   metadata: "#{npm_package_url}/#{version}",
-  archive: "#{npm_registry}/@ui-sdk-rails/stimulus/-/stimulus-#{version}.tgz",
+  archive: "#{npm_registry}/@samaluk/ui-sdk-rails-stimulus/-/ui-sdk-rails-stimulus-#{version}.tgz",
   bytes: npm_bytes,
   digest: "sha512-#{Base64.strict_encode64(Digest::SHA512.digest(npm_bytes))}"
 }

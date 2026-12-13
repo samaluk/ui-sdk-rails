@@ -13,7 +13,7 @@ import {
   type MoveDraft,
   type MovePoint,
   type PrimitiveContext,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = {
   positions: Record<string, MovePoint>

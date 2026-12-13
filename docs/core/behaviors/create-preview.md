@@ -11,7 +11,7 @@ import {
   createChange,
   createPreview,
   type PrimitiveContext,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { value: string; preview: string | null }
 

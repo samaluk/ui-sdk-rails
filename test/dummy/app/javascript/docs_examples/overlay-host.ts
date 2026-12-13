@@ -1,4 +1,4 @@
-import { confirm } from "@ui-sdk-rails/stimulus"
+import { confirm } from "@samaluk/ui-sdk-rails-stimulus"
 
 document.querySelector("#docs-confirm")?.addEventListener("click", async () => {
   const confirmed = await confirm({

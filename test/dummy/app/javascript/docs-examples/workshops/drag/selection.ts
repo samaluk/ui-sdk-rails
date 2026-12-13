@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createLasso,
   createSelection,
@@ -6,7 +6,7 @@ import {
   elements,
   live,
   type LassoDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const fileSelection = definePrimitive({
   name: "workshop-selection",

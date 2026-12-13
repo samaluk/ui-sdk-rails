@@ -9,7 +9,7 @@ Use this experimental helper in a custom primitive for renaming items in a list.
 Build the behavior in the primitive's `api`. Its commit callback is synchronous. Return `false` when a draft is invalid and let the application display a clear, accessible error.
 
 ```ts
-import { createInlineEdit, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createInlineEdit, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type Names = { editing: string | null; names: Record<string, string> }
 

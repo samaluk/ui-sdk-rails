@@ -9,7 +9,7 @@ Use this behavior when people need to select a block of editable cells, such as 
 The range is `null` until the user selects a block. A non-null range has an `anchor` and an `end`. The behavior uses grid focus to locate the active cell, which forms the selection when there is no explicit range.
 
 ```ts
-import { createCellRange, createGridFocus, type CellRange, type GridCell, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createCellRange, createGridFocus, type CellRange, type GridCell, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { active: GridCell | null; range: CellRange | null }
 

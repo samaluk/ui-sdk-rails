@@ -1,10 +1,10 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createArea,
   createPreview,
   definePrimitive,
   type AreaValue,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const themes = ["lagoon", "clay", "grove"]
 const editor = definePrimitive({

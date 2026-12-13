@@ -1,5 +1,9 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { createReorder, definePrimitive, type ReorderDraft } from "@ui-sdk-rails/stimulus/core"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import {
+  createReorder,
+  definePrimitive,
+  type ReorderDraft,
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 import { keyedParts, renderOrder } from "./layout"
 
 const queue = definePrimitive({

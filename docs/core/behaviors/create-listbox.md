@@ -9,7 +9,7 @@ Use the helper when a custom primitive has its own presentation or selection mod
 Create the helper once in your primitive's `api`. Keep the highlighted key separate from the selected value. The behavior manages the highlight and matching. Your primitive decides what pressing Enter or clicking an option does.
 
 ```ts
-import { createListbox, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createListbox, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type FilterState = { query: string; highlighted: string | null }
 
