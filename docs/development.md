@@ -87,6 +87,11 @@ skipping its upload. After a partial release, re-run failed jobs in the
 same workflow run to keep its source and archives. GitHub tags and records
 the release after both public archives pass verification and installation.
 
+If a workflow fix has since merged, dispatch from the current default branch
+with the original tested commit and its successful archive preparation run
+as `resume_run`. The workflow reuses that run's archives and requires at
+least one public artifact to match before uploading a missing package.
+
 Configure both trusted publishers for GitHub owner `samaluk`, repository
 `ui-sdk-rails`, and workflow `release.yml`. Leave the environment blank.
 
