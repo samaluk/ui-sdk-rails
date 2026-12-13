@@ -1,10 +1,10 @@
-# @ui-sdk-rails/stimulus
+# @samaluk/ui-sdk-rails-stimulus
 
 Connects server-rendered UI to Vercel UI SDK behavior through Stimulus 3.2.
 
 ```js
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter.css"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter.css"
 
 registerUI(application)
 ```
@@ -22,6 +22,6 @@ TypeScript declarations.
 
 Open the [local documentation index](docs/llms.txt) and
 [coding agent skill](skills/ui-sdk-rails/SKILL.md) under
-`node_modules/@ui-sdk-rails/stimulus` for the installed revision. Try the
+`node_modules/@samaluk/ui-sdk-rails-stimulus` for the installed revision. Try the
 [interactive Rails previews](https://samaluk.github.io/ui-sdk-rails/examples/) online.
 [UI SDK Rails](https://github.com/samaluk/ui-sdk-rails)

@@ -1,4 +1,4 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 import type { TypesOf } from "@ui-sdk/core"
 import type { CarouselApi } from "@ui-sdk/core/carousel"
 import type { pagination } from "@ui-sdk/core/pagination"

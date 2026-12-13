@@ -31,14 +31,14 @@ Use `with_trigger` and other named slots when the parts can render in order. Use
 Use `default_open:` for uncontrolled initial state. Use `open:` with an `openchange` listener when application code owns the state. The event detail contains the proposed `value`, the UI SDK `reason` and the originating event when available. A cancelable event can be prevented before the primitive accepts a state change.
 
 ```ts
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 const host = document.querySelector<HTMLElement>('[data-ui-instance-id="sharing"]')!
 const dialog = getPrimitive(host)
 const result = await dialog?.api.open()
 ```
 
-Import controller factories such as `createDialogController` and `createConfirm` from `@ui-sdk-rails/stimulus/core` so the controllers share the packaged UI SDK core. Call `updateOptions(host, { controller })` before or after Stimulus connects to attach a controller. Dialog and drawer open operations resolve with how the popup closed. Pass `payload` to a trigger or to `open({ payload })` to pass input to the same popup from several independent actions.
+Import controller factories such as `createDialogController` and `createConfirm` from `@samaluk/ui-sdk-rails-stimulus/core` so the controllers share the packaged UI SDK core. Call `updateOptions(host, { controller })` before or after Stimulus connects to attach a controller. Dialog and drawer open operations resolve with how the popup closed. Pass `payload` to a trigger or to `open({ payload })` to pass input to the same popup from several independent actions.
 
 For `close` parts of dialogs, alert dialogs and drawers, use `data-ui-action` when a consumer handles the close asynchronously. Listen for `action` on that button. Call its `event.detail.waitUntil(promise)` during dispatch. While the promise is pending, competing close actions stay disabled and the action part exposes its busy state. A rejected promise leaves the popup open. An action consumer may also cancel the event.
 

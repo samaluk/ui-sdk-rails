@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   byCell,
   byCellRange,
@@ -8,7 +8,7 @@ import {
   selects,
   type CellRange,
   type GridCell,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const budget = definePrimitive({
   name: "workshop-cell-range",

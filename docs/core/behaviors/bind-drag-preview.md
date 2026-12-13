@@ -9,7 +9,7 @@ Use a preview when a product tile is dragged onto a collection and its original 
 Start a preview only when the gesture begins. Measure the starting coordinates from the initial press, and remove the copy both on release and in the component cleanup.
 
 ```ts
-import { bindDrag, bindDragPreview, dragThreshold, type DragPreview } from "@ui-sdk-rails/stimulus/core"
+import { bindDrag, bindDragPreview, dragThreshold, type DragPreview } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function dragTile(
   tile: HTMLElement,

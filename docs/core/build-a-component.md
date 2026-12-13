@@ -9,7 +9,7 @@ A mute toggle needs one persistent label, one pressed state and one way to activ
 Put this in `app/javascript/mute-button.ts`. The core keeps the local state and updates the mounted button when the state changes.
 
 ```ts
-import { definePrimitive } from "@ui-sdk-rails/stimulus/core"
+import { definePrimitive } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export const muteButton = definePrimitive({
   name: "mute-button",
@@ -35,7 +35,7 @@ export const muteButton = definePrimitive({
 Add the registration alongside your existing Rails Stimulus setup. Run it during application boot so Turbo-inserted buttons can connect as well.
 
 ```ts
-import { registerPrimitive, registerUI } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive, registerUI } from "@samaluk/ui-sdk-rails-stimulus"
 import { application } from "./controllers/application"
 import { muteButton } from "./mute-button"
 

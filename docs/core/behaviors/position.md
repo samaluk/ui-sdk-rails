@@ -9,7 +9,7 @@ Use the helper for a custom floating element such as a chart annotation. A built
 This slot assumes your primitive provides an `anchor` getter on its API, and `open` in its state. That getter can return the current anchor element, a point such as `{ x: event.clientX, y: event.clientY }`, or a virtual anchor that implements `getBoundingClientRect()`. Render a keyboard-operable trigger as well as any pointer interaction that supplies an anchor.
 
 ```ts
-import { position } from "@ui-sdk-rails/stimulus/core"
+import { position } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 // Inside definePrimitive's slots, with state.open and api.anchor in scope.
 slots: (slot) => ({

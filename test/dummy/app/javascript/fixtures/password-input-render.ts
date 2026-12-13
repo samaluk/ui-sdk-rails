@@ -1,4 +1,4 @@
-import { getPrimitive } from "@ui-sdk-rails/stimulus"
+import { getPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 
 export function mount(root: HTMLElement) {
   const lifecycle = new AbortController()

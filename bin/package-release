@@ -12,6 +12,7 @@ dist_tag="$(ruby -Ilib -rui_sdk/version -r ./scripts/release_version -e '
   print ReleaseVersion.dist_tag(ARGV[1])
 ' "$core_version" "$version" "$gem_version")"
 test "$(jq -r '.packages["packages/stimulus"].version' package-lock.json)" = "$version"
+test "$(jq -r '.packages["packages/stimulus"].name' package-lock.json)" = "@samaluk/ui-sdk-rails-stimulus"
 test -s "docs/releases/$version.md"
 
 commit="$(git rev-parse HEAD)"
@@ -32,9 +33,9 @@ jq -n --arg commit "$commit" --arg coreCommit "$upstream" --arg coreVersion "$co
   '{commit: $commit, core: {version: $coreVersion, commit: $coreCommit}}' > packages/stimulus/dist/release.json
 
 gem_file="ui-sdk-rails-$gem_version.gem"
-npm_file="ui-sdk-rails-stimulus-$version.tgz"
+npm_file="samaluk-ui-sdk-rails-stimulus-$version.tgz"
 gem build ui-sdk-rails.gemspec --output "$output/$gem_file"
-npm pack --workspace @ui-sdk-rails/stimulus --pack-destination "$output" --silent
+npm pack --workspace @samaluk/ui-sdk-rails-stimulus --pack-destination "$output" --silent
 ruby scripts/check_package_docs.rb "$output/$gem_file"
 ruby scripts/check_package_docs.rb "$output/$npm_file"
 printf '%s\n' "$version" > "$output/version"

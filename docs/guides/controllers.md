@@ -8,8 +8,8 @@ A Stimulus controller can own a UI SDK controller handle. Create the handle thro
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { updateOptions } from "@ui-sdk-rails/stimulus"
-import { createDialogController } from "@ui-sdk-rails/stimulus/core"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
+import { createDialogController } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export default class extends Controller<HTMLElement> {
   static targets = ["dialog"]

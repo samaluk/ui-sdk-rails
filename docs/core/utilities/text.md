@@ -9,7 +9,7 @@ The Rails core entry point exports `pageLocale`, `userLocale`, `toLocale`, `isCo
 Set `lang` on the document or on the Rails region using the search. This example calls the application search callback when text is committed, including when the user confirms a word with an input method editor. It leaves composing text in the input until completion and avoids querying twice when a browser sends both a composition-end and an input event for the same text.
 
 ```ts
-import { isComposing, pageLocale } from "@ui-sdk-rails/stimulus/core"
+import { isComposing, pageLocale } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function watchSearch(
   input: HTMLInputElement,

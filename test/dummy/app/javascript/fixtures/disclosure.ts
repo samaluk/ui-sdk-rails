@@ -1,7 +1,7 @@
 import type { AccordionApi } from "@ui-sdk/core/accordion"
 import type { CollapsibleApi } from "@ui-sdk/core/collapsible"
 import type { TabsApi } from "@ui-sdk/core/tabs"
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 type Change = CustomEvent<{
   value: string | string[] | boolean | null

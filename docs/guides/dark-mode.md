@@ -40,8 +40,8 @@ Apply the styles to a single Rails-rendered scope when the theme belongs to one 
 Register the preference before the scope connects. Use a stable storage key for the application or theme scope.
 
 ```ts
-import { registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createColorScheme, createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createColorScheme, createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export const colorScheme = createColorScheme({
   defaultValue: "system",

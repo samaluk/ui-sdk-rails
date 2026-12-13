@@ -1,5 +1,5 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
-import { partState, type PrimitiveInstance } from "@ui-sdk-rails/stimulus/core"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
+import { partState, type PrimitiveInstance } from "@samaluk/ui-sdk-rails-stimulus/core"
 import type { ColorPickerApi } from "@ui-sdk/core/color-picker"
 import type { OTPInputSlotState } from "@ui-sdk/core/otp-input"
 import type { ImageCropperApi } from "@ui-sdk/core/image-cropper"

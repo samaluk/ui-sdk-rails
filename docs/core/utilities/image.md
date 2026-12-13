@@ -10,7 +10,7 @@ Read the active crop when the form data is constructed. This works with a normal
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { getPrimitive } from "@ui-sdk-rails/stimulus"
+import { getPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 
 type Crop = {
   x: number

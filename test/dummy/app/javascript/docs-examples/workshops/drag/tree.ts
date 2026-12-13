@@ -1,10 +1,10 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createTreeReorder,
   definePrimitive,
   type TreeReorderDraft,
   type TreeReorderRow,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 import { keyedParts, renderOrder } from "./layout"
 
 const outline = definePrimitive({

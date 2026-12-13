@@ -20,8 +20,8 @@ Add the registration to `app/javascript/application.js`, or to
 Use the Stimulus application Rails already starts when using stimulus-rails.
 
 ```js
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter.css"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter.css"
 import { application } from "./controllers/application"
 
 registerUI(application)
@@ -63,7 +63,7 @@ parts, extending behavior, and testing. Agents can also start at the
 guide for the component they are using. See [Build with an agent](docs/agents.md).
 
 Both packages ship the [local documentation index](docs/llms.txt). Open it in
-`bundle show ui-sdk-rails` or `node_modules/@ui-sdk-rails/stimulus` to read the
+`bundle show ui-sdk-rails` or `node_modules/@samaluk/ui-sdk-rails-stimulus` to read the
 version that matches your installation. In the gem, the skill is under
 `.agents/skills/ui-sdk-rails/`. In the npm package, it is under `skills/ui-sdk-rails/`.
 

@@ -9,7 +9,7 @@ Use edge scrolling to let a dragged card reach a destination farther down a long
 Update the helper using viewport coordinates during the drag. Recheck the target after each scroll frame. The element under the pointer can change while the pointer stays still.
 
 ```ts
-import { bindDrag, createAutoScroll, dragThreshold } from "@ui-sdk-rails/stimulus/core"
+import { bindDrag, createAutoScroll, dragThreshold } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function dragCard(
   handle: HTMLElement,

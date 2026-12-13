@@ -7,8 +7,8 @@ Use `createColorScheme` for an appearance setting. The state exposes `value` for
 ## Register a page-wide scheme
 
 ```ts
-import { registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createColorScheme, createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createColorScheme, createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export const colorScheme = createColorScheme({
   storage: createLocalStorage("project-color-scheme"),

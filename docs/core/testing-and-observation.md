@@ -6,10 +6,10 @@ Test the Rails response separately from the enhanced DOM. A rendered component s
 
 ## Test a primitive directly
 
-Import the pinned core helpers from `@ui-sdk-rails/stimulus/testing`. `mount` binds a test primitive independently of the Rails adapter. Use it for isolated behavior tests. `partAttrs`, `partState` and `partPresent` read the output of a named part. `checkServer` checks whether a core definition can render without reading browser state. Its markup string describes core slots, so Rails HTML still needs its own rendering test.
+Import the pinned core helpers from `@samaluk/ui-sdk-rails-stimulus/testing`. `mount` binds a test primitive independently of the Rails adapter. Use it for isolated behavior tests. `partAttrs`, `partState` and `partPresent` read the output of a named part. `checkServer` checks whether a core definition can render without reading browser state. Its markup string describes core slots, so Rails HTML still needs its own rendering test.
 
 ```ts
-import { checkServer } from "@ui-sdk-rails/stimulus/testing"
+import { checkServer } from "@samaluk/ui-sdk-rails-stimulus/testing"
 import { muteButton } from "./mute-button"
 
 const html = checkServer(muteButton, { defaultMuted: true }, "<root>Mute</root>")
@@ -44,8 +44,8 @@ In a browser-side test entry point, use `checkPattern(root, "tabs")` or another 
 Use its DOM events when you need a request's reason or cancellation. For committed state, subscribe to a connected instance and read the relevant part state. Return the subscription cleanup from the scope that subscribes.
 
 ```ts
-import { getPrimitive } from "@ui-sdk-rails/stimulus"
-import { partState } from "@ui-sdk-rails/stimulus/core"
+import { getPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import { partState } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 function observeSlider(root: HTMLElement, read: (value: unknown) => void) {
   const instance = getPrimitive(root)
@@ -57,6 +57,6 @@ function observeSlider(root: HTMLElement, read: (value: unknown) => void) {
 }
 ```
 
-For a change log across components, import `observe` and `elementOf` from `@ui-sdk-rails/stimulus`. Scope the observer to a view, start it before the components connect, and save its cleanup function. The [observation and history guide](../agents/observation-and-history.md) shows the Rails integration. [Pinned observation source](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/src/page/observe/observe.ts)
+For a change log across components, import `observe` and `elementOf` from `@samaluk/ui-sdk-rails-stimulus`. Scope the observer to a view, start it before the components connect, and save its cleanup function. The [observation and history guide](../agents/observation-and-history.md) shows the Rails integration. [Pinned observation source](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/src/page/observe/observe.ts)
 
 [Development commands](../development.md) · [Upstream conformance](https://samaluk.github.io/ui-sdk-rails/docs/conformance/)

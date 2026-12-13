@@ -12,7 +12,7 @@ import {
   createConnect,
   type ConnectDraft,
   type PrimitiveContext,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { edges: { from: string; to: string }[]; draft: ConnectDraft | null }
 

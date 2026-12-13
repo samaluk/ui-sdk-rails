@@ -9,7 +9,7 @@ Place a region once for the shared toaster. The view renders its initial placeme
 ```
 
 ```ts
-import { toast } from "@ui-sdk-rails/stimulus"
+import { toast } from "@samaluk/ui-sdk-rails-stimulus"
 
 toast.success("Changes saved")
 toast("Event created", {
@@ -54,7 +54,7 @@ Place `UI::OverlayHostComponent` in the application layout to render toast queue
 ```
 
 ```ts
-import { confirm } from "@ui-sdk-rails/stimulus"
+import { confirm } from "@samaluk/ui-sdk-rails-stimulus"
 
 if (
   await confirm({
@@ -76,8 +76,8 @@ In plain HTML, use `<div data-controller="ui-overlays"></div>` for the default h
 Register preferences before starting Stimulus. This example uses the core preference object and its local storage binding.
 
 ```ts
-import { createPreference, registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { createPreference, registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const density = createPreference({
   values: ["comfortable", "compact"],

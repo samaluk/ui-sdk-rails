@@ -9,7 +9,7 @@ Use a virtualizer for a long Rails activity feed backed by paginated data. The h
 This fixed-height example fills a positioned list body. Rails can render the initial page of rows and pass the same entries to the controller when it connects.
 
 ```ts
-import { createVirtualizer } from "@ui-sdk-rails/stimulus/core"
+import { createVirtualizer } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type Entry = { id: string; label: string }
 

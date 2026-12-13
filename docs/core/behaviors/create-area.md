@@ -12,7 +12,7 @@ import {
   createChange,
   type AreaValue,
   type PrimitiveContext,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { focalPoint: AreaValue }
 

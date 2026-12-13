@@ -9,7 +9,7 @@ Use `bindDrag` for a custom pointer interaction, such as dragging a crop marker 
 This example follows horizontal movement in viewport pixels. Call it from a `pointerdown` handler. Store its cleanup and call it before starting another drag or when removing the component.
 
 ```ts
-import { bindDrag, dragThreshold } from "@ui-sdk-rails/stimulus/core"
+import { bindDrag, dragThreshold } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function dragMarker(
   handle: HTMLElement,

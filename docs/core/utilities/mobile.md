@@ -2,7 +2,7 @@
 
 Keep a Rails form usable around the on-screen keyboard, safe areas, and changing pointer capabilities.
 
-Use `bindViewport` for the visual viewport and `bindAvoidKeyboard` for an element the keyboard would otherwise cover. Both helpers come from `@ui-sdk-rails/stimulus/core`.
+Use `bindViewport` for the visual viewport and `bindAvoidKeyboard` for an element the keyboard would otherwise cover. Both helpers come from `@samaluk/ui-sdk-rails-stimulus/core`.
 
 ## Keep the submit bar visible
 
@@ -10,7 +10,7 @@ This controller projects viewport measurements onto the form, then lifts a fixed
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { bindAvoidKeyboard, bindViewport } from "@ui-sdk-rails/stimulus/core"
+import { bindAvoidKeyboard, bindViewport } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export class ComposerController extends Controller<HTMLFormElement> {
   static targets = ["actions"]
@@ -68,6 +68,6 @@ For a presentation-only difference, CSS media queries can handle the first paint
 
 ## Match an automatic popup
 
-Import `matchesSheet` from `@ui-sdk-rails/stimulus/core` and call it as an application-owned panel opens. It returns true at widths up to 640 CSS pixels with a coarse primary pointer. It returns false on the server. Built-in popups with `presentation: :auto` make the same decision on each open.
+Import `matchesSheet` from `@samaluk/ui-sdk-rails-stimulus/core` and call it as an application-owned panel opens. It returns true at widths up to 640 CSS pixels with a coarse primary pointer. It returns false on the server. Built-in popups with `presentation: :auto` make the same decision on each open.
 
 In the report workshop, the custom inspector docks at the bottom when `matchesSheet()` is true. Otherwise `position` anchors it to the report button. Its nested Rails Popover uses `presentation: :auto` to show access details. [Input hints](../behaviors/input-hints.md) · [Dialogs and popups](../../primitives/popups.md) · [Upstream Mobile guide](https://ui-sdk.dev/docs/core/mobile)

@@ -13,7 +13,7 @@ import {
   type PrimitiveContext,
   type Span,
   type SpansDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type Booking = Span & { title: string }
 type State = { bookings: Booking[]; draft: SpansDraft<Booking> | null }

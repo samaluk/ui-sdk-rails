@@ -1,6 +1,6 @@
 import { Application } from "@hotwired/stimulus"
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter.css"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter.css"
 import { registerEmployeePicker } from "./employee-picker"
 import "./playground.css"
 

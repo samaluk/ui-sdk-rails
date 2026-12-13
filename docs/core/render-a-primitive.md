@@ -6,10 +6,10 @@ A core definition and the Rails view meet through a name and a set of parts. Reg
 
 ## Choose an adapter entry point
 
-Use `registerUI` from `@ui-sdk-rails/stimulus` when your app uses the standard component catalog. That entry point also exports `registerPrimitive` for your custom definitions. For an app with its own catalog, use the smaller adapter entry point.
+Use `registerUI` from `@samaluk/ui-sdk-rails-stimulus` when your app uses the standard component catalog. That entry point also exports `registerPrimitive` for your custom definitions. For an app with its own catalog, use the smaller adapter entry point.
 
 ```ts
-import { registerAdapter, registerPrimitive } from "@ui-sdk-rails/stimulus/adapter"
+import { registerAdapter, registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus/adapter"
 import { application } from "./controllers/application"
 import { muteButton } from "./mute-button"
 

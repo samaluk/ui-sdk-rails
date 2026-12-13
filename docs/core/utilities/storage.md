@@ -2,7 +2,7 @@
 
 Keep browser preferences across visits and let Rails render cookie-backed defaults.
 
-Choose storage by lifetime and ownership. The helpers are available from `@ui-sdk-rails/stimulus/core` and store strings.
+Choose storage by lifetime and ownership. The helpers are available from `@samaluk/ui-sdk-rails-stimulus/core` and store strings.
 
 | Helper | Lifetime and scope | First paint |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ A Stimulus controller can restore a text draft when a form first connects and sa
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { createSessionStorage, type ValueStorage } from "@ui-sdk-rails/stimulus/core"
+import { createSessionStorage, type ValueStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export class DraftController extends Controller<HTMLTextAreaElement> {
   static values = { key: String }

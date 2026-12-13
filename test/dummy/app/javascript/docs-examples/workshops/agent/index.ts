@@ -1,5 +1,5 @@
 import { Controller, type Application } from "@hotwired/stimulus"
-import { createAgent, updateOptions } from "@ui-sdk-rails/stimulus"
+import { createAgent, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 import "./agent.css"
 
 const draftLabel = "Draft project name"

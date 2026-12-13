@@ -52,7 +52,7 @@ breakpoint, the slides remain readable and the carousel controls are hidden.
 
 Use `--carousel-page-height` to size the viewport to the tallest slide in the
 current page. Import `createCarouselController` from
-`@ui-sdk-rails/stimulus/core` for external controls that read `canPrevious`
+`@samaluk/ui-sdk-rails-stimulus/core` for external controls that read `canPrevious`
 and `canNext` in its state and update through `subscribe(listener)`.
 
 ## Pagination

@@ -1,10 +1,10 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createTransfer,
   definePrimitive,
   type TransferDraft,
   type TransferLists,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 import { keyedParts, renderOrder } from "./layout"
 
 const board = definePrimitive({

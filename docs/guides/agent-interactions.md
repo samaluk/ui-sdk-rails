@@ -26,7 +26,7 @@ a person or the bridge requested them.
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { updateOptions } from "@ui-sdk-rails/stimulus"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 export default class extends Controller {
   accept(event: CustomEvent<{ value: unknown }>) {
@@ -44,7 +44,7 @@ export default class extends Controller {
 Import the agent bridge from the same package that binds the components. Create it in the browser and keep it inside application code. Run an initial read after Stimulus has connected the relevant UI.
 
 ```ts
-import { createAgent } from "@ui-sdk-rails/stimulus"
+import { createAgent } from "@samaluk/ui-sdk-rails-stimulus"
 
 let draftRef: string | undefined
 const assistant = createAgent({
@@ -98,6 +98,6 @@ The full upstream app walkthrough uses a different frontend adapter. Its server 
 
 ## Verify with test helpers
 
-Use `@ui-sdk-rails/stimulus/testing` in browser test code. For example, `checkPattern(root, "tabs")` tests roles, names, state, and key behavior against the supported tabs pattern. `checkServer` inspects what a core primitive renders without a DOM. To verify a Rails response, also test the actual ViewComponent output with JavaScript disabled. Keep test helpers and runtime tool registration in their respective application entry points.
+Use `@samaluk/ui-sdk-rails-stimulus/testing` in browser test code. For example, `checkPattern(root, "tabs")` tests roles, names, state, and key behavior against the supported tabs pattern. `checkServer` inspects what a core primitive renders without a DOM. To verify a Rails response, also test the actual ViewComponent output with JavaScript disabled. Keep test helpers and runtime tool registration in their respective application entry points.
 
 Test that a runtime assistant can make an allowed draft change, that disallowed actions fail, and that the same Rails authorization still applies when a form is eventually submitted.

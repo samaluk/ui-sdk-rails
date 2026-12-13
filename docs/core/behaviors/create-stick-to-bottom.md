@@ -9,7 +9,7 @@ Attach the behavior to the scrollable region in a chat or job log. Turbo Streams
 Use a named region with `tabindex="0"` so keyboard users can reach and scroll it. A chat transcript can use `role="log"` with an accessible name. Place the jump button outside the scroller.
 
 ```ts
-import { createStickToBottom } from "@ui-sdk-rails/stimulus/core"
+import { createStickToBottom } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function followLog(scroller: HTMLElement, jump: HTMLButtonElement) {
   const stick = createStickToBottom()

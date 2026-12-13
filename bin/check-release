@@ -11,14 +11,14 @@ upstream="$(git rev-parse HEAD:vendor/ui)"
 (cd "$archives" && sha256sum -c SHA256SUMS)
 
 gem_package="$archives/ui-sdk-rails-$gem_version.gem"
-npm_package="$archives/ui-sdk-rails-stimulus-$version.tgz"
+npm_package="$archives/samaluk-ui-sdk-rails-stimulus-$version.tgz"
 gem_flags=()
 case "${2:-}" in
   '') ;;
   --public)
     gem_package=ui-sdk-rails
     gem_flags=(--version "$gem_version" --remote)
-    npm_package="@ui-sdk-rails/stimulus@$version"
+    npm_package="@samaluk/ui-sdk-rails-stimulus@$version"
     ;;
   *) exit 2 ;;
 esac
@@ -53,16 +53,17 @@ node --input-type=module - "$version" "$core_version" "$commit" "$upstream" <<'J
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { Controller } from "@hotwired/stimulus"
-import { registerUI } from "@ui-sdk-rails/stimulus"
-import "@ui-sdk-rails/stimulus/adapter"
-import "@ui-sdk-rails/stimulus/core"
-import "@ui-sdk-rails/stimulus/testing"
+import { registerUI } from "@samaluk/ui-sdk-rails-stimulus"
+import "@samaluk/ui-sdk-rails-stimulus/adapter"
+import "@samaluk/ui-sdk-rails-stimulus/core"
+import "@samaluk/ui-sdk-rails-stimulus/testing"
 
 const [, , version, core, commit, upstream] = process.argv
-const root = new URL("../", import.meta.resolve("@ui-sdk-rails/stimulus"))
+const root = new URL("../", import.meta.resolve("@samaluk/ui-sdk-rails-stimulus"))
 const json = (file) => JSON.parse(readFileSync(new URL(file, root), "utf8"))
 const manifest = json("package.json")
 const release = json("dist/release.json")
+assert.equal(manifest.name, "@samaluk/ui-sdk-rails-stimulus")
 assert.equal(manifest.version, version)
 assert.equal(release.commit, commit)
 assert.equal(release.core.version, core)

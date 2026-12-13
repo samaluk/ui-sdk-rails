@@ -9,8 +9,8 @@ Start with a built-in part, option, or cancelable event when it covers the inter
 Define a `Feature` that binds an output to the Combobox's public `getValue()` method. The summary subscribes to the store and releases the subscription when the part leaves. Restore the initial server text when this binding is disposed so a Turbo cache snapshot starts from the markup Rails authored.
 
 ```ts
-import { comboboxConfiguration, registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { combobox, type ComboboxApi, type Feature } from "@ui-sdk-rails/stimulus/core"
+import { comboboxConfiguration, registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import { combobox, type ComboboxApi, type Feature } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const selectionSummary: Feature<ComboboxApi> = {
   slots: {

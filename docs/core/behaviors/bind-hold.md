@@ -8,7 +8,7 @@ Bind a button directly from Stimulus or return the binding from a primitive's sl
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { bindHold } from "@ui-sdk-rails/stimulus/core"
+import { bindHold } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export default class extends Controller<HTMLButtonElement> {
   private unbind?: () => void

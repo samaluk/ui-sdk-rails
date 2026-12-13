@@ -1,4 +1,4 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 import { createAsyncOptions, type AsyncOptions } from "@ui-sdk/core/async-options"
 import {
   changedItems as changedFruits,

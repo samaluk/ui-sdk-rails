@@ -12,7 +12,7 @@ Give each node a stable, unique value across the tree. Omit `children` for leave
 import {
   createTreeCollection, treeDataNodes, visibleTreeRows,
   type TreeItemData,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const items: TreeItemData[] = [
   { value: "reports", label: "Reports", children: [

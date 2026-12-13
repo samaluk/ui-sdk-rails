@@ -2,7 +2,7 @@
 
 Announce results, respect text direction, and show shortcuts with the user's platform conventions.
 
-These helpers come from `@ui-sdk-rails/stimulus/core`. Use them in an application Stimulus controller or a custom primitive.
+These helpers come from `@samaluk/ui-sdk-rails-stimulus/core`. Use them in an application Stimulus controller or a custom primitive.
 
 ## Announce a result
 
@@ -10,7 +10,7 @@ The shared live region is useful for a background action whose result would othe
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { announce, prepareAnnouncements } from "@ui-sdk-rails/stimulus/core"
+import { announce, prepareAnnouncements } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export class CopyController extends Controller {
   static values = { text: String }
@@ -45,7 +45,7 @@ Use a named button for `click->copy#copy`, a visible text element for the `statu
 Render the right `lang` and `dir` attributes from Rails. Read direction from the element at the time of a key press. It can differ from the document direction when the control is inside a localized section.
 
 ```ts
-import { isRTL } from "@ui-sdk-rails/stimulus/core"
+import { isRTL } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 function advances(event: KeyboardEvent, element: HTMLElement) {
   return event.key === (isRTL(element) ? "ArrowLeft" : "ArrowRight")
@@ -56,6 +56,6 @@ Use CSS logical properties such as `padding-inline-start` and test an actual rig
 
 ## Label keyboard shortcuts
 
-Use `mod` for Command on Apple platforms and Control elsewhere. `formatShortcut` produces the label for sighted users. `ariaKeyshortcuts` produces the attribute value. For a page-level shortcut, use `registerShortcut` from `@ui-sdk-rails/stimulus` and return or call its stop function when the owner disconnects. For alternatives such as `"mod+alt+m mod+alt+p"`, the formatted hint names the first shortcut and the ARIA attribute lists both. A local `keydown` listener can use `matchesShortcut(event, "mod+alt+m mod+alt+p")` to recognize either binding.
+Use `mod` for Command on Apple platforms and Control elsewhere. `formatShortcut` produces the label for sighted users. `ariaKeyshortcuts` produces the attribute value. For a page-level shortcut, use `registerShortcut` from `@samaluk/ui-sdk-rails-stimulus` and return or call its stop function when the owner disconnects. For alternatives such as `"mod+alt+m mod+alt+p"`, the formatted hint names the first shortcut and the ARIA attribute lists both. A local `keydown` listener can use `matchesShortcut(event, "mod+alt+m mod+alt+p")` to recognize either binding.
 
 Keep a visible control for the same action. Set the platform-specific label at connection, and avoid claiming a key that belongs to browser or text editing behavior. [Shortcuts](../behaviors/shortcuts.md) · [Upstream Platform guide](https://ui-sdk.dev/docs/core/platform)

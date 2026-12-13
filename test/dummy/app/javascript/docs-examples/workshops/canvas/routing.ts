@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createConnect,
   createViewport,
@@ -6,7 +6,7 @@ import {
   elements,
   partState,
   type ConnectDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const points: Record<string, { x: number; y: number }> = {
   feed: { x: 48, y: 88 },

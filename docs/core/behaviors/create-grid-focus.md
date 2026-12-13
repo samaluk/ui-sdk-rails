@@ -9,8 +9,8 @@ Use this for a compact permissions editor where each cell has a keyboard action.
 This definition assumes Rails renders three rows and two columns. Render a `row` part around each row's `cell` parts and give every cell a distinct part ID. Put the same numeric coordinates in the part props that you use to render its label and initial Tab stop.
 
 ```ts
-import { createGridFocus, definePrimitive, type GridCell } from "@ui-sdk-rails/stimulus/core"
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { createGridFocus, definePrimitive, type GridCell } from "@samaluk/ui-sdk-rails-stimulus/core"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 
 const permissionGrid = definePrimitive({
   name: "permission-grid",

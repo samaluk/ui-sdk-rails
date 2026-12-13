@@ -1,4 +1,4 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 import type { InputGroupState } from "@ui-sdk/core/input"
 
 type Change<Value> = {

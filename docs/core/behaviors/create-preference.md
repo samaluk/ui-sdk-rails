@@ -8,8 +8,8 @@ A table-density choice is useful across many Rails views. Keep one preference ob
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { createPreference, registerPreferences } from "@ui-sdk-rails/stimulus"
-import { createLocalStorage } from "@ui-sdk-rails/stimulus/core"
+import { createPreference, registerPreferences } from "@samaluk/ui-sdk-rails-stimulus"
+import { createLocalStorage } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const density = createPreference({
   values: ["comfortable", "compact"],

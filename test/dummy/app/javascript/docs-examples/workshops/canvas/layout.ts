@@ -1,4 +1,4 @@
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createMove,
   createResize,
@@ -8,7 +8,7 @@ import {
   type MovePoint,
   type ResizeBox,
   type ResizeDraft,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const key = "metrics"
 const column = 208

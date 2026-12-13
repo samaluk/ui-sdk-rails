@@ -21,7 +21,7 @@ For an enhanced code input that still submits a single native value, use the OTP
 The helper returns camel-case property names. When setting DOM attributes, normalize the names to HTML spelling and remove hints that belonged to the previous purpose.
 
 ```ts
-import { inputHints, type InputHintKind } from "@ui-sdk-rails/stimulus/core"
+import { inputHints, type InputHintKind } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function setFieldHints(field: HTMLInputElement, kind: InputHintKind) {
   const hints = inputHints(kind)

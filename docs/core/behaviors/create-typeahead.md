@@ -9,7 +9,7 @@ Use typeahead when focus is already in a custom, non-editable collection such as
 Create one search function per connected collection. Pass the current items in DOM order and exclude unavailable items according to the collection's focus rules. This helper takes the application's existing item enumerator so it sees items replaced by a Turbo Stream on the next key press.
 
 ```ts
-import { createTypeahead, isComposing, isTypeaheadKey, labelOf } from "@ui-sdk-rails/stimulus/core"
+import { createTypeahead, isComposing, isTypeaheadKey, labelOf } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function installTypeahead(root: HTMLElement, items: () => HTMLElement[]) {
   const search = createTypeahead(700)

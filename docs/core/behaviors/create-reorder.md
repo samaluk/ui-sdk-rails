@@ -7,7 +7,7 @@ Use this behavior for a play queue or to let people arrange columns in a report.
 ## Configure a reorderable queue
 
 ```ts
-import { createChange, createReorder, type PrimitiveContext, type ReorderDraft } from "@ui-sdk-rails/stimulus/core"
+import { createChange, createReorder, type PrimitiveContext, type ReorderDraft } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { order: string[]; moving: ReorderDraft | null }
 type Options = { order?: string[] }

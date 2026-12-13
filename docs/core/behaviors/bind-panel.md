@@ -9,7 +9,7 @@ Accordion and Collapsible already bind their panels for you. Use this helper whe
 Keep a panel rendered while it is open or exiting. The section below wires the element to a store inside the panel slot's `bind`. Return the cleanup so a Turbo replacement releases its subscription and pending motion.
 
 ```ts
-import { bindPanel, type Store } from "@ui-sdk-rails/stimulus/core"
+import { bindPanel, type Store } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type PanelState = { open: boolean; exiting: boolean }
 

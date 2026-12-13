@@ -9,7 +9,7 @@ Drawer and Carousel provide drag and swipe interactions through their Rails comp
 The browser can keep the draft position while Rails owns the accepted value. Give the same control keyboard actions that change the accepted value through the same update path.
 
 ```ts
-import { bindDrag, dragThreshold } from "@ui-sdk-rails/stimulus/core"
+import { bindDrag, dragThreshold } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 export function connectScrubber(
   thumb: HTMLElement,
@@ -45,4 +45,4 @@ export function connectScrubber(
 
 ## Gesture math in upstream core
 
-Upstream publishes `createVelocityTracker`, `projectDistance`, `solveSpring`, `rubberBand` and `sectorOf` through its dedicated `@ui-sdk/core/gesture` entry point. These exports are upstream-only at the Rails pin. The Rails package exposes `bindDrag` and `dragThreshold` through `@ui-sdk-rails/stimulus/core`. [Upstream behavior reference](https://ui-sdk.dev/docs/core/behaviors/gestures), [Pinned gesture exports](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/src/foundation/motion/gesture.ts)
+Upstream publishes `createVelocityTracker`, `projectDistance`, `solveSpring`, `rubberBand` and `sectorOf` through its dedicated `@ui-sdk/core/gesture` entry point. These exports are upstream-only at the Rails pin. The Rails package exposes `bindDrag` and `dragThreshold` through `@samaluk/ui-sdk-rails-stimulus/core`. [Upstream behavior reference](https://ui-sdk.dev/docs/core/behaviors/gestures), [Pinned gesture exports](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/src/foundation/motion/gesture.ts)

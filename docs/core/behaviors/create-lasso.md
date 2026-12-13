@@ -9,7 +9,7 @@ Use lasso selection to add a pointer shortcut to a file board or seat map. Keep 
 Keep the draft initially `null`. Pass the slot name for selectable items and a change handler for the committed selection. A lasso measures the bound item boxes when the gesture starts and commits once on release. Starting with Shift adds to the current selection. Escape discards the draft.
 
 ```ts
-import { createChange, createLasso, type LassoDraft, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createChange, createLasso, type LassoDraft, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { value: string[]; rectangle: LassoDraft | null }
 type Options = { value?: string[] }

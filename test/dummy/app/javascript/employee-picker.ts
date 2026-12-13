@@ -1,5 +1,5 @@
-import { comboboxConfiguration, registerPrimitive } from "@ui-sdk-rails/stimulus"
-import { combobox, type ComboboxApi, type Feature } from "@ui-sdk-rails/stimulus/core"
+import { comboboxConfiguration, registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
+import { combobox, type ComboboxApi, type Feature } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const employeeSummary: Feature<ComboboxApi> = {
   slots: {

@@ -14,7 +14,7 @@ Use a controlled option when application rules must accept each change. This set
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
-import { updateOptions } from "@ui-sdk-rails/stimulus"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 export default class extends Controller<HTMLElement> {
   change(event: CustomEvent<{ value: string }>) {
@@ -36,4 +36,4 @@ Register this application controller as `settings-tabs`. Use `open` with `opench
 
 Change details include the proposed `value` and may include the reason, source, or originating event. For a dialog close or another supported async action, call `event.detail.waitUntil(promise)` during dispatch so the primitive can represent pending work and respond to rejection. [Dialogs and popups](../primitives/popups.md#behavior-and-state)
 
-For an application readout, `getPrimitive(root)` exposes the mounted instance. Use `partState` from `@ui-sdk-rails/stimulus/core` to read a specific part and `instance.subscribe` to observe changes. Call the returned unsubscribe function when the readout disconnects. [Using primitives](../usage.md#state-and-dom-events)
+For an application readout, `getPrimitive(root)` exposes the mounted instance. Use `partState` from `@samaluk/ui-sdk-rails-stimulus/core` to read a specific part and `instance.subscribe` to observe changes. Call the returned unsubscribe function when the readout disconnects. [Using primitives](../usage.md#state-and-dom-events)

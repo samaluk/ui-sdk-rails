@@ -36,7 +36,7 @@ Leave selection and keyboard navigation with the Combobox. Render a labeled inpu
 ```ts
 import { Controller } from "@hotwired/stimulus"
 import { createAsyncOptions } from "@ui-sdk/core/async-options"
-import { updateOptions } from "@ui-sdk-rails/stimulus"
+import { updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
 
 type City = { value: string; label: string }
 

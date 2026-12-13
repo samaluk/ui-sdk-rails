@@ -11,7 +11,7 @@ The selection is a `string[]` in primitive state. Give each selectable part a st
 This helper can be called in a primitive's `api(context)`. The application supplies the current row order and a predicate for rows it allows users to select.
 
 ```ts
-import { createChange, createSelection, type PrimitiveContext } from "@ui-sdk-rails/stimulus/core"
+import { createChange, createSelection, type PrimitiveContext } from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type State = { value: string[] }
 type Options = { value?: string[] }

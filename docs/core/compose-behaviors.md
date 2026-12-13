@@ -7,14 +7,14 @@ For a filter toolbar, focus and selection serve separate purposes. Arrow keys mo
 ## Put the behaviors in one API
 
 ```ts
-import { registerPrimitive } from "@ui-sdk-rails/stimulus"
+import { registerPrimitive } from "@samaluk/ui-sdk-rails-stimulus"
 import {
   createChange,
   createRovingFocus,
   createSelection,
   definePrimitive,
   type ChangeDetails,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 type FilterOptions = {
   defaultValue?: string[]

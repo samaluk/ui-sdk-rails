@@ -93,10 +93,10 @@ Configure both trusted publishers for GitHub owner `samaluk`, repository
 - For the initial gem, create a [pending RubyGems trusted publisher](https://rubygems.org/profile/oidc/pending_trusted_publishers)
   for `ui-sdk-rails`. Set the repository's Actions variable
   `RUBYGEMS_OWNER_ID` to the publisher account's numeric RubyGems user ID.
-- An npm maintainer with publish rights for `@ui-sdk-rails` must bootstrap
+- An npm maintainer with publish rights for `@samaluk` must bootstrap
   the first package version using the verified workflow artifact and its
   `SHA256SUMS`. For the first beta, use
-  `npm publish ./ui-sdk-rails-stimulus-0.1.0-beta.25.tgz --access public --tag beta`
+  `npm publish ./samaluk-ui-sdk-rails-stimulus-0.1.0-beta.25.tgz --access public --tag beta`
   with interactive npm authentication and 2FA. In the package's
   [trusted publishing settings](https://docs.npmjs.com/trusted-publishers/),
   authorize GitHub Actions and enable direct publishing for later versions.

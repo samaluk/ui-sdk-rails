@@ -1,5 +1,5 @@
-import { getPrimitive, updateOptions } from "@ui-sdk-rails/stimulus"
-import { createAlertDialogController } from "@ui-sdk-rails/stimulus/core"
+import { getPrimitive, updateOptions } from "@samaluk/ui-sdk-rails-stimulus"
+import { createAlertDialogController } from "@samaluk/ui-sdk-rails-stimulus/core"
 import { createConfirm, createDialogController } from "@ui-sdk/core/dialog"
 import { shortcuts } from "@ui-sdk/core/shortcuts"
 import { createDrawerController } from "@ui-sdk/core/drawer"

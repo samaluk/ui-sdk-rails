@@ -5,7 +5,7 @@ import {
   createVirtualizer,
   definePrimitive,
   type GridCell,
-} from "@ui-sdk-rails/stimulus/core"
+} from "@samaluk/ui-sdk-rails-stimulus/core"
 
 const rowCount = 500
 const rowHeight = 40
