@@ -7,11 +7,10 @@ Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
 ## Install from the registries
 
-Choose a release listed on both [RubyGems](https://rubygems.org/gems/ui-sdk-rails)
-and [npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus). Use the
-[source installation](#install-from-source) until the same version is available
-from both registries. The examples below use the planned first beta, written
-`0.1.0.beta.25` on RubyGems and `0.1.0-beta.25` on npm.
+The beta.25 release is available as
+[`ui-sdk-rails` `0.1.0.beta.25` on RubyGems](https://rubygems.org/gems/ui-sdk-rails/versions/0.1.0.beta.25)
+and [`@samaluk/ui-sdk-rails-stimulus` `0.1.0-beta.25` on npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus/v/0.1.0-beta.25).
+Use [source installation](#install-from-source) to try an unreleased revision.
 
 Add the gem to your Rails application's `Gemfile`, then run `bundle install`.
 
@@ -135,10 +134,10 @@ React, Vue, Solid, Svelte or Web Components runtime.
 
 ## Upgrade both packages together
 
-Pick a matching version from both registries and read its
+Pick a release and check its
 [release notes](https://github.com/samaluk/ui-sdk-rails/releases) for the
-upstream mapping and migration steps. Update the `Gemfile` version and run
-`bundle update ui-sdk-rails`. Install the same npm version with
+paired gem and npm versions, upstream mapping and migration steps. Update the
+`Gemfile` version and run `bundle update ui-sdk-rails`. Install the paired npm version with
 `npm install --save-exact @samaluk/ui-sdk-rails-stimulus@NPM_VERSION` and commit both
 lockfiles. For Importmap, replace the previously copied distribution with
 the new `dist` tree before deploying.

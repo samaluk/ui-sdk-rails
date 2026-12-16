@@ -5,14 +5,23 @@ to `@ui-sdk/core@0.1.0-beta.25` at `7213cd402c7b42982bacd6d87ee654f97788a92f`.
 
 ## Package releases
 
-The first registry build pairs gem `0.1.0.beta.25` with npm
-`0.1.0-beta.25` on the `beta` dist-tag. Both archives carry the Rails source
-commit, the Apache 2.0 license and the pinned upstream notice. The packaging
-check verified the links in 102 documentation files in each archive. Four
-release-version tests with 21 assertions cover beta mapping, stable patches,
-and partial release retries. [Maintainer workflow](development.md#package-and-release)
+The [beta.25 release](https://github.com/samaluk/ui-sdk-rails/releases/tag/v0.1.0-beta.25)
+pairs gem `0.1.0.beta.25` with npm `0.1.0-beta.25` on the `beta` dist-tag.
+Both public downloads matched the verified archives from Rails commit
+`98227b69417e45a10f55374cf96c330791ae6ea7` byte for byte. The clean consumer
+check installed both packages, rendered Tabs markup, registered the Stimulus
+controller, and checked the package exports, licenses and upstream notices.
+[Release workflow run](https://github.com/samaluk/ui-sdk-rails/actions/runs/49147905369)
+
+Five release-version tests with 22 assertions cover beta mapping, stable
+patches and partial release retries.
+[Maintainer workflow](development.md#package-and-release)
 
 ## Beta.25 verification
+
+All 12 reference conformance shards passed across Chromium, Firefox and
+WebKit on the default branch after the release recovery fix merged.
+[Default-branch CI](https://github.com/samaluk/ui-sdk-rails/actions/runs/49144214336)
 
 The focused Chromium composition and server-rendered suite for the dialog
 viewport, styled Select content, tab-list layout budget and Toolbar passed
