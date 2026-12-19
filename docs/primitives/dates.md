@@ -72,6 +72,8 @@ For custom layouts, the picker exposes `input`, `hidden_input`, `trigger`, `clea
 
 Listen on the primitive owner for the bubbling `valuechange` event. Its detail includes `value` and `reason`. Calendar and Date Picker also emit `monthchange`, and Date Picker emits `openchange`. Use `preventDefault()` on cancelable changes. With controlled values, update the component's options to accept a proposed change.
 
+Picking a calendar date or preset and using Clear also dispatch native `input` and `change` events from the Date Picker's backing form input. Typing dispatches events from the visible input.
+
 Use `getPrimitive(element)?.api` for imperative operations. Calendar and Date Picker include `getValue`, `setValue`, `getMonth`, `setMonth`, `previous`, `next`, and `focus`. The segmented inputs include `getValue`, `setValue`, `clear`, and `focus`.
 
 ## Before JavaScript connects

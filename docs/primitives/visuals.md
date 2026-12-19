@@ -81,6 +81,8 @@ Use a named `UI::ColorPickerComponent` group with a color `input`, an `area` hol
 
 Optional parts include `channel_input`, `swatch`, `swatches` with `swatch_item(value: ...)` children, and `eye_dropper` on supported browsers. The `hidden_input` provides native form submission and reset handling. With no JavaScript, the field submits the initial configured color. Color editing and validation connect in Stimulus. The default HSV display can render a hex color's initial hue and gradient directly on the server. Other color spaces and CSS color syntaxes are initialized by the core. The picker dispatches `valuechange` and `valuecommit` events.
 
+After connection, the hue slider exposes `--color-slider-spectrum` for a track that stays vivid as the selected color becomes darker or less saturated. A custom track can use `background: var(--color-slider-spectrum, var(--color-slider-background))` to retain the ordinary channel gradient as a fallback.
+
 ## Image cropper
 
 The viewport contains a native `image`, a movable `selection` with an optional `grid`, and sibling `handle` parts at positions such as `"nw"`, `"se"` and `"e"`. The handles are siblings so assistive technology can reach them separately from the selection slider. Add `zoom`, `rotate` and `flip` controls outside the viewport. Specify the source with `src:` and name the root group and image.

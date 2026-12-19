@@ -5,6 +5,7 @@ Use the ViewComponent classes below to render the initial HTML. Each part accept
 | Component                     | Rails parts                                                                        | Common options                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `UI::TabsComponent`           | `list`, `tab`, `tab_icon`, `indicator`, `panel`                                    | `default_value`, `value`, `activation`, `orientation`, `loop`, `hidden_until_found`                   |
+| `UI::StepperComponent`        | `list`, `item`, `trigger`, `indicator`, `title`, `description`, `separator`, `panel`, `previous`, `next` | `steps`, `default_value`, `value`, `linear`, `orientation`, `loop` |
 | `UI::AccordionComponent`      | `item`, `header`, `trigger`, `panel`                                               | `default_value`, `value`, `multiple`, `collapsible`, `disabled`, `keep_mounted`, `hidden_until_found` |
 | `UI::CollapsibleComponent`    | `trigger`, `panel`                                                                 | `default_open`, `open`, `disabled`                                                                    |
 | `UI::ToolbarComponent`        | `button`, `input`, `link`, `group`, `separator`                                    | `orientation`, `loop`, `disabled`                                                                     |
@@ -28,6 +29,14 @@ Give the list an accessible name and use matching values for a tab and its panel
 ```
 
 The default horizontal layout supports left and right arrows, Home and End, with vertical layouts using up and down. Set `activation: :manual` to select a focused tab with Enter or Space. Set `keep_mounted: true` on a panel to preserve its DOM while hidden. The list, tabs, and panels get their initial ARIA relationships from the server. The indicator gets measured on connect.
+
+## Stepper
+
+Use a Stepper for a task divided into ordered stages. Pass `steps:` in display order. Each entry needs a stable `value:` and can include `completed:` or `disabled:`. Pass the same keys to the corresponding item and reuse its value on the panel. Render a `title` for every trigger and give the root an accessible name. Rails starts on `value:`, `default_value:`, or the first step. It renders one trigger tab stop and hides inactive panels.
+
+The arrow keys move focus among steps. Enter, Space, Next, and Back make a reachable step current. The linear default allows earlier steps, the next available step, and jumps past completed or disabled steps. Use `linear: false` for free navigation among enabled steps, `orientation: :vertical` for up and down keys, and `loop: false` to stop arrow focus at the ends.
+
+Listen for cancelable `valuechange` to decide whether the step may change. Use a controlled `value:` and `updateOptions(element, { value })` when the application owns progress. For a browser action that observes reachability, call `getPrimitive(element).api.setValue(value)` or attach a `createStepperController()` from the adapter’s `/core` entry point. Put `keep_mounted: true` on a panel that must stay addressable by Turbo even while hidden. Validate completed work on the server before treating a workflow as finished.
 
 ## Accordion and Collapsible
 

@@ -31,7 +31,7 @@ Leave selection and keyboard navigation with the Combobox. Render a labeled inpu
 
 ## Connect the loader in Stimulus
 
-`createAsyncOptions` is available from the separate upstream `@ui-sdk/core/async-options` entry point. Install `@ui-sdk/core@0.1.0-beta.25` for this example, which uses the API available at the adapter’s pinned revision. The loader is standalone and communicates with the bundled primitive through the adapter’s public DOM events and `updateOptions`.
+`createAsyncOptions` is available from the separate upstream `@ui-sdk/core/async-options` entry point. Install `@ui-sdk/core@0.1.0-beta.26` for this example. The loader is standalone and communicates with the bundled primitive through the adapter’s public DOM events and `updateOptions`.
 
 ```ts
 import { Controller } from "@hotwired/stimulus"
@@ -67,9 +67,8 @@ export default class extends Controller<HTMLElement> {
     const unsubscribe = loader.subscribe(sync)
     const onQueryChange = (event: Event) => {
       if (event.target !== this.element) return
-      const { value, composing } = (event as CustomEvent<{ value: string; composing?: boolean }>)
-        .detail
-      loader.setQuery(value, { composing })
+      const { detail } = event as CustomEvent<{ value: string; composing?: boolean; reason?: string }>
+      loader.setQuery(detail.value, detail)
     }
     this.element.addEventListener("querychange", onQueryChange, { signal: lifecycle.signal })
     this.element.addEventListener(
@@ -101,7 +100,7 @@ export default class extends Controller<HTMLElement> {
 }
 ```
 
-Register the controller as `city-search`. The loader aborts an outstanding request when committed text changes and leaves the previous choices available while a newer search loads. `loadmore` fires when the user approaches the end of the current results with scrolling or keyboard navigation. Requests start at page `0`. For a single-page endpoint return the item array from the load function. `reload()` restarts the current search from page `0`.
+Register the controller as `city-search`. Passing the event details lets the loader ignore text that is still composing and reload the full list when selection or closing puts a label in the field. The loader aborts an outstanding request when committed text changes and leaves the previous choices available while a newer search loads. `loadmore` fires when the user approaches the end of the current results with scrolling or keyboard navigation. Requests start at page `0`. For a single-page endpoint return the item array from the load function. `reload()` restarts the current search from page `0`.
 
 For initial loading, use `immediate: true` with `query` and put the same starting text in the component’s `default_query:`. Keep the retry control outside the popup content so the application controller can reach it if the adapter moves the popup to a portal. Connection cleanup releases listeners and pending work when a Turbo update removes the component root.
 

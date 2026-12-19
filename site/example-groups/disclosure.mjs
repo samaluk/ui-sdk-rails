@@ -1,4 +1,5 @@
 export default [
+  ["stepper", "Stepper", "Move through the checkout steps with Next and Back.", 198, "stepper"],
   [
     "collapsible",
     "Collapsible",

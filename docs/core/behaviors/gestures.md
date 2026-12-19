@@ -45,4 +45,4 @@ export function connectScrubber(
 
 ## Gesture math in upstream core
 
-Upstream publishes `createVelocityTracker`, `projectDistance`, `solveSpring`, `rubberBand` and `sectorOf` through its dedicated `@ui-sdk/core/gesture` entry point. These exports are upstream-only at the Rails pin. The Rails package exposes `bindDrag` and `dragThreshold` through `@samaluk/ui-sdk-rails-stimulus/core`. [Upstream behavior reference](https://ui-sdk.dev/docs/core/behaviors/gestures), [Pinned gesture exports](https://github.com/vercel-labs/ui/blob/7213cd402c7b42982bacd6d87ee654f97788a92f/packages/core/src/foundation/motion/gesture.ts)
+Upstream publishes `createVelocityTracker`, `projectDistance`, `solveSpring`, `rubberBand` and `sectorOf` through its dedicated `@ui-sdk/core/gesture` entry point. These exports are upstream-only at the Rails pin. The Rails package exposes `bindDrag` and `dragThreshold` through `@samaluk/ui-sdk-rails-stimulus/core`. [Upstream behavior reference](https://ui-sdk.dev/docs/core/behaviors/gestures), [Pinned gesture exports](https://github.com/vercel-labs/ui/blob/c6507be6c850ecf69147101ec01d8b8aeff181c6/packages/core/src/foundation/motion/gesture.ts)

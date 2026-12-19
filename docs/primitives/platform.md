@@ -20,6 +20,8 @@ toast("Event created", {
 
 Set `shortcut: nil` to turn off F6, or pass a key such as `alt+t`. Set `html: { aria: { label: "Project updates" } }` for a distinct accessible name. Core manages duration, pause reasons, queued visibility, swipes, top-layer placement, and focus. The Rails adapter renders the toast content and binds ordinary HTML parts to core.
 
+Toast timers pause on hover and window blur by default. Pass `pause_on_hover: false` or `pause_on_window_blur: false` to `UI::ToastRegionComponent` or in `UI::OverlayHostComponent`'s `toast_options:` to keep timers running in those cases. Focus inside the region and a hidden page still pause the timers.
+
 You can provide a template to style and arrange each toast. Empty title, description, and action parts display their corresponding data. An empty close button displays the toast's cancel action when present. A named close button always dismisses the toast.
 
 Set `action.href` to turn an empty data-backed action button into a link. A template can also provide its own anchor and destination.

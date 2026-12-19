@@ -1,0 +1,18 @@
+<% steps = [{ value: "address", title: "Address" }, { value: "shipping", title: "Shipping" },
+            { value: "review", title: "Review" }] %>
+<%= render UI::StepperComponent.new(steps: steps, id: "checkout", html: { aria: { label: "Checkout" } }) do |stepper| %>
+  <%= stepper.render_part(:list) do %>
+    <% steps.each do |step| %>
+      <%= stepper.render_part(:item, value: step[:value]) do %>
+        <%= stepper.render_part(:trigger) do %>
+          <%= stepper.render_part(:title, step[:title], as: :span) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= stepper.render_part(:panel, "Enter the delivery address.", value: "address") %>
+  <%= stepper.render_part(:panel, "Choose a delivery method.", value: "shipping") %>
+  <%= stepper.render_part(:panel, "Review your order.", value: "review") %>
+  <%= stepper.render_part(:previous, "Back") %>
+  <%= stepper.render_part(:next, "Next") %>
+<% end %>

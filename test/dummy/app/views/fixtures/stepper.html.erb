@@ -1,0 +1,44 @@
+<% provide :fixture_script, "stepper" %>
+<%
+  query = URI.decode_www_form(request.query_string)
+  steps = [
+    { value: "address", title: "Address", description: "Where it ships" },
+    { value: "shipping", title: "Shipping", description: "How fast it comes" },
+    { value: "payment", title: "Payment", description: "How you pay" },
+    { value: "review", title: "Review", description: "Check and place it" }
+  ].map do |step|
+    step.merge(completed: query.include?(["completed", step[:value]]), disabled: query.include?(["disabled", step[:value]]))
+  end
+  value = fixture_value(:value)
+  initial_value = value || steps.first.fetch(:value)
+%>
+<%= render layout: "fixtures/frame" do %>
+  <%= render UI::StepperComponent.new(steps: steps, default_value: value, orientation: fixture_value(:orientation, "horizontal"),
+                                     linear: fixture_value(:linear) != "false", loop: fixture_value(:loop) != "false",
+                                     html: { aria: { label: "Checkout" } }) do |stepper| %>
+    <%= stepper.render_part(:list) do %>
+      <% steps.each_with_index do |step, index| %>
+        <%= stepper.render_part(:item, **step.slice(:value, :disabled, :completed)) do %>
+          <%= stepper.render_part(:trigger) do %>
+            <%= stepper.render_part(:indicator, (index + 1).to_s) %>
+          <% end %>
+          <%= stepper.render_part(:title, step[:title]) %>
+          <%= stepper.render_part(:description, step[:description]) %>
+          <%= stepper.render_part(:separator) if index < steps.length - 1 %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <% steps.each do |step| %>
+      <% panel = stepper.render_part(:panel, "#{step[:title]} form", value: step[:value]) %>
+      <% if step[:value] == initial_value %>
+        <%= panel %>
+      <% else %>
+        <template data-stepper-panel><%= panel %></template>
+      <% end %>
+    <% end %>
+    <%= stepper.render_part(:previous, "Back") %>
+    <%= stepper.render_part(:next, "Next") %>
+  <% end %>
+  <button type="button" id="review">Go to Review</button>
+  <output data-testid="changes"></output>
+<% end %>

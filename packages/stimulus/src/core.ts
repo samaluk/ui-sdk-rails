@@ -6,6 +6,11 @@ export { createDrawerController } from "@ui-sdk/core/drawer"
 export { createHoverCardController } from "@ui-sdk/core/hover-card"
 export { createPopoverController } from "@ui-sdk/core/popover"
 export { shortcuts } from "@ui-sdk/core/shortcuts"
+export {
+  createStepperController,
+  type StepperApi,
+  type StepperController,
+} from "@ui-sdk/core/stepper"
 export { createTooltipController } from "@ui-sdk/core/tooltip"
 export { combobox, type ComboboxApi, type ComboboxSharedOptions } from "@ui-sdk/core/combobox"
 export type { ListboxSharedOptions } from "@ui-sdk/core/listbox"

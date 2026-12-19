@@ -1,7 +1,7 @@
 # Implementation tracker
 
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
-to `@ui-sdk/core@0.1.0-beta.25` at `7213cd402c7b42982bacd6d87ee654f97788a92f`.
+to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
 ## Package releases
 
@@ -16,6 +16,31 @@ controller, and checked the package exports, licenses and upstream notices.
 Five release-version tests with 22 assertions cover beta mapping, stable
 patches and partial release retries.
 [Maintainer workflow](development.md#package-and-release)
+
+## Beta.26 verification
+
+Reference-enabled discovery lists 12,462 project and test combinations across
+375 shared spec files. Rails implements the new Stepper fixture for keyboard,
+RTL, assistive technology, and server markup checks. Toast region and overlay
+host fixtures expose both timer options. Rails adds a separate regression for
+the native form events from Date Picker selections and Clear. No conformance
+exclusions were added.
+
+Local checks passed 76 rendering tests with 360 assertions, 83 documentation
+site tests, and all 114 Rails browser tests across Chromium, Firefox, and
+WebKit. The range slider fixture uses a Field label to exercise the same
+programmatic focus path as upstream. Its unchanged range-label focus test
+passed three consecutive WebKit runs.
+
+The Linux run passed all 53 upstream Stepper browser and SSR cases, plus the
+Stepper agent snapshot comparison against React. The WebKit Drawer exit
+regression passed 20 repetitions with core's exit timing.
+
+The pinned Core supplies the keyboard, focus, modality, popup, carousel, list,
+and slider fixes. It also handles animation start-time rounding on WebKit,
+replacing the Rails Drawer timing workaround. The exported `web.css` receives
+the upstream styling changes. Rails fixture code passes query change details
+to the async loader so it can reset after a Combobox choice.
 
 ## Beta.25 verification
 
@@ -142,7 +167,7 @@ employee picker. Page services have their own integration APIs.
 | Components | Reference |
 | --- | --- |
 | Button, Checkbox, Checkbox Group, Radio Group, Rating, Segmented Control, Separator, Switch, Toggle, Toggle Group | [Choice controls](primitives/choice.md) |
-| Accordion, Collapsible, Tabs, Toolbar, Menubar, Navigation Menu | [Disclosure and navigation](primitives/disclosure.md) |
+| Accordion, Collapsible, Tabs, Stepper, Toolbar, Menubar, Navigation Menu | [Disclosure and navigation](primitives/disclosure.md) |
 | Dialog, Alert Dialog, Drawer, Hover Card, Popover, Tooltip | [Popups](primitives/popups.md) |
 | Autocomplete, Combobox, Command, Listbox and the employee picker | [Lists](primitives/lists.md) |
 | Menu, Select, Trigger Menu, Token Input | [Menus and pickers](primitives/menus.md) |

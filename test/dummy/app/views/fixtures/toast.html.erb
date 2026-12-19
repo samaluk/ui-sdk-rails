@@ -5,6 +5,8 @@
     align: fixture_value(:align, "end"),
     max_visible: fixture_value("max-visible", "3").to_i,
     expanded: fixture_enabled?(:expanded),
+    pause_on_hover: !fixture_enabled?("no-hover-pause"),
+    pause_on_window_blur: !fixture_enabled?("no-blur-pause"),
     shortcut: fixture_value(:shortcut, "F6") == "none" ? nil : fixture_value(:shortcut, "F6")
 } %>
 <%= render layout: "fixtures/frame" do %>

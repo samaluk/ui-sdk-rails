@@ -74,3 +74,27 @@ test("calendar reconciles generated parts when the month count changes", async (
   })
   await expect(page.getByRole("grid")).toHaveCount(1)
 })
+
+test("date picker calendar selection and Clear report native form changes", async ({ page }) => {
+  await page.goto("/?fixture=date-picker&value=2026-10-20")
+  await expect(page.locator("body[data-mounted]")).toBeAttached()
+  const form = page.locator("form")
+  await form.evaluate((element: HTMLFormElement) => {
+    const events: string[] = []
+    const record = (event: Event) => {
+      events.push(`${event.type}:${new FormData(element).get("due") ?? ""}`)
+      element.dataset.dateEvents = events.join(",")
+    }
+    element.addEventListener("input", record)
+    element.addEventListener("change", record)
+  })
+
+  await page.getByRole("button", { name: "Choose date" }).click()
+  await page.getByRole("gridcell", { name: "Wednesday, October 21, 2026", exact: true }).click()
+  await expect(form).toHaveAttribute("data-date-events", "input:2026-10-21,change:2026-10-21")
+  await page.getByRole("button", { name: "Clear" }).click()
+  await expect(form).toHaveAttribute(
+    "data-date-events",
+    "input:2026-10-21,change:2026-10-21,input:,change:",
+  )
+})

@@ -10,7 +10,7 @@
 <div class="fixture">
   <button type="button">Before</button>
   <%= render UI::TabsComponent.new(
-    default_value: ("account" unless fixture_value(:default) == "none"),
+    default_value: (fixture_value(:default, "account") unless fixture_value(:default) == "none"),
     first_enabled_value: "account",
     activation: fixture_value(:activation),
     orientation: fixture_value(:orientation),
