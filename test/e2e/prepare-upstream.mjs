@@ -20,6 +20,7 @@ const archive = execFileSync(
     "tests/perf",
     "tests/specs",
     "apps/playground/src/fixtures",
+    "packages/core/src/web.css",
   ],
   { maxBuffer: 64 * 1024 * 1024 },
 )
@@ -256,8 +257,9 @@ replaceExactly(
   'import { expect, lastAction, test } from "../fixtures"',
   'import { expect, lastAction, slowTransitions, test } from "../fixtures"',
 )
-const switchItem = '      await pointAt(page, trigger(page, "Resources"))'
-replaceExactly(menuMotion, switchItem, "      await slowTransitions(page)\n" + switchItem)
+const settleEntrance =
+  "      await page.waitForFunction(() => document.getAnimations().length === 0)"
+replaceExactly(menuMotion, settleEntrance, settleEntrance + "\n      await slowTransitions(page)")
 
 // A missing Rails fixture is a failed test. Report its exact URL and HTTP
 // status immediately, before waiting for the normal upstream readiness checks.

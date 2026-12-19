@@ -19,6 +19,7 @@ import { serializeForm } from "../../../../../vendor/ui/tests/fixtures/select"
 type Detail = {
   value: unknown
   reason?: string
+  composing?: boolean
   index?: number
   waitUntil?: (promise: Promise<unknown>) => void
 }
@@ -81,9 +82,13 @@ function attachRemote(
     },
     { once: true },
   )
-  owner.addEventListener(change, (event) => loader.setQuery(String(detail(event).value)), {
-    signal,
-  })
+  owner.addEventListener(
+    change,
+    (event) => loader.setQuery(String(detail(event).value), detail(event)),
+    {
+      signal,
+    },
+  )
   owner.addEventListener("loadmore", () => loader.loadMore(), { signal })
   apply()
 }

@@ -3,6 +3,7 @@ import { collapsible } from "@ui-sdk/core/collapsible"
 import { menubar, type MenubarApi } from "@ui-sdk/core/menubar"
 import { navigationMenu, type NavigationMenuApi } from "@ui-sdk/core/navigation-menu"
 import { on, tabsIndicator, tabsItemIcons } from "@ui-sdk/core/renderer"
+import { stepper } from "@ui-sdk/core/stepper"
 import { tabs } from "@ui-sdk/core/tabs"
 import { toolbar, type ToolbarApi } from "@ui-sdk/core/toolbar"
 import { rebindPrimitive, updateOptions } from "../adapter"
@@ -99,6 +100,10 @@ export const disclosure = {
       if (!viewport) return container
       return api.internal.inViewport(String(part.props.value)) ? viewport : null
     },
+  },
+  stepper: {
+    primitive: stepper,
+    presence: { panel: "detach" },
   },
   tabs: {
     primitive: tabs,

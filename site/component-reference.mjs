@@ -105,6 +105,8 @@ const usage = {
     "Use `orientation:` for horizontal or vertical separation. Set `decorative: true` when the line should be ignored by assistive technology, or use `as: :hr` for a native horizontal rule.",
   slider:
     "Use an indexed native input in each thumb and give each one a label. Set `min:`, `max:` and `step:` for the range. Name the component's submission input and keep the visible range inputs unnamed to avoid duplicate form entries.",
+  stepper:
+    "Pass `steps:` in display order, render matching item and panel values, and name the root. Use `default_value:` for local state or `value:` for application control. Use `keep_mounted:` on panels that must remain Turbo Stream targets.",
   switch:
     "Render the label and any thumb inside the component. Set `default_checked:` for the initial selection. Supply `name:` for native submission and `control_html:` for visible control attributes. A controlled `checked:` value is supplied by the application.",
   tabs: "Give the list an accessible name and match each tab and panel by `value:`. Use `default_value:` for initial state or `value:` for application control. Use `first_enabled_value:` when Rails renders parts inline without an explicit default.",

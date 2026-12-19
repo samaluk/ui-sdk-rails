@@ -43,6 +43,27 @@ class DisclosureTest < Minitest::Test
     refute panel.key?("hidden")
   end
 
+  def test_stepper_renders_step_status_reachability_and_panel_before_connection
+    steps = [{ value: "address" }, { value: "shipping", completed: true },
+             { value: "payment" }, { value: "review" }]
+    page = render(UI::StepperComponent.new(id: "checkout", steps: steps)) do |stepper|
+      stepper.safe_join(steps.flat_map do |step|
+        key = step.fetch(:value)
+        [stepper.render_part(:item, **step) do
+          stepper.safe_join([stepper.render_part(:trigger), stepper.render_part(:title, key)])
+        end, stepper.render_part(:panel, "#{key} panel", value: key)]
+      end)
+    end
+
+    current = page.at_css('[aria-current="step"]')
+    assert_equal [current], page.css('button[tabindex="0"]').to_a
+    assert_equal "checkout-title-address", current["aria-labelledby"]
+    assert_equal "address panel", page.at_css('[data-slot="stepper-panel"]:not([hidden])').text
+    assert page.at_css("#checkout-trigger-shipping").key?("data-complete")
+    refute page.at_css("#checkout-trigger-payment").key?("aria-disabled")
+    assert_equal "true", page.at_css("#checkout-trigger-review")["aria-disabled"]
+  end
+
   def test_collapsible_emits_searchable_closed_markup
     component = UI::CollapsibleComponent.new
     component.with_trigger("Details")

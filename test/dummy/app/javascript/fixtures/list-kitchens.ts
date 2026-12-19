@@ -4,7 +4,12 @@ import * as autocomplete from "../../../../../vendor/ui/apps/playground/src/fixt
 import * as combobox from "../../../../../vendor/ui/apps/playground/src/fixtures/combobox-kitchen-sink/variants"
 import * as command from "../../../../../vendor/ui/apps/playground/src/fixtures/command-kitchen-sink/variants"
 
-type Detail = { value: unknown; reason?: string; waitUntil?: (promise: Promise<unknown>) => void }
+type Detail = {
+  value: unknown
+  reason?: string
+  composing?: boolean
+  waitUntil?: (promise: Promise<unknown>) => void
+}
 
 function data(event: Event) {
   return (event as CustomEvent<Detail>).detail
@@ -29,7 +34,11 @@ function attachRemote(
       status.textContent =
         current === "loading" ? "Loading…" : current === "error" ? "Could not load results" : ""
   }
-  owner.addEventListener(change, (event) => remote.setQuery(String(data(event).value)), { signal })
+  owner.addEventListener(
+    change,
+    (event) => remote.setQuery(String(data(event).value), data(event)),
+    { signal },
+  )
   owner.addEventListener("loadmore", () => remote.loadMore(), { signal })
   const stop = remote.subscribe(sync)
   signal.addEventListener(

@@ -62,10 +62,10 @@ npm --prefix ../ui-sdk-rails-source pack --workspace @samaluk/ui-sdk-rails-stimu
   --pack-destination "$PWD/vendor/packages"
 ```
 
-Install the archive printed by `npm pack`. For beta.25, use the following path.
+Install the archive printed by `npm pack`, substituting the version from the source checkout.
 
 ```sh
-npm install ./vendor/packages/samaluk-ui-sdk-rails-stimulus-0.1.0-beta.25.tgz
+npm install ./vendor/packages/samaluk-ui-sdk-rails-stimulus-VERSION.tgz
 ```
 
 ## jsbundling-rails

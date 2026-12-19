@@ -25,15 +25,15 @@
         <%= field.render_part(:description, "How loud the room is.", id: "volume-description") %>
       <% end %>
     </div>
-    <div>
-      <label id="price-label" for="price-thumb-0">Price</label>
+    <%= render UI::FieldComponent.new do |field| %>
+      <%= field.render_part(:label, "Price", id: "price-label") %>
       <%= render UI::SliderComponent.new(id: "price", name: "price", default_value: price, **price_options,
         html: {name: "price", aria: {labelledby: "price-label"}}) do |slider| %>
         <%= slider.render_part(:value, class: "slider-value") %>
         <%= render "fixtures/slider_controls", slider: slider, labels: ["Minimum price", "Maximum price"] %>
         <%= slider.render_part(:input) %>
       <% end %>
-    </div>
+    <% end %>
     <button type="submit">Save</button>
     <button type="reset">Reset</button>
   </form>

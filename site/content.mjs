@@ -54,7 +54,8 @@ const [gettingStarted, families, project] = [
         slug: "disclosure",
         title: "Disclosure and navigation",
         file: "docs/primitives/disclosure.md",
-        description: "Tabs, Accordion, Collapsible, Toolbar, Menubar, and Navigation Menu.",
+        description:
+          "Tabs, Stepper, Accordion, Collapsible, Toolbar, Menubar, and Navigation Menu.",
       },
       {
         slug: "popups",
