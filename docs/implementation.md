@@ -5,19 +5,23 @@ to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
 ## Package releases
 
-The [beta.25 release](https://github.com/samaluk/ui-sdk-rails/releases/tag/v0.1.0-beta.25)
-pairs gem `0.1.0.beta.25` with npm `0.1.0-beta.25` on the `beta` dist-tag.
+The [beta.26 release](https://github.com/samaluk/ui-sdk-rails/releases/tag/v0.1.0-beta.26)
+pairs gem `0.1.0.beta.26` with npm `0.1.0-beta.26` on the `beta` dist-tag.
 Both public downloads matched the verified archives from Rails commit
-`98227b69417e45a10f55374cf96c330791ae6ea7` byte for byte. The clean consumer
+`db7e8e8e01c1aca0e1d1a9792c7a1b6f2929c99c` byte for byte. The clean consumer
 check installed both packages, rendered Tabs markup, registered the Stimulus
 controller, and checked the package exports, licenses and upstream notices.
-[Release workflow run](https://github.com/samaluk/ui-sdk-rails/actions/runs/49147905369)
+[Release workflow run](https://github.com/samaluk/ui-sdk-rails/actions/runs/50478942798)
 
 Five release-version tests with 22 assertions cover beta mapping, stable
 patches and partial release retries.
 [Maintainer workflow](development.md#package-and-release)
 
 ## Beta.26 verification
+
+All 12 reference conformance shards passed across Chromium, Firefox, and
+WebKit at the release commit.
+[Default-branch CI](https://github.com/samaluk/ui-sdk-rails/actions/runs/50477347862)
 
 Reference-enabled discovery lists 12,462 project and test combinations across
 375 shared spec files. Rails implements the new Stepper fixture for keyboard,
