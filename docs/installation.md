@@ -7,21 +7,21 @@ Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
 ## Install from the registries
 
-The beta.25 release is available as
-[`ui-sdk-rails` `0.1.0.beta.25` on RubyGems](https://rubygems.org/gems/ui-sdk-rails/versions/0.1.0.beta.25)
-and [`@samaluk/ui-sdk-rails-stimulus` `0.1.0-beta.25` on npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus/v/0.1.0-beta.25).
+The beta.26 release is available as
+[`ui-sdk-rails` `0.1.0.beta.26` on RubyGems](https://rubygems.org/gems/ui-sdk-rails/versions/0.1.0.beta.26)
+and [`@samaluk/ui-sdk-rails-stimulus` `0.1.0-beta.26` on npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus/v/0.1.0-beta.26).
 Use [source installation](#install-from-source) to try an unreleased revision.
 
 Add the gem to your Rails application's `Gemfile`, then run `bundle install`.
 
 ```ruby
-gem "ui-sdk-rails", "0.1.0.beta.25"
+gem "ui-sdk-rails", "0.1.0.beta.26"
 ```
 
 Install the same adapter version from your application's directory.
 
 ```sh
-npm install --save-exact @samaluk/ui-sdk-rails-stimulus@0.1.0-beta.25
+npm install --save-exact @samaluk/ui-sdk-rails-stimulus@0.1.0-beta.26
 ```
 
 The npm `@beta` dist-tag tracks the latest adapter beta. Check its version
