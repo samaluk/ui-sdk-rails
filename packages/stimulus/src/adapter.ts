@@ -18,6 +18,7 @@ import {
 } from "@ui-sdk/core/renderer"
 import { eventCallbacks, kebab, readAttribute, readJSON, sameOptions } from "./options"
 import { forwardAttributes } from "./forward-attributes"
+import { notifyMorphRefresh, withMorphDisposing } from "./morph-state"
 import { definitionFor, type Attributes, type PartContext, type PrimitiveContext } from "./registry"
 
 export { registerPrimitive, registerPrimitives } from "./registry"
@@ -366,7 +367,14 @@ export class UIController extends Controller<HTMLElement> {
     queueMicrotask(() => {
       this.morphPending = false
       if (!this.enabled || !this.element.isConnected) return
-      this.refresh()
+      const previous = this.instance
+      this.refresh(true)
+      if (this.instance && !this.element.hasAttribute("data-ui-connected")) {
+        this.element.setAttribute("data-ui-connected", "")
+      }
+      if (this.instance && this.instance === previous) {
+        notifyMorphRefresh(this.element)
+      }
       for (const part of this.bindings.values()) {
         part.forceWrite = true
         this.sync(part)
@@ -384,7 +392,7 @@ export class UIController extends Controller<HTMLElement> {
     })
   }
 
-  refresh() {
+  refresh(fromMorph = false) {
     if (!this.enabled || !this.element.isConnected) return
     if (this.refreshing) {
       this.scheduleRefresh()
@@ -405,10 +413,10 @@ export class UIController extends Controller<HTMLElement> {
         this.element.id ||
         generatedId(this.element)
       const newInstance = this.definition !== definition || id !== this.primitiveContext?.id
-      if (newInstance && this.instance) this.dispose()
+      if (newInstance && this.instance) this.dispose(!fromMorph)
 
       const options = this.readOptions(source.options)
-      if (!newInstance && this.defaultsChanged(options)) this.dispose()
+      if (!newInstance && this.defaultsChanged(options)) this.dispose(!fromMorph)
       if (!this.instance) {
         this.mount(name!, definition, source, id, options)
       } else {
@@ -982,7 +990,7 @@ export class UIController extends Controller<HTMLElement> {
     unbind?.()
   }
 
-  private release(binding: Binding, removed = false) {
+  private release(binding: Binding, removed = false, restore = true) {
     this.bindings.delete(binding.marker)
     binding.watch()
     this.stopBinding(binding)
@@ -990,35 +998,41 @@ export class UIController extends Controller<HTMLElement> {
     if (removed) binding.anchor?.remove()
     this.move(binding, null)
     releaseAttrs(binding.target, binding.channel, binding.target.isConnected ? [] : ["src"])
-    for (const [name, initial] of binding.initial) {
-      if (binding.serverOwned.has(name) || name === "hidden") {
-        if (initial === null) binding.target.removeAttribute(name)
-        else if (binding.target.getAttribute(name) !== initial)
-          binding.target.setAttribute(name, initial)
+    if (restore) {
+      for (const [name, initial] of binding.initial) {
+        if (binding.serverOwned.has(name) || name === "hidden") {
+          if (initial === null) binding.target.removeAttribute(name)
+          else if (binding.target.getAttribute(name) !== initial)
+            binding.target.setAttribute(name, initial)
+        }
       }
     }
     this.written.delete(binding.target)
     this.serverAttributes.delete(binding.target)
   }
 
-  private dispose() {
-    this.revision++
-    this.observer?.disconnect()
-    this.observer = undefined
-    this.moves = []
-    this.remoteCleanup?.()
-    this.remoteCleanup = undefined
-    this.mountCleanup?.()
-    this.mountCleanup = undefined
-    this.forwarded?.disconnect()
-    this.forwarded = undefined
-    for (const part of this.bindings.values()) this.release(part)
-    this.instance?.destroy()
-    this.instance = undefined
-    this.primitiveContext = undefined
-    this.definition = undefined
-    this.effectiveOptions = {}
-    this.element.removeAttribute("data-ui-connected")
+  private dispose(restore = true) {
+    const finish = () => {
+      this.revision++
+      this.observer?.disconnect()
+      this.observer = undefined
+      this.moves = []
+      this.remoteCleanup?.()
+      this.remoteCleanup = undefined
+      this.mountCleanup?.()
+      this.mountCleanup = undefined
+      this.forwarded?.disconnect()
+      this.forwarded = undefined
+      for (const part of this.bindings.values()) this.release(part, false, restore)
+      this.instance?.destroy()
+      this.instance = undefined
+      this.primitiveContext = undefined
+      this.definition = undefined
+      this.effectiveOptions = {}
+      this.element.removeAttribute("data-ui-connected")
+    }
+    if (restore) finish()
+    else withMorphDisposing(this.element, finish)
   }
 }
 

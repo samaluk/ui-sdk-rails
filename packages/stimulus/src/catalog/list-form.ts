@@ -1,5 +1,6 @@
 import type { PrimitiveInstance } from "@ui-sdk/core"
 import { claimInvalidFocus } from "@ui-sdk/core/internal/foundation/forms/form"
+import { isMorphDisposing, onMorphRefresh } from "../morph-state"
 import type { PrimitiveContext } from "../registry"
 
 type SelectionFormApi = {
@@ -14,12 +15,17 @@ export function mountListForm(context: PrimitiveContext, instance: PrimitiveInst
   const api = instance.api as SelectionFormApi
   const owned = new Map<string, HTMLInputElement>()
   const server = new Map<HTMLInputElement, HTMLInputElement>()
-  for (const element of context.partElements("value-input")) {
-    if (element instanceof HTMLInputElement) {
-      owned.set(element.value, element)
-      server.set(element, element.cloneNode(true) as HTMLInputElement)
+  const captureServerInputs = () => {
+    owned.clear()
+    server.clear()
+    for (const element of context.partElements("value-input")) {
+      if (element instanceof HTMLInputElement && element.isConnected) {
+        owned.set(element.value, element)
+        server.set(element, element.cloneNode(true) as HTMLInputElement)
+      }
     }
   }
+  captureServerInputs()
 
   const update = () => {
     const { multiple, name, form } = api.internal.options()
@@ -54,9 +60,15 @@ export function mountListForm(context: PrimitiveContext, instance: PrimitiveInst
   }
 
   const stop = instance.subscribe(update)
+  const stopMorph = onMorphRefresh(root, () => {
+    captureServerInputs()
+    update()
+  })
   update()
   return () => {
     stop()
+    stopMorph()
+    if (isMorphDisposing(root)) return
     for (const input of owned.values()) input.remove()
     root.append(...server.values())
   }
