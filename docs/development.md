@@ -30,6 +30,8 @@ includes system dependencies.
 | `bin/test-types` | Check Ruby signatures and verify Tapioca slot generation |
 | `npm run test:unit` | Run Stimulus adapter unit tests after a build |
 | `bin/test-e2e` | Run Rails-specific Playwright specs |
+| `bin/test-tear` / `npm run test:tear` | Run the fast seeded Tear Chromium regression check over Rails Dialog, Tabs, and Combobox Turbo lifecycles |
+| `npm run test:tear:explore` | Run a longer Tear Chromium exploration across Turbo frames, streams, morphs, and cache restoration |
 | `bin/test-upstream --reference` | Run the pinned conformance suite with a pinned React comparator |
 | `bin/test-upstream tabs` | Filter upstream specs by component |
 | `bin/test` | Run automated verification |

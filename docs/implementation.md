@@ -190,3 +190,22 @@ the OTP branch. They cover Turbo cache restoration, morphing changed field
 errors, replacing a Rails-rendered input, and binding a nested input. The pinned OTP suite
 passed 96 cases and skipped four browser-specific clipboard cases.
 [Upstream change](https://github.com/vercel-labs/ui/commit/b751b37e)
+
+### Tear Turbo lifecycle exploration
+
+A `@anomaly/tear-browser` model test in `test/tear/turbo-lifecycle.system.ts`
+drives real Rails-rendered Dialog, Tabs, and single/multi-select Combobox
+components with the real Stimulus adapter and Turbo Drive in headless Chromium.
+Exploration uncovered and fixed two Turbo morph defects in the Stimulus adapter:
+preserving `data-ui-connected` when Idiomorph keeps an instance alive, and
+refreshing `mountListForm` / `mountChips` server baselines across morphs so
+`turbo:before-cache` does not restore pre-morph hidden inputs or chips.
+
+After those fixes, a 30-run exploration (780 steps) passed in Chromium across
+Turbo frame swaps, stream part/instance edits, morphs with open overlays, and
+Turbo Drive cache restoration. The fast regression command (`npm run test:tear`)
+passed 6 seeded runs (96 steps), and `--plant-bug` minimized the planted
+`skip-before-cache-restore` defect to a 2-step deterministic replay. The Rails
+Chromium Playwright suite passed 39 tests (including a morph and cache
+regression), Stimulus unit tests passed 6 tests, and consumer gem/npm archives
+verified with no runtime dependency additions.

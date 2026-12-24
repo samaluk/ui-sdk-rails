@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+node test/tear/prepare.mjs
+
+if [[ "${1:-}" == "--explore" ]]; then
+  shift
+  exec ./node_modules/.bin/tear test test/tear/turbo-lifecycle.system.ts --runs 50 --max-steps 30 --progress "$@"
+fi
+
+for arg in "$@"; do
+  case "$arg" in
+    --replay|--runs|--seed|--max-steps|--time)
+      exec ./node_modules/.bin/tear test test/tear/turbo-lifecycle.system.ts "$@"
+      ;;
+  esac
+done
+
+exec ./node_modules/.bin/tear test test/tear/turbo-lifecycle.system.ts --seed 17 --runs 6 --max-steps 16 "$@"
