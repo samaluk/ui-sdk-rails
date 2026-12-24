@@ -30,6 +30,8 @@ includes system dependencies.
 | `bin/test-types` | Check Ruby signatures and verify Tapioca slot generation |
 | `npm run test:unit` | Run Stimulus adapter unit tests after a build |
 | `bin/test-e2e` | Run Rails-specific Playwright specs |
+| `bin/test-tear` / `npm run test:tear` | Run the fast seeded Tear Chromium regression check (requires Bun and Tear's headless shell) |
+| `npm run test:tear:explore` | Run a longer Tear Chromium exploration across Turbo frames, streams, morphs, and cache restoration |
 | `bin/test-upstream --reference` | Run the pinned conformance suite with a pinned React comparator |
 | `bin/test-upstream tabs` | Filter upstream specs by component |
 | `bin/test` | Run automated verification |
@@ -43,6 +45,13 @@ running the full browser matrix. The suites use separate localhost ports.
 Set `PLAYGROUND_PORT` when running multiple fixture servers. See
 [Upstream conformance](https://samaluk.github.io/ui-sdk-rails/docs/conformance/) for project names and report
 paths.
+
+Tear lifecycle tests (`npm run test:tear` and `npm run test:tear:explore`) are
+opt-in and stay out of `bin/setup` and `bin/test`. Before the first Tear run,
+install `@anomaly/tear-browser`'s headless shell alongside Playwright's browsers
+with `PLAYWRIGHT_SKIP_BROWSER_GC=1 node node_modules/@anomaly/tear-browser/node_modules/playwright-core/cli.js install chromium-headless-shell`.
+Pass `--plant-bug` or `--replay <token>` to `bin/test-tear` to verify minimized
+replays.
 
 Sorbet checks the shared renderer, form integration, and several helpers at
 `typed: true`. Ruby files can opt in incrementally. Add a focused RBI shim in

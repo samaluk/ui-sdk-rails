@@ -26,6 +26,7 @@ import type {
   PrimitiveConfiguration,
   PrimitiveContext,
 } from "../registry"
+import { isMorphDisposing, onMorphRefresh } from "../morph-state"
 import { commandListData, listTemplatePart, mountListData, listPartProps } from "./list-data"
 import { mountListboxValidation, mountListForm } from "./list-form"
 
@@ -144,10 +145,17 @@ function mountChips(context: PrimitiveContext, instance: PrimitiveInstance) {
   }
 
   const stop = instance.subscribe(schedule)
+  const stopMorph = onMorphRefresh(root, () => {
+    managed.clear()
+    originals.clear()
+    apply()
+  })
   schedule()
   return () => {
     active = false
     stop()
+    stopMorph()
+    if (isMorphDisposing(root)) return
     const chips = context.partElements("chips")[0]
     for (const chip of managed.values()) chip.remove()
     const marker =

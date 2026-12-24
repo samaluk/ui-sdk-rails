@@ -1,0 +1,61 @@
+<%
+  other = version == "one" ? "two" : "one"
+  default_tab = version == "one" ? "general" : "security"
+  default_assignee = version == "one" ? "ada" : "maya"
+  default_label = version == "one" ? "Ada Chen" : "Maya Ochoa"
+  assignees = [
+    { value: "ada", label: "Ada Chen" },
+    { value: "maya", label: "Maya Ochoa" },
+    { value: "sam", label: "Sam Patel" }
+  ]
+%>
+<%= turbo_frame_tag "workspace-frame" do %>
+  <div class="controls">
+    <h2 data-frame-version="<%= version %>">Workspace <%= version %></h2>
+    <%= link_to "Load frame #{other}", tear_frame_path(other), id: "frame-swap-link" %>
+  </div>
+  <%= render UI::TabsComponent.new(id: "frame-tabs", default_value: default_tab, html: { class: "demo-tabs" }) do |tabs| %>
+    <%= tabs.render_part(:list, html: { id: "frame-tabs-list", aria: { label: "Frame #{version} tabs" } }) do %>
+      <%= tabs.render_part(:tab, "General", value: "general") %>
+      <%= tabs.render_part(:tab, "Security", value: "security") %>
+    <% end %>
+    <%= tabs.render_part(:panel, "General frame #{version} settings", value: "general") %>
+    <%= tabs.render_part(:panel, "Security frame #{version} settings", value: "security") %>
+  <% end %>
+
+  <%= render UI::DialogComponent.new(id: "frame-dialog", labelled_by_title: true, described_by_description: true) do |dialog| %>
+    <%= dialog.render_part(:trigger, "Open frame dialog", html: { id: "frame-dialog-trigger" }) %>
+    <%= dialog.render_part(:backdrop, html: { class: "demo-backdrop" }) %>
+    <%= dialog.render_part(:content, html: { class: "demo-dialog" }) do %>
+      <%= dialog.render_part(:title, "Frame #{version} dialog") %>
+      <%= dialog.render_part(:description, "Review workspace #{version} settings.") %>
+      <label class="demo-field">Dialog note <input id="frame-dialog-note" type="text" value="Note <%= version %>"></label>
+      <%= dialog.render_part(:close, "Close frame dialog", html: { id: "frame-dialog-close" }) %>
+    <% end %>
+  <% end %>
+
+  <form id="frame-form" aria-label="Frame assignment">
+    <%= render UI::ComboboxComponent.new(
+      id: "frame-combobox",
+      name: "workspace[assignee]",
+      default_value: default_assignee,
+      initial_label: default_label
+    ) do |combobox| %>
+      <%= combobox.render_part(:label, "Assignee") %>
+      <div class="demo-combobox-controls">
+        <%= combobox.render_part(:input, html: { class: "demo-combobox-input" }) %>
+        <%= combobox.render_part(:trigger, "Toggle assignees", html: { id: "frame-combobox-trigger" }) %>
+        <%= combobox.render_part(:clear, "Clear assignee", html: { id: "frame-combobox-clear" }) %>
+      </div>
+      <%= combobox.render_part(:content, html: { class: "demo-combobox-popup" }) do %>
+        <%= combobox.render_part(:empty, "No matching assignee") %>
+        <%= combobox.render_part(:list, html: { id: "frame-combobox-list" }) do %>
+          <% assignees.each do |entry| %>
+            <%= combobox.render_part(:item, entry[:label], value: entry[:value], label: entry[:label], html: { class: "demo-combobox-item" }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= combobox.render_part(:value, role: "status", aria: { label: "Selected assignee" }) %>
+    <% end %>
+  </form>
+<% end %>

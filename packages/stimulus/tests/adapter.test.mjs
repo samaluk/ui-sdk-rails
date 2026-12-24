@@ -201,3 +201,16 @@ test("keeps a moved instance in a shadow tree and releases it with the host", as
   await remove(host)
   assert.equal(getPrimitive(root), undefined)
 })
+
+test("restores data-ui-connected when a Turbo morph strips it from a preserved root", async () => {
+  const root = append("morphed")
+  await settle()
+  const instance = getPrimitive(root)
+  assert.equal(root.hasAttribute("data-ui-connected"), true)
+  root.removeAttribute("data-ui-connected")
+  root.dispatchEvent(new Event("turbo:morph-element", { bubbles: true }))
+  await settle()
+  assert.equal(getPrimitive(root), instance)
+  assert.equal(root.hasAttribute("data-ui-connected"), true)
+  await remove(root)
+})

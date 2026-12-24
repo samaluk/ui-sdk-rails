@@ -259,3 +259,53 @@ test("a Rails OTP wrapper binds field attributes to the nested input", async ({ 
   await expect(input).toHaveAccessibleName("Recovery code")
   await expect(input).toHaveAttribute("aria-invalid", "true")
 })
+
+test("morphing keeps data-ui-connected and updates multi-select Combobox cache defaults", async ({
+  page,
+}) => {
+  await page.goto("/tear")
+  await expect(page.locator("body")).toHaveAttribute("data-mounted", "")
+
+  const dialogOwner = page.locator('[data-ui-instance-id="workspace-dialog"]')
+  await expect(dialogOwner).toHaveAttribute("data-ui-connected", "")
+
+  // Morphing to revision b keeps the dialog instance alive and updates Combobox defaultValue to ["maya"].
+  const morphB = await page.evaluate(async () => (await fetch("/tear/stream/morph_b")).text())
+  await applyStream(page, morphB)
+  await expect(page.locator("#morph-revision")).toHaveText("b")
+  await expect(dialogOwner).toHaveAttribute("data-ui-connected", "")
+
+  // Selecting an additional reviewer on revision b, then morphing with the same revision, preserves live state.
+  await page.locator("#workspace-combobox-trigger").click()
+  await page.locator("#workspace-combobox-list").getByRole("option", { name: "Sam Patel" }).click()
+  const readReviewers = () =>
+    page.evaluate(() =>
+      new FormData(document.getElementById("workspace-form") as HTMLFormElement)
+        .getAll("review[reviewers][]")
+        .map(String)
+        .sort(),
+    )
+  const readChipValues = () =>
+    page.evaluate(() =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>('#workspace-combobox [data-ui-part="chip"]'),
+      )
+        .map((chip) => (JSON.parse(chip.dataset.uiProps ?? "{}") as { value?: string }).value ?? "")
+        .sort(),
+    )
+  await expect.poll(readReviewers).toEqual(["maya", "sam"])
+  await expect.poll(readChipValues).toEqual(["maya", "sam"])
+
+  await applyStream(page, morphB)
+  await expect.poll(readReviewers).toEqual(["maya", "sam"])
+  await expect.poll(readChipValues).toEqual(["maya", "sam"])
+
+  // Leaving the page must cache revision b's server hidden input and chip ("maya"), not revision a's ("ada").
+  const cachedInputs = await leaveAndCapture(
+    page,
+    '#workspace-combobox input[data-ui-part="value-input"]',
+  )
+  expect(cachedInputs).toHaveLength(1)
+  expect(cachedInputs[0]).toContain('value="maya"')
+  await expect.poll(readChipValues).toEqual(["maya"])
+})
