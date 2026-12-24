@@ -1,0 +1,10 @@
+<%= render UI::DialogComponent.new(id: "workspace-dialog", labelled_by_title: true, described_by_description: true) do |dialog| %>
+  <%= dialog.render_part(:trigger, "Open workspace dialog", html: { id: "workspace-dialog-trigger" }) %>
+  <%= dialog.render_part(:backdrop, html: { class: "demo-backdrop" }) %>
+  <%= dialog.render_part(:content, html: { class: "demo-dialog" }) do %>
+    <%= dialog.render_part(:title, "Workspace dialog #{revision}", html: { id: "workspace-dialog-title" }) %>
+    <%= dialog.render_part(:description, "Edit shared workspace settings.") %>
+    <button id="workspace-dialog-action" type="button">Apply</button>
+    <%= dialog.render_part(:close, "Close workspace dialog", html: { id: "workspace-dialog-close" }) %>
+  <% end %>
+<% end %>

@@ -57,6 +57,44 @@
   background: white;
   border: 1px solid #666;
   padding: 1.5rem;
+  z-index: 20;
+}
+
+.demo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.demo-combobox-controls,
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.demo-combobox-popup {
+  background: white;
+  border: 1px solid #666;
+  padding: 0.25rem;
+  min-width: 12rem;
+  z-index: 15;
+}
+
+.demo-combobox-item {
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.demo-combobox-item[data-highlighted] {
+  background: #e5effa;
+}
+
+.demo-field {
+  display: block;
+  margin-block: 0.5rem;
 }
 
 .playground-banner {

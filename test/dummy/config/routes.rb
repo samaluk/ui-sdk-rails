@@ -12,4 +12,8 @@ Rails.application.routes.draw do
   get "forms", to: "playground#form"
   post "forms", to: "playground#submit_form"
   get "forms/submission", to: "playground#submission", as: :form_submission
+  get "tear", to: "tear#show", as: :tear
+  get "tear/elsewhere", to: "tear#elsewhere", as: :tear_elsewhere
+  get "tear/frame/:version", to: "tear#frame", as: :tear_frame
+  get "tear/stream/:operation", to: "tear#stream", as: :tear_stream
 end

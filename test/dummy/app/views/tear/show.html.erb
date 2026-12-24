@@ -1,0 +1,14 @@
+<% content_for :head do %>
+  <meta name="turbo-refresh-method" content="morph">
+  <meta name="turbo-refresh-scroll" content="preserve">
+<% end %>
+<div class="playground tear-playground">
+  <h1>Tear Turbo lifecycle</h1>
+  <nav aria-label="Tear navigation">
+    <%= link_to "Go elsewhere", tear_elsewhere_path, id: "tear-elsewhere-link" %>
+  </nav>
+  <section id="tear-frame-section">
+    <%= render "tear/frame", version: "one" %>
+  </section>
+  <%= render "tear/morph_workspace", revision: @revision %>
+</div>

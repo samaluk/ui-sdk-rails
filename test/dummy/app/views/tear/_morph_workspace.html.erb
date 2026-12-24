@@ -1,0 +1,24 @@
+<%
+  default_tab = revision == "b" ? "security" : "general"
+  default_reviewers = revision == "b" ? %w[maya] : %w[ada]
+%>
+<section id="morph-workspace" data-revision="<%= revision %>">
+  <h2>Morph workspace <span id="morph-revision"><%= revision %></span></h2>
+
+  <%= render UI::TabsComponent.new(id: "workspace-tabs", default_value: default_tab, html: { class: "demo-tabs" }) do |tabs| %>
+    <%= tabs.render_part(:list, html: { id: "workspace-tabs-list", aria: { label: "Workspace tabs" } }) do %>
+      <%= tabs.render_part(:tab, "General", value: "general") %>
+      <%= tabs.render_part(:tab, "Security", value: "security") %>
+    <% end %>
+    <%= tabs.render_part(:panel, "General workspace settings (#{revision})", value: "general") %>
+    <%= tabs.render_part(:panel, "Security workspace settings (#{revision})", value: "security") %>
+  <% end %>
+
+  <div id="workspace-dialog-slot">
+    <%= render "tear/workspace_dialog", revision: revision %>
+  </div>
+
+  <div id="workspace-combobox-slot">
+    <%= render "tear/workspace_combobox", revision: revision, default_value: default_reviewers %>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<%
+  reviewers = [
+    { value: "ada", label: "Ada Chen" },
+    { value: "maya", label: "Maya Ochoa" },
+    { value: "sam", label: "Sam Patel" }
+  ]
+%>
+<form id="workspace-form" aria-label="Workspace reviewers" data-revision="<%= revision %>">
+  <%= render UI::ComboboxComponent.new(
+    id: "workspace-combobox",
+    name: "review[reviewers][]",
+    multiple: true,
+    default_value: default_value
+  ) do |combobox| %>
+    <%= combobox.render_part(:label, "Reviewers") %>
+    <div class="demo-combobox-controls">
+      <%= combobox.render_part(:chips, html: { class: "demo-chips" }) do %>
+        <% default_value.each do |val| %>
+          <% entry = reviewers.find { |item| item[:value] == val } %>
+          <% next unless entry %>
+          <%= combobox.render_part(:chip, value: entry[:value], html: { data: { ui_auto_chip: "" } }) do %>
+            <%= entry[:label] %>
+            <%= combobox.render_part(:chip_remove, "×", value: entry[:value], aria: { label: "Remove #{entry[:label]}" }) %>
+          <% end %>
+        <% end %>
+        <%= combobox.render_part(:input, html: { class: "demo-combobox-input" }) %>
+      <% end %>
+      <%= combobox.render_part(:trigger, "Toggle reviewers", html: { id: "workspace-combobox-trigger" }) %>
+      <%= combobox.render_part(:clear, "Clear reviewers", html: { id: "workspace-combobox-clear" }) %>
+    </div>
+    <%= combobox.render_part(:content, html: { class: "demo-combobox-popup" }) do %>
+      <%= combobox.render_part(:empty, "No matching reviewer") %>
+      <%= combobox.render_part(:list, html: { id: "workspace-combobox-list" }) do %>
+        <% reviewers.each do |entry| %>
+          <%= combobox.render_part(:item, entry[:label], value: entry[:value], label: entry[:label], html: { id: "workspace-combobox-item-#{entry[:value]}", class: "demo-combobox-item" }) %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= combobox.render_part(:value, role: "status", aria: { label: "Selected reviewers" }) %>
+  <% end %>
+</form>
