@@ -278,30 +278,34 @@ test("morphing keeps data-ui-connected and updates multi-select Combobox cache d
   // Selecting an additional reviewer on revision b, then morphing with the same revision, preserves live state.
   await page.locator("#workspace-combobox-trigger").click()
   await page.locator("#workspace-combobox-list").getByRole("option", { name: "Sam Patel" }).click()
-  expect(
-    await page.evaluate(() =>
+  const readReviewers = () =>
+    page.evaluate(() =>
       new FormData(document.getElementById("workspace-form") as HTMLFormElement)
         .getAll("review[reviewers][]")
         .map(String)
         .sort(),
-    ),
-  ).toEqual(["maya", "sam"])
+    )
+  const readChipValues = () =>
+    page.evaluate(() =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>('#workspace-combobox [data-ui-part="chip"]'),
+      )
+        .map((chip) => (JSON.parse(chip.dataset.uiProps ?? "{}") as { value?: string }).value ?? "")
+        .sort(),
+    )
+  await expect.poll(readReviewers).toEqual(["maya", "sam"])
+  await expect.poll(readChipValues).toEqual(["maya", "sam"])
 
   await applyStream(page, morphB)
-  expect(
-    await page.evaluate(() =>
-      new FormData(document.getElementById("workspace-form") as HTMLFormElement)
-        .getAll("review[reviewers][]")
-        .map(String)
-        .sort(),
-    ),
-  ).toEqual(["maya", "sam"])
+  await expect.poll(readReviewers).toEqual(["maya", "sam"])
+  await expect.poll(readChipValues).toEqual(["maya", "sam"])
 
-  // Leaving the page must cache revision b's server hidden input ("maya"), not revision a's ("ada").
+  // Leaving the page must cache revision b's server hidden input and chip ("maya"), not revision a's ("ada").
   const cachedInputs = await leaveAndCapture(
     page,
     '#workspace-combobox input[data-ui-part="value-input"]',
   )
   expect(cachedInputs).toHaveLength(1)
   expect(cachedInputs[0]).toContain('value="maya"')
+  await expect.poll(readChipValues).toEqual(["maya"])
 })
