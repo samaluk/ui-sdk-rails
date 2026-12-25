@@ -3,6 +3,22 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## External part discovery
+
+In Playwright Chromium on Apple silicon, replacing 500 copies of the Rails
+lifecycle Tabs markup with unique IDs took 98–102 ms before and 82–87 ms
+after sharing external part discovery. Moving each tab list outside its
+root with `data-ui-for` took 194–207 ms before and 95 ms after. Document
+scans fell from 500 to one with local lists and from 1,000 to two with
+external lists. At 20 roots both versions took about 5 ms.
+
+These are the ranges of two run medians per build, alternating the order.
+Each run timed seven replacements after two warmups, from assigning HTML
+through the next timer task, with selector counts enabled. The final batch
+in each run connected every root and accepted a tab selection. The index
+expires at the next microtask and checks pending child and ownership
+changes on synchronous reads.
+
 ## CI conformance shards
 
 On PRs #19, #20 and #21, the longest Chromium shard took 16.3, 16.9

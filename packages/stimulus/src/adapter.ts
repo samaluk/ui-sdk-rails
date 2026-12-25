@@ -132,6 +132,37 @@ export function updateOptions(element: Element, options: Attributes) {
   controllers.get(element)?.refresh()
 }
 
+const remoteParts = new WeakMap<
+  Document | ShadowRoot,
+  { observer: MutationObserver; owners: Map<string, HTMLElement[]> }
+>()
+
+function remotePartsFor(tree: Document | ShadowRoot, id: string) {
+  let index = remoteParts.get(tree)
+  if (index && !index.observer.takeRecords().length) return index.owners.get(id) ?? []
+
+  if (!index) {
+    const release = () => {
+      observer.disconnect()
+      if (remoteParts.get(tree)?.observer === observer) remoteParts.delete(tree)
+    }
+    const observer = new MutationObserver(release)
+    observer.observe(tree, { subtree: true, childList: true, attributeFilter: ["data-ui-for"] })
+    queueMicrotask(release)
+    index = { observer, owners: new Map() }
+    remoteParts.set(tree, index)
+  }
+  const { owners } = index
+  owners.clear()
+  for (const part of tree.querySelectorAll<HTMLElement>(remoteSelector)) {
+    const owner = part.getAttribute("data-ui-for")!
+    const parts = owners.get(owner)
+    if (parts) parts.push(part)
+    else owners.set(owner, [part])
+  }
+  return owners.get(id) ?? []
+}
+
 type DocumentScope = {
   controllers: Map<UIController, string>
   observer: MutationObserver
@@ -641,9 +672,7 @@ export class UIController extends Controller<HTMLElement> {
     }
     include(this.element)
     const tree = this.element.getRootNode() as Document | ShadowRoot
-    for (const external of tree.querySelectorAll<HTMLElement>(remoteSelector)) {
-      if (external.getAttribute("data-ui-for") === this.primitiveContext!.id) include(external)
-    }
+    for (const external of remotePartsFor(tree, this.primitiveContext!.id)) include(external)
     for (const part of this.bindings.values()) {
       if (
         part.anchor?.parentElement &&
