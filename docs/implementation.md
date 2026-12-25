@@ -3,6 +3,15 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## Core declaration reuse
+
+On an Apple silicon Mac with Node 26, one compiler at a time, a repeated
+`npm run typecheck` went from 10.54 s to 2.37 s and maximum RSS from
+935 MiB to 486 MiB. A cold run took 10.28 s and 1,038 MiB. A subsequent
+`npm run build` went from 11.54 s to 3.18 s and 1,020 MiB to 490 MiB.
+These are single local measurements with `/usr/bin/time -l`. The generated
+declarations matched the uncached build byte for byte.
+
 ## Package releases
 
 The [beta.26 release](https://github.com/samaluk/ui-sdk-rails/releases/tag/v0.1.0-beta.26)
