@@ -162,6 +162,34 @@ test("discovers remote and nested parts, then unregisters removed parts", async 
   await remove(outer)
 })
 
+test("synchronous updates share remote discovery until markup or ownership changes", async (t) => {
+  const first = append("first")
+  const second = append("second")
+  await settle()
+  const query = t.mock.method(document, "querySelectorAll")
+  updateOptions(first, {})
+  updateOptions(second, {})
+  assert.equal(
+    query.mock.calls.filter(({ arguments: [selector] }) => selector === "[data-ui-for]").length,
+    1,
+  )
+
+  const trigger = document.createElement("button")
+  trigger.dataset.uiPart = "trigger"
+  trigger.dataset.uiFor = "first"
+  document.body.append(trigger)
+  updateOptions(first, {})
+  assert.ok(projectedTriggers.has(trigger))
+  trigger.dataset.uiFor = "second"
+  updateOptions(first, {})
+  assert.ok(!projectedTriggers.has(trigger))
+  updateOptions(second, {})
+  trigger.click()
+  assert.equal(getPrimitive(first).get().open, false)
+  assert.equal(getPrimitive(second).get().open, true)
+  await remove(first, second, trigger)
+})
+
 test("restores server HTML before Turbo caches it", async () => {
   const root = append("cached")
   const field = document.createElement("input")
