@@ -3,6 +3,16 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## Static export link checks
+
+On macOS with Node 26 and one Playwright worker, the median wall time
+for `npm run test:site -- links.spec` fell from 7.16 s to 3.53 s over
+three serial runs per version against the same export. The browser parses
+HTML in an inert template. Both parsers produced identical lists of 434
+resources, 2,550 IDs across 250 HTML pages and 951 fragment targets.
+Both rejected a missing image, a broken Markdown link, a missing fragment
+and a link outside the site path in a modified copy of the export.
+
 ## External part discovery
 
 In Playwright Chromium on Apple silicon, replacing 500 copies of the Rails

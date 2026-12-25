@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test"
-import { JSDOM } from "jsdom"
 import MarkdownIt from "markdown-it"
 
 const markdown = new MarkdownIt()
 
 test("published pages link to valid local resources and HTML fragments", async ({
+  page,
   request,
   baseURL,
 }) => {
@@ -13,12 +13,15 @@ test("published pages link to valid local resources and HTML fragments", async (
   const published = new URL(process.env.SITE_URL ?? "https://samaluk.github.io/ui-sdk-rails/")
   const sitemapResponse = await request.get("sitemap.xml")
   expect(sitemapResponse.ok()).toBeTruthy()
-  const sitemap = new JSDOM(await sitemapResponse.text(), { contentType: "text/xml" })
-  const queue = Array.from(
-    sitemap.window.document.querySelectorAll("loc"),
-    (loc) => loc.textContent!,
+  const queue = await page.evaluate(
+    (xml) => {
+      const sitemap = new DOMParser().parseFromString(xml, "text/xml")
+      const error = sitemap.querySelector("parsererror")
+      if (error) throw new Error(error.textContent ?? "Invalid sitemap")
+      return Array.from(sitemap.querySelectorAll("loc"), (loc) => loc.textContent!)
+    },
+    await sitemapResponse.text(),
   )
-  sitemap.window.close()
   queue.push(new URL("llms.txt", local).href, new URL("llms-full.txt", local).href)
 
   const targets = new Map<string, Set<string>>()
@@ -52,18 +55,25 @@ test("published pages link to valid local resources and HTML fragments", async (
     const type = response.headers()["content-type"] ?? ""
     if (!type.startsWith("text/html") && !/\.(?:md|txt)$/.test(url.pathname)) continue
     const body = await response.text()
-    const document = JSDOM.fragment(type.startsWith("text/html") ? body : markdown.render(body))
-    if (type.startsWith("text/html")) {
-      documents.set(
-        url.pathname,
-        new Set(Array.from(document.querySelectorAll("[id]"), (node) => node.id)),
-      )
-    }
-    for (const element of document.querySelectorAll(
-      "a[href], link[href], iframe[src], img[src], script[src]",
-    )) {
-      const attribute = element.getAttribute("href") ?? element.getAttribute("src")
-      if (attribute) add(attribute, url)
+    const isHTML = type.startsWith("text/html")
+    const { ids, links } = await page.evaluate(
+      (html) => {
+        const template = document.createElement("template")
+        template.innerHTML = html
+        const fragment = template.content
+        return {
+          ids: Array.from(fragment.querySelectorAll("[id]"), (node) => node.id),
+          links: Array.from(
+            fragment.querySelectorAll("a[href], link[href], iframe[src], img[src], script[src]"),
+            (element) => element.getAttribute("href") ?? element.getAttribute("src"),
+          ),
+        }
+      },
+      isHTML ? body : markdown.render(body),
+    )
+    if (isHTML) documents.set(url.pathname, new Set(ids))
+    for (const link of links) {
+      if (link) add(link, url)
     }
   }
   for (const [path, fragments] of targets) {
