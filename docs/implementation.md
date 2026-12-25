@@ -3,6 +3,15 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## Upstream test discovery
+
+On macOS with Node 26, two runs of `bin/test-upstream --reference --list`
+took 4.78 s and 4.76 s with random staging paths. A stable path let Playwright
+reuse compiled specs. Discovery took 5.32 s cold and 2.90 s and 2.87 s warm.
+All listings matched byte for byte across 12,462 tests in 375 files, including
+a run with the stable path occupied. Each invocation still extracts a fresh
+archive of the pinned tests.
+
 ## Core declaration reuse
 
 On an Apple silicon Mac with Node 26, one compiler at a time, a repeated

@@ -36,7 +36,10 @@ if [[ "$reference" == true ]]; then
 fi
 
 mkdir -p test/e2e/.upstream
-UI_SDK_STAGED_TESTS="$(mktemp -d "$PWD/test/e2e/.upstream/run.XXXXXX")"
+UI_SDK_STAGED_TESTS="$PWD/test/e2e/.upstream/run"
+if ! mkdir -m 700 "$UI_SDK_STAGED_TESTS" 2>/dev/null; then
+  UI_SDK_STAGED_TESTS="$(mktemp -d "$PWD/test/e2e/.upstream/run.XXXXXX")"
+fi
 export UI_SDK_STAGED_TESTS
 trap 'rm -rf -- "$UI_SDK_STAGED_TESTS"' EXIT
 
