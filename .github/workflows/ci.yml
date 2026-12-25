@@ -112,6 +112,11 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
         shard: [1, 2, 3, 4]
+        include:
+          - { browser: chromium, shard: 5 }
+          - { browser: chromium, shard: 6 }
+          - { browser: chromium, shard: 7 }
+          - { browser: chromium, shard: 8 }
     env:
       BROWSERS: ${{ matrix.browser }}
     steps:
@@ -128,7 +133,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps "$BROWSERS"
-      - run: bin/test-upstream --reference --shard=${{ matrix.shard }}/4
+      - run: bin/test-upstream --reference --shard=${{ matrix.shard }}/${{ matrix.browser == 'chromium' && 8 || 4 }}
       - uses: actions/upload-artifact@v6
         if: always()
         with:

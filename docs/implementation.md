@@ -3,6 +3,14 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## CI conformance shards
+
+On PRs #19, #20 and #21, the longest Chromium shard took 16.3, 16.9
+and 17.3 minutes in Playwright. No Firefox or WebKit shard exceeded
+10.1 minutes. Splitting Chromium from four shards to eight preserved
+the same 6,068 test entries at the beta.26 pin. Firefox and WebKit
+still use four shards each. Each shard runs two workers.
+
 ## Turbo morph rendering
 
 On an Apple silicon Mac in Playwright Chromium, a Turbo Stream replaced a
@@ -151,7 +159,7 @@ and WebKit. Three Select cases also passed in the Chromium data project, and
 those three plus the backdrop case passed in the portal project. Upstream
 restricts the remaining new case to the Solid SSR fixture that supplies the
 wrapper it tests. All 81 Chromium agent comparisons passed against the pinned
-React playground. The full matrix runs in four shards per browser. On Rails
+React playground. That run used four shards per browser. On Rails
 commit `1795813`, Chromium passed 5,352 cases, Firefox passed 2,807 and WebKit
 passed 2,827. [Full conformance run](https://github.com/samaluk/ui-sdk-rails/actions/runs/47022479266)
 
