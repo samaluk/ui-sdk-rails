@@ -132,14 +132,14 @@ export function updateOptions(element: Element, options: Attributes) {
   controllers.get(element)?.refresh()
 }
 
-type RemoteScope = {
+type DocumentScope = {
   controllers: Map<UIController, string>
   observer: MutationObserver
 }
-const remoteScopes = new WeakMap<Document, RemoteScope>()
+const documentScopes = new WeakMap<Document, DocumentScope>()
 
-function watchRemote(controller: UIController, doc: Document, id: string) {
-  let scope = remoteScopes.get(doc)
+function watchDocument(controller: UIController, doc: Document, id: string, morph: EventListener) {
+  let scope = documentScopes.get(doc)
   if (!scope) {
     const controllers = new Map<UIController, string>()
     const observer = new MutationObserver((mutations) => {
@@ -178,15 +178,19 @@ function watchRemote(controller: UIController, doc: Document, id: string) {
       attributeOldValue: true,
       attributeFilter: ["data-ui-for"],
     })
+    doc.addEventListener("turbo:before-morph-element", morph)
+    doc.addEventListener("turbo:morph-element", morph)
     scope = { observer, controllers }
-    remoteScopes.set(doc, scope)
+    documentScopes.set(doc, scope)
   }
   scope.controllers.set(controller, id)
   return () => {
     scope.controllers.delete(controller)
     if (!scope.controllers.size) {
+      doc.removeEventListener("turbo:before-morph-element", morph)
+      doc.removeEventListener("turbo:morph-element", morph)
       scope.observer.disconnect()
-      remoteScopes.delete(doc)
+      documentScopes.delete(doc)
     }
   }
 }
@@ -243,7 +247,7 @@ export class UIController extends Controller<HTMLElement> {
   private primitiveContext?: PrimitiveContext
   private observer?: MutationObserver
   private observeOptions?: MutationObserverInit
-  private remoteCleanup?: () => void
+  private documentCleanup?: () => void
   private hashSnapshotCleanup?: () => void
   private mountCleanup?: () => void
   private forwarded?: ReturnType<typeof forwardAttributes>
@@ -279,8 +283,6 @@ export class UIController extends Controller<HTMLElement> {
     this.hashSnapshotCleanup?.()
     this.hashSnapshotCleanup = watchHashSnapshots(doc)
     doc.addEventListener("turbo:before-cache", this.beforeCache)
-    doc.addEventListener("turbo:before-morph-element", this.beforeMorph)
-    doc.addEventListener("turbo:morph-element", this.afterMorph)
     doc.addEventListener("turbo:render", this.afterRender)
     this.refresh()
   }
@@ -322,8 +324,6 @@ export class UIController extends Controller<HTMLElement> {
     this.hashSnapshotCleanup?.()
     this.hashSnapshotCleanup = undefined
     doc.removeEventListener("turbo:before-cache", this.beforeCache)
-    doc.removeEventListener("turbo:before-morph-element", this.beforeMorph)
-    doc.removeEventListener("turbo:morph-element", this.afterMorph)
     doc.removeEventListener("turbo:render", this.afterRender)
     this.dispose()
     controllers.delete(this.element)
@@ -345,23 +345,39 @@ export class UIController extends Controller<HTMLElement> {
     }
   }
 
-  private beforeMorph = (event: Event) => {
+  private static routeMorph(event: Event) {
+    const target = event.target
+    if (!(target instanceof Element)) return
+    const before = event.type === "turbo:before-morph-element"
+    const visit = (element: Element) => {
+      const controller = controllers.get(element)
+      if (before) controller?.beforeMorph(target)
+      else controller?.afterMorph()
+    }
+    visit(target)
+    if (target.firstElementChild) target.querySelectorAll(roots).forEach(visit)
+    if (!before) {
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) visit(parent)
+    }
+  }
+
+  private forwardMorph = (event: Event) => {
     if (!(event.target instanceof Element)) return
-    if (this.forwarded?.beforeMorph(event.target)) this.scheduleRefresh()
-    if (!event.target.contains(this.element)) return
+    if (event.type === "turbo:morph-element") this.forwarded?.afterMorph(event.target)
+    else if (this.forwarded?.beforeMorph(event.target)) this.scheduleRefresh()
+  }
+
+  private beforeMorph(target: Element) {
     for (const part of this.bindings.values()) {
-      if (part.anchor && event.target.contains(part.anchor)) {
+      if (part.anchor && target.contains(part.anchor)) {
         this.stopBinding(part)
         this.move(part, null)
       }
     }
   }
 
-  private afterMorph = (event: Event) => {
-    if (!(event.target instanceof Element)) return
-    this.forwarded?.afterMorph(event.target)
+  private afterMorph() {
     if (this.morphPending) return
-    if (!event.target.contains(this.element) && !this.element.contains(event.target)) return
     // Reapply live state after Turbo has written server attributes onto the same nodes.
     this.morphPending = true
     queueMicrotask(() => {
@@ -539,8 +555,16 @@ export class UIController extends Controller<HTMLElement> {
     }
     this.observer = new MutationObserver((changes) => this.onMutations(changes))
     this.observer.observe(this.element, this.observeOptions)
-    this.remoteCleanup = watchRemote(this, this.element.ownerDocument, id)
+    this.documentCleanup = watchDocument(
+      this,
+      this.element.ownerDocument,
+      id,
+      UIController.routeMorph,
+    )
     if (definition.forwardAttributes) {
+      const doc = this.element.ownerDocument
+      doc.addEventListener("turbo:before-morph-element", this.forwardMorph)
+      doc.addEventListener("turbo:morph-element", this.forwardMorph)
       this.forwarded = forwardAttributes(this.element, definition.forwardAttributes.names)
     }
     this.reconcile()
@@ -1017,12 +1041,17 @@ export class UIController extends Controller<HTMLElement> {
       this.observer?.disconnect()
       this.observer = undefined
       this.moves = []
-      this.remoteCleanup?.()
-      this.remoteCleanup = undefined
+      this.documentCleanup?.()
+      this.documentCleanup = undefined
       this.mountCleanup?.()
       this.mountCleanup = undefined
-      this.forwarded?.disconnect()
-      this.forwarded = undefined
+      if (this.forwarded) {
+        const doc = this.element.ownerDocument
+        doc.removeEventListener("turbo:before-morph-element", this.forwardMorph)
+        doc.removeEventListener("turbo:morph-element", this.forwardMorph)
+        this.forwarded.disconnect()
+        this.forwarded = undefined
+      }
       for (const part of this.bindings.values()) this.release(part, false, restore)
       this.instance?.destroy()
       this.instance = undefined

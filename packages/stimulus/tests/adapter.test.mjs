@@ -214,3 +214,35 @@ test("restores data-ui-connected when a Turbo morph strips it from a preserved r
   assert.equal(root.hasAttribute("data-ui-connected"), true)
   await remove(root)
 })
+
+test("a morph refreshes enclosing and enclosed roots and leaves siblings alone", async () => {
+  const outer = append("outer")
+  const inner = append("inner")
+  const sibling = append("sibling")
+  const region = document.createElement("div")
+  outer.append(region)
+  region.append(inner)
+  await settle()
+
+  for (const root of [outer, inner, sibling]) root.removeAttribute("data-ui-connected")
+  region.dispatchEvent(new Event("turbo:morph-element", { bubbles: true }))
+  await settle()
+  assert.equal(outer.hasAttribute("data-ui-connected"), true)
+  assert.equal(inner.hasAttribute("data-ui-connected"), true)
+  assert.equal(sibling.hasAttribute("data-ui-connected"), false)
+  await remove(outer, sibling)
+})
+
+test("additional disclosures share the document's Turbo morph listeners", async (t) => {
+  const first = append("first")
+  await settle()
+  const add = t.mock.method(document, "addEventListener")
+  const second = append("second")
+  await settle()
+  assert.equal(second.hasAttribute("data-ui-connected"), true)
+  assert.equal(
+    add.mock.calls.some(({ arguments: [type] }) => type.endsWith("morph-element")),
+    false,
+  )
+  await remove(first, second)
+})

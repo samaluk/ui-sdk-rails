@@ -3,6 +3,21 @@
 The gitlink at `vendor/ui` pins the core and the upstream Playwright suite
 to `@ui-sdk/core@0.1.0-beta.26` at `c6507be6c850ecf69147101ec01d8b8aeff181c6`.
 
+## Turbo morph rendering
+
+On an Apple silicon Mac in Playwright Chromium, a Turbo Stream replaced a
+table with `method="morph"` and changed one status per row. Each row had
+five cells and one connected Switch. Median time inside Turbo's stream
+renderer over seven updates after two warmups went from 233.8 ms to 12.9 ms
+at 250 rows (18.1×) and from 875.0 ms to 23.9 ms at 500 rows (36.6×).
+At 4× CPU throttling, 250 rows went from 1,156.4 ms to 55.6 ms (20.8×).
+At 20 rows, rendering fell from 3.0 ms to 1.6 ms while elapsed time through
+stream removal stayed near one frame (17.3 ms to 17.0 ms).
+
+The adapter now shares morph listeners across roots in each document.
+Fields that forward attributes still listen for changes to their control
+or wrapper, which can live outside the root.
+
 ## Upstream test discovery
 
 On macOS with Node 26, two runs of `bin/test-upstream --reference --list`
