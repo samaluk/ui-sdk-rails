@@ -7,8 +7,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   ruby:
+    name: ${{ github.event_name == 'push' && 'push / ' || '' }}ruby (${{ matrix.ruby }}, ${{ matrix.rails }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -31,6 +36,7 @@ jobs:
       - run: ruby scripts/check_package_docs.rb ui-sdk-rails.gem
 
   javascript:
+    name: ${{ github.event_name == 'push' && 'push / ' || '' }}javascript (${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -59,6 +65,7 @@ jobs:
           path: "*.tgz"
 
   release-packages:
+    name: ${{ github.event_name == 'push' && 'push / ' || '' }}release-packages
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -77,6 +84,7 @@ jobs:
       - run: bin/check-release .build/release
 
   rails-browser:
+    name: ${{ github.event_name == 'push' && 'push / ' || '' }}rails-browser (${{ matrix.browser }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -106,12 +114,18 @@ jobs:
           path: test/e2e/results
 
   upstream:
+    name: ${{ github.event_name == 'push' && 'push / ' || '' }}upstream (${{ matrix.browser }}, ${{ matrix.shard }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
         shard: [1, 2, 3, 4]
+        include:
+          - { browser: chromium, shard: 5 }
+          - { browser: chromium, shard: 6 }
+          - { browser: chromium, shard: 7 }
+          - { browser: chromium, shard: 8 }
     env:
       BROWSERS: ${{ matrix.browser }}
     steps:
@@ -128,7 +142,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps "$BROWSERS"
-      - run: bin/test-upstream --reference --shard=${{ matrix.shard }}/4
+      - run: bin/test-upstream --reference --shard=${{ matrix.shard }}/${{ matrix.browser == 'chromium' && 8 || 4 }}
       - uses: actions/upload-artifact@v6
         if: always()
         with:

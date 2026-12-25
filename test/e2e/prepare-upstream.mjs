@@ -257,9 +257,20 @@ replaceExactly(
   'import { expect, lastAction, test } from "../fixtures"',
   'import { expect, lastAction, slowTransitions, test } from "../fixtures"',
 )
-const settleEntrance =
-  "      await page.waitForFunction(() => document.getAnimations().length === 0)"
+const settleEntrance = "await page.waitForFunction(() => document.getAnimations().length === 0)"
 replaceExactly(menuMotion, settleEntrance, settleEntrance + "\n      await slowTransitions(page)")
+replaceExactly(
+  join(specs, "navigation-menu.spec.ts"),
+  settleEntrance,
+  settleEntrance +
+    '\n    await page.addStyleTag({ content: ".nav-content[data-ending-style] { transition-duration: 1s !important }" })',
+)
+
+replaceExactly(
+  join(specs, "drawer.counts.spec.ts"),
+  "requestIdleCallback(resolve)",
+  "requestIdleCallback(resolve, { timeout: 1000 })",
+)
 
 // A missing Rails fixture is a failed test. Report its exact URL and HTTP
 // status immediately, before waiting for the normal upstream readiness checks.
