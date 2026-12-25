@@ -6,6 +6,14 @@
 - Reuse the upstream behavior engine and native form controls. Keep defaults
   and framework-specific projections at the catalog boundary. Keep styling
   decisions with applications.
+- Catalog `mount` helpers that project DOM nodes or forward attributes must
+  restore captured server baselines in their returned cleanup (not a separate
+  `turbo:before-cache` listener, which `UIController` tears down first),
+  subscribe with `onMorphRefresh(root, ...)` in `packages/stimulus/src/morph-state.ts`
+  to recapture server baselines and re-apply live projections or forwarded
+  attributes after a preserved Turbo morph, and guard cleanup with
+  `isMorphDisposing(root)` so morph remounts do not overwrite incoming server
+  HTML with stale pre-morph baselines.
 - Treat `vendor/ui` as a read-only Git submodule. The gitlink pins both the
   behavior engine and the reference tests. See [the architecture notes](docs/architecture.md)
   before changing the adapter or updating the pin.
