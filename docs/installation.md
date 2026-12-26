@@ -7,9 +7,10 @@ Bundler as `ui-sdk-rails` and defines ViewComponents in the `UI` namespace.
 
 ## Install from the registries
 
-The beta.26 release is available as
+For example, beta.26 pairs
 [`ui-sdk-rails` `0.1.0.beta.26` on RubyGems](https://rubygems.org/gems/ui-sdk-rails/versions/0.1.0.beta.26)
-and [`@samaluk/ui-sdk-rails-stimulus` `0.1.0-beta.26` on npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus/v/0.1.0-beta.26).
+with [`@samaluk/ui-sdk-rails-stimulus` `0.1.0-beta.26` on npm](https://www.npmjs.com/package/@samaluk/ui-sdk-rails-stimulus/v/0.1.0-beta.26).
+Choose a published pair from the [GitHub releases](https://github.com/samaluk/ui-sdk-rails/releases).
 Use [source installation](#install-from-source) to try an unreleased revision.
 
 Add the gem to your Rails application's `Gemfile`, then run `bundle install`.
@@ -24,9 +25,12 @@ Install the same adapter version from your application's directory.
 npm install --save-exact @samaluk/ui-sdk-rails-stimulus@0.1.0-beta.26
 ```
 
-The npm `@beta` dist-tag tracks the latest adapter beta. Check its version
-with `npm view @samaluk/ui-sdk-rails-stimulus@beta version` before selecting the
-matching gem. Stable releases use the same version string in both registries.
+The npm `@beta` dist-tag tracks the latest adapter beta. Check its version with
+`npm view @samaluk/ui-sdk-rails-stimulus@beta version`. The gem version replaces
+`-beta.` with `.beta.` and keeps any adapter fix suffix. For example, npm
+`0.1.0-beta.26.1` maps to gem `0.1.0.beta.26.1`. Use the GitHub release to confirm
+the pair is ready before installing. Stable releases use the same version
+string in both registries.
 Continue with [jsbundling-rails](#jsbundling-rails) or [Importmap](#importmap).
 
 ## Install from source
