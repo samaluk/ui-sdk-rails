@@ -72,6 +72,10 @@ declarations matched the uncached build byte for byte.
 
 ## Package releases
 
+The beta.26.1 release notes cover the Turbo morph and external part fixes.
+The release pairs gem `0.1.0.beta.26.1` with npm `0.1.0-beta.26.1` and uses
+the core beta.26 pin above.
+
 The [beta.26 release](https://github.com/samaluk/ui-sdk-rails/releases/tag/v0.1.0-beta.26)
 pairs gem `0.1.0.beta.26` with npm `0.1.0-beta.26` on the `beta` dist-tag.
 Both public downloads matched the verified archives from Rails commit
